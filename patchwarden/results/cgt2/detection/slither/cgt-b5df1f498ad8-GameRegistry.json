@@ -1,0 +1,792 @@
+{
+ "schema": "aegisns.cgt2_run/1",
+ "protocol_sha256": "b599052261617bafb6d962d6bfc75da64c72bd053225b3299b2da22598018765",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-b5df1f498ad8-GameRegistry",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-409b2d9aecf7",
+  "files": [
+   [
+    "Target.sol",
+    "7d9dc75d3e6bc9d0330090ca9fc27af8290f9a167a153cf4fc05c27214acd529"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "GameRegistry"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T16:47:38Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T16:47:39Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-409b2d9aecf7",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt2_mat/cg-409b2d9aecf7",
+  "findings": [
+   {
+    "id": "slither-0-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "distributeValue",
+     "register",
+     "transfer"
+    ],
+    "sites": [
+     {
+      "line": 36,
+      "function": "distributeValue",
+      "role": "function"
+     },
+     {
+      "line": 53,
+      "function": "register",
+      "role": "function"
+     },
+     {
+      "line": 98,
+      "function": "transfer",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "GameRegistry.distributeValue() (Target.sol#36-50) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n\t- GameRegistry.register(address,string,string) (Target.sol#53-74)\n\t- GameRegistry.transfer(address,address) (Target.sol#98-111)\n"
+    }
+   },
+   {
+    "id": "slither-1-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "returnValue"
+    ],
+    "sites": [
+     {
+      "line": 156,
+      "function": "returnValue",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "GameRegistry.returnValue() (Target.sol#156-160) uses msg.value but is not reachable from any payable function\n"
+    }
+   },
+   {
+    "id": "slither-2-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "transfer"
+    ],
+    "sites": [
+     {
+      "line": 98,
+      "function": "transfer",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "GameRegistry.transfer(address,address) (Target.sol#98-111) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n"
+    }
+   },
+   {
+    "id": "slither-3-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "register"
+    ],
+    "sites": [
+     {
+      "line": 53,
+      "function": "register",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "GameRegistry.register(address,string,string) (Target.sol#53-74) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n"
+    }
+   },
+   {
+    "id": "slither-4-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "distributeValue"
+    ],
+    "sites": [
+     {
+      "line": 36,
+      "function": "distributeValue",
+      "role": "function"
+     },
+     {
+      "line": 48,
+      "function": "distributeValue",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "GameRegistry.distributeValue() (Target.sol#36-50) ignores return value by records[keys[k]].owner.send(valueForEachOwner) (Target.sol#48)\n"
+    }
+   },
+   {
+    "id": "slither-5-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "returnValue"
+    ],
+    "sites": [
+     {
+      "line": 156,
+      "function": "returnValue",
+      "role": "function"
+     },
+     {
+      "line": 158,
+      "function": "returnValue",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "GameRegistry.returnValue() (Target.sol#156-160) ignores return value by msg.sender.send(msg.value) (Target.sol#158)\n"
+    }
+   },
+   {
+    "id": "slither-6-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "transfer"
+    ],
+    "sites": [
+     {
+      "line": 98,
+      "function": "transfer",
+      "role": "function"
+     },
+     {
+      "line": 103,
+      "function": "transfer",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "GameRegistry.transfer(address,address) (Target.sol#98-111) ignores return value by msg.sender.send(msg.value) (Target.sol#103)\n"
+    }
+   },
+   {
+    "id": "slither-7-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 164,
+      "function": "withdraw",
+      "role": "function"
+     },
+     {
+      "line": 166,
+      "function": "withdraw",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "GameRegistry.withdraw(uint256) (Target.sol#164-168) ignores return value by msg.sender.send(value) (Target.sol#166)\n"
+    }
+   },
+   {
+    "id": "slither-8-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "distributeValue"
+    ],
+    "sites": [
+     {
+      "line": 36,
+      "function": "distributeValue",
+      "role": "function"
+     },
+     {
+      "line": 42,
+      "function": "distributeValue",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "GameRegistry.distributeValue() (Target.sol#36-50) ignores return value by owner.send(valueForRegOwner) (Target.sol#42)\n"
+    }
+   },
+   {
+    "id": "slither-9-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "register"
+    ],
+    "sites": [
+     {
+      "line": 53,
+      "function": "register",
+      "role": "function"
+     },
+     {
+      "line": 58,
+      "function": "register",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "GameRegistry.register(address,string,string) (Target.sol#53-74) ignores return value by msg.sender.send(msg.value) (Target.sol#58)\n"
+    }
+   },
+   {
+    "id": "slither-10-shadowing-local",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "shadowing-local",
+    "confirmed": false,
+    "functions": [
+     "getRecordAtIndex"
+    ],
+    "sites": [
+     {
+      "line": 118,
+      "function": "getRecordAtIndex",
+      "role": "variable"
+     },
+     {
+      "line": 25,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "High",
+     "description": "GameRegistry.getRecordAtIndex(uint256).owner (Target.sol#118) shadows:\n\t- GameRegistry.owner (Target.sol#25) (state variable)\n"
+    }
+   },
+   {
+    "id": "slither-11-shadowing-local",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "shadowing-local",
+    "confirmed": false,
+    "functions": [
+     "getRecord"
+    ],
+    "sites": [
+     {
+      "line": 127,
+      "function": "getRecord",
+      "role": "variable"
+     },
+     {
+      "line": 25,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "High",
+     "description": "GameRegistry.getRecord(address).owner (Target.sol#127) shadows:\n\t- GameRegistry.owner (Target.sol#25) (state variable)\n"
+    }
+   },
+   {
+    "id": "slither-12-calls-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "calls-loop",
+    "confirmed": false,
+    "functions": [
+     "distributeValue"
+    ],
+    "sites": [
+     {
+      "line": 36,
+      "function": "distributeValue",
+      "role": "function"
+     },
+     {
+      "line": 48,
+      "function": "distributeValue",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "GameRegistry.distributeValue() (Target.sol#36-50) has external calls inside a loop: records[keys[k]].owner.send(valueForEachOwner) (Target.sol#48)\n\tCalls stack containing the loop:\n\t\tGameRegistry.register(address,string,string)\n"
+    }
+   },
+   {
+    "id": "slither-13-calls-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "calls-loop",
+    "confirmed": false,
+    "functions": [
+     "distributeValue"
+    ],
+    "sites": [
+     {
+      "line": 36,
+      "function": "distributeValue",
+      "role": "function"
+     },
+     {
+      "line": 48,
+      "function": "distributeValue",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "GameRegistry.distributeValue() (Target.sol#36-50) has external calls inside a loop: records[keys[k]].owner.send(valueForEachOwner) (Target.sol#48)\n\tCalls stack containing the loop:\n\t\tGameRegistry.transfer(address,address)\n"
+    }
+   },
+   {
+    "id": "slither-14-calls-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "calls-loop",
+    "confirmed": false,
+    "functions": [
+     "distributeValue"
+    ],
+    "sites": [
+     {
+      "line": 36,
+      "function": "distributeValue",
+      "role": "function"
+     },
+     {
+      "line": 48,
+      "function": "distributeValue",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "GameRegistry.distributeValue() (Target.sol#36-50) has external calls inside a loop: records[keys[k]].owner.send(valueForEachOwner) (Target.sol#48)\n"
+    }
+   },
+   {
+    "id": "slither-15-dead-code",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "dead-code",
+    "confirmed": false,
+    "functions": [
+     "returnValue"
+    ],
+    "sites": [
+     {
+      "line": 156,
+      "function": "returnValue",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "GameRegistry.returnValue() (Target.sol#156-160) is never used and should be removed\n"
+    }
+   },
+   {
+    "id": "slither-16-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-17-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 29,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable GameRegistry.VALUE_DISTRIBUTION_KEY_OWNERS (Target.sol#29) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-18-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 28,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable GameRegistry.TRANSFER_COST (Target.sol#28) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-19-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 27,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable GameRegistry.REGISTRATION_COST (Target.sol#27) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-20-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "transfer",
+     "distributeValue"
+    ],
+    "sites": [
+     {
+      "line": 98,
+      "function": "transfer",
+      "role": "function"
+     },
+     {
+      "line": 107,
+      "function": "transfer",
+      "role": "node"
+     },
+     {
+      "line": 42,
+      "function": "distributeValue",
+      "role": "node"
+     },
+     {
+      "line": 48,
+      "function": "distributeValue",
+      "role": "node"
+     },
+     {
+      "line": 109,
+      "function": "transfer",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in GameRegistry.transfer(address,address) (Target.sol#98-111):\n\tExternal calls:\n\t- distributeValue() (Target.sol#107)\n\t\t- owner.send(valueForRegOwner) (Target.sol#42)\n\t\t- records[keys[k]].owner.send(valueForEachOwner) (Target.sol#48)\n\tState variables written after the call(s):\n\t- records["
+    }
+   },
+   {
+    "id": "slither-21-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "register",
+     "distributeValue"
+    ],
+    "sites": [
+     {
+      "line": 53,
+      "function": "register",
+      "role": "function"
+     },
+     {
+      "line": 62,
+      "function": "register",
+      "role": "node"
+     },
+     {
+      "line": 42,
+      "function": "distributeValue",
+      "role": "node"
+     },
+     {
+      "line": 48,
+      "function": "distributeValue",
+      "role": "node"
+     },
+     {
+      "line": 67,
+      "function": "register",
+      "role": "node"
+     },
+     {
+      "line": 68,
+      "function": "register",
+      "role": "node"
+     },
+     {
+      "line": 72,
+      "function": "register",
+      "role": "node"
+     },
+     {
+      "line": 64,
+      "function": "register",
+      "role": "node"
+     },
+     {
+      "line": 65,
+      "function": "register",
+      "role": "node"
+     },
+     {
+      "line": 66,
+      "function": "register",
+      "role": "node"
+     },
+     {
+      "line": 69,
+      "function": "register",
+      "role": "node"
+     },
+     {
+      "line": 70,
+      "function": "register",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in GameRegistry.register(address,string,string) (Target.sol#53-74):\n\tExternal calls:\n\t- distributeValue() (Target.sol#62)\n\t\t- owner.send(valueForRegOwner) (Target.sol#42)\n\t\t- records[keys[k]].owner.send(valueForEachOwner) (Target.sol#48)\n\tState variables written after the call(s):\n\t- keys"
+    }
+   },
+   {
+    "id": "slither-22-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 28,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "GameRegistry.TRANSFER_COST (Target.sol#28) should be constant \n"
+    }
+   },
+   {
+    "id": "slither-23-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 29,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "GameRegistry.VALUE_DISTRIBUTION_KEY_OWNERS (Target.sol#29) should be constant \n"
+    }
+   },
+   {
+    "id": "slither-24-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 27,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "GameRegistry.REGISTRATION_COST (Target.sol#27) should be constant \n"
+    }
+   },
+   {
+    "id": "slither-25-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "update"
+    ],
+    "sites": [
+     {
+      "line": 77,
+      "function": "update",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "update(address,string,string) should be declared external:\n\t- GameRegistry.update(address,string,string) (Target.sol#77-83)\n"
+    }
+   },
+   {
+    "id": "slither-26-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "register"
+    ],
+    "sites": [
+     {
+      "line": 53,
+      "function": "register",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "register(address,string,string) should be declared external:\n\t- GameRegistry.register(address,string,string) (Target.sol#53-74)\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.43,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.43,
+   "cpu_s": 0.43,
+   "max_rss_kb_children": 46832
+  },
+  "contract": "GameRegistry",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.65,
+  "cpu_s": 0.66,
+  "max_rss_kb": 46832,
+  "returncode": 0
+ }
+}

@@ -1,0 +1,225 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-0904f5cd5104-ProxyElectricCharger",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-308bb1fd3d6c",
+  "files": [
+   [
+    "Target.sol",
+    "e8ec7d419fc02cd80aa2acf9f1cb3cfb6d0654f94fe7b9be3178906d0e8682f7"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "ProxyElectricCharger"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T14:29:33Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T14:29:54Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-308bb1fd3d6c",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-308bb1fd3d6c",
+  "findings": [],
+  "checks": [
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.8b2085f7",
+    "functions": [
+     "setManager(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: setManager(address)"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.4b1b8aa3",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.5d6dbc9d",
+    "functions": [
+     "setAccountsBase(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: setAccountsBase(address) -> setAccountsBase(address)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.43d37dcb",
+    "functions": [
+     "setManager(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: setManager(address) -> setManager(address)"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 20.42,
+   "error": null
+  },
+  "contract": "ProxyElectricCharger",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.39764a04",
+    "functions": [
+     "addNewCharger(uint256,address)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; Chargers: assigned param:chargerAddress; Chargers: assigned constant:true; ChargersIds: assigned param:id; ChargersCount: read-modify-write (+ constant:1) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.255365b6",
+    "functions": [
+     "setStatusOfCharger(uint256,bool)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; Chargers: assigned param:state"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v4/raw/cgt-0904f5cd5104-ProxyElectricCharger/discovery/discovery.json",
+  "process": {
+   "wall_s": 20.42,
+   "cpu_s": 22.02,
+   "max_rss_kb_children": 356716
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "ProxyElectricCharger",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 22,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.8b2085f7",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "Manager cannot be changed by an unauthorized caller",
+    "functions": [
+     "setManager(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "setManager(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:parsing-error: WARNING  Skipped IElectricAccounts.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error); global warning:parsing-error: WARNING  Skipped IElectricCharger.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error); global warning:parsing-error: WARNING  Skipped IProxyElectricCharger.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.4b1b8aa3",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "Owner cannot be changed by an unauthorized caller",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.5d6dbc9d",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setAccountsBase(address) with the same inputs changes nothing",
+    "functions": [
+     "setAccountsBase(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.43d37dcb",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setManager(address) with the same inputs changes nothing",
+    "functions": [
+     "setManager(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 6.04
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt3/detection/aegisns_v4/raw/cgt-0904f5cd5104-ProxyElectricCharger/discovery"
+ ],
+ "usage": {
+  "wall_s": 21.03,
+  "cpu_s": 22.96,
+  "max_rss_kb": 356716,
+  "returncode": 0
+ }
+}

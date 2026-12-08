@@ -1,0 +1,981 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-76a846f8a024-testingToken",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-9e9d94100f34",
+  "files": [
+   [
+    "Target.sol",
+    "240da27b66b4f2bb537b97429849a9300c906984b90b0a68b3a9c74c52dc151b"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "testingToken"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T08:14:45Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T08:14:46Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-9e9d94100f34",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-9e9d94100f34",
+  "findings": [
+   {
+    "id": "slither-0-tautology",
+    "claim": "finding",
+    "family": "arithmetic",
+    "requirement": "tautology",
+    "confirmed": false,
+    "functions": [
+     "send"
+    ],
+    "sites": [
+     {
+      "line": 16,
+      "function": "send",
+      "role": "function"
+     },
+     {
+      "line": 19,
+      "function": "send",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "High",
+     "description": "testingToken.send(address,uint256) (Target.sol#16-23) contains a tautology or contradiction:\n\t- _value < 0 (Target.sol#19)\n"
+    }
+   },
+   {
+    "id": "slither-1-events-access",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "events-access",
+    "confirmed": false,
+    "functions": [
+     "transferOwnership"
+    ],
+    "sites": [
+     {
+      "line": 53,
+      "function": "transferOwnership",
+      "role": "function"
+     },
+     {
+      "line": 54,
+      "function": "transferOwnership",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "testingToken.transferOwnership(address) (Target.sol#53-55) should emit an event for: \n\t- bank = _bank (Target.sol#54) \n"
+    }
+   },
+   {
+    "id": "slither-2-events-maths",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "events-maths",
+    "confirmed": false,
+    "functions": [
+     "setTaxes"
+    ],
+    "sites": [
+     {
+      "line": 46,
+      "function": "setTaxes",
+      "role": "function"
+     },
+     {
+      "line": 47,
+      "function": "setTaxes",
+      "role": "node"
+     },
+     {
+      "line": 48,
+      "function": "setTaxes",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "testingToken.setTaxes(uint256,uint256) (Target.sol#46-49) should emit an event for: \n\t- ethTaxRate = _ethTaxRate (Target.sol#47) \n\t- tokenTaxRate = _tokenTaxRate (Target.sol#48) \n"
+    }
+   },
+   {
+    "id": "slither-3-missing-zero-check",
+    "claim": "candidate",
+    "family": "authorization",
+    "requirement": "missing-zero-check",
+    "confirmed": false,
+    "functions": [
+     "transferOwnership"
+    ],
+    "sites": [
+     {
+      "line": 53,
+      "function": "transferOwnership",
+      "role": "variable"
+     },
+     {
+      "line": 54,
+      "function": "transferOwnership",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "testingToken.transferOwnership(address)._bank (Target.sol#53) lacks a zero-check on :\n\t\t- bank = _bank (Target.sol#54)\n"
+    }
+   },
+   {
+    "id": "slither-4-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "send"
+    ],
+    "sites": [
+     {
+      "line": 18,
+      "function": "send",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#18):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-5-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "extractWei"
+    ],
+    "sites": [
+     {
+      "line": 51,
+      "function": "extractWei",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#51):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-6-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "send"
+    ],
+    "sites": [
+     {
+      "line": 19,
+      "function": "send",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#19):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-7-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "agreeToTrade"
+    ],
+    "sites": [
+     {
+      "line": 31,
+      "function": "agreeToTrade",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#31):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-8-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "agreeToTrade"
+    ],
+    "sites": [
+     {
+      "line": 32,
+      "function": "agreeToTrade",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#32):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-9-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "send"
+    ],
+    "sites": [
+     {
+      "line": 17,
+      "function": "send",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#17):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-10-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "agreeToTrade"
+    ],
+    "sites": [
+     {
+      "line": 34,
+      "function": "agreeToTrade",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#34):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-11-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "bankOnly"
+    ],
+    "sites": [
+     {
+      "line": 42,
+      "function": "bankOnly",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#42):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-12-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "agreeToTrade"
+    ],
+    "sites": [
+     {
+      "line": 33,
+      "function": "agreeToTrade",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#33):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-13-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 1,
+      "function": null,
+      "role": "pragma"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Version constraint ^0.4.8 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreatio"
+    }
+   },
+   {
+    "id": "slither-14-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.26 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-15-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "offerTrade"
+    ],
+    "sites": [
+     {
+      "line": 25,
+      "function": "offerTrade",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter testingToken.offerTrade(uint256,uint256)._weiWanted (Target.sol#25) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-16-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setTaxes"
+    ],
+    "sites": [
+     {
+      "line": 46,
+      "function": "setTaxes",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter testingToken.setTaxes(uint256,uint256)._tokenTaxRate (Target.sol#46) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-17-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 3,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 4,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 5,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 6,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 7,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 8,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 9,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 10,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 11,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 12,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 13,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 14,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 15,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 16,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 17,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 18,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 19,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 20,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 21,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 22,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 23,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 24,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 25,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 26,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 27,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 28,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 29,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 30,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 31,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 32,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 33,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 34,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 35,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 36,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 37,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 38,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 39,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 40,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 41,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 42,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 43,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 44,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 45,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 46,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 47,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 48,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 49,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 50,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 51,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 52,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 53,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 54,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 55,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 56,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 57,
+      "function": null,
+      "role": "contract"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Contract testingToken (Target.sol#3-57) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-18-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setTaxes"
+    ],
+    "sites": [
+     {
+      "line": 46,
+      "function": "setTaxes",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter testingToken.setTaxes(uint256,uint256)._ethTaxRate (Target.sol#46) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-19-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transferOwnership"
+    ],
+    "sites": [
+     {
+      "line": 53,
+      "function": "transferOwnership",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter testingToken.transferOwnership(address)._bank (Target.sol#53) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-20-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "extractWei"
+    ],
+    "sites": [
+     {
+      "line": 50,
+      "function": "extractWei",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter testingToken.extractWei(uint256)._wei (Target.sol#50) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-21-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "agreeToTrade"
+    ],
+    "sites": [
+     {
+      "line": 30,
+      "function": "agreeToTrade",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter testingToken.agreeToTrade(address)._from (Target.sol#30) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-22-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "send"
+    ],
+    "sites": [
+     {
+      "line": 16,
+      "function": "send",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter testingToken.send(address,uint256)._to (Target.sol#16) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-23-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "send"
+    ],
+    "sites": [
+     {
+      "line": 16,
+      "function": "send",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter testingToken.send(address,uint256)._value (Target.sol#16) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-24-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "offerTrade"
+    ],
+    "sites": [
+     {
+      "line": 25,
+      "function": "offerTrade",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter testingToken.offerTrade(uint256,uint256)._tokensOffered (Target.sol#25) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-25-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "agreeToTrade"
+    ],
+    "sites": [
+     {
+      "line": 30,
+      "function": "agreeToTrade",
+      "role": "function"
+     },
+     {
+      "line": 34,
+      "function": "agreeToTrade",
+      "role": "node"
+     },
+     {
+      "line": 35,
+      "function": "agreeToTrade",
+      "role": "node"
+     },
+     {
+      "line": 36,
+      "function": "agreeToTrade",
+      "role": "node"
+     },
+     {
+      "line": 37,
+      "function": "agreeToTrade",
+      "role": "node"
+     },
+     {
+      "line": 38,
+      "function": "agreeToTrade",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in testingToken.agreeToTrade(address) (Target.sol#30-39):\n\tExternal calls:\n\t- ! _from.send((msg.value * (100 - ethTaxRate)) / 100) (Target.sol#34)\n\tState variables written after the call(s):\n\t- balanceOf[_from] -= tokensOfferedOf[_from] (Target.sol#35)\n\t- balanceOf[msg.sender] += (tokensO"
+    }
+   },
+   {
+    "id": "slither-26-too-many-digits",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "too-many-digits",
+    "confirmed": false,
+    "functions": [
+     "testingToken"
+    ],
+    "sites": [
+     {
+      "line": 11,
+      "function": "testingToken",
+      "role": "function"
+     },
+     {
+      "line": 13,
+      "function": "testingToken",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "testingToken.testingToken() (Target.sol#11-14) uses literals with too many digits:\n\t- balanceOf[msg.sender] = 100000 (Target.sol#13)\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.39,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.39,
+   "cpu_s": 0.38,
+   "max_rss_kb_children": 45100
+  },
+  "contract": "testingToken",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.7,
+  "cpu_s": 0.7,
+  "max_rss_kb": 45100,
+  "returncode": 0
+ }
+}

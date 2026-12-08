@@ -1,0 +1,427 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-692d2780ae53-blockchain2email",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-b73007d30e62",
+  "files": [
+   [
+    "Target.sol",
+    "9a927caa7e42625adb9e0c95a533790f49f3a9db7c628439d74ca430bc7c7b81"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "blockchain2email"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T08:15:08Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T08:15:09Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-b73007d30e62",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-b73007d30e62",
+  "findings": [
+   {
+    "id": "slither-0-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "SendEmail"
+    ],
+    "sites": [
+     {
+      "line": 24,
+      "function": "SendEmail",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "blockchain2email.SendEmail(string,string) (Target.sol#24-32) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n"
+    }
+   },
+   {
+    "id": "slither-1-calls-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "calls-loop",
+    "confirmed": false,
+    "functions": [
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 14,
+      "function": "withdraw",
+      "role": "function"
+     },
+     {
+      "line": 16,
+      "function": "withdraw",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "depletable.withdraw() (Target.sol#14-18) has external calls inside a loop: ! owner.send(this.balance) (Target.sol#16)\n"
+    }
+   },
+   {
+    "id": "slither-2-calls-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "calls-loop",
+    "confirmed": false,
+    "functions": [
+     "SendEmail"
+    ],
+    "sites": [
+     {
+      "line": 24,
+      "function": "SendEmail",
+      "role": "function"
+     },
+     {
+      "line": 29,
+      "function": "SendEmail",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "blockchain2email.SendEmail(string,string) (Target.sol#24-32) has external calls inside a loop: ! msg.sender.send(msg.value) (Target.sol#29)\n"
+    }
+   },
+   {
+    "id": "slither-3-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-4-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "SendEmail"
+    ],
+    "sites": [
+     {
+      "line": 24,
+      "function": "SendEmail",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function blockchain2email.SendEmail(string,string) (Target.sol#24-32) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-5-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "SendEmail"
+    ],
+    "sites": [
+     {
+      "line": 24,
+      "function": "SendEmail",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter blockchain2email.SendEmail(string,string).EmailAddress (Target.sol#24) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-6-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 21,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 22,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 23,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 24,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 25,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 26,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 27,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 28,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 29,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 30,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 31,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 32,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 33,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 34,
+      "function": null,
+      "role": "contract"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Contract blockchain2email (Target.sol#21-34) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-7-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 9,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 10,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 11,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 12,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 13,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 14,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 15,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 16,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 17,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 18,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 19,
+      "function": null,
+      "role": "contract"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Contract depletable (Target.sol#9-19) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-8-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "SendEmail"
+    ],
+    "sites": [
+     {
+      "line": 24,
+      "function": "SendEmail",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter blockchain2email.SendEmail(string,string).Message (Target.sol#24) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-9-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 22,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event blockchain2email.EmailSent(address,string,string) (Target.sol#22) has address parameters but no indexed parameters\n"
+    }
+   },
+   {
+    "id": "slither-10-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "SendEmail"
+    ],
+    "sites": [
+     {
+      "line": 24,
+      "function": "SendEmail",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "SendEmail(string,string) should be declared external:\n\t- blockchain2email.SendEmail(string,string) (Target.sol#24-32)\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.46,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.46,
+   "cpu_s": 0.45,
+   "max_rss_kb_children": 43716
+  },
+  "contract": "blockchain2email",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.75,
+  "cpu_s": 0.75,
+  "max_rss_kb": 43716,
+  "returncode": 0
+ }
+}

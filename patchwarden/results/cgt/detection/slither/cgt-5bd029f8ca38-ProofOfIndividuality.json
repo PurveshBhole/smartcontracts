@@ -1,0 +1,707 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-5bd029f8ca38-ProofOfIndividuality",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-857c4272e58e",
+  "files": [
+   [
+    "Target.sol",
+    "0c6d14bfbd2483409992925b80e4dd5b33ec94017988f2fe0ff8de6ce064a26b"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "ProofOfIndividuality"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T08:14:24Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T08:14:25Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-857c4272e58e",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-857c4272e58e",
+  "findings": [
+   {
+    "id": "slither-0-reentrancy-no-eth",
+    "claim": "finding",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-no-eth",
+    "confirmed": false,
+    "functions": [
+     "newRound"
+    ],
+    "sites": [
+     {
+      "line": 69,
+      "function": "newRound",
+      "role": "function"
+     },
+     {
+      "line": 75,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 76,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 77,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 78,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 79,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 80,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 81,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 82,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 83,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 84,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 85,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 86,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 87,
+      "function": "newRound",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "Reentrancy in ProofOfIndividuality.newRound(uint256) (Target.sol#69-88):\n\tExternal calls:\n\t- currentRound = pseudonymRoundFactory.newRound(this,previousRound + roundLength,groupSize,_newDepositSize,commitment,generateAddress,pseudonymEvent,issuePOIs,withdrawals,previousPOIround) (Target.sol#75-86)\n\t"
+    }
+   },
+   {
+    "id": "slither-1-missing-zero-check",
+    "claim": "candidate",
+    "family": "authorization",
+    "requirement": "missing-zero-check",
+    "confirmed": false,
+    "functions": [
+     "newRound"
+    ],
+    "sites": [
+     {
+      "line": 72,
+      "function": "newRound",
+      "role": "variable"
+     },
+     {
+      "line": 75,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 76,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 77,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 78,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 79,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 80,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 81,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 82,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 83,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 84,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 85,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 86,
+      "function": "newRound",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "ProofOfIndividuality.newRound(uint256).previousPOIround (Target.sol#72) lacks a zero-check on :\n\t\t- currentRound = pseudonymRoundFactory.newRound(this,previousRound + roundLength,groupSize,_newDepositSize,commitment,generateAddress,pseudonymEvent,issuePOIs,withdrawals,previousPOIround) (Target.sol#7"
+    }
+   },
+   {
+    "id": "slither-2-variable-scope",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "variable-scope",
+    "confirmed": false,
+    "functions": [
+     "newRound"
+    ],
+    "sites": [
+     {
+      "line": 72,
+      "function": "newRound",
+      "role": "variable"
+     },
+     {
+      "line": 69,
+      "function": "newRound",
+      "role": "function"
+     },
+     {
+      "line": 75,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 76,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 77,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 78,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 79,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 80,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 81,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 82,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 83,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 84,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 85,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 86,
+      "function": "newRound",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "High",
+     "description": "Variable 'ProofOfIndividuality.newRound(uint256).previousPOIround (Target.sol#72)' in ProofOfIndividuality.newRound(uint256) (Target.sol#69-88) potentially used before declaration: currentRound = pseudonymRoundFactory.newRound(this,previousRound + roundLength,groupSize,_newDepositSize,commitment,gen"
+    }
+   },
+   {
+    "id": "slither-3-reentrancy-benign",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-benign",
+    "confirmed": false,
+    "functions": [
+     "firstRound"
+    ],
+    "sites": [
+     {
+      "line": 52,
+      "function": "firstRound",
+      "role": "function"
+     },
+     {
+      "line": 54,
+      "function": "firstRound",
+      "role": "node"
+     },
+     {
+      "line": 55,
+      "function": "firstRound",
+      "role": "node"
+     },
+     {
+      "line": 56,
+      "function": "firstRound",
+      "role": "node"
+     },
+     {
+      "line": 57,
+      "function": "firstRound",
+      "role": "node"
+     },
+     {
+      "line": 58,
+      "function": "firstRound",
+      "role": "node"
+     },
+     {
+      "line": 59,
+      "function": "firstRound",
+      "role": "node"
+     },
+     {
+      "line": 60,
+      "function": "firstRound",
+      "role": "node"
+     },
+     {
+      "line": 61,
+      "function": "firstRound",
+      "role": "node"
+     },
+     {
+      "line": 62,
+      "function": "firstRound",
+      "role": "node"
+     },
+     {
+      "line": 63,
+      "function": "firstRound",
+      "role": "node"
+     },
+     {
+      "line": 64,
+      "function": "firstRound",
+      "role": "node"
+     },
+     {
+      "line": 65,
+      "function": "firstRound",
+      "role": "node"
+     },
+     {
+      "line": 54,
+      "function": "firstRound",
+      "role": "node"
+     },
+     {
+      "line": 55,
+      "function": "firstRound",
+      "role": "node"
+     },
+     {
+      "line": 56,
+      "function": "firstRound",
+      "role": "node"
+     },
+     {
+      "line": 57,
+      "function": "firstRound",
+      "role": "node"
+     },
+     {
+      "line": 58,
+      "function": "firstRound",
+      "role": "node"
+     },
+     {
+      "line": 59,
+      "function": "firstRound",
+      "role": "node"
+     },
+     {
+      "line": 60,
+      "function": "firstRound",
+      "role": "node"
+     },
+     {
+      "line": 61,
+      "function": "firstRound",
+      "role": "node"
+     },
+     {
+      "line": 62,
+      "function": "firstRound",
+      "role": "node"
+     },
+     {
+      "line": 63,
+      "function": "firstRound",
+      "role": "node"
+     },
+     {
+      "line": 64,
+      "function": "firstRound",
+      "role": "node"
+     },
+     {
+      "line": 65,
+      "function": "firstRound",
+      "role": "node"
+     },
+     {
+      "line": 66,
+      "function": "firstRound",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Reentrancy in ProofOfIndividuality.firstRound() (Target.sol#52-67):\n\tExternal calls:\n\t- currentRound = pseudonymRoundFactory.newRound(this,now,groupSize,0,commitment,generateAddress,pseudonymEvent,issuePOIs,withdrawals,0) (Target.sol#54-65)\n\tState variables written after the call(s):\n\t- previousRoun"
+    }
+   },
+   {
+    "id": "slither-4-timestamp",
+    "claim": "candidate",
+    "family": "environment_dependence",
+    "requirement": "timestamp",
+    "confirmed": false,
+    "functions": [
+     "firstRound"
+    ],
+    "sites": [
+     {
+      "line": 52,
+      "function": "firstRound",
+      "role": "function"
+     },
+     {
+      "line": 53,
+      "function": "firstRound",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "ProofOfIndividuality.firstRound() (Target.sol#52-67) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- currentRound != 0 (Target.sol#53)\n"
+    }
+   },
+   {
+    "id": "slither-5-timestamp",
+    "claim": "candidate",
+    "family": "environment_dependence",
+    "requirement": "timestamp",
+    "confirmed": false,
+    "functions": [
+     "dissolveCurrentPOIs"
+    ],
+    "sites": [
+     {
+      "line": 94,
+      "function": "dissolveCurrentPOIs",
+      "role": "function"
+     },
+     {
+      "line": 95,
+      "function": "dissolveCurrentPOIs",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "ProofOfIndividuality.dissolveCurrentPOIs() (Target.sol#94-97) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- msg.sender != address(currentPOIs) (Target.sol#95)\n"
+    }
+   },
+   {
+    "id": "slither-6-timestamp",
+    "claim": "candidate",
+    "family": "environment_dependence",
+    "requirement": "timestamp",
+    "confirmed": false,
+    "functions": [
+     "newRound"
+    ],
+    "sites": [
+     {
+      "line": 69,
+      "function": "newRound",
+      "role": "function"
+     },
+     {
+      "line": 70,
+      "function": "newRound",
+      "role": "node"
+     },
+     {
+      "line": 71,
+      "function": "newRound",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "ProofOfIndividuality.newRound(uint256) (Target.sol#69-88) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- msg.sender != currentRound (Target.sol#70)\n\t- address(currentPOIs) != 0x0000000000000000000000000000000000000000 (Target.sol#71)\n"
+    }
+   },
+   {
+    "id": "slither-7-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "dissolveCurrentPOIs"
+    ],
+    "sites": [
+     {
+      "line": 95,
+      "function": "dissolveCurrentPOIs",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#95):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-8-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "newRound"
+    ],
+    "sites": [
+     {
+      "line": 70,
+      "function": "newRound",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#70):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-9-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "firstRound"
+    ],
+    "sites": [
+     {
+      "line": 53,
+      "function": "firstRound",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#53):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-10-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 1,
+      "function": null,
+      "role": "pragma"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Version constraint ^0.4.6 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreatio"
+    }
+   },
+   {
+    "id": "slither-11-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.26 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-12-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "newRound"
+    ],
+    "sites": [
+     {
+      "line": 69,
+      "function": "newRound",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter ProofOfIndividuality.newRound(uint256)._newDepositSize (Target.sol#69) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-13-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "verifyPOI"
+    ],
+    "sites": [
+     {
+      "line": 90,
+      "function": "verifyPOI",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter ProofOfIndividuality.verifyPOI(address)._nym (Target.sol#90) is not in mixedCase\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.4,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.4,
+   "cpu_s": 0.39,
+   "max_rss_kb_children": 44704
+  },
+  "contract": "ProofOfIndividuality",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.7,
+  "cpu_s": 0.7,
+  "max_rss_kb": 44704,
+  "returncode": 0
+ }
+}

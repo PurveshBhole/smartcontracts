@@ -1,0 +1,2082 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v6",
+ "role": "sample",
+ "unit_id": "cgt-4d326e34683d-RaffleTokenExchange",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd+v6.455e7f70fbe3",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-4e53f2f9e1df",
+  "files": [
+   [
+    "Target.sol",
+    "33052e99a945681bee17d103c75bbc24a5d9b979ea34051a9b9f3c04ebecfaf2"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.5.17"
+  },
+  "contract_candidates": [
+   "RaffleTokenExchange"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T17:05:49Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T17:10:03Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd+v6.455e7f70fbe3",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-4e53f2f9e1df",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-4e53f2f9e1df",
+  "findings": [
+   {
+    "id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "requirement": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "withdraw_intou13()"
+    ],
+    "observed": [],
+    "sites": [
+     {
+      "line": 280,
+      "function": "withdraw_intou13()",
+      "step_function": "withdraw_intou13()",
+      "role": "direct",
+      "kind": "transfer",
+      "expression": "msg.sender.transfer(transferValue_intou13)",
+      "variable": null
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "withdraw_intou13()",
+       "caller": "0x0c8cdc16973e88fab31dd0fcb844ddf0e1056de2"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "arithmetic.no_wraparound.20add462",
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "requirement": "transfer_intou30(address,uint256) does not wrap balances_intou30[_to] around (addition)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "transfer_intou30(address,uint256)",
+     "transfer_intou30(address,uint256)"
+    ],
+    "observed": [
+     "balances_intou30"
+    ],
+    "sites": [
+     {
+      "line": 311,
+      "function": "transfer_intou30(address,uint256)",
+      "step_function": "transfer_intou30(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances_intou30[msg.sender] -= _value",
+      "variable": "balances_intou30"
+     },
+     {
+      "line": 312,
+      "function": "transfer_intou30(address,uint256)",
+      "step_function": "transfer_intou30(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances_intou30[_to] += _value",
+      "variable": "balances_intou30"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "transfer_intou30(address,uint256)",
+       "caller": "0x0000000000000000000000000000000000010000"
+      },
+      {
+       "function": "transfer_intou30(address,uint256)",
+       "caller": "0x0000000000000000000000000000000000010000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "arithmetic.no_wraparound.3343a4a8",
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "requirement": "transfer_intou38(address,uint256) does not wrap balances_intou38[_to] around (addition)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "transfer_intou38(address,uint256)",
+     "transfer_intou38(address,uint256)"
+    ],
+    "observed": [
+     "balances_intou38"
+    ],
+    "sites": [
+     {
+      "line": 199,
+      "function": "transfer_intou38(address,uint256)",
+      "step_function": "transfer_intou38(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances_intou38[msg.sender] -= _value",
+      "variable": "balances_intou38"
+     },
+     {
+      "line": 200,
+      "function": "transfer_intou38(address,uint256)",
+      "step_function": "transfer_intou38(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances_intou38[_to] += _value",
+      "variable": "balances_intou38"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "transfer_intou38(address,uint256)",
+       "caller": "0x0000000000000000000000000001000000000000"
+      },
+      {
+       "function": "transfer_intou38(address,uint256)",
+       "caller": "0x0000000000000000000000000001000000000000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "arithmetic.no_wraparound.aa071fcb",
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "requirement": "transfer_intou26(address,uint256) does not wrap balances_intou26[_to] around (addition)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "transfer_intou26(address,uint256)",
+     "transfer_intou26(address,uint256)"
+    ],
+    "observed": [
+     "balances_intou26"
+    ],
+    "sites": [
+     {
+      "line": 171,
+      "function": "transfer_intou26(address,uint256)",
+      "step_function": "transfer_intou26(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances_intou26[msg.sender] -= _value",
+      "variable": "balances_intou26"
+     },
+     {
+      "line": 172,
+      "function": "transfer_intou26(address,uint256)",
+      "step_function": "transfer_intou26(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances_intou26[_to] += _value",
+      "variable": "balances_intou26"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "transfer_intou26(address,uint256)",
+       "caller": "0x0000000000000020000000000800000880000000"
+      },
+      {
+       "function": "transfer_intou26(address,uint256)",
+       "caller": "0x0000000000000020000000000800000880000000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "arithmetic.no_wraparound.363b260b",
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "requirement": "increaseLockTime_intou13(uint256) does not wrap lockTime_intou13[msg.sender] around (addition)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "increaseLockTime_intou13(uint256)",
+     "increaseLockTime_intou13(uint256)"
+    ],
+    "observed": [
+     "lockTime_intou13"
+    ],
+    "sites": [
+     {
+      "line": 275,
+      "function": "increaseLockTime_intou13(uint256)",
+      "step_function": "increaseLockTime_intou13(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "lockTime_intou13[msg.sender] += _secondsToIncrease",
+      "variable": "lockTime_intou13"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "increaseLockTime_intou13(uint256)",
+       "caller": "0x00000000000000000000000000000000001e0000"
+      },
+      {
+       "function": "increaseLockTime_intou13(uint256)",
+       "caller": "0x00000000000000000000000000000000001e0000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "arithmetic.no_wraparound.d94346b5",
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "requirement": "increaseLockTime_intou33(uint256) does not wrap lockTime_intou33[msg.sender] around (addition)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "increaseLockTime_intou33(uint256)",
+     "increaseLockTime_intou33(uint256)"
+    ],
+    "observed": [
+     "lockTime_intou33"
+    ],
+    "sites": [
+     {
+      "line": 413,
+      "function": "increaseLockTime_intou33(uint256)",
+      "step_function": "increaseLockTime_intou33(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "lockTime_intou33[msg.sender] += _secondsToIncrease",
+      "variable": "lockTime_intou33"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "increaseLockTime_intou33(uint256)",
+       "caller": "0x00000000000000000000000000000000001e0000"
+      },
+      {
+       "function": "increaseLockTime_intou33(uint256)",
+       "caller": "0x00000000000000000000000000000000001e0000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "arithmetic.no_wraparound.6c0ae594",
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "requirement": "transfer_intou30(address,uint256) does not wrap balances_intou30[msg.sender] around (subtraction)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "transfer_intou30(address,uint256)"
+    ],
+    "observed": [
+     "balances_intou30"
+    ],
+    "sites": [
+     {
+      "line": 311,
+      "function": "transfer_intou30(address,uint256)",
+      "step_function": "transfer_intou30(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances_intou30[msg.sender] -= _value",
+      "variable": "balances_intou30"
+     },
+     {
+      "line": 312,
+      "function": "transfer_intou30(address,uint256)",
+      "step_function": "transfer_intou30(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances_intou30[_to] += _value",
+      "variable": "balances_intou30"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "transfer_intou30(address,uint256)",
+       "caller": "0x0000000000000000000000000000000000010000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "arithmetic.no_wraparound.76dd5176",
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "requirement": "transfer_intou26(address,uint256) does not wrap balances_intou26[msg.sender] around (subtraction)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "transfer_intou26(address,uint256)"
+    ],
+    "observed": [
+     "balances_intou26"
+    ],
+    "sites": [
+     {
+      "line": 171,
+      "function": "transfer_intou26(address,uint256)",
+      "step_function": "transfer_intou26(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances_intou26[msg.sender] -= _value",
+      "variable": "balances_intou26"
+     },
+     {
+      "line": 172,
+      "function": "transfer_intou26(address,uint256)",
+      "step_function": "transfer_intou26(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances_intou26[_to] += _value",
+      "variable": "balances_intou26"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "transfer_intou26(address,uint256)",
+       "caller": "0x0000000000000000000000000000000000010000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "arithmetic.no_wraparound.ca5929da",
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "requirement": "transfer_intou38(address,uint256) does not wrap balances_intou38[msg.sender] around (subtraction)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "transfer_intou38(address,uint256)"
+    ],
+    "observed": [
+     "balances_intou38"
+    ],
+    "sites": [
+     {
+      "line": 199,
+      "function": "transfer_intou38(address,uint256)",
+      "step_function": "transfer_intou38(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances_intou38[msg.sender] -= _value",
+      "variable": "balances_intou38"
+     },
+     {
+      "line": 200,
+      "function": "transfer_intou38(address,uint256)",
+      "step_function": "transfer_intou38(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances_intou38[_to] += _value",
+      "variable": "balances_intou38"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "transfer_intou38(address,uint256)",
+       "caller": "0x0000000000000000000000000000000000010000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "asset_consistency.transfer_conservation.220fd5d7",
+    "family": "asset_conservation",
+    "template": "transfer_conservation",
+    "requirement": "transfer_intou38(address,uint256) conserves the total of balances_intou38 across sender and recipient",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "transfer_intou38(address,uint256)"
+    ],
+    "observed": [
+     "balances_intou38"
+    ],
+    "sites": [
+     {
+      "line": 199,
+      "function": "transfer_intou38(address,uint256)",
+      "step_function": "transfer_intou38(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances_intou38[msg.sender] -= _value",
+      "variable": "balances_intou38"
+     },
+     {
+      "line": 200,
+      "function": "transfer_intou38(address,uint256)",
+      "step_function": "transfer_intou38(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances_intou38[_to] += _value",
+      "variable": "balances_intou38"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "transfer_intou38(address,uint256)",
+       "caller": "0x0000000000000000000000000000000000010000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "asset_consistency.transfer_conservation.d5f4c5ad",
+    "family": "asset_conservation",
+    "template": "transfer_conservation",
+    "requirement": "transfer_intou30(address,uint256) conserves the total of balances_intou30 across sender and recipient",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "transfer_intou30(address,uint256)"
+    ],
+    "observed": [
+     "balances_intou30"
+    ],
+    "sites": [
+     {
+      "line": 311,
+      "function": "transfer_intou30(address,uint256)",
+      "step_function": "transfer_intou30(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances_intou30[msg.sender] -= _value",
+      "variable": "balances_intou30"
+     },
+     {
+      "line": 312,
+      "function": "transfer_intou30(address,uint256)",
+      "step_function": "transfer_intou30(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances_intou30[_to] += _value",
+      "variable": "balances_intou30"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "transfer_intou30(address,uint256)",
+       "caller": "0x0000000000000000000000000000000000400000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "asset_consistency.transfer_conservation.eb8da183",
+    "family": "asset_conservation",
+    "template": "transfer_conservation",
+    "requirement": "transfer_intou26(address,uint256) conserves the total of balances_intou26 across sender and recipient",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "transfer_intou26(address,uint256)"
+    ],
+    "observed": [
+     "balances_intou26"
+    ],
+    "sites": [
+     {
+      "line": 171,
+      "function": "transfer_intou26(address,uint256)",
+      "step_function": "transfer_intou26(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances_intou26[msg.sender] -= _value",
+      "variable": "balances_intou26"
+     },
+     {
+      "line": 172,
+      "function": "transfer_intou26(address,uint256)",
+      "step_function": "transfer_intou26(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances_intou26[_to] += _value",
+      "variable": "balances_intou26"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "transfer_intou26(address,uint256)",
+       "caller": "0x0000000000000000000000000000000000010000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "asset_consistency.no_free_credit.6f45e9b1",
+    "family": "accounting",
+    "template": "no_free_credit",
+    "requirement": "increaseLockTime_intou13(uint256) cannot increase recorded balances without payment",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "increaseLockTime_intou13(uint256)"
+    ],
+    "observed": [
+     "lockTime_intou13"
+    ],
+    "sites": [
+     {
+      "line": 275,
+      "function": "increaseLockTime_intou13(uint256)",
+      "step_function": "increaseLockTime_intou13(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "lockTime_intou13[msg.sender] += _secondsToIncrease",
+      "variable": "lockTime_intou13"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "increaseLockTime_intou13(uint256)",
+       "caller": "0x00000000000000000000000000000000000d0000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "asset_consistency.no_free_credit.998095ed",
+    "family": "accounting",
+    "template": "no_free_credit",
+    "requirement": "increaseLockTime_intou33(uint256) cannot increase recorded balances without payment",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "increaseLockTime_intou33(uint256)"
+    ],
+    "observed": [
+     "lockTime_intou33"
+    ],
+    "sites": [
+     {
+      "line": 413,
+      "function": "increaseLockTime_intou33(uint256)",
+      "step_function": "increaseLockTime_intou33(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "lockTime_intou33[msg.sender] += _secondsToIncrease",
+      "variable": "lockTime_intou33"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "increaseLockTime_intou33(uint256)",
+       "caller": "0x00000000000000000000000000000000000d0000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "arithmetic.no_wrap_probe.0aad6d3a",
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "requirement": "a successful call to bug_intou19() wraps no unchecked arithmetic operation",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "bug_intou19()"
+    ],
+    "observed": [],
+    "sites": [],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "bug_intou19()",
+       "caller": "0x0046850000040001118001000090000000000002"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "arithmetic.no_wrap_probe.5672ac90",
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "requirement": "a successful call to bug_intou35() wraps no unchecked arithmetic operation",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "bug_intou35()"
+    ],
+    "observed": [],
+    "sites": [],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "bug_intou35()",
+       "caller": "0x0046850000040001118001000090000000000002"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "buyRaffle(uint256[],uint256[])",
+     "increaseLockTime_intou13(uint256)",
+     "withdrawFunds(uint256)",
+     "withdraw_intou13()",
+     "withdraw_intou33()"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.20add462",
+    "functions": [
+     "transfer_intou30(address,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.3343a4a8",
+    "functions": [
+     "transfer_intou38(address,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.aa071fcb",
+    "functions": [
+     "transfer_intou26(address,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.363b260b",
+    "functions": [
+     "increaseLockTime_intou13(uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.d94346b5",
+    "functions": [
+     "increaseLockTime_intou33(uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.6c0ae594",
+    "functions": [
+     "transfer_intou30(address,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.76dd5176",
+    "functions": [
+     "transfer_intou26(address,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.ca5929da",
+    "functions": [
+     "transfer_intou38(address,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "transfer_conservation",
+    "candidate_id": "asset_consistency.transfer_conservation.220fd5d7",
+    "functions": [
+     "transfer_intou38(address,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "transfer_conservation",
+    "candidate_id": "asset_consistency.transfer_conservation.d5f4c5ad",
+    "functions": [
+     "transfer_intou30(address,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "transfer_conservation",
+    "candidate_id": "asset_consistency.transfer_conservation.eb8da183",
+    "functions": [
+     "transfer_intou26(address,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.6f45e9b1",
+    "functions": [
+     "increaseLockTime_intou13(uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.998095ed",
+    "functions": [
+     "increaseLockTime_intou33(uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.1da7d6ff",
+    "functions": [
+     "setPaused(bool)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.7f032cad",
+    "functions": [
+     "addListing(uint256,uint256)",
+     "buyRaffle(uint256[],uint256[])",
+     "cancelListing(uint256)",
+     "setPaused(bool)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: pool truncated at 400 sequences; explored 13 of 15 sequences before the time limit; only 13 of 15 required sequence checks produced a result; 13 sequence check(s) inconclusive: setPaused(bool) -> buyRaffle(uint256[],uint256[]), buyRaffle(uint256[],uint256[]), buyRaffle(uint256[],uint25"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.c207efd8",
+    "functions": [
+     "addListing(uint256,uint256)",
+     "buyRaffle(uint256[],uint256[])",
+     "cancelListing(uint256)",
+     "setPaused(bool)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: pool truncated at 400 sequences; explored 13 of 15 sequences before the time limit; only 13 of 15 required sequence checks produced a result; 13 sequence check(s) inconclusive: addListing(uint256,uint256), buyRaffle(uint256[],uint256[]) -> addListing(uint256,uint256), setPaused(bool) -"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.7aec3bcc",
+    "functions": [
+     "buyRaffle(uint256[],uint256[])"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.1dd1ecaa",
+    "functions": [
+     "transfer_intou38(address,uint256)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.578ef8df",
+    "functions": [
+     "transfer_intou30(address,uint256)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.ee2c90da",
+    "functions": [
+     "transfer_intou26(address,uint256)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.6f45e9b1",
+    "functions": [
+     "increaseLockTime_intou13(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: pool truncated at 400 sequences; explored 1 of 3 sequences before the time limit; only 1 of 3 required sequence checks produced a result"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.998095ed",
+    "functions": [
+     "increaseLockTime_intou33(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: pool truncated at 400 sequences; explored 1 of 2 sequences before the time limit; only 1 of 2 required sequence checks produced a result"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.0aad6d3a",
+    "functions": [
+     "bug_intou19()"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.14d83faf",
+    "functions": [
+     "bug_intou40(uint8)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.1b243544",
+    "functions": [
+     "bug_intou32(uint8)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.24edf413",
+    "functions": [
+     "bug_intou4(uint8)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.5672ac90",
+    "functions": [
+     "bug_intou35()"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.75457403",
+    "functions": [
+     "bug_intou27()"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.c6061c97",
+    "functions": [
+     "bug_intou20(uint8)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.e1f6557f",
+    "functions": [
+     "bug_intou31()"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.f823f4c1",
+    "functions": [
+     "bug_intou39()"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.f9a92150",
+    "functions": [
+     "bug_intou8(uint8)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.f9ba5578",
+    "functions": [
+     "bug_intou36(uint8)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 252.11,
+   "error": null
+  },
+  "contract": "RaffleTokenExchange",
+  "applicability_rejections": [
+   {
+    "family": "account_isolation",
+    "template": "account_isolation",
+    "candidate_id": "asset_consistency.account_isolation.0f54dded",
+    "functions": [
+     "transfer_intou26(address,uint256)"
+    ],
+    "reason": "victim_can_be_funded: no parameter-less payable credit function to fund a second account in the initial state"
+   },
+   {
+    "family": "account_isolation",
+    "template": "account_isolation",
+    "candidate_id": "asset_consistency.account_isolation.e97919e5",
+    "functions": [
+     "transfer_intou38(address,uint256)"
+    ],
+    "reason": "victim_can_be_funded: no parameter-less payable credit function to fund a second account in the initial state"
+   },
+   {
+    "family": "account_isolation",
+    "template": "account_isolation",
+    "candidate_id": "asset_consistency.account_isolation.6afd13c3",
+    "functions": [
+     "transfer_intou30(address,uint256)"
+    ],
+    "reason": "victim_can_be_funded: no parameter-less payable credit function to fund a second account in the initial state"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.f62563f8",
+    "functions": [
+     "setPaused(bool)"
+    ],
+    "reason": "marker_set_to_true: assigned param:value"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.ee2c90da",
+    "functions": [
+     "transfer_intou26(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balances_intou26: read-modify-write (- param:_value) accumulates on every call; balances_intou26: read-modify-write (+ param:_value) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.1dd1ecaa",
+    "functions": [
+     "transfer_intou38(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balances_intou38: read-modify-write (- param:_value) accumulates on every call; balances_intou38: read-modify-write (+ param:_value) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.6f45e9b1",
+    "functions": [
+     "increaseLockTime_intou13(uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; lockTime_intou13: read-modify-write (+ param:_secondsToIncrease) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.578ef8df",
+    "functions": [
+     "transfer_intou30(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balances_intou30: read-modify-write (- param:_value) accumulates on every call; balances_intou30: read-modify-write (+ param:_value) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.7aec3bcc",
+    "functions": [
+     "buyRaffle(uint256[],uint256[])"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; nextPurchaseId: read-modify-write (+ constant:1) accumulates on every call; no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.68dbe2d6",
+    "functions": [
+     "addListing(uint256,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; nextListingId: read-modify-write (+ constant:1) accumulates on every call; no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.998095ed",
+    "functions": [
+     "increaseLockTime_intou33(uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; lockTime_intou33: read-modify-write (+ param:_secondsToIncrease) accumulates on every call"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.ee2c90da",
+    "functions": [
+     "transfer_intou26(address,uint256)"
+    ],
+    "reason": "credits_a_single_entry_of_a_ledger: every credited ledger has several entries written (a transfer between accounts)"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.1dd1ecaa",
+    "functions": [
+     "transfer_intou38(address,uint256)"
+    ],
+    "reason": "credits_a_single_entry_of_a_ledger: every credited ledger has several entries written (a transfer between accounts)"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.578ef8df",
+    "functions": [
+     "transfer_intou30(address,uint256)"
+    ],
+    "reason": "credits_a_single_entry_of_a_ledger: every credited ledger has several entries written (a transfer between accounts)"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v6/raw/cgt-4d326e34683d-RaffleTokenExchange/discovery/discovery.json",
+  "process": {
+   "wall_s": 252.11,
+   "cpu_s": 569.33,
+   "max_rss_kb_children": 422920
+  },
+  "raw_sources_removed": [
+   {
+    "path": "discovery/possible_replays/f0/probe_replay_1/src/Target.sol",
+    "sha256": "df7166f708cf48f1afa7b21c53db287824a48b8b7691d5ba66a00cb45a6f559a",
+    "is_the_input": false
+   },
+   {
+    "path": "discovery/possible_replays/f0/probe_replay_1_original/src/Target.sol",
+    "sha256": "33052e99a945681bee17d103c75bbc24a5d9b979ea34051a9b9f3c04ebecfaf2",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x0/probe_replay_1/src/Target.sol",
+    "sha256": "df7166f708cf48f1afa7b21c53db287824a48b8b7691d5ba66a00cb45a6f559a",
+    "is_the_input": false
+   },
+   {
+    "path": "discovery/replays/x0/probe_replay_1_original/src/Target.sol",
+    "sha256": "33052e99a945681bee17d103c75bbc24a5d9b979ea34051a9b9f3c04ebecfaf2",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x1/probe_replay_1/src/Target.sol",
+    "sha256": "df7166f708cf48f1afa7b21c53db287824a48b8b7691d5ba66a00cb45a6f559a",
+    "is_the_input": false
+   },
+   {
+    "path": "discovery/replays/x1/probe_replay_1_original/src/Target.sol",
+    "sha256": "33052e99a945681bee17d103c75bbc24a5d9b979ea34051a9b9f3c04ebecfaf2",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x10/replay_1/src/Target.sol",
+    "sha256": "33052e99a945681bee17d103c75bbc24a5d9b979ea34051a9b9f3c04ebecfaf2",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x11/replay_1/src/Target.sol",
+    "sha256": "33052e99a945681bee17d103c75bbc24a5d9b979ea34051a9b9f3c04ebecfaf2",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x12/replay_1/src/Target.sol",
+    "sha256": "33052e99a945681bee17d103c75bbc24a5d9b979ea34051a9b9f3c04ebecfaf2",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x13/replay_1/src/Target.sol",
+    "sha256": "33052e99a945681bee17d103c75bbc24a5d9b979ea34051a9b9f3c04ebecfaf2",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x14/replay_1/src/Target.sol",
+    "sha256": "33052e99a945681bee17d103c75bbc24a5d9b979ea34051a9b9f3c04ebecfaf2",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x15/replay_1/src/Target.sol",
+    "sha256": "33052e99a945681bee17d103c75bbc24a5d9b979ea34051a9b9f3c04ebecfaf2",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x2/replay_1/src/Target.sol",
+    "sha256": "33052e99a945681bee17d103c75bbc24a5d9b979ea34051a9b9f3c04ebecfaf2",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x3/replay_1/src/Target.sol",
+    "sha256": "33052e99a945681bee17d103c75bbc24a5d9b979ea34051a9b9f3c04ebecfaf2",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x4/replay_1/src/Target.sol",
+    "sha256": "33052e99a945681bee17d103c75bbc24a5d9b979ea34051a9b9f3c04ebecfaf2",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x5/replay_1/src/Target.sol",
+    "sha256": "33052e99a945681bee17d103c75bbc24a5d9b979ea34051a9b9f3c04ebecfaf2",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x6/replay_1/src/Target.sol",
+    "sha256": "33052e99a945681bee17d103c75bbc24a5d9b979ea34051a9b9f3c04ebecfaf2",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x7/replay_1/src/Target.sol",
+    "sha256": "33052e99a945681bee17d103c75bbc24a5d9b979ea34051a9b9f3c04ebecfaf2",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x8/replay_1/src/Target.sol",
+    "sha256": "33052e99a945681bee17d103c75bbc24a5d9b979ea34051a9b9f3c04ebecfaf2",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x9/replay_1/src/Target.sol",
+    "sha256": "33052e99a945681bee17d103c75bbc24a5d9b979ea34051a9b9f3c04ebecfaf2",
+    "is_the_input": true
+   }
+  ]
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "RaffleTokenExchange",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [
+    "0xc8cdc16973e88fab31dd0fcb844ddf0e1056de2"
+   ],
+   "attacker_stub_address": null,
+   "stub_selectors": 35,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 12.04,
+  "rules_v5": {
+   "new_candidates": [
+    {
+     "id": "arithmetic.no_wraparound.7f032cad",
+     "template": "no_wraparound",
+     "rule": "A1+A2",
+     "status": "proposed",
+     "functions": [
+      "buyRaffle(uint256[],uint256[])"
+     ]
+    },
+    {
+     "id": "arithmetic.no_wraparound.c207efd8",
+     "template": "no_wraparound",
+     "rule": "A1+A2",
+     "status": "proposed",
+     "functions": [
+      "addListing(uint256,uint256)"
+     ]
+    }
+   ],
+   "dropped_as_v4_duplicates": 0,
+   "rule_errors": [],
+   "tail": {
+    "tail_candidates": 2,
+    "tail_units": 30,
+    "tail_started_s": 123.12,
+    "tail_units_checked": 27,
+    "head_units_checked": 22,
+    "tail_first_confirmed_s": null
+   },
+   "modular_tier": "v4's candidates only"
+  },
+  "rules_v6": {
+   "schema": "aegisns.rules_v6_tiers/1",
+   "probe_candidates": {
+    "probe_candidates": [
+     {
+      "id": "arithmetic.no_wrap_probe.0aad6d3a",
+      "function": "bug_intou19()",
+      "sites": 1
+     },
+     {
+      "id": "arithmetic.no_wrap_probe.ee2c90da",
+      "function": "transfer_intou26(address,uint256)",
+      "sites": 3
+     },
+     {
+      "id": "arithmetic.no_wrap_probe.c6061c97",
+      "function": "bug_intou20(uint8)",
+      "sites": 1
+     },
+     {
+      "id": "arithmetic.no_wrap_probe.1b243544",
+      "function": "bug_intou32(uint8)",
+      "sites": 1
+     },
+     {
+      "id": "arithmetic.no_wrap_probe.1dd1ecaa",
+      "function": "transfer_intou38(address,uint256)",
+      "sites": 3
+     },
+     {
+      "id": "arithmetic.no_wrap_probe.24edf413",
+      "function": "bug_intou4(uint8)",
+      "sites": 1
+     },
+     {
+      "id": "arithmetic.no_wrap_probe.75457403",
+      "function": "bug_intou27()",
+      "sites": 1
+     },
+     {
+      "id": "arithmetic.no_wrap_probe.e1f6557f",
+      "function": "bug_intou31()",
+      "sites": 1
+     },
+     {
+      "id": "arithmetic.no_wrap_probe.6f45e9b1",
+      "function": "increaseLockTime_intou13(uint256)",
+      "sites": 1
+     },
+     {
+      "id": "arithmetic.no_wrap_probe.578ef8df",
+      "function": "transfer_intou30(address,uint256)",
+      "sites": 3
+     },
+     {
+      "id": "arithmetic.no_wrap_probe.7aec3bcc",
+      "function": "buyRaffle(uint256[],uint256[])",
+      "sites": 4
+     },
+     {
+      "id": "arithmetic.no_wrap_probe.f9a92150",
+      "function": "bug_intou8(uint8)",
+      "sites": 1
+     },
+     {
+      "id": "arithmetic.no_wrap_probe.f823f4c1",
+      "function": "bug_intou39()",
+      "sites": 1
+     },
+     {
+      "id": "arithmetic.no_wrap_probe.f9ba5578",
+      "function": "bug_intou36(uint8)",
+      "sites": 1
+     },
+     {
+      "id": "arithmetic.no_wrap_probe.5672ac90",
+      "function": "bug_intou35()",
+      "sites": 1
+     },
+     {
+      "id": "arithmetic.no_wrap_probe.14d83faf",
+      "function": "bug_intou40(uint8)",
+      "sites": 1
+     },
+     {
+      "id": "arithmetic.no_wrap_probe.998095ed",
+      "function": "increaseLockTime_intou33(uint256)",
+      "sites": 1
+     }
+    ],
+    "sites": 26,
+    "skipped_sites": 2,
+    "facts_error": null,
+    "rule_errors": []
+   },
+   "probe_phase": {
+    "cap_s": 120.0,
+    "candidates": 17,
+    "units": 40,
+    "copy": {
+     "sites": 26,
+     "skipped_sites": 2,
+     "facts_error": null,
+     "built": true,
+     "stripped_mutability": true,
+     "possible_sites": 26,
+     "sites_in_copy": 26,
+     "build_s": 0.19
+    },
+    "started_s": 0.64,
+    "ended_at_first_confirmed": true,
+    "ended_s": 23.89,
+    "units_checked": 4,
+    "first_confirmed_s": 15.09
+   },
+   "possible_wrap": {
+    "budget_s": 60.0,
+    "unit_cap_s": 15.0,
+    "replay_budget_s": 30.0,
+    "functions": [
+     {
+      "function": "bug_intou19()",
+      "sites": [
+       0
+      ],
+      "seeds": [],
+      "status": "VIOLATED",
+      "seeded": [],
+      "reason": "a validated violating execution was found for the property",
+      "replays": [
+       {
+        "property_id": "arithmetic.no_wrap_possible.0aad6d3a",
+        "check_id": "arithmetic.no_wrap_possible.0aad6d3a__pw",
+        "sequence": [
+         "bug_intou19()"
+        ],
+        "witness_file": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_work/aegisns_v6/cg-4e53f2f9e1df/disc/20261206T170549Z-discover-56ba8b/witnesses_possible/arithmetic.no_wrap_possible.0aad6d3a__pw.witness.json",
+        "foundry_replay": {
+         "schema": "aegisns.replay/2",
+         "property_id": "arithmetic.no_wrap_possible.0aad6d3a",
+         "check_id": "arithmetic.no_wrap_possible.0aad6d3a__pw",
+         "contract": "RaffleTokenExchange",
+         "sequence": [
+          "bug_intou19()"
+         ],
+         "method": "foundry_test",
+         "status": "CONFIRMED",
+         "reason": "the witness was replayed step by step on the original compiled contract and reproduced the violation; all confirmation checks passed",
+         "checks": {
+          "witness_matches_plan": true,
+          "forge_completed": true,
+          "forge_exit_ok": true,
+          "test_passed": true,
+          "evidence_present": true,
+          "evidence_fresh": true,
+          "evidence_token_matches": true,
+          "steps_match_witness": true,
+          "assumptions_hold": true,
+          "post_assumptions_hold": true,
+          "violation_reproduced": true
+         },
+         "violation_reproduced": true,
+         "assumptions_hold": true,
+         "pre_state": {},
+         "post_state": {
+          "at0.aegisWrapsPossible [o0@0]": 0,
+          "at1.aegisSite0 [o2@1]": 1,
+          "at1.aegisWrapsPossible [o1@1]": 1
+         },
+         "executed_steps": [
+          {
+           "index": 0,
+           "caller": "0x0046850000040001118001000090000000000002",
+           "value": 0,
+           "calldata": "0x72f4f633",
+           "ok": true,
+           "block_number": 7000001,
+           "block_timestamp": 1546300812
+          }
+         ],
+         "transaction_sequence": [
+          {
+           "index": 0,
+           "function": "bug_intou19()",
+           "caller": "0x0046850000040001118001000090000000000002",
+           "value": "0",
+           "args": [],
+           "calldata": "0x72f4f633",
+           "block_number": 7000001,
+           "block_timestamp": 1546300812
+          }
+         ],
+         "environment": {
+          "chain_id": 31337,
+          "block_number": 7000000,
+          "block_timestamp": 1546300800,
+          "block_interval": 12,
+          "caller_balance": 1000000000000000000000,
+          "deploy_block": 7000000,
+          "deploy_timestamp": 1546300800,
+          "pinned_fields": [
+           "block.chainid",
+           "block.number",
+           "block.timestamp"
+          ],
+          "dependencies": [],
+          "uncontrolled_dependencies": []
+         },
+         "observable_behavior": "Property 'possible-wrap tier: a successful call to bug_intou19() from seeded stored values wraps nothing' (function_contract) is violated by the 1-transaction sequence bug_intou19(): the assertion `!ok0 || ((o1) == (o0))` is false afterwards. Pre-state {} -> post-state {'at0.aegisWrapsPossible [o0@0]': 0, 'at1.aegisSite0 [o2@1]': 1, 'at1.aegisWrapsPossible [o1@1]': 1}.",
+         "property_assertion": "!ok0 || ((o1) == (o0))",
+         "symbolic_constraints": [
+          "uint160(caller) > 65535",
+          "caller != target",
+          "caller != address(this)",
+          "caller != AEGIS_HEVM",
+          "caller != AEGIS_SVM",
+          "caller != AEGIS_CONSOLE"
+         ],
+         "attacker_model": "eoa",
+         "execution_logs": "No files changed, compilation skipped\n\nRan 1 test for test/AegisReplay_arithmetic_no_wrap_possible_0aad6d3a__pw.t.sol:AegisReplay_arithmetic_no_wrap_possible_0aad6d3a__pw\n[PASS] test_replay() (gas: 219657)\nTraces:\n  [219657] AegisReplay_arithmetic_no_wrap_possible_0aad6d3a__pw::test_replay()\n    \u251c\u2500 [0] VM::load(RaffleTokenExchange: [0xa8F29A314c03dFA414c06A257dAF50494d1A28f6], 0xb2dc587a9d3860bdd86bb25902bd1479deb4c212d300d77e2a8a29ac5f256604) [staticcall]\n    \u2502   \u2514\u2500 \u2190 [Return] 0x0000000000000000000000000000000000000000000000000000000000000000\n    \u251c\u2500 [0] VM::serializeString(\"<stringified JSON>\", \"run_token\", \"a790089124e6cade258dc35b141d78ac\")\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"run_token\\\":\\\"a790089124e6cade258dc35b141d78ac\\\"}\"\n    \u251c\u2500 [0] VM::serializeAddress(\"<stringified JSON>\", \"target\", 0xa8F29A314c03dFA414c06A257dAF50494d1A28f6)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"run_token\\\":\\\"a790089124e6cade258dc35b141d78ac\\\",\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"steps\", 1)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"run_token\\\":\\\"a790089124e6cade258dc35b141d78ac\\\",\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"at0.aegisWrapsPossible [o0@0]\", 0)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"a790089124e6cade258dc35b141d78ac\\\",\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::deal(0x0046850000040001118001000090000000000002, 1000000000000000000000 [1e21])\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u251c\u2500 [0] VM::roll(7000001 [7e6])\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u251c\u2500 [0] VM::warp(1546300812 [1.546e9])\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u251c\u2500 [0] VM::prank(0x0046850000040001118001000090000000000002, 0x0046850000040001118001000090000000000002)\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u251c\u2500 [64697] RaffleTokenExchange::bug_intou19()\n    \u2502   \u2514\u2500 \u2190 [Stop]\n    \u251c\u2500 [0] VM::load(RaffleTokenExchange: [0xa8F29A314c03dFA414c06A257dAF50494d1A28f6], 0xb2dc587a9d3860bdd86bb25902bd1479deb4c212d300d77e2a8a29ac5f256604) [staticcall]\n    \u2502   \u2514\u2500 \u2190 [Return] 0x0000000000000000000000000000000000000000000000000000000000000001\n    \u251c\u2500 [0] VM::load(RaffleTokenExchange: [0xa8F29A314c03dFA414c06A257dAF50494d1A28f6], 0xe24eba204193d3700a37d8c0628bb8a425f3d267d2b17394f50e28bb0f0dd488) [staticcall]\n    \u2502   \u2514\u2500 \u2190 [Return] 0x0000000000000000000000000000000000000000000000000000000000000001\n    \u251c\u2500 [0] VM::serializeAddress(\"<stringified JSON>\", \"s0.caller\", 0x0046850000040001118001000090000000000002)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"a790089124e6cade258dc35b141d78ac\\\",\\\"s0.caller\\\":\\\"0x0046850000040001118001000090000000000002\\\",\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"s0.value\", 0)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"a790089124e6cade258dc35b141d78ac\\\",\\\"s0.caller\\\":\\\"0x0046850000040001118001000090000000000002\\\",\\\"s0.value\\\":0,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeBytes(\"<stringified JSON>\", \"s0.calldata\", 0x72f4f633)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"a790089124e6cade258dc35b141d78ac\\\",\\\"s0.calldata\\\":\\\"0x72f4f633\\\",\\\"s0.caller\\\":\\\"0x0046850000040001118001000090000000000002\\\",\\\"s0.value\\\":0,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeBool(\"<stringified JSON>\", \"s0.ok\", true)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"a790089124e6cade258dc35b141d78ac\\\",\\\"s0.calldata\\\":\\\"0x72f4f633\\\",\\\"s0.caller\\\":\\\"0x0046850000040001118001000090000000000002\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":0,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"s0.block_number\", 7000001 [7e6])\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"a790089124e6cade258dc35b141d78ac\\\",\\\"s0.block_number\\\":7000001,\\\"s0.calldata\\\":\\\"0x72f4f633\\\",\\\"s0.caller\\\":\\\"0x0046850000040001118001000090000000000002\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":0,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"s0.block_timestamp\", 1546300812 [1.546e9])\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"a790089124e6cade258dc35b141d78ac\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x72f4f633\\\",\\\"s0.caller\\\":\\\"0x0046850000040001118001000090000000000002\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":0,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"at1.aegisWrapsPossible [o1@1]\", 1)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"at1.aegisWrapsPossible [o1@1]\\\":1,\\\"run_token\\\":\\\"a790089124e6cade258dc35b141d78ac\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x72f4f633\\\",\\\"s0.caller\\\":\\\"0x0046850000040001118001000090000000000002\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":0,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"at1.aegisSite0 [o2@1]\", 1)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"at1.aegisSite0 [o2@1]\\\":1,\\\"at1.aegisWrapsPossible [o1@1]\\\":1,\\\"run_token\\\":\\\"a790089124e6cade258dc35b141d78ac\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x72f4f633\\\",\\\"s0.caller\\\":\\\"0x0046850000040001118001000090000000000002\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":0,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeBool(\"<stringified JSON>\", \"assumptions_hold\", true)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"assumptions_hold\\\":true,\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"at1.aegisSite0 [o2@1]\\\":1,\\\"at1.aegisWrapsPossible [o1@1]\\\":1,\\\"run_token\\\":\\\"a790089124e6cade258dc35b141d78ac\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x72f4f633\\\",\\\"s0.caller\\\":\\\"0x0046850000040001118001000090000000000002\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":0,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeBool(\"<stringified JSON>\", \"post_assumptions_hold\", true)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"assumptions_hold\\\":true,\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"at1.aegisSite0 [o2@1]\\\":1,\\\"at1.aegisWrapsPossible [o1@1]\\\":1,\\\"post_assumptions_hold\\\":true,\\\"run_token\\\":\\\"a790089124e6cade258dc35b141d78ac\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x72f4f633\\\",\\\"s0.caller\\\":\\\"0x0046850000040001118001000090000000000002\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":0,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeBool(\"<stringified JSON>\", \"property_holds\", false)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"assumptions_hold\\\":true,\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"at1.aegisSite0 [o2@1]\\\":1,\\\"at1.aegisWrapsPossible [o1@1]\\\":1,\\\"post_assumptions_hold\\\":true,\\\"property_holds\\\":false,\\\"run_token\\\":\\\"a790089124e6cade258dc35b141d78ac\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x72f4f633\\\",\\\"s0.caller\\\":\\\"0x0046850000040001118001000090000000000002\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":0,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeBool(\"<stringified JSON>\", \"violation_reproduced\", true)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"assumptions_hold\\\":true,\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"at1.aegisSite0 [o2@1]\\\":1,\\\"at1.aegisWrapsPossible [o1@1]\\\":1,\\\"post_assumptions_hold\\\":true,\\\"property_holds\\\":false,\\\"run_token\\\":\\\"a790089124e6cade258dc35b141d78ac\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x72f4f633\\\",\\\"s0.caller\\\":\\\"0x0046850000040001118001000090000000000002\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":0,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\",\\\"violation_reproduced\\\":true}\"\n    \u251c\u2500 [0] VM::writeJson(\"<stringified JSON>\", \"./aegis-out/replay.json\")\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u2514\u2500 \u2190 [Stop]\n\nSuite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.28ms (878.03\u00b5s CPU time)\n\nRan 1 test suite in 6.70ms (2.28ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)\n",
+         "test_source_file": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_work/aegisns_v6/cg-4e53f2f9e1df/disc/20261206T170549Z-discover-56ba8b/possible_replays/f0/probe_replay_1/test/AegisReplay_arithmetic_no_wrap_possible_0aad6d3a__pw.t.sol",
+         "evidence_file": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_work/aegisns_v6/cg-4e53f2f9e1df/disc/20261206T170549Z-discover-56ba8b/possible_replays/f0/probe_replay_1/aegis-out/replay.json",
+         "run_token": "a790089124e6cade258dc35b141d78ac",
+         "forge": {
+          "returncode": 0,
+          "timed_out": false,
+          "duration_s": 3.68,
+          "test_status": "Success",
+          "test_reason": null,
+          "stderr_tail": ""
+         }
+        },
+        "rules_v6": "probe copy",
+        "original_replay": {
+         "schema": "aegisns.replay/2",
+         "property_id": "arithmetic.no_wrap_possible.0aad6d3a",
+         "check_id": "arithmetic.no_wrap_possible.0aad6d3a__pw",
+         "contract": "RaffleTokenExchange",
+         "sequence": [
+          "bug_intou19()"
+         ],
+         "method": "foundry_test",
+         "status": "CONFIRMED",
+         "reason": "the witness was replayed step by step on the original compiled contract and reproduced the violation; all confirmation checks passed",
+         "checks": {
+          "witness_matches_plan": true,
+          "forge_completed": true,
+          "forge_exit_ok": true,
+          "test_passed": true,
+          "evidence_present": true,
+          "evidence_fresh": true,
+          "evidence_token_matches": true,
+          "steps_match_witness": true,
+          "assumptions_hold": true,
+          "post_assumptions_hold": true,
+          "violation_reproduced": true
+         },
+         "violation_reproduced": true,
+         "assumptions_hold": true,
+         "pre_state": {},
+         "post_state": {
+          "at0.aegisWrapsPossible [o0@0]": 0,
+          "at1.aegisSite0 [o2@1]": 0,
+          "at1.aegisWrapsPossible [o1@1]": 0
+         },
+         "executed_steps": [
+          {
+           "index": 0,
+           "caller": "0x0046850000040001118001000090000000000002",
+           "value": 0,
+           "calldata": "0x72f4f633",
+           "ok": true,
+           "block_number": 7000001,
+           "block_timestamp": 1546300812
+          }
+         ],
+         "transaction_sequence": [
+          {
+           "index": 0,
+           "function": "bug_intou19()",
+           "caller": "0x0046850000040001118001000090000000000002",
+           "value": "0",
+           "args": [],
+           "calldata": "0x72f4f633",
+           "block_number": 7000001,
+           "block_timestamp": 1546300812
+          }
+         ],
+         "environment": {
+          "chain_id": 31337,
+          "block_number": 7000000,
+          "block_timestamp": 1546300800,
+          "block_interval": 12,
+          "caller_balance": 1000000000000000000000,
+          "deploy_block": 7000000,
+          "deploy_timestamp": 1546300800,
+          "pinned_fields": [
+           "block.chainid",
+           "block.number",
+           "block.timestamp"
+          ],
+          "dependencies": [],
+          "uncontrolled_dependencies": []
+         },
+         "observable_behavior": "Property 'possible-wrap tier: a successful call to bug_intou19() from seeded stored values wraps nothing' (function_contract) is violated by the 1-transaction sequence bug_intou19(): the assertion `!(ok0)` is false afterwards. Pre-state {} -> post-state {'at0.aegisWrapsPossible [o0@0]': 0, 'at1.aegisSite0 [o2@1]': 0, 'at1.aegisWrapsPossible [o1@1]': 0}.",
+         "property_assertion": "!(ok0)",
+         "symbolic_constraints": [
+          "uint160(caller) > 65535",
+          "caller != target",
+          "caller != address(this)",
+          "caller != AEGIS_HEVM",
+          "caller != AEGIS_SVM",
+          "caller != AEGIS_CONSOLE"
+         ],
+         "attacker_model": "eoa",
+         "execution_logs": "No files changed, compilation skipped\n\nRan 1 test for test/AegisReplay_arithmetic_no_wrap_possible_0aad6d3a__pw.t.sol:AegisReplay_arithmetic_no_wrap_possible_0aad6d3a__pw\n[PASS] test_replay() (gas: 115214)\nTraces:\n  [115214] AegisReplay_arithmetic_no_wrap_possible_0aad6d3a__pw::test_replay()\n    \u251c\u2500 [0] VM::load(RaffleTokenExchange: [0xa8F29A314c03dFA414c06A257dAF50494d1A28f6], 0xb2dc587a9d3860bdd86bb25902bd1479deb4c212d300d77e2a8a29ac5f256604) [staticcall]\n    \u2502   \u2514\u2500 \u2190 [Return] 0x0000000000000000000000000000000000000000000000000000000000000000\n    \u251c\u2500 [0] VM::serializeString(\"<stringified JSON>\", \"run_token\", \"70e4436a7cf28f10fce51deefc486dd9\")\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"run_token\\\":\\\"70e4436a7cf28f10fce51deefc486dd9\\\"}\"\n    \u251c\u2500 [0] VM::serializeAddress(\"<stringified JSON>\", \"target\", 0xa8F29A314c03dFA414c06A257dAF50494d1A28f6)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"run_token\\\":\\\"70e4436a7cf28f10fce51deefc486dd9\\\",\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"steps\", 1)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"run_token\\\":\\\"70e4436a7cf28f10fce51deefc486dd9\\\",\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"at0.aegisWrapsPossible [o0@0]\", 0)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"70e4436a7cf28f10fce51deefc486dd9\\\",\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::deal(0x0046850000040001118001000090000000000002, 1000000000000000000000 [1e21])\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u251c\u2500 [0] VM::roll(7000001 [7e6])\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u251c\u2500 [0] VM::warp(1546300812 [1.546e9])\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u251c\u2500 [0] VM::prank(0x0046850000040001118001000090000000000002, 0x0046850000040001118001000090000000000002)\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u251c\u2500 [282] RaffleTokenExchange::bug_intou19()\n    \u2502   \u2514\u2500 \u2190 [Stop]\n    \u251c\u2500 [0] VM::load(RaffleTokenExchange: [0xa8F29A314c03dFA414c06A257dAF50494d1A28f6], 0xb2dc587a9d3860bdd86bb25902bd1479deb4c212d300d77e2a8a29ac5f256604) [staticcall]\n    \u2502   \u2514\u2500 \u2190 [Return] 0x0000000000000000000000000000000000000000000000000000000000000000\n    \u251c\u2500 [0] VM::load(RaffleTokenExchange: [0xa8F29A314c03dFA414c06A257dAF50494d1A28f6], 0xe24eba204193d3700a37d8c0628bb8a425f3d267d2b17394f50e28bb0f0dd488) [staticcall]\n    \u2502   \u2514\u2500 \u2190 [Return] 0x0000000000000000000000000000000000000000000000000000000000000000\n    \u251c\u2500 [0] VM::serializeAddress(\"<stringified JSON>\", \"s0.caller\", 0x0046850000040001118001000090000000000002)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"70e4436a7cf28f10fce51deefc486dd9\\\",\\\"s0.caller\\\":\\\"0x0046850000040001118001000090000000000002\\\",\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"s0.value\", 0)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"70e4436a7cf28f10fce51deefc486dd9\\\",\\\"s0.caller\\\":\\\"0x0046850000040001118001000090000000000002\\\",\\\"s0.value\\\":0,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeBytes(\"<stringified JSON>\", \"s0.calldata\", 0x72f4f633)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"70e4436a7cf28f10fce51deefc486dd9\\\",\\\"s0.calldata\\\":\\\"0x72f4f633\\\",\\\"s0.caller\\\":\\\"0x0046850000040001118001000090000000000002\\\",\\\"s0.value\\\":0,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeBool(\"<stringified JSON>\", \"s0.ok\", true)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"70e4436a7cf28f10fce51deefc486dd9\\\",\\\"s0.calldata\\\":\\\"0x72f4f633\\\",\\\"s0.caller\\\":\\\"0x0046850000040001118001000090000000000002\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":0,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"s0.block_number\", 7000001 [7e6])\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"70e4436a7cf28f10fce51deefc486dd9\\\",\\\"s0.block_number\\\":7000001,\\\"s0.calldata\\\":\\\"0x72f4f633\\\",\\\"s0.caller\\\":\\\"0x0046850000040001118001000090000000000002\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":0,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"s0.block_timestamp\", 1546300812 [1.546e9])\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"70e4436a7cf28f10fce51deefc486dd9\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x72f4f633\\\",\\\"s0.caller\\\":\\\"0x0046850000040001118001000090000000000002\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":0,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"at1.aegisWrapsPossible [o1@1]\", 0)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"at1.aegisWrapsPossible [o1@1]\\\":0,\\\"run_token\\\":\\\"70e4436a7cf28f10fce51deefc486dd9\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x72f4f633\\\",\\\"s0.caller\\\":\\\"0x0046850000040001118001000090000000000002\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":0,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"at1.aegisSite0 [o2@1]\", 0)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"at1.aegisSite0 [o2@1]\\\":0,\\\"at1.aegisWrapsPossible [o1@1]\\\":0,\\\"run_token\\\":\\\"70e4436a7cf28f10fce51deefc486dd9\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x72f4f633\\\",\\\"s0.caller\\\":\\\"0x0046850000040001118001000090000000000002\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":0,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeBool(\"<stringified JSON>\", \"assumptions_hold\", true)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"assumptions_hold\\\":true,\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"at1.aegisSite0 [o2@1]\\\":0,\\\"at1.aegisWrapsPossible [o1@1]\\\":0,\\\"run_token\\\":\\\"70e4436a7cf28f10fce51deefc486dd9\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x72f4f633\\\",\\\"s0.caller\\\":\\\"0x0046850000040001118001000090000000000002\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":0,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeBool(\"<stringified JSON>\", \"post_assumptions_hold\", true)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"assumptions_hold\\\":true,\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"at1.aegisSite0 [o2@1]\\\":0,\\\"at1.aegisWrapsPossible [o1@1]\\\":0,\\\"post_assumptions_hold\\\":true,\\\"run_token\\\":\\\"70e4436a7cf28f10fce51deefc486dd9\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x72f4f633\\\",\\\"s0.caller\\\":\\\"0x0046850000040001118001000090000000000002\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":0,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeBool(\"<stringified JSON>\", \"property_holds\", false)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"assumptions_hold\\\":true,\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"at1.aegisSite0 [o2@1]\\\":0,\\\"at1.aegisWrapsPossible [o1@1]\\\":0,\\\"post_assumptions_hold\\\":true,\\\"property_holds\\\":false,\\\"run_token\\\":\\\"70e4436a7cf28f10fce51deefc486dd9\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x72f4f633\\\",\\\"s0.caller\\\":\\\"0x0046850000040001118001000090000000000002\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":0,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeBool(\"<stringified JSON>\", \"violation_reproduced\", true)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"assumptions_hold\\\":true,\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"at1.aegisSite0 [o2@1]\\\":0,\\\"at1.aegisWrapsPossible [o1@1]\\\":0,\\\"post_assumptions_hold\\\":true,\\\"property_holds\\\":false,\\\"run_token\\\":\\\"70e4436a7cf28f10fce51deefc486dd9\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x72f4f633\\\",\\\"s0.caller\\\":\\\"0x0046850000040001118001000090000000000002\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":0,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\",\\\"violation_reproduced\\\":true}\"\n    \u251c\u2500 [0] VM::writeJson(\"<stringified JSON>\", \"./aegis-out/replay.json\")\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u2514\u2500 \u2190 [Stop]\n\nSuite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.38ms (597.08\u00b5s CPU time)\n\nRan 1 test suite in 4.29ms (1.38ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)\n",
+         "test_source_file": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_work/aegisns_v6/cg-4e53f2f9e1df/disc/20261206T170549Z-discover-56ba8b/possible_replays/f0/probe_replay_1_original/test/AegisReplay_arithmetic_no_wrap_possible_0aad6d3a__pw.t.sol",
+         "evidence_file": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_work/aegisns_v6/cg-4e53f2f9e1df/disc/20261206T170549Z-discover-56ba8b/possible_replays/f0/probe_replay_1_original/aegis-out/replay.json",
+         "run_token": "70e4436a7cf28f10fce51deefc486dd9",
+         "forge": {
+          "returncode": 0,
+          "timed_out": false,
+          "duration_s": 4.05,
+          "test_status": "Success",
+          "test_reason": null,
+          "stderr_tail": ""
+         }
+        },
+        "original_replay_expects_ok": [
+         true
+        ],
+        "wrapped_sites": [
+         0
+        ],
+        "confirmation": {
+         "status": "CONFIRMED",
+         "foundry": "CONFIRMED",
+         "original": "CONFIRMED",
+         "anvil": null,
+         "independently_reproduced": false,
+         "method": "replayed on the instrumented copy and on the original contract"
+        }
+       }
+      ],
+      "witness_file": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_work/aegisns_v6/cg-4e53f2f9e1df/disc/20261206T170549Z-discover-56ba8b/witnesses_possible/arithmetic.no_wrap_possible.0aad6d3a__pw.witness.json",
+      "witness_leaves": {
+       "caller": "0x0046850000040001118001000090000000000002"
+      },
+      "confirmed": true,
+      "wrapped_sites": [
+       0
+      ]
+     },
+     {
+      "function": "transfer_intou26(address,uint256)",
+      "sites": [
+       1,
+       2,
+       3
+      ],
+      "seeds": [
+       {
+        "var": "balances_intou26",
+        "keys": [
+         {
+          "kind": "caller"
+         }
+        ]
+       },
+       {
+        "var": "balances_intou26",
+        "keys": [
+         {
+          "kind": "param",
+          "index": 0
+         }
+        ]
+       }
+      ],
+      "status": "UNKNOWN",
+      "reason": "not checked: the tier stops at its first confirmed possible wrap"
+     },
+     {
+      "function": "bug_intou20(uint8)",
+      "sites": [
+       4
+      ],
+      "seeds": [],
+      "status": "UNKNOWN",
+      "reason": "not checked: the tier stops at its first confirmed possible wrap"
+     },
+     {
+      "function": "bug_intou32(uint8)",
+      "sites": [
+       5
+      ],
+      "seeds": [],
+      "status": "UNKNOWN",
+      "reason": "not checked: the tier stops at its first confirmed possible wrap"
+     },
+     {
+      "function": "transfer_intou38(address,uint256)",
+      "sites": [
+       6,
+       7,
+       8
+      ],
+      "seeds": [
+       {
+        "var": "balances_intou38",
+        "keys": [
+         {
+          "kind": "caller"
+         }
+        ]
+       },
+       {
+        "var": "balances_intou38",
+        "keys": [
+         {
+          "kind": "param",
+          "index": 0
+         }
+        ]
+       }
+      ],
+      "status": "UNKNOWN",
+      "reason": "not checked: the tier stops at its first confirmed possible wrap"
+     },
+     {
+      "function": "bug_intou4(uint8)",
+      "sites": [
+       9
+      ],
+      "seeds": [],
+      "status": "UNKNOWN",
+      "reason": "not checked: the tier stops at its first confirmed possible wrap"
+     },
+     {
+      "function": "bug_intou27()",
+      "sites": [
+       10
+      ],
+      "seeds": [],
+      "status": "UNKNOWN",
+      "reason": "not checked: the tier stops at its first confirmed possible wrap"
+     },
+     {
+      "function": "bug_intou31()",
+      "sites": [
+       11
+      ],
+      "seeds": [],
+      "status": "UNKNOWN",
+      "reason": "not checked: the tier stops at its first confirmed possible wrap"
+     },
+     {
+      "function": "increaseLockTime_intou13(uint256)",
+      "sites": [
+       12
+      ],
+      "seeds": [
+       {
+        "var": "lockTime_intou13",
+        "keys": [
+         {
+          "kind": "caller"
+         }
+        ]
+       }
+      ],
+      "status": "UNKNOWN",
+      "reason": "not checked: the tier stops at its first confirmed possible wrap"
+     },
+     {
+      "function": "transfer_intou30(address,uint256)",
+      "sites": [
+       13,
+       14,
+       15
+      ],
+      "seeds": [
+       {
+        "var": "balances_intou30",
+        "keys": [
+         {
+          "kind": "caller"
+         }
+        ]
+       },
+       {
+        "var": "balances_intou30",
+        "keys": [
+         {
+          "kind": "param",
+          "index": 0
+         }
+        ]
+       }
+      ],
+      "status": "UNKNOWN",
+      "reason": "not checked: the tier stops at its first confirmed possible wrap"
+     },
+     {
+      "function": "buyRaffle(uint256[],uint256[])",
+      "sites": [
+       16,
+       17,
+       18,
+       19
+      ],
+      "seeds": [
+       {
+        "var": "nextPurchaseId",
+        "keys": []
+       }
+      ],
+      "status": "UNKNOWN",
+      "reason": "not checked: the tier stops at its first confirmed possible wrap"
+     },
+     {
+      "function": "bug_intou8(uint8)",
+      "sites": [
+       20
+      ],
+      "seeds": [],
+      "status": "UNKNOWN",
+      "reason": "not checked: the tier stops at its first confirmed possible wrap"
+     },
+     {
+      "function": "bug_intou39()",
+      "sites": [
+       21
+      ],
+      "seeds": [],
+      "status": "UNKNOWN",
+      "reason": "not checked: the tier stops at its first confirmed possible wrap"
+     },
+     {
+      "function": "bug_intou36(uint8)",
+      "sites": [
+       22
+      ],
+      "seeds": [],
+      "status": "UNKNOWN",
+      "reason": "not checked: the tier stops at its first confirmed possible wrap"
+     },
+     {
+      "function": "bug_intou35()",
+      "sites": [
+       23
+      ],
+      "seeds": [],
+      "status": "UNKNOWN",
+      "reason": "not checked: the tier stops at its first confirmed possible wrap"
+     },
+     {
+      "function": "bug_intou40(uint8)",
+      "sites": [
+       24
+      ],
+      "seeds": [],
+      "status": "UNKNOWN",
+      "reason": "not checked: the tier stops at its first confirmed possible wrap"
+     },
+     {
+      "function": "increaseLockTime_intou33(uint256)",
+      "sites": [
+       25
+      ],
+      "seeds": [
+       {
+        "var": "lockTime_intou33",
+        "keys": [
+         {
+          "kind": "caller"
+         }
+        ]
+       }
+      ],
+      "status": "UNKNOWN",
+      "reason": "not checked: the tier stops at its first confirmed possible wrap"
+     }
+    ],
+    "confirmed": true,
+    "eligible_functions": 17,
+    "wall_s": 12.04
+   },
+   "possible_site_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+   ],
+   "modular_tier": "not run in v6 (its slot runs the possible-wrap tier)"
+  }
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd+v6.455e7f70fbe3",
+ "raw": [
+  "results/cgt3/detection/aegisns_v6/raw/cgt-4d326e34683d-RaffleTokenExchange/discovery"
+ ],
+ "usage": {
+  "wall_s": 253.89,
+  "cpu_s": 571.92,
+  "max_rss_kb": 422920,
+  "returncode": 0
+ }
+}

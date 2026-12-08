@@ -1,0 +1,835 @@
+{
+ "schema": "aegisns.cgt2_run/1",
+ "protocol_sha256": "b599052261617bafb6d962d6bfc75da64c72bd053225b3299b2da22598018765",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-964b617077d4-Matthew",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-0d818f354879",
+  "files": [
+   [
+    "Target.sol",
+    "c0e4a8a1c44a4e86074bf4b7cc6109511a119502b33877f529862261f0e40d5a"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "Matthew"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T16:47:03Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T16:47:04Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-0d818f354879",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt2_mat/cg-0d818f354879",
+  "findings": [
+   {
+    "id": "slither-0-arbitrary-send-eth",
+    "claim": "finding",
+    "family": "asset_outflow",
+    "requirement": "arbitrary-send-eth",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 32,
+      "function": "fallback",
+      "role": "function"
+     },
+     {
+      "line": 38,
+      "function": "fallback",
+      "role": "node"
+     },
+     {
+      "line": 46,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "Medium",
+     "description": "Matthew.fallback() (Target.sol#32-50) sends eth to arbitrary user\n\tDangerous calls:\n\t- isSuccess = whale.send(this.balance - nextStake) (Target.sol#38)\n\t- isOtherSuccess = msg.sender.send(this.balance) (Target.sol#46)\n"
+    }
+   },
+   {
+    "id": "slither-1-suicidal",
+    "claim": "finding",
+    "family": "authorization",
+    "requirement": "suicidal",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 32,
+      "function": "fallback",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "Matthew.fallback() (Target.sol#32-50) allows anyone to destruct the contract\n"
+    }
+   },
+   {
+    "id": "slither-2-events-maths",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "events-maths",
+    "confirmed": false,
+    "functions": [
+     "setNewPeriod"
+    ],
+    "sites": [
+     {
+      "line": 58,
+      "function": "setNewPeriod",
+      "role": "function"
+     },
+     {
+      "line": 59,
+      "function": "setNewPeriod",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Matthew.setNewPeriod(uint256) (Target.sol#58-60) should emit an event for: \n\t- newPeriod = _newPeriod (Target.sol#59) \n"
+    }
+   },
+   {
+    "id": "slither-3-boolean-equal",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "boolean-equal",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 32,
+      "function": "fallback",
+      "role": "function"
+     },
+     {
+      "line": 37,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Matthew.fallback() (Target.sol#32-50) compares to a boolean constant:\n\t-isSuccess == false (Target.sol#37)\n"
+    }
+   },
+   {
+    "id": "slither-4-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "onlyOwner"
+    ],
+    "sites": [
+     {
+      "line": 75,
+      "function": "onlyOwner",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#75):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-5-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 45,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#45):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-6-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 1,
+      "function": null,
+      "role": "pragma"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Version constraint ^0.4.6 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreatio"
+    }
+   },
+   {
+    "id": "slither-7-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.26 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-8-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setNewPeriod"
+    ],
+    "sites": [
+     {
+      "line": 58,
+      "function": "setNewPeriod",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter Matthew.setNewPeriod(uint256)._newPeriod (Target.sol#58) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-9-redundant-statements",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "redundant-statements",
+    "confirmed": false,
+    "functions": [
+     "getPeriod"
+    ],
+    "sites": [
+     {
+      "line": 63,
+      "function": "getPeriod",
+      "role": "node"
+     },
+     {
+      "line": 7,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 8,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 9,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 10,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 11,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 12,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 13,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 14,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 15,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 16,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 17,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 18,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 19,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 20,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 21,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 22,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 23,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 24,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 25,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 26,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 27,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 28,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 29,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 30,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 31,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 32,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 33,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 34,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 35,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 36,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 37,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 38,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 39,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 40,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 41,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 42,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 43,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 44,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 45,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 46,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 47,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 48,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 49,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 50,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 51,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 52,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 53,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 54,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 55,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 56,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 57,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 58,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 59,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 60,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 61,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 62,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 63,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 64,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 65,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 66,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 67,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 68,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 69,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 70,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 71,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 72,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 73,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 74,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 75,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 76,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 77,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 78,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 79,
+      "function": null,
+      "role": "contract"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Redundant expression \"period (Target.sol#63)\" inMatthew (Target.sol#7-79)\n"
+    }
+   },
+   {
+    "id": "slither-10-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "fallback",
+     "setFacts"
+    ],
+    "sites": [
+     {
+      "line": 32,
+      "function": "fallback",
+      "role": "function"
+     },
+     {
+      "line": 46,
+      "function": "fallback",
+      "role": "node"
+     },
+     {
+      "line": 47,
+      "function": "fallback",
+      "role": "node"
+     },
+     {
+      "line": 27,
+      "function": "setFacts",
+      "role": "node"
+     },
+     {
+      "line": 47,
+      "function": "fallback",
+      "role": "node"
+     },
+     {
+      "line": 26,
+      "function": "setFacts",
+      "role": "node"
+     },
+     {
+      "line": 47,
+      "function": "fallback",
+      "role": "node"
+     },
+     {
+      "line": 28,
+      "function": "setFacts",
+      "role": "node"
+     },
+     {
+      "line": 48,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in Matthew.fallback() (Target.sol#32-50):\n\tExternal calls:\n\t- isOtherSuccess = msg.sender.send(this.balance) (Target.sol#46)\n\tState variables written after the call(s):\n\t- setFacts() (Target.sol#47)\n\t\t- blockheight = block.number (Target.sol#27)\n\t- setFacts() (Target.sol#47)\n\t\t- period = "
+    }
+   },
+   {
+    "id": "slither-11-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "fallback",
+     "setFacts"
+    ],
+    "sites": [
+     {
+      "line": 32,
+      "function": "fallback",
+      "role": "function"
+     },
+     {
+      "line": 38,
+      "function": "fallback",
+      "role": "node"
+     },
+     {
+      "line": 40,
+      "function": "fallback",
+      "role": "node"
+     },
+     {
+      "line": 27,
+      "function": "setFacts",
+      "role": "node"
+     },
+     {
+      "line": 40,
+      "function": "fallback",
+      "role": "node"
+     },
+     {
+      "line": 26,
+      "function": "setFacts",
+      "role": "node"
+     },
+     {
+      "line": 40,
+      "function": "fallback",
+      "role": "node"
+     },
+     {
+      "line": 28,
+      "function": "setFacts",
+      "role": "node"
+     },
+     {
+      "line": 39,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in Matthew.fallback() (Target.sol#32-50):\n\tExternal calls:\n\t- isSuccess = whale.send(this.balance - nextStake) (Target.sol#38)\n\tState variables written after the call(s):\n\t- setFacts() (Target.sol#40)\n\t\t- blockheight = block.number (Target.sol#27)\n\t- setFacts() (Target.sol#40)\n\t\t- period "
+    }
+   },
+   {
+    "id": "slither-12-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 17,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event Matthew.MatthewWon(string,address,uint256,uint256) (Target.sol#17) has address parameters but no indexed parameters\n"
+    }
+   },
+   {
+    "id": "slither-13-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 18,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event Matthew.StakeIncreased(string,address,uint256,uint256) (Target.sol#18) has address parameters but no indexed parameters\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.35,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.35,
+   "cpu_s": 0.35,
+   "max_rss_kb_children": 44752
+  },
+  "contract": "Matthew",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.61,
+  "cpu_s": 0.62,
+  "max_rss_kb": 44752,
+  "returncode": 0
+ }
+}

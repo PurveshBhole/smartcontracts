@@ -1,0 +1,482 @@
+{
+ "schema": "aegisns.pgpt_v3_proposal/1",
+ "protocol_sha256": "ffebbbc6f9c79cfe16a1c2615fb4a512a535e6395569d951c058d1bd16f036b4",
+ "tool": "aegisns_v3_llm.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+ "unit_id": "pgpt-inc-nomad",
+ "inputs_given": {
+  "blind_id": "in-2e2777a20155",
+  "files": [
+   [
+    "Target.sol",
+    "d7adf630c5278593c23166d996f4ce15a1d3a3a326562c1f870e05c09c609d7f"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "VulnerableContract"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T06:00:30Z",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "gemma4:31b",
+  "digest_listed": "221b330d11a8",
+  "modified_at_listed": "2026-04-02T09:00:00-08:00",
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 65536,
+   "num_predict": 4096
+  },
+  "seed": "0 for the first call of every arm on every case; attempt n uses seed n-1",
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties/1",
+  "unit": "pgpt-inc-nomad",
+  "contract": "VulnerableContract",
+  "view": {
+   "contract": "VulnerableContract",
+   "entry_points": [
+    {
+     "signature": "initialize()",
+     "params": [],
+     "payable": false
+    },
+    {
+     "signature": "process(bytes32)",
+     "params": [
+      "_messageHash"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "prove(bytes32,bytes32)",
+     "params": [
+      "_messageHash",
+      "_root"
+     ],
+     "payable": false
+    }
+   ],
+   "variables": [
+    {
+     "name": "messages",
+     "type": "mapping(bytes32 => bytes32)"
+    },
+    {
+     "name": "confirmAt",
+     "type": "mapping(bytes32 => uint256)"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 b601f83846c2c5fc18c74f74d9fde067b4ccf0590cb0024869f0ada5f8308a98, 4417 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Messages cannot be processed if their root is the zero root\",\n      \"family\": \"state_transition\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"!(post.messages[0x0000000000000000000000000000000000000000000000000000000000000000] == 0x0000000000000000000000000000000000000000000000000000000000000000)\"\n    },\n    {\n      \"title\": \"The zero root should not be used to validate messages\",\n      \"family\": \"state_transition\",\n      \"kind\": \"function\",\n      \"function\": \"process(bytes32)\",\n      \"require\": \"true\",\n      \"ensure\": \"!(post.messages[arg._messageHash] == 0x0000000000000000000000000000000000000000000000000000000000000000)\"\n    },\n    {\n      \"title\": \"Prove function must not allow setting the root to zero\",\n      \"family\": \"state_transition\",\n      \"kind\": \"function\",\n      \"function\": \"prove(bytes32,bytes32)\",\n      \"require\": \"true\",\n      \"ensure\": \"!(post.messages[arg._messageHash] == 0x0000000000000000000000000000000000000000000000000000000000000000)\"\n    },\n    {\n      \"title\": \"Initialize should only be called once to prevent timestamp reset\",\n      \"family\": \"single_use\",\n      \"kind\": \"function\",\n      \"function\": \"initialize()\",\n      \"require\": \"pre.confirmAt[0x0000000000000000000000000000000000000000000000000000000000000000] == 0\",\n      \"ensure\": \"post.confirmAt[0x0000000000000000000000000000000000000000000000000000000000000000] != 0\"\n    },\n    {\n      \"title\": \"A message can only be processed if its root has a non-zero confirmation time\",\n      \"family\": \"state_transition\",\n      \"kind\": \"function\",\n      \"function\": \"process(bytes32)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.confirmAt[post.messages[arg._messageHash]] != 0\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "propose",
+     "call": 1,
+     "seed": 0,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 65536,
+      "num_predict": 4096,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "871468b16df50505e37c6a540dc0e42e398572dc0299484a3acb73e5b5c8b0bc",
+     "started_utc": "2026-12-04T06:00:28Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T06:00:28Z",
+       "timeout_s": 600.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.909
+      }
+     ],
+     "wall_s": 1.909,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 1248,
+      "output_tokens": 808,
+      "total_duration_s": 1.7142,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 1742,
+     "thinking_chars": 0,
+     "content_sha256": "0e06727c3e1127c0838a5627e851d437d33cb7cd9cd09916293c0dfe305c7c77",
+     "outcome": "ok"
+    },
+    "errors": []
+   }
+  ],
+  "accepted": [
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.0",
+    "title": "Messages cannot be processed if their root is the zero root",
+    "kind": "state_invariant",
+    "template": "llm_invariant",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "initialize()",
+      "process(bytes32)",
+      "prove(bytes32,bytes32)"
+     ]
+    },
+    "params": {
+     "invariant": "!(post.messages[0x0000000000000000000000000000000000000000000000000000000000000000] == 0x0000000000000000000000000000000000000000000000000000000000000000)",
+     "observes": [
+      "messages"
+     ],
+     "declared_family": "state_transition"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "state_transition",
+      "raw": {
+       "title": "Messages cannot be processed if their root is the zero root",
+       "family": "state_transition",
+       "kind": "invariant",
+       "invariant": "!(post.messages[0x0000000000000000000000000000000000000000000000000000000000000000] == 0x0000000000000000000000000000000000000000000000000000000000000000)"
+      }
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.1",
+    "title": "The zero root should not be used to validate messages",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "process(bytes32)"
+     ]
+    },
+    "params": {
+     "function": "process(bytes32)",
+     "require": "true",
+     "ensure": "!(post.messages[arg._messageHash] == 0x0000000000000000000000000000000000000000000000000000000000000000)",
+     "observes": [
+      "messages"
+     ],
+     "declared_family": "state_transition"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "state_transition",
+      "raw": {
+       "title": "The zero root should not be used to validate messages",
+       "family": "state_transition",
+       "kind": "function",
+       "function": "process(bytes32)",
+       "require": "true",
+       "ensure": "!(post.messages[arg._messageHash] == 0x0000000000000000000000000000000000000000000000000000000000000000)"
+      }
+     }
+    },
+    "_functions": [
+     "process(bytes32)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.2",
+    "title": "Prove function must not allow setting the root to zero",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "prove(bytes32,bytes32)"
+     ]
+    },
+    "params": {
+     "function": "prove(bytes32,bytes32)",
+     "require": "true",
+     "ensure": "!(post.messages[arg._messageHash] == 0x0000000000000000000000000000000000000000000000000000000000000000)",
+     "observes": [
+      "messages"
+     ],
+     "declared_family": "state_transition"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "state_transition",
+      "raw": {
+       "title": "Prove function must not allow setting the root to zero",
+       "family": "state_transition",
+       "kind": "function",
+       "function": "prove(bytes32,bytes32)",
+       "require": "true",
+       "ensure": "!(post.messages[arg._messageHash] == 0x0000000000000000000000000000000000000000000000000000000000000000)"
+      }
+     }
+    },
+    "_functions": [
+     "prove(bytes32,bytes32)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.3",
+    "title": "Initialize should only be called once to prevent timestamp reset",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "initialize()"
+     ]
+    },
+    "params": {
+     "function": "initialize()",
+     "require": "pre.confirmAt[0x0000000000000000000000000000000000000000000000000000000000000000] == 0",
+     "ensure": "post.confirmAt[0x0000000000000000000000000000000000000000000000000000000000000000] != 0",
+     "observes": [
+      "confirmAt"
+     ],
+     "declared_family": "single_use"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "single_use",
+      "raw": {
+       "title": "Initialize should only be called once to prevent timestamp reset",
+       "family": "single_use",
+       "kind": "function",
+       "function": "initialize()",
+       "require": "pre.confirmAt[0x0000000000000000000000000000000000000000000000000000000000000000] == 0",
+       "ensure": "post.confirmAt[0x0000000000000000000000000000000000000000000000000000000000000000] != 0"
+      }
+     }
+    },
+    "_functions": [
+     "initialize()"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.4",
+    "title": "A message can only be processed if its root has a non-zero confirmation time",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "process(bytes32)"
+     ]
+    },
+    "params": {
+     "function": "process(bytes32)",
+     "require": "true",
+     "ensure": "post.confirmAt[post.messages[arg._messageHash]] != 0",
+     "observes": [
+      "confirmAt",
+      "messages"
+     ],
+     "declared_family": "state_transition"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "state_transition",
+      "raw": {
+       "title": "A message can only be processed if its root has a non-zero confirmation time",
+       "family": "state_transition",
+       "kind": "function",
+       "function": "process(bytes32)",
+       "require": "true",
+       "ensure": "post.confirmAt[post.messages[arg._messageHash]] != 0"
+      }
+     }
+    },
+    "_functions": [
+     "process(bytes32)"
+    ]
+   }
+  ],
+  "rejected": [],
+  "limits": {
+   "max_calls": 2,
+   "model_wall_s": 900.0,
+   "max_properties": 8,
+   "max_source_chars": 120000
+  },
+  "properties": 5
+ },
+ "status": "ok",
+ "child_wall_s": 2.11,
+ "child_peak_rss_kb": 67424,
+ "usage": {
+  "wall_s": 2.52,
+  "cpu_s": 0.61,
+  "max_rss_kb": 67424,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T06:00:30Z"
+}

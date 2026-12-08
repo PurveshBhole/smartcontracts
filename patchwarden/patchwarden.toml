@@ -1,0 +1,108 @@
+# patchwarden default configuration (Phase 1).
+# Every value used by a run is copied into that run's provenance record.
+# Paths are relative to the repository root unless absolute.
+
+[paths]
+datasets_dir = "data/datasets"
+tasks_dir = "data/tasks"
+runs_dir = "results/runs"
+workspaces_dir = "data/workspaces"
+vendor_dir = "vendor"
+cache_dir = "data/cache"
+
+[datasets.sb-heists]
+url = "https://github.com/ASSERT-KTH/sb-heists"
+revision = "ac0fbc21196e98f5f074a646e23b6d159a7451e3"
+local_dir = "sb-heists"
+
+[datasets.forge-curated]
+url = "https://github.com/shenyimings/FORGE-Curated"
+revision = "c2829d451d37581dae71aba610506ba3b161e371"
+local_dir = "FORGE-Curated"
+
+[datasets.controls]
+# Benign control contracts authored for patchwarden (not part of any dataset).
+# "path" is relative to the repository root (not to datasets_dir).
+path = "controls"
+
+[datasets.local-examples]
+# Locally controlled vulnerable examples authored for patchwarden (not part of any dataset).
+path = "examples/local"
+
+[datasets.phase2-examples]
+# Phase 2 controlled examples: vulnerable/corrected pairs and negative controls (authored).
+path = "examples/phase2"
+
+[vendor]
+forge_std_url = "https://github.com/foundry-rs/forge-std"
+forge_std_ref = "v1.11.0"
+halmos_cheatcodes_url = "https://github.com/a16z/halmos-cheatcodes"
+halmos_cheatcodes_ref = "6da4e692c357ba6d641a2e677a28298cac9f76ab"
+
+[tools]
+# Resolved via PATH first, then the listed fallbacks.
+forge = "forge"
+anvil = "anvil"
+cast = "cast"
+halmos = "halmos"
+foundry_bin_fallback = "~/.foundry/bin"
+# SMT solver used by Halmos. Phase 1 requires Z3.
+solver = "z3"
+# Solidity version used to compile generated harnesses (target contracts use their own version).
+harness_solc = "0.8.28"
+
+[environment]
+# EVM hardfork used for compilation of harnesses and for concrete replay.
+# sb-heists' own Hardhat configuration uses "shanghai".
+evm_version = "shanghai"
+# Fixed block environment used in harness setUp (recorded as an assumption).
+block_timestamp = 1546300800   # 2019-01-01T00:00:00Z
+block_number = 7000000
+# Seconds between consecutive transactions; every transaction is mined in its own block.
+block_interval = 12
+chain_id = 31337
+deployer = "0x00000000000000000000000000000000000DE910"
+
+[symbolic]
+# Number of transactions in each explored call sequence.
+sequence_depth = 1
+# Loop unrolling bound (halmos --loop).
+loop = 3
+default_array_lengths = [0, 1, 2]
+default_bytes_lengths = [0, 32, 65]
+solver_timeout_assertion = "60s"
+solver_timeout_branching = "1ms"
+# Wall-clock limit for one Halmos invocation (seconds).
+timeout_seconds = 900
+# Upper bound on msg.value per attacker transaction (wei).
+msg_value_max = "1000000000000000000000"        # 1000 ether
+# Ether credited to the target after deployment (not recorded in any ledger).
+initial_target_balance = "10000000000000000000"  # 10 ether
+# Halmos storage model: "solidity" (default; assumes keccak-derived slots do not collide
+# with fixed slots) or "generic".
+storage_layout = "solidity"
+
+[replay]
+anvil = true
+timeout_seconds = 300
+
+[analysis]
+include_cfg = true
+run_detectors = true
+
+[exploit_tests]
+# Runs the dataset's own Hardhat exploit tests (known-exploit reproduction, NOT discovery).
+npm = "npm"
+npx = "npx"
+timeout_seconds = 900
+
+[datasets.bench-external]
+# Phase 3 external-benchmark benign controls (OpenZeppelin-based, flattened). Path is relative to
+# the repository root.
+path = "bench/external"
+
+
+[datasets.heldout31]
+# Phase 3 external-benchmark benign controls (OpenZeppelin-based, flattened). Path is relative to
+# the repository root.
+path = "bench/heldout31"

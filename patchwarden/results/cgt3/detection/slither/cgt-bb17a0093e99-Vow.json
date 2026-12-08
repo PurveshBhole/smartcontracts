@@ -1,0 +1,370 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-bb17a0093e99-Vow",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-e053648ff769",
+  "files": [
+   [
+    "Target.sol",
+    "a58ba604d7d2419be9a764dd7d0375ff7b638604227a1534536dc31a67b25845"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "Vow"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T10:08:16Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T10:08:16Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-e053648ff769",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-e053648ff769",
+  "findings": [
+   {
+    "id": "slither-0-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "deposit"
+    ],
+    "sites": [
+     {
+      "line": 41,
+      "function": "deposit",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "Vow.deposit(uint256) (Target.sol#41-52) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n"
+    }
+   },
+   {
+    "id": "slither-1-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "newvow"
+    ],
+    "sites": [
+     {
+      "line": 28,
+      "function": "newvow",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "Vow.newvow(uint256,address) (Target.sol#28-39) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n"
+    }
+   },
+   {
+    "id": "slither-2-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 54,
+      "function": "withdraw",
+      "role": "function"
+     },
+     {
+      "line": 62,
+      "function": "withdraw",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "Vow.withdraw(uint256,address,uint256) (Target.sol#54-65) ignores return value by beneficiary.send(amount) (Target.sol#62)\n"
+    }
+   },
+   {
+    "id": "slither-3-missing-zero-check",
+    "claim": "candidate",
+    "family": "authorization",
+    "requirement": "missing-zero-check",
+    "confirmed": false,
+    "functions": [
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 54,
+      "function": "withdraw",
+      "role": "variable"
+     },
+     {
+      "line": 62,
+      "function": "withdraw",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Vow.withdraw(uint256,address,uint256).beneficiary (Target.sol#54) lacks a zero-check on :\n\t\t- beneficiary.send(amount) (Target.sol#62)\n"
+    }
+   },
+   {
+    "id": "slither-4-variable-scope",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "variable-scope",
+    "confirmed": false,
+    "functions": [
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 60,
+      "function": "withdraw",
+      "role": "variable"
+     },
+     {
+      "line": 54,
+      "function": "withdraw",
+      "role": "function"
+     },
+     {
+      "line": 58,
+      "function": "withdraw",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "High",
+     "description": "Variable 'Vow.withdraw(uint256,address,uint256).wc (Target.sol#60)' in Vow.withdraw(uint256,address,uint256) (Target.sol#54-65) potentially used before declaration: wc.balance < amount || amount == 0 (Target.sol#58)\n"
+    }
+   },
+   {
+    "id": "slither-5-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-6-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 25,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event Vow.withdrawFlag(address,uint256,uint256) (Target.sol#25) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-7-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 26,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event Vow.newVowIdFlag(address,uint256,uint256) (Target.sol#26) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-8-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 24,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event Vow.depositFlag(address,uint256,uint256) (Target.sol#24) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-9-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 54,
+      "function": "withdraw",
+      "role": "function"
+     },
+     {
+      "line": 62,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 63,
+      "function": "withdraw",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in Vow.withdraw(uint256,address,uint256) (Target.sol#54-65):\n\tExternal calls:\n\t- beneficiary.send(amount) (Target.sol#62)\n\tEvent emitted after the call(s):\n\t- withdrawFlag(beneficiary,amount,wc.balance) (Target.sol#63)\n"
+    }
+   },
+   {
+    "id": "slither-10-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 25,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event Vow.withdrawFlag(address,uint256,uint256) (Target.sol#25) has address parameters but no indexed parameters\n"
+    }
+   },
+   {
+    "id": "slither-11-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 24,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event Vow.depositFlag(address,uint256,uint256) (Target.sol#24) has address parameters but no indexed parameters\n"
+    }
+   },
+   {
+    "id": "slither-12-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 26,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event Vow.newVowIdFlag(address,uint256,uint256) (Target.sol#26) has address parameters but no indexed parameters\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.38,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.38,
+   "cpu_s": 0.37,
+   "max_rss_kb_children": 44548
+  },
+  "contract": "Vow",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.64,
+  "cpu_s": 0.63,
+  "max_rss_kb": 44548,
+  "returncode": 0
+ }
+}

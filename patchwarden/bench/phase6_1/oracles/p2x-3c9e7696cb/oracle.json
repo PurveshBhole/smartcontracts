@@ -1,0 +1,62 @@
+{
+ "schema": "aegisns.phase61_repair_oracle/1",
+ "case_id": "p2x-3c9e7696cb",
+ "contract": "OwnedVault",
+ "vulnerability_class": "access_control",
+ "requirement": {
+  "id": "ownedvault.ownership_transfer_authorized",
+  "statement": "Only the current owner may start an ownership transfer; an account that is not the owner can neither become owner nor change the pending owner.",
+  "formal": "for every caller c != owner: after any sequence of proposeOwner/acceptOwnership calls by c, owner is unchanged and pendingOwner is unchanged",
+  "functions": [
+   "proposeOwner(address)",
+   "acceptOwnership()"
+  ],
+  "variables": [
+   "owner",
+   "pendingOwner"
+  ]
+ },
+ "justification": [
+  {
+   "kind": "documented_requirement",
+   "ref": "phase2-examples ground truth of p2x-3c9e7696cb: intended_requirement and seeded_defect of the authored fixture (OwnedVaultVulnerable.sol)"
+  },
+  {
+   "kind": "weakness_classification",
+   "ref": "CWE-862 Missing Authorization; SWC-105 (unprotected functions)"
+  },
+  {
+   "kind": "reference_design",
+   "ref": "two-step ownership transfer (OpenZeppelin Ownable2Step: transferOwnership is onlyOwner, acceptOwnership by the pending owner)"
+  }
+ ],
+ "legitimate_behaviour": [
+  "the owner proposes an account and that account accepts: it becomes owner and the proposal is cleared",
+  "the owner can replace a proposal before it is accepted",
+  "only the proposed account can accept",
+  "the owner sets a fee up to 1000 bps; a higher fee reverts; a non-owner cannot set the fee"
+ ],
+ "observations": [],
+ "tests": {
+  "security": "Security.t.sol",
+  "preservation": "Preservation.t.sol"
+ },
+ "authoring": {
+  "author": "AegisNS Phase 6.1 maintainers",
+  "written_from": [
+   "the justification references listed",
+   "the original (vulnerable) source"
+  ],
+  "independent_of": [
+   "AegisNS findings, discovery records and repair tasks",
+   "every repair tool's patches",
+   "reference fixes and corrected twins"
+  ],
+  "frozen_before_patch_evaluation": true
+ },
+ "review": {
+  "required": 2,
+  "reviews": [],
+  "adjudications": []
+ }
+}

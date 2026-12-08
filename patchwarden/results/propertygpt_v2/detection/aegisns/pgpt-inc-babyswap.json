@@ -1,0 +1,112 @@
+{
+ "schema": "aegisns.propertygpt_v2_run/1",
+ "protocol_sha256": "9583c455a83bb5ad31a357a6c08f60dd020e11464527dfdb7a8751a792b91875",
+ "tool": "aegisns",
+ "rules": "f0acc0e40298cddf+v2.b71272265959",
+ "unit_id": "pgpt-inc-babyswap",
+ "inputs_given": {
+  "blind_id": "in-71d2a6916943",
+  "files": [
+   [
+    "Target.sol",
+    "d9085682a91cae12ed1e542afcb1370b371a02333d83ff43052e4987869d838c"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "VulnerableTokenSwap"
+  ]
+ },
+ "constraints": {
+  "sequential": true,
+  "cpus": "0,1",
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-03T19:23:20Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-03T19:23:21Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "in-71d2a6916943",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-71d2a6916943",
+  "findings": [],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.61,
+   "error": null
+  },
+  "contract": "VulnerableTokenSwap",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.0e394334",
+    "functions": [
+     "swapExactTokensForTokens(uint256,uint256,address[],address[])"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balances: read-modify-write (- param:amountIn) accumulates on every call; balances: read-modify-write (+ param:amountIn) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.83d474bc",
+    "functions": [
+     "setFactoryTokenPair(address,address,address)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; tokenPairs: assigned expr"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.172c80c9",
+    "functions": [
+     "deposit(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balances: read-modify-write (+ param:amount) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.48e4db13",
+    "functions": [
+     "withdraw(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balances: read-modify-write (- param:amount) accumulates on every call"
+   }
+  ],
+  "discovery_path": "results/propertygpt_v2/detection/aegisns/raw/pgpt-inc-babyswap/discovery/discovery.json",
+  "process": {
+   "wall_s": 0.61,
+   "cpu_s": 0.47,
+   "max_rss_kb_children": 67568
+  }
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959",
+ "raw": [
+  "results/propertygpt_v2/detection/aegisns/raw/pgpt-inc-babyswap/discovery"
+ ],
+ "usage": {
+  "wall_s": 1.08,
+  "cpu_s": 1.08,
+  "max_rss_kb": 67568,
+  "returncode": 0
+ }
+}

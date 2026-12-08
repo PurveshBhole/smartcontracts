@@ -1,0 +1,313 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-f252583f54ee-Devcon2Token",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-f7888cff8199",
+  "files": [
+   [
+    "Target.sol",
+    "9e20688939c24c2b836e3a8db227a7c78b285a92a1893e549952cef862f405c8"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "Devcon2Token"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T15:02:44Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T15:03:44Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-f7888cff8199",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-f7888cff8199",
+  "findings": [],
+  "checks": [
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.7a4c40d2",
+    "functions": [
+     "addMinter(address)",
+     "approve(address,bytes32)",
+     "approve(address,uint256)",
+     "destroy(bytes32)",
+     "mint(address,string)",
+     "removeMinter(address)",
+     "totalSupply()",
+     "transfer(address,bytes32)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,bytes32)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 24 sequence check(s) inconclusive: addMinter(address), removeMinter(address), addMinter(address) -> addMinter(address), addMinter(address) -> removeMinter(address), removeMinter(address) -> addMinter(address), removeMinter(address) -> removeMinter(address)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.5a092f37",
+    "functions": [
+     "addMinter(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: addMinter(address) -> addMinter(address)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.cee447a0",
+    "functions": [
+     "removeMinter(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: removeMinter(address) -> removeMinter(address)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 59.75,
+   "error": null
+  },
+  "contract": "Devcon2Token",
+  "applicability_rejections": [
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.8d838262",
+    "functions": [
+     "addMinter(address)"
+    ],
+    "reason": "function_not_privileged: addMinter(address) is guarded by authorization predicate(s) ['! minters[msg.sender]']: a privileged caller may legitimately repeat it (rules v2)"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.96100eae",
+    "functions": [
+     "removeMinter(address)"
+    ],
+    "reason": "marker_set_to_true: assigned constant:false"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.af7754e5",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "reason": "boolean_marker: value type bytes32; marker_set_to_true: assigned constant:0; marker_not_reset_by_same_function: the function writes the marker more than once"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.b442bd9d",
+    "functions": [
+     "transfer(address,bytes32)"
+    ],
+    "reason": "boolean_marker: value type bytes32; marker_set_to_true: assigned constant:0; marker_not_reset_by_same_function: the function writes the marker more than once"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.066b1ee9",
+    "functions": [
+     "mint(address,string)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; ownedToken: assigned other; numTokens: read-modify-write (+ constant:1) accumulates on every call; no_external_effects: sends ether / calls out; fixed_size_arguments: dynamic-size argument"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.9272fc58",
+    "functions": [
+     "destroy(bytes32)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; ownedToken: assigned constant:0; numTokens: read-modify-write (- constant:1) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.3b88ef57",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.21b56f15",
+    "functions": [
+     "transfer(address,bytes32)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.4b6685e7",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.f243562f",
+    "functions": [
+     "transferFrom(address,address,bytes32)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.9f0bb8a9",
+    "functions": [
+     "approve(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; approvals: assigned param:_value; no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.69f6db02",
+    "functions": [
+     "approve(address,bytes32)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; approvals: assigned param:_value; no_external_effects: sends ether / calls out"
+   }
+  ],
+  "discovery_path": "results/cgt/detection/aegisns_v4/raw/cgt-f252583f54ee-Devcon2Token/discovery/discovery.json",
+  "process": {
+   "wall_s": 59.75,
+   "cpu_s": 105.75,
+   "max_rss_kb_children": 312900
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "Devcon2Token",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 21,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.7a4c40d2",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "minters cannot be changed by an unauthorized caller",
+    "functions": [
+     "addMinter(address)",
+     "removeMinter(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "addMinter(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: Compiling 1 files with Solc 0.4.25\nCompiling 22 files with Solc 0.8.28\nSolc 0.8.28 finished in 2.71s\nError: invalid value: string \"TokenLib.Token storage\", expected a valid Solidity type specifier at line 1 column 134078\n",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "removeMinter(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: Compiling 1 files with Solc 0.4.25\nCompiling 22 files with Solc 0.8.28\nSolc 0.8.28 finished in 2.89s\nError: invalid value: string \"TokenLib.Token storage\", expected a valid Solidity type specifier at line 1 column 134078\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.5a092f37",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating addMinter(address) with the same inputs changes nothing",
+    "functions": [
+     "addMinter(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.cee447a0",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating removeMinter(address) with the same inputs changes nothing",
+    "functions": [
+     "removeMinter(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 5.87
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt/detection/aegisns_v4/raw/cgt-f252583f54ee-Devcon2Token/discovery"
+ ],
+ "usage": {
+  "wall_s": 60.54,
+  "cpu_s": 106.92,
+  "max_rss_kb": 312900,
+  "returncode": 0
+ }
+}

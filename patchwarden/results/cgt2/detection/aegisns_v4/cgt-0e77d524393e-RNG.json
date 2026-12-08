@@ -1,0 +1,297 @@
+{
+ "schema": "aegisns.cgt2_run/1",
+ "protocol_sha256": "b599052261617bafb6d962d6bfc75da64c72bd053225b3299b2da22598018765",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-0e77d524393e-RNG",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-ca6ad0d10c57",
+  "files": [
+   [
+    "Target.sol",
+    "a584d9cea8c36d386fbf69a386433fcd8e887f0a1a015faf37a8f4f24fbbc4a4"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "RNG"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T23:56:34Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T23:57:05Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-ca6ad0d10c57",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt2_mat/cg-ca6ad0d10c57",
+  "findings": [
+   {
+    "id": "asset_consistency.no_free_credit.06ed2bc4",
+    "family": "accounting",
+    "template": "no_free_credit",
+    "requirement": "RandomNumberFromSeed(uint256) cannot increase recorded balances without payment",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "RandomNumberFromSeed(uint256)",
+     "Guess(uint256)",
+     "RandomNumberFromSeed(uint256)"
+    ],
+    "observed": [
+     "nonces"
+    ],
+    "sites": [
+     {
+      "line": 9,
+      "function": "RandomNumberFromSeed(uint256)",
+      "step_function": "RandomNumberFromSeed(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "nonces[msg.sender] ++",
+      "variable": "nonces"
+     },
+     {
+      "line": 9,
+      "function": "RandomNumberFromSeed(uint256)",
+      "step_function": "Guess(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "nonces[msg.sender] ++",
+      "variable": "nonces"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "RandomNumberFromSeed(uint256)",
+       "caller": "0x0000000000000000008000000000000000000000"
+      },
+      {
+       "function": "Guess(uint256)",
+       "caller": "0x0000000000000000008000000000000000000000"
+      },
+      {
+       "function": "RandomNumberFromSeed(uint256)",
+       "caller": "0x0000000000000000008000000000000000000000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "requirement": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "claim": "candidate",
+    "confirmed": false,
+    "applicability": "applicable",
+    "functions": [
+     "Guess(uint256)"
+    ],
+    "observed": [],
+    "sites": [
+     {
+      "line": 18,
+      "function": "Guess(uint256)",
+      "step_function": "Guess(uint256)",
+      "role": "direct",
+      "kind": "transfer",
+      "expression": "! msg.sender.send(this.balance)",
+      "variable": null
+     }
+    ],
+    "evidence": {
+     "conclusion": "unconfirmed_counterexample",
+     "replay": "UNCONFIRMED",
+     "witness_steps": [
+      {
+       "function": "Guess(uint256)",
+       "caller": "0x0000000000000000000000000000000000010000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.06ed2bc4",
+    "functions": [
+     "Guess(uint256)",
+     "RandomNumberFromSeed(uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "Guess(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "violated_unconfirmed",
+    "budget_status": "completed",
+    "reason": "symbolic counterexample not confirmed by concrete replay"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 30.57,
+   "error": null
+  },
+  "contract": "RNG",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.b8298477",
+    "functions": [
+     "RandomNumber()"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; nonces: read-modify-write (+ constant:1) accumulates on every call; last: assigned expr"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.06ed2bc4",
+    "functions": [
+     "RandomNumberFromSeed(uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; nonces: read-modify-write (+ constant:1) accumulates on every call; last: assigned expr"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.b5d0b390",
+    "functions": [
+     "Guess(uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; nonces: read-modify-write (+ constant:1) accumulates on every call; last: assigned expr; no_external_effects: sends ether / calls out"
+   }
+  ],
+  "discovery_path": "results/cgt2/detection/aegisns_v4/raw/cgt-0e77d524393e-RNG/discovery/discovery.json",
+  "process": {
+   "wall_s": 30.57,
+   "cpu_s": 43.6,
+   "max_rss_kb_children": 377280
+  },
+  "raw_sources_removed": [
+   {
+    "path": "discovery/replays/x0/replay_1/src/Target.sol",
+    "sha256": "a584d9cea8c36d386fbf69a386433fcd8e887f0a1a015faf37a8f4f24fbbc4a4",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x1/replay_1/src/Target.sol",
+    "sha256": "a584d9cea8c36d386fbf69a386433fcd8e887f0a1a015faf37a8f4f24fbbc4a4",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x2/replay_1/src/Target.sol",
+    "sha256": "a584d9cea8c36d386fbf69a386433fcd8e887f0a1a015faf37a8f4f24fbbc4a4",
+    "is_the_input": true
+   }
+  ]
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "RNG",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 4,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "Guess(uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "Guess(uint256)"
+      ],
+      "status": "VIOLATED",
+      "reason": "a validated violating execution was found for the property",
+      "witness_steps": [
+       {
+        "function": "Guess(uint256)",
+        "args": [
+         {
+          "name": "_guess",
+          "local": "s0arg0",
+          "abi_type": "uint256",
+          "value": 24406865603405698292113162426408307817654354768276990054653855595847661626151
+         }
+        ],
+        "caller": "0x0000000000000000000000000000000000010000"
+       }
+      ]
+     }
+    ],
+    "status": "VIOLATED",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 9.28
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt2/detection/aegisns_v4/raw/cgt-0e77d524393e-RNG/discovery"
+ ],
+ "usage": {
+  "wall_s": 31.14,
+  "cpu_s": 44.56,
+  "max_rss_kb": 377280,
+  "returncode": 0
+ }
+}

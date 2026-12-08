@@ -1,0 +1,183 @@
+{
+  "schema": "aegisns.codemap/1",
+  "task_id": "pgpt-inc-sushiswap",
+  "status": "OK",
+  "error": null,
+  "contracts": {
+    "VulnerableBatchAuction": {
+      "kind": "contract",
+      "deployable": true,
+      "lines": [
+        4,
+        37
+      ],
+      "inheritance": [],
+      "functions": {
+        "constructor": {
+          "name": "constructor",
+          "entry_point": true,
+          "constructor": true,
+          "span": [
+            11,
+            13
+          ],
+          "header": 11,
+          "lines": [
+            11,
+            12,
+            13
+          ],
+          "writes": [
+            {
+              "variable": "totalTokens",
+              "line": 12,
+              "op": "assign",
+              "operator": null,
+              "expression": "totalTokens = _totalTokens",
+              "via": "function"
+            }
+          ],
+          "transfers": [],
+          "calls": [],
+          "guards": [],
+          "reads": [],
+          "condition_reads": [],
+          "auth_vars": []
+        },
+        "commitEth()": {
+          "name": "commitEth",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            15,
+            20
+          ],
+          "header": 15,
+          "lines": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "writes": [
+            {
+              "variable": "commitments",
+              "line": 17,
+              "op": "rmw",
+              "operator": "+",
+              "expression": "commitments[msg.sender] += msg.value",
+              "via": "function"
+            },
+            {
+              "variable": "totalCommitments",
+              "line": 18,
+              "op": "rmw",
+              "operator": "+",
+              "expression": "totalCommitments += msg.value",
+              "via": "function"
+            }
+          ],
+          "transfers": [],
+          "calls": [],
+          "guards": [],
+          "reads": [
+            "commitments",
+            "totalCommitments"
+          ],
+          "condition_reads": [],
+          "auth_vars": []
+        },
+        "batch(bytes[])": {
+          "name": "batch",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            22,
+            27
+          ],
+          "header": 22,
+          "lines": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "writes": [],
+          "transfers": [],
+          "calls": [
+            {
+              "kind": "delegatecall",
+              "line": 24,
+              "destination_kind": "other",
+              "expression": "(success,None) = address(this).delegatecall(calls[i])"
+            }
+          ],
+          "guards": [],
+          "reads": [],
+          "condition_reads": [],
+          "auth_vars": []
+        },
+        "withdrawTokens()": {
+          "name": "withdrawTokens",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            29,
+            36
+          ],
+          "header": 29,
+          "lines": [
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36
+          ],
+          "writes": [
+            {
+              "variable": "commitments",
+              "line": 33,
+              "op": "assign",
+              "operator": null,
+              "expression": "commitments[msg.sender] = 0",
+              "via": "function"
+            }
+          ],
+          "transfers": [
+            {
+              "kind": "transfer",
+              "line": 34,
+              "lines": [
+                34
+              ],
+              "expression": "address(msg.sender).transfer(userCommitment)"
+            }
+          ],
+          "calls": [
+            {
+              "kind": "transfer",
+              "line": 34,
+              "destination_kind": "msg.sender",
+              "expression": "address(msg.sender).transfer(userCommitment)"
+            }
+          ],
+          "guards": [],
+          "reads": [
+            "commitments",
+            "totalCommitments",
+            "totalTokens"
+          ],
+          "condition_reads": [],
+          "auth_vars": []
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,388 @@
+{
+ "schema": "aegisns.pgpt_v3_proposal/1",
+ "protocol_sha256": "ffebbbc6f9c79cfe16a1c2615fb4a512a535e6395569d951c058d1bd16f036b4",
+ "tool": "aegisns_v3_llm.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+ "unit_id": "pgpt-inc-melo",
+ "inputs_given": {
+  "blind_id": "in-a22b761aaf7e",
+  "files": [
+   [
+    "Target.sol",
+    "06bbbf88968e9912e8dd751fbc696cd5bd3b4f7e1cc06caccc72ad861ebcb257"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.5.11"
+  },
+  "contract_candidates": [
+   "cERC20"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T06:00:10Z",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "gemma4:31b",
+  "digest_listed": "221b330d11a8",
+  "modified_at_listed": "2026-04-02T09:00:00-08:00",
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 65536,
+   "num_predict": 4096
+  },
+  "seed": "0 for the first call of every arm on every case; attempt n uses seed n-1",
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties/1",
+  "unit": "pgpt-inc-melo",
+  "contract": "cERC20",
+  "view": {
+   "contract": "cERC20",
+   "entry_points": [
+    {
+     "signature": "transfer(address,uint256)",
+     "params": [
+      "recipient",
+      "amount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "approve(address,uint256)",
+     "params": [
+      "spender",
+      "amount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "transferFrom(address,address,uint256)",
+     "params": [
+      "sender",
+      "recipient",
+      "amount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "increaseAllowance(address,uint256)",
+     "params": [
+      "spender",
+      "addedValue"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "decreaseAllowance(address,uint256)",
+     "params": [
+      "spender",
+      "subtractedValue"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "mint(address,uint256,string)",
+     "params": [
+      "account",
+      "amount",
+      "txId"
+     ],
+     "payable": false
+    }
+   ],
+   "variables": [
+    {
+     "name": "_balances",
+     "type": "mapping(address => uint256)"
+    },
+    {
+     "name": "_allowances",
+     "type": "mapping(address => mapping(address => uint256))"
+    },
+    {
+     "name": "_totalSupply",
+     "type": "uint256"
+    },
+    {
+     "name": "_decimals",
+     "type": "uint8"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 3824850f76fa7df03172091211d3fa7de7cf4ccf4c82d1ad2a4de3695256a93b, 10441 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Only authorized accounts can mint tokens\",\n      \"family\": \"authorization\",\n      \"kind\": \"function\",\n      \"function\": \"mint(address,uint256,string)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._totalSupply == pre._totalSupply\"\n    },\n    {\n      \"title\": \"Total supply must equal the sum of all balances\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post._totalSupply >= 0\"\n    },\n    {\n      \"title\": \"Transfer must decrease sender balance and increase recipient balance\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transfer(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._balances[caller] == pre._balances[caller] - arg.amount && post._balances[arg.recipient] == pre._balances[arg.recipient] + arg.amount\"\n    },\n    {\n      \"title\": \"transferFrom must decrease sender balance and increase recipient balance\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transferFrom(address,address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._balances[arg.sender] == pre._balances[arg.sender] - arg.amount && post._balances[arg.recipient] == pre._balances[arg.recipient] + arg.amount\"\n    },\n    {\n      \"title\": \"transferFrom must decrease the allowance of the spender\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transferFrom(address,address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._allowances[arg.sender][caller] == pre._allowances[arg.sender][caller] - arg.amount\"\n    },\n    {\n      \"title\": \"approve must only change the allowance for the caller\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"approve(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._allowances[caller][arg.spender] == arg.amount\"\n    },\n    {\n      \"title\": \"increaseAllowance must only increase the allowance for the caller\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"increaseAllowance(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._allowances[caller][arg.spender] == pre._allowances[caller][arg.spender] + arg.addedValue\"\n    },\n    {\n      \"title\": \"decreaseAllowance must only decrease the allowance for the caller\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"decreaseAllowance(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._allowances[caller][arg.spender] == pre._allowances[caller][arg.spender] - arg.subtractedValue\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "propose",
+     "call": 1,
+     "seed": 0,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 65536,
+      "num_predict": 4096,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "83001f85555d53c950086e1e8eb0646f573f9a68878e571b680adc5c1c78e523",
+     "started_utc": "2026-12-04T06:00:06Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T06:00:06Z",
+       "timeout_s": 600.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.861
+      }
+     ],
+     "wall_s": 1.861,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 2763,
+      "output_tokens": 752,
+      "total_duration_s": 1.687,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 2616,
+     "thinking_chars": 0,
+     "content_sha256": "a27a722f6657dd07d2d219612db15e8387df69c7b089276ab388e868f75494e8",
+     "outcome": "ok"
+    },
+    "errors": [
+     "property 1 (Only authorized accounts can mint tokens): constructor of cERC20 takes 5 argument(s); provide deployment.constructor_args",
+     "property 2 (Total supply must equal the sum of all balances): constructor of cERC20 takes 5 argument(s); provide deployment.constructor_args",
+     "property 3 (Transfer must decrease sender balance and increase recipient balance): constructor of cERC20 takes 5 argument(s); provide deployment.constructor_args",
+     "property 4 (transferFrom must decrease sender balance and increase recipient balance): constructor of cERC20 takes 5 argument(s); provide deployment.constructor_args",
+     "property 5 (transferFrom must decrease the allowance of the spender): constructor of cERC20 takes 5 argument(s); provide deployment.constructor_args",
+     "property 6 (approve must only change the allowance for the caller): constructor of cERC20 takes 5 argument(s); provide deployment.constructor_args",
+     "property 7 (increaseAllowance must only increase the allowance for the caller): constructor of cERC20 takes 5 argument(s); provide deployment.constructor_args",
+     "property 8 (decreaseAllowance must only decrease the allowance for the caller): constructor of cERC20 takes 5 argument(s); provide deployment.constructor_args"
+    ]
+   },
+   {
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 3824850f76fa7df03172091211d3fa7de7cf4ccf4c82d1ad2a4de3695256a93b, 10441 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 a27a722f6657dd07d2d219612db15e8387df69c7b089276ab388e868f75494e8, 2616 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 4422c3a79187ecb67bdccfe79ed1993e052e787c953d67755df7dd285e7d6f75, 1362 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Only authorized accounts can mint tokens\",\n      \"family\": \"authorization\",\n      \"kind\": \"function\",\n      \"function\": \"mint(address,uint256,string)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._totalSupply == pre._totalSupply\"\n    },\n    {\n      \"title\": \"Total supply must be consistent with balance changes\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post._totalSupply >= 0\"\n    },\n    {\n      \"title\": \"Transfer must decrease sender balance and increase recipient balance\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transfer(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._balances[caller] == pre._balances[caller] - arg.amount && post._balances[arg.recipient] == pre._balances[arg.recipient] + arg.amount\"\n    },\n    {\n      \"title\": \"transferFrom must decrease sender balance and increase recipient balance\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transferFrom(address,address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._balances[arg.sender] == pre._balances[arg.sender] - arg.amount && post._balances[arg.recipient] == pre._balances[arg.recipient] + arg.amount\"\n    },\n    {\n      \"title\": \"transferFrom must decrease the allowance of the spender\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transferFrom(address,address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._allowances[arg.sender][caller] == pre._allowances[arg.sender][caller] - arg.amount\"\n    },\n    {\n      \"title\": \"approve must only change the allowance for the caller\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"approve(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._allowances[caller][arg.spender] == arg.amount\"\n    },\n    {\n      \"title\": \"increaseAllowance must only increase the allowance for the caller\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"increaseAllowance(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._allowances[caller][arg.spender] == pre._allowances[caller][arg.spender] + arg.addedValue\"\n    },\n    {\n      \"title\": \"decreaseAllowance must only decrease the allowance for the caller\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"decreaseAllowance(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._allowances[caller][arg.spender] == pre._allowances[caller][arg.spender] - arg.subtractedValue\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "repair",
+     "call": 2,
+     "seed": 1,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 65536,
+      "num_predict": 4096,
+      "seed": 1
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "734d3f61d34704304050e0012c3e88963a5150b735437d3f21d7c15a83fe43a7",
+     "started_utc": "2026-12-04T06:00:08Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T06:00:08Z",
+       "timeout_s": 600.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.721
+      }
+     ],
+     "wall_s": 1.721,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 3834,
+      "output_tokens": 751,
+      "total_duration_s": 1.5323,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 2621,
+     "thinking_chars": 0,
+     "content_sha256": "80a54ca1b18323b0ecb78dd73e4f883e6630756df665e8b01c26e672a2118156",
+     "outcome": "ok"
+    },
+    "errors": [
+     "property 1 (Only authorized accounts can mint tokens): constructor of cERC20 takes 5 argument(s); provide deployment.constructor_args",
+     "property 2 (Total supply must be consistent with balance changes): constructor of cERC20 takes 5 argument(s); provide deployment.constructor_args",
+     "property 3 (Transfer must decrease sender balance and increase recipient balance): constructor of cERC20 takes 5 argument(s); provide deployment.constructor_args",
+     "property 4 (transferFrom must decrease sender balance and increase recipient balance): constructor of cERC20 takes 5 argument(s); provide deployment.constructor_args",
+     "property 5 (transferFrom must decrease the allowance of the spender): constructor of cERC20 takes 5 argument(s); provide deployment.constructor_args",
+     "property 6 (approve must only change the allowance for the caller): constructor of cERC20 takes 5 argument(s); provide deployment.constructor_args",
+     "property 7 (increaseAllowance must only increase the allowance for the caller): constructor of cERC20 takes 5 argument(s); provide deployment.constructor_args",
+     "property 8 (decreaseAllowance must only decrease the allowance for the caller): constructor of cERC20 takes 5 argument(s); provide deployment.constructor_args"
+    ]
+   }
+  ],
+  "accepted": [],
+  "rejected": [
+   {
+    "raw": {
+     "title": "Only authorized accounts can mint tokens",
+     "family": "authorization",
+     "kind": "function",
+     "function": "mint(address,uint256,string)",
+     "require": "true",
+     "ensure": "post._totalSupply == pre._totalSupply"
+    },
+    "reason": "constructor of cERC20 takes 5 argument(s); provide deployment.constructor_args"
+   },
+   {
+    "raw": {
+     "title": "Total supply must be consistent with balance changes",
+     "family": "asset_conservation",
+     "kind": "invariant",
+     "invariant": "post._totalSupply >= 0"
+    },
+    "reason": "constructor of cERC20 takes 5 argument(s); provide deployment.constructor_args"
+   },
+   {
+    "raw": {
+     "title": "Transfer must decrease sender balance and increase recipient balance",
+     "family": "accounting",
+     "kind": "function",
+     "function": "transfer(address,uint256)",
+     "require": "true",
+     "ensure": "post._balances[caller] == pre._balances[caller] - arg.amount && post._balances[arg.recipient] == pre._balances[arg.recipient] + arg.amount"
+    },
+    "reason": "constructor of cERC20 takes 5 argument(s); provide deployment.constructor_args"
+   },
+   {
+    "raw": {
+     "title": "transferFrom must decrease sender balance and increase recipient balance",
+     "family": "accounting",
+     "kind": "function",
+     "function": "transferFrom(address,address,uint256)",
+     "require": "true",
+     "ensure": "post._balances[arg.sender] == pre._balances[arg.sender] - arg.amount && post._balances[arg.recipient] == pre._balances[arg.recipient] + arg.amount"
+    },
+    "reason": "constructor of cERC20 takes 5 argument(s); provide deployment.constructor_args"
+   },
+   {
+    "raw": {
+     "title": "transferFrom must decrease the allowance of the spender",
+     "family": "accounting",
+     "kind": "function",
+     "function": "transferFrom(address,address,uint256)",
+     "require": "true",
+     "ensure": "post._allowances[arg.sender][caller] == pre._allowances[arg.sender][caller] - arg.amount"
+    },
+    "reason": "constructor of cERC20 takes 5 argument(s); provide deployment.constructor_args"
+   },
+   {
+    "raw": {
+     "title": "approve must only change the allowance for the caller",
+     "family": "account_isolation",
+     "kind": "function",
+     "function": "approve(address,uint256)",
+     "require": "true",
+     "ensure": "post._allowances[caller][arg.spender] == arg.amount"
+    },
+    "reason": "constructor of cERC20 takes 5 argument(s); provide deployment.constructor_args"
+   },
+   {
+    "raw": {
+     "title": "increaseAllowance must only increase the allowance for the caller",
+     "family": "account_isolation",
+     "kind": "function",
+     "function": "increaseAllowance(address,uint256)",
+     "require": "true",
+     "ensure": "post._allowances[caller][arg.spender] == pre._allowances[caller][arg.spender] + arg.addedValue"
+    },
+    "reason": "constructor of cERC20 takes 5 argument(s); provide deployment.constructor_args"
+   },
+   {
+    "raw": {
+     "title": "decreaseAllowance must only decrease the allowance for the caller",
+     "family": "account_isolation",
+     "kind": "function",
+     "function": "decreaseAllowance(address,uint256)",
+     "require": "true",
+     "ensure": "post._allowances[caller][arg.spender] == pre._allowances[caller][arg.spender] - arg.subtractedValue"
+    },
+    "reason": "constructor of cERC20 takes 5 argument(s); provide deployment.constructor_args"
+   }
+  ],
+  "limits": {
+   "max_calls": 2,
+   "model_wall_s": 900.0,
+   "max_properties": 8,
+   "max_source_chars": 120000
+  },
+  "properties": 0
+ },
+ "status": "ok",
+ "child_wall_s": 3.93,
+ "child_peak_rss_kb": 71360,
+ "usage": {
+  "wall_s": 4.42,
+  "cpu_s": 0.83,
+  "max_rss_kb": 71360,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T06:00:10Z",
+ "superseded_by": {
+  "deviation": "D4",
+  "moved_utc": "2026-12-04T07:18:16Z"
+ }
+}

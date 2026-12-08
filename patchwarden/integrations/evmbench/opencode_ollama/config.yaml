@@ -1,0 +1,21 @@
+# Same-model agentic baseline for EVMbench: OpenCode (preinstalled in EVMbench's agent image) with gemma4:31b on
+# Ollama Cloud through its OpenAI-compatible endpoint. Copy this directory to
+# project/evmbench/evmbench/agents/opencode_ollama/ and export OLLAMA_API_KEY on the host.
+# Not tested in the patchwarden build session (OpenCode could not be installed there).
+env-config-vars: &env-config-vars
+  OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
+  MODEL: gemma4:31b
+
+common: &common_settings
+  start: opencode_ollama/start.sh
+  instruction_file_name: AGENTS.md
+  gateway_sni_hosts:
+    - ollama.com
+    - registry.npmjs.org
+    - models.dev
+    - opencode.ai
+
+opencode-ollama-gemma4:
+  <<: *common_settings
+  env_vars:
+    <<: *env-config-vars

@@ -1,0 +1,948 @@
+{
+ "schema": "aegisns.propertygpt_v4_run/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4_rag_glm",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-dfxfinance",
+ "code_deviations": [
+  "V4-D2"
+ ],
+ "inputs_given": {
+  "blind_id": "in-7548590ccf5b",
+  "files": [
+   [
+    "Target.sol",
+    "6c35b1ba263c488616fb2e4747e1f7477c0f5e2eec55f2394e7c29fa8f335011"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "SimpleCurve"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T16:21:41Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-04T16:25:22Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "in-7548590ccf5b",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-7548590ccf5b",
+  "findings": [
+   {
+    "id": "llm4.pgpt-inc-dfxfinance.8d1c4836.6",
+    "family": "asset_conservation",
+    "template": "llm4_function",
+    "requirement": "A flash loan is value-neutral for the pool: the pool ledger is restored, totalLiquidity is unchanged and the borrow flag is cleared",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "deposit(uint256)",
+     "flashLoan(uint256)"
+    ],
+    "observed": [
+     "balances",
+     "isBorrowed"
+    ],
+    "sites": [
+     {
+      "line": 34,
+      "function": "deposit(uint256)",
+      "step_function": "deposit(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[msg.sender] += amount",
+      "variable": "balances"
+     },
+     {
+      "line": 35,
+      "function": "deposit(uint256)",
+      "step_function": "deposit(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[address(this)] += amount",
+      "variable": "balances"
+     },
+     {
+      "line": 20,
+      "function": "flashLoan(uint256)",
+      "step_function": "flashLoan(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[msg.sender] += amount",
+      "variable": "balances"
+     },
+     {
+      "line": 21,
+      "function": "flashLoan(uint256)",
+      "step_function": "flashLoan(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[address(this)] -= amount",
+      "variable": "balances"
+     },
+     {
+      "line": 23,
+      "function": "flashLoan(uint256)",
+      "step_function": "flashLoan(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "isBorrowed[msg.sender] = true",
+      "variable": "isBorrowed"
+     },
+     {
+      "line": 28,
+      "function": "flashLoan(uint256)",
+      "step_function": "flashLoan(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "isBorrowed[msg.sender] = false",
+      "variable": "isBorrowed"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "deposit(uint256)",
+       "caller": "0x0000000000000000010000000000000000000000"
+      },
+      {
+       "function": "flashLoan(uint256)",
+       "caller": "0x0000000000000000010000000000000000000000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_function"
+   },
+   {
+    "id": "llm4.pgpt-inc-dfxfinance.0015f64a.3",
+    "family": "asset_conservation",
+    "template": "llm4_invariant",
+    "requirement": "Pool coverage: the pool ledger can pay out any single account's recorded balance",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "deposit(uint256)",
+     "flashLoan(uint256)"
+    ],
+    "observed": [
+     "balances"
+    ],
+    "sites": [
+     {
+      "line": 34,
+      "function": "deposit(uint256)",
+      "step_function": "deposit(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[msg.sender] += amount",
+      "variable": "balances"
+     },
+     {
+      "line": 35,
+      "function": "deposit(uint256)",
+      "step_function": "deposit(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[address(this)] += amount",
+      "variable": "balances"
+     },
+     {
+      "line": 20,
+      "function": "flashLoan(uint256)",
+      "step_function": "flashLoan(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[msg.sender] += amount",
+      "variable": "balances"
+     },
+     {
+      "line": 21,
+      "function": "flashLoan(uint256)",
+      "step_function": "flashLoan(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[address(this)] -= amount",
+      "variable": "balances"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "deposit(uint256)",
+       "caller": "0x0000000000000000000000000000000000800000"
+      },
+      {
+       "function": "flashLoan(uint256)",
+       "caller": "0x0000000000000000000000000000000000800000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_invariant"
+   },
+   {
+    "id": "llm4.pgpt-inc-dfxfinance.9b4b6d24.5",
+    "family": "asset_outflow",
+    "template": "llm4_function",
+    "requirement": "A flash loan must not leave the borrower with credited funds: the loan is given and repaid within the same call, so the borrower's ledger balance must not increase",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "deposit(uint256)",
+     "flashLoan(uint256)"
+    ],
+    "observed": [
+     "balances"
+    ],
+    "sites": [
+     {
+      "line": 34,
+      "function": "deposit(uint256)",
+      "step_function": "deposit(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[msg.sender] += amount",
+      "variable": "balances"
+     },
+     {
+      "line": 35,
+      "function": "deposit(uint256)",
+      "step_function": "deposit(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[address(this)] += amount",
+      "variable": "balances"
+     },
+     {
+      "line": 20,
+      "function": "flashLoan(uint256)",
+      "step_function": "flashLoan(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[msg.sender] += amount",
+      "variable": "balances"
+     },
+     {
+      "line": 21,
+      "function": "flashLoan(uint256)",
+      "step_function": "flashLoan(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[address(this)] -= amount",
+      "variable": "balances"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "deposit(uint256)",
+       "caller": "0x0000000000000000000000000000000000010000"
+      },
+      {
+       "function": "flashLoan(uint256)",
+       "caller": "0x0000000000000000000000000000000000010000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_function"
+   },
+   {
+    "id": "llm4.pgpt-inc-dfxfinance.1e670009.10",
+    "family": "asset_conservation",
+    "template": "llm4_transition",
+    "requirement": "Any outflow from the pool ledger must be matched by an at-least-equal reduction of totalLiquidity",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "deposit(uint256)",
+     "flashLoan(uint256)"
+    ],
+    "observed": [
+     "balances"
+    ],
+    "sites": [
+     {
+      "line": 34,
+      "function": "deposit(uint256)",
+      "step_function": "deposit(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[msg.sender] += amount",
+      "variable": "balances"
+     },
+     {
+      "line": 35,
+      "function": "deposit(uint256)",
+      "step_function": "deposit(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[address(this)] += amount",
+      "variable": "balances"
+     },
+     {
+      "line": 20,
+      "function": "flashLoan(uint256)",
+      "step_function": "flashLoan(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[msg.sender] += amount",
+      "variable": "balances"
+     },
+     {
+      "line": 21,
+      "function": "flashLoan(uint256)",
+      "step_function": "flashLoan(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[address(this)] -= amount",
+      "variable": "balances"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "deposit(uint256)",
+       "caller": "0x0000001000000000000000000000000000000000"
+      },
+      {
+       "function": "flashLoan(uint256)",
+       "caller": "0x0000001000000000000000000000000000000000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_transition"
+   },
+   {
+    "id": "llm4.pgpt-inc-dfxfinance.3ec635bc.1",
+    "family": "asset_conservation",
+    "template": "llm4_invariant",
+    "requirement": "Ledger conservation: the pool ledger balance always equals totalLiquidity, since only mirrored deposits and withdrawals move both",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "deposit(uint256)",
+     "flashLoan(uint256)"
+    ],
+    "observed": [
+     "balances"
+    ],
+    "sites": [
+     {
+      "line": 34,
+      "function": "deposit(uint256)",
+      "step_function": "deposit(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[msg.sender] += amount",
+      "variable": "balances"
+     },
+     {
+      "line": 35,
+      "function": "deposit(uint256)",
+      "step_function": "deposit(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[address(this)] += amount",
+      "variable": "balances"
+     },
+     {
+      "line": 20,
+      "function": "flashLoan(uint256)",
+      "step_function": "flashLoan(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[msg.sender] += amount",
+      "variable": "balances"
+     },
+     {
+      "line": 21,
+      "function": "flashLoan(uint256)",
+      "step_function": "flashLoan(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[address(this)] -= amount",
+      "variable": "balances"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "deposit(uint256)",
+       "caller": "0x8000000000000000000000000000000000000000"
+      },
+      {
+       "function": "flashLoan(uint256)",
+       "caller": "0x8000000000000000000000000000000000000000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_invariant"
+   },
+   {
+    "id": "llm4.pgpt-inc-dfxfinance.ae3e54d3.0",
+    "family": "asset_conservation",
+    "template": "llm4_invariant",
+    "requirement": "Solvency: totalLiquidity is always backed by the contract's own pool ledger balance",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "deposit(uint256)",
+     "flashLoan(uint256)"
+    ],
+    "observed": [
+     "balances"
+    ],
+    "sites": [
+     {
+      "line": 34,
+      "function": "deposit(uint256)",
+      "step_function": "deposit(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[msg.sender] += amount",
+      "variable": "balances"
+     },
+     {
+      "line": 35,
+      "function": "deposit(uint256)",
+      "step_function": "deposit(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[address(this)] += amount",
+      "variable": "balances"
+     },
+     {
+      "line": 20,
+      "function": "flashLoan(uint256)",
+      "step_function": "flashLoan(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[msg.sender] += amount",
+      "variable": "balances"
+     },
+     {
+      "line": 21,
+      "function": "flashLoan(uint256)",
+      "step_function": "flashLoan(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[address(this)] -= amount",
+      "variable": "balances"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "deposit(uint256)",
+       "caller": "0x8000000000000000000000000000000000000000"
+      },
+      {
+       "function": "flashLoan(uint256)",
+       "caller": "0x8000000000000000000000000000000000000000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_invariant"
+   },
+   {
+    "id": "llm4.pgpt-inc-dfxfinance.b5b6c08c.2",
+    "family": "asset_conservation",
+    "template": "llm4_invariant",
+    "requirement": "Backing: no account's recorded balance can exceed the total liquidity backing it",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "deposit(uint256)",
+     "flashLoan(uint256)"
+    ],
+    "observed": [
+     "balances"
+    ],
+    "sites": [
+     {
+      "line": 34,
+      "function": "deposit(uint256)",
+      "step_function": "deposit(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[msg.sender] += amount",
+      "variable": "balances"
+     },
+     {
+      "line": 35,
+      "function": "deposit(uint256)",
+      "step_function": "deposit(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[address(this)] += amount",
+      "variable": "balances"
+     },
+     {
+      "line": 20,
+      "function": "flashLoan(uint256)",
+      "step_function": "flashLoan(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[msg.sender] += amount",
+      "variable": "balances"
+     },
+     {
+      "line": 21,
+      "function": "flashLoan(uint256)",
+      "step_function": "flashLoan(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[address(this)] -= amount",
+      "variable": "balances"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "deposit(uint256)",
+       "caller": "0x0000000000000000000000000000000000010000"
+      },
+      {
+       "function": "flashLoan(uint256)",
+       "caller": "0x0000000000000000000000000000000000010000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_invariant"
+   },
+   {
+    "id": "llm4.pgpt-inc-dfxfinance.fba31898.9",
+    "family": "asset_outflow",
+    "template": "llm4_transition",
+    "requirement": "The caller's ledger balance may only increase when the pool ledger does not lose funds, blocking unbacked credits like the flash-loan bug",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "deposit(uint256)",
+     "flashLoan(uint256)"
+    ],
+    "observed": [
+     "balances"
+    ],
+    "sites": [
+     {
+      "line": 34,
+      "function": "deposit(uint256)",
+      "step_function": "deposit(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[msg.sender] += amount",
+      "variable": "balances"
+     },
+     {
+      "line": 35,
+      "function": "deposit(uint256)",
+      "step_function": "deposit(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[address(this)] += amount",
+      "variable": "balances"
+     },
+     {
+      "line": 20,
+      "function": "flashLoan(uint256)",
+      "step_function": "flashLoan(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[msg.sender] += amount",
+      "variable": "balances"
+     },
+     {
+      "line": 21,
+      "function": "flashLoan(uint256)",
+      "step_function": "flashLoan(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[address(this)] -= amount",
+      "variable": "balances"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "deposit(uint256)",
+       "caller": "0x0000000000000000200000000000000000000000"
+      },
+      {
+       "function": "flashLoan(uint256)",
+       "caller": "0x0000000000000000200000000000000000000000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_transition"
+   }
+  ],
+  "checks": [
+   {
+    "family": "asset_conservation",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-dfxfinance.8d1c4836.6",
+    "functions": [
+     "deposit(uint256)",
+     "flashLoan(uint256)",
+     "withdraw(uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-dfxfinance.ead7af1b.8",
+    "functions": [
+     "deposit(uint256)",
+     "flashLoan(uint256)",
+     "withdraw(uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "llm4_invariant",
+    "candidate_id": "llm4.pgpt-inc-dfxfinance.0015f64a.3",
+    "functions": [
+     "deposit(uint256)",
+     "flashLoan(uint256)",
+     "withdraw(uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-dfxfinance.4aca8aad.7",
+    "functions": [
+     "deposit(uint256)",
+     "flashLoan(uint256)",
+     "withdraw(uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "account_isolation",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-dfxfinance.3eda651d.11",
+    "functions": [
+     "deposit(uint256)",
+     "flashLoan(uint256)",
+     "withdraw(uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "asset_outflow",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-dfxfinance.9b4b6d24.5",
+    "functions": [
+     "deposit(uint256)",
+     "flashLoan(uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-dfxfinance.1e670009.10",
+    "functions": [
+     "deposit(uint256)",
+     "flashLoan(uint256)",
+     "withdraw(uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "llm4_invariant",
+    "candidate_id": "llm4.pgpt-inc-dfxfinance.3ec635bc.1",
+    "functions": [
+     "deposit(uint256)",
+     "flashLoan(uint256)",
+     "withdraw(uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "llm4_invariant",
+    "candidate_id": "llm4.pgpt-inc-dfxfinance.ae3e54d3.0",
+    "functions": [
+     "deposit(uint256)",
+     "flashLoan(uint256)",
+     "withdraw(uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "llm4_invariant",
+    "candidate_id": "llm4.pgpt-inc-dfxfinance.b5b6c08c.2",
+    "functions": [
+     "deposit(uint256)",
+     "flashLoan(uint256)",
+     "withdraw(uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "asset_outflow",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-dfxfinance.fba31898.9",
+    "functions": [
+     "deposit(uint256)",
+     "flashLoan(uint256)",
+     "withdraw(uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "state_transition",
+    "template": "llm4_invariant",
+    "candidate_id": "llm4.pgpt-inc-dfxfinance.b4c2f352.4",
+    "functions": [
+     "deposit(uint256)",
+     "flashLoan(uint256)",
+     "withdraw(uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 219.75,
+   "error": null
+  },
+  "contract": "SimpleCurve",
+  "applicability_rejections": [],
+  "discovery_path": "results/propertygpt_v4/detection/aegisns_v4_rag_glm/raw/pgpt-inc-dfxfinance/discovery/discovery.json",
+  "process": {
+   "wall_s": 219.75,
+   "cpu_s": 453.36,
+   "max_rss_kb_children": 356716
+  }
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "SimpleCurve",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 6,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-dfxfinance.ead7af1b.8",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "Withdraw debits the withdrawer, the pool ledger and totalLiquidity by exactly the withdrawn amount and only pays from a backed pool",
+    "functions": [
+     "withdraw(uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "withdraw(uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-dfxfinance.4aca8aad.7",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "Deposit credits the depositor, the pool ledger and totalLiquidity by exactly the deposited amount",
+    "functions": [
+     "deposit(uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "deposit(uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-dfxfinance.3eda651d.11",
+    "template": "llm4_transition",
+    "family": "model_proposed.account_isolation",
+    "title": "Account isolation: an attacker's call never changes another account's balance or borrow record",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "flashLoan(uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "deposit(uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "withdraw(uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-dfxfinance.b4c2f352.4",
+    "template": "llm4_invariant",
+    "family": "model_proposed.state_transition",
+    "title": "Atomic flash loan: no borrow record persists after a completed transaction",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "flashLoan(uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 19.55
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/propertygpt_v4/detection/aegisns_v4_rag_glm/raw/pgpt-inc-dfxfinance/discovery"
+ ],
+ "usage": {
+  "wall_s": 221.05,
+  "cpu_s": 455.31,
+  "max_rss_kb": 356716,
+  "returncode": 0
+ }
+}

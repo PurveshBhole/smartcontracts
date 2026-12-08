@@ -1,0 +1,500 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-af7f3afa749a-DepositGovernanceFactory",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-26beb9c63eff",
+  "files": [
+   [
+    "Target.sol",
+    "21763ba162f26fad4736734d707f492a8ec012c1e0f47543d411af575209fb2d"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "DepositGovernanceFactory"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T09:20:43Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T09:21:45Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-26beb9c63eff",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-26beb9c63eff",
+  "findings": [
+   {
+    "id": "arithmetic.no_wraparound.2e5f5bba",
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "requirement": "doRegistrationVote(address,uint256) does not wrap registrationVote[_registrant] around (addition)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "setRegistrationDepositsContract(address)",
+     "doRegistrationVote(address,uint256)",
+     "doRegistrationVote(address,uint256)"
+    ],
+    "observed": [
+     "registrationVote"
+    ],
+    "sites": [
+     {
+      "line": 38,
+      "function": "setRegistrationDepositsContract(address)",
+      "step_function": "setRegistrationDepositsContract(address)",
+      "role": "enabling",
+      "kind": "write",
+      "expression": "registrationDeposits = _registrationDeposits",
+      "variable": "registrationDeposits"
+     },
+     {
+      "line": 49,
+      "function": "doRegistrationVote(address,uint256)",
+      "step_function": "doRegistrationVote(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "registrationVote[_registrant] += _amount",
+      "variable": "registrationVote"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "setRegistrationDepositsContract(address)",
+       "caller": "0x00000000000000000000000000000000000de910"
+      },
+      {
+       "function": "doRegistrationVote(address,uint256)",
+       "caller": "0x00000000000000000000000000000000000de910"
+      },
+      {
+       "function": "doRegistrationVote(address,uint256)",
+       "caller": "0x00000000000000000000000000000000000de910"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.9df60954",
+    "functions": [
+     "doRegistrationVote(address,uint256)",
+     "newProposal(uint256)",
+     "processProposals()",
+     "setRegistrationDepositsContract(address)",
+     "voteOnProposal(uint256,bool,uint256)",
+     "withdrawDeposit()"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 4 sequence check(s) inconclusive: withdrawDeposit(), processProposals() -> withdrawDeposit(), withdrawDeposit() -> withdrawDeposit(), doRegistrationVote(address,uint256) -> withdrawDeposit()"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.2e5f5bba",
+    "functions": [
+     "doRegistrationVote(address,uint256)",
+     "newProposal(uint256)",
+     "setRegistrationDepositsContract(address)",
+     "voteOnProposal(uint256,bool,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.37d62e1d",
+    "functions": [
+     "newProposal(uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof); PROVED_BOUNDED for sequences up to 2 transaction(s), but no checked sequence longer than 0 executes completely under the property assumptions (effective depth)"
+   },
+   {
+    "family": "accounting",
+    "template": "ledger_credit",
+    "candidate_id": "asset_consistency.ledger_credit.8c1ba0f0",
+    "functions": [
+     "voteOnProposal(uint256,bool,uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "accounting",
+    "template": "ledger_credit",
+    "candidate_id": "asset_consistency.ledger_credit.9d5fb3f4",
+    "functions": [
+     "newProposal(uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.ecf82668",
+    "functions": [
+     "setRegistrationDepositsContract(address)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof); PROVED_BOUNDED for sequences up to 1 transaction(s), but no checked sequence longer than 0 executes completely under the property assumptions (effective depth)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.3758d689",
+    "functions": [
+     "newProposal(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: newProposal(uint256) -> newProposal(uint256)"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.f6cc8388",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.090fac51",
+    "functions": [
+     "setRegistrationDepositsContract(address)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 61.12,
+   "error": null
+  },
+  "contract": "DepositGovernance",
+  "applicability_rejections": [
+   {
+    "family": "account_isolation",
+    "template": "account_isolation",
+    "candidate_id": "asset_consistency.account_isolation.76f62b5f",
+    "functions": [
+     "newProposal(uint256)",
+     "voteOnProposal(uint256,bool,uint256)"
+    ],
+    "reason": "victim_can_be_funded: no parameter-less payable credit function to fund a second account in the initial state"
+   },
+   {
+    "family": "accounting",
+    "template": "equivalent_operations",
+    "candidate_id": "asset_consistency.equivalent_operations.a48f7cb6",
+    "functions": [
+     "newProposal(uint256)",
+     "voteOnProposal(uint256,bool,uint256)"
+    ],
+    "reason": "same_parameter_types: ['uint256'] vs ['uint256', 'bool', 'uint256']"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.5da3e3c7",
+    "functions": [
+     "processProposals()"
+    ],
+    "reason": "function_not_privileged: processProposals() is guarded by authorization predicate(s) ['msg.sender != proofOfIndividuality']: a privileged caller may legitimately repeat it (rules v2)"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.35c86d93",
+    "functions": [
+     "withdrawDeposit()"
+    ],
+    "reason": "boolean_marker: value type uint256; marker_set_to_true: assigned constant:0"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.87be66a7",
+    "functions": [
+     "doRegistrationVote(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; registrationVote: read-modify-write (+ param:_amount) accumulates on every call; proposals: read-modify-write (+ param:_amount) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.13631784",
+    "functions": [
+     "voteOnProposal(uint256,bool,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; proposals: read-modify-write (+ param:_amount) accumulates on every call; proposals: read-modify-write (+ param:_amount) accumulates on every call; registrationVote: read-modify-write (- expr) accumulates on every call; proposals: "
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.653589d4",
+    "functions": [
+     "processProposals()"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.cfd77f38",
+    "functions": [
+     "withdrawDeposit()"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.87be66a7",
+    "functions": [
+     "doRegistrationVote(address,uint256)"
+    ],
+    "reason": "unguarded_entry: guarded by an authorization predicate (privileged issuance)"
+   }
+  ],
+  "discovery_path": "results/cgt/detection/aegisns_v4/raw/cgt-af7f3afa749a-DepositGovernanceFactory/discovery/discovery.json",
+  "process": {
+   "wall_s": 61.12,
+   "cpu_s": 113.07,
+   "max_rss_kb_children": 390112
+  },
+  "raw_sources_removed": [
+   {
+    "path": "discovery/replays/x0/replay_1/src/Target.sol",
+    "sha256": "21763ba162f26fad4736734d707f492a8ec012c1e0f47543d411af575209fb2d",
+    "is_the_input": true
+   }
+  ]
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "DepositGovernance",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 9,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.9df60954",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "withdrawDeposit()"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "withdrawDeposit()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "single_use.single_use.37d62e1d",
+    "template": "single_use",
+    "family": "single_use",
+    "title": "newProposal(uint256) succeeds at most once per _depositSize",
+    "functions": [
+     "newProposal(uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ledger_credit.8c1ba0f0",
+    "template": "ledger_credit",
+    "family": "asset_consistency",
+    "title": "voteOnProposal(uint256,bool,uint256) credits exactly msg.value to votes[msg.sender]",
+    "functions": [
+     "voteOnProposal(uint256,bool,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "voteOnProposal(uint256,bool,uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ledger_credit.9d5fb3f4",
+    "template": "ledger_credit",
+    "family": "asset_consistency",
+    "title": "newProposal(uint256) credits exactly msg.value to votes[msg.sender]",
+    "functions": [
+     "newProposal(uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "newProposal(uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.ecf82668",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "registrationDeposits cannot be changed by an unauthorized caller",
+    "functions": [
+     "setRegistrationDepositsContract(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "setRegistrationDepositsContract(address)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.3758d689",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating newProposal(uint256) with the same inputs changes nothing",
+    "functions": [
+     "newProposal(uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.f6cc8388",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "proofOfIndividuality cannot be changed by an unauthorized caller",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.090fac51",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setRegistrationDepositsContract(address) with the same inputs changes nothing",
+    "functions": [
+     "setRegistrationDepositsContract(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 15.29
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt/detection/aegisns_v4/raw/cgt-af7f3afa749a-DepositGovernanceFactory/discovery"
+ ],
+ "usage": {
+  "wall_s": 61.87,
+  "cpu_s": 114.24,
+  "max_rss_kb": 390112,
+  "returncode": 0
+ }
+}

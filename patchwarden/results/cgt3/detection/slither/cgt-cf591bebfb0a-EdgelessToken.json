@@ -1,0 +1,769 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-cf591bebfb0a-EdgelessToken",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-3220bdaa0313",
+  "files": [
+   [
+    "Target.sol",
+    "0b5017a849d7a1a70ce3bafb08fc488a7a5a519958b6015c81a82722efa7f559"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "EdgelessToken"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T10:04:05Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T10:04:06Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-3220bdaa0313",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-3220bdaa0313",
+  "findings": [
+   {
+    "id": "slither-0-shadowing-builtin",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "shadowing-builtin",
+    "confirmed": false,
+    "functions": [
+     "assert"
+    ],
+    "sites": [
+     {
+      "line": 31,
+      "function": "assert",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "High",
+     "description": "SafeMath.assert(bool) (Target.sol#31-33) (function) shadows built-in symbol\"\n"
+    }
+   },
+   {
+    "id": "slither-1-timestamp",
+    "claim": "candidate",
+    "family": "environment_dependence",
+    "requirement": "timestamp",
+    "confirmed": false,
+    "functions": [
+     "transfer"
+    ],
+    "sites": [
+     {
+      "line": 67,
+      "function": "transfer",
+      "role": "function"
+     },
+     {
+      "line": 68,
+      "function": "transfer",
+      "role": "node"
+     },
+     {
+      "line": 69,
+      "function": "transfer",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "EdgelessToken.transfer(address,uint256) (Target.sol#67-74) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- now < startTime (Target.sol#68)\n\t- msg.sender == owner && now < startTime + 220752000 && safeSub(balanceOf[msg.sender],_value) < 50000000 (Target.sol#69)\n"
+    }
+   },
+   {
+    "id": "slither-2-timestamp",
+    "claim": "candidate",
+    "family": "environment_dependence",
+    "requirement": "timestamp",
+    "confirmed": false,
+    "functions": [
+     "transferFrom"
+    ],
+    "sites": [
+     {
+      "line": 86,
+      "function": "transferFrom",
+      "role": "function"
+     },
+     {
+      "line": 87,
+      "function": "transferFrom",
+      "role": "node"
+     },
+     {
+      "line": 88,
+      "function": "transferFrom",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "EdgelessToken.transferFrom(address,address,uint256) (Target.sol#86-95) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- now < startTime && _from != owner (Target.sol#87)\n\t- _from == owner && now < startTime + 220752000 && safeSub(balanceOf[_from],_value) < 50000000 (Target.sol#88)\n"
+    }
+   },
+   {
+    "id": "slither-3-timestamp",
+    "claim": "candidate",
+    "family": "environment_dependence",
+    "requirement": "timestamp",
+    "confirmed": false,
+    "functions": [
+     "burn"
+    ],
+    "sites": [
+     {
+      "line": 102,
+      "function": "burn",
+      "role": "function"
+     },
+     {
+      "line": 104,
+      "function": "burn",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "EdgelessToken.burn() (Target.sol#102-111) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- ! burned && now > startTime (Target.sol#104)\n"
+    }
+   },
+   {
+    "id": "slither-4-dead-code",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "dead-code",
+    "confirmed": false,
+    "functions": [
+     "safeMul"
+    ],
+    "sites": [
+     {
+      "line": 14,
+      "function": "safeMul",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "SafeMath.safeMul(uint256,uint256) (Target.sol#14-18) is never used and should be removed\n"
+    }
+   },
+   {
+    "id": "slither-5-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "transferFrom"
+    ],
+    "sites": [
+     {
+      "line": 88,
+      "function": "transferFrom",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#88):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-6-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "transfer"
+    ],
+    "sites": [
+     {
+      "line": 68,
+      "function": "transfer",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#68):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-7-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "transfer"
+    ],
+    "sites": [
+     {
+      "line": 69,
+      "function": "transfer",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#69):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-8-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "transferFrom"
+    ],
+    "sites": [
+     {
+      "line": 87,
+      "function": "transferFrom",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#87):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-9-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "assert"
+    ],
+    "sites": [
+     {
+      "line": 32,
+      "function": "assert",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#32):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-10-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 9,
+      "function": null,
+      "role": "pragma"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Version constraint ^0.4.6 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreatio"
+    }
+   },
+   {
+    "id": "slither-11-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.26 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-12-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "approve"
+    ],
+    "sites": [
+     {
+      "line": 77,
+      "function": "approve",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter EdgelessToken.approve(address,uint256)._value (Target.sol#77) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-13-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transfer"
+    ],
+    "sites": [
+     {
+      "line": 67,
+      "function": "transfer",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter EdgelessToken.transfer(address,uint256)._value (Target.sol#67) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-14-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transferFrom"
+    ],
+    "sites": [
+     {
+      "line": 86,
+      "function": "transferFrom",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter EdgelessToken.transferFrom(address,address,uint256)._to (Target.sol#86) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-15-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "approve"
+    ],
+    "sites": [
+     {
+      "line": 77,
+      "function": "approve",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter EdgelessToken.approve(address,uint256)._spender (Target.sol#77) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-16-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transferFrom"
+    ],
+    "sites": [
+     {
+      "line": 86,
+      "function": "transferFrom",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter EdgelessToken.transferFrom(address,address,uint256)._value (Target.sol#86) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-17-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transferFrom"
+    ],
+    "sites": [
+     {
+      "line": 86,
+      "function": "transferFrom",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter EdgelessToken.transferFrom(address,address,uint256)._from (Target.sol#86) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-18-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transfer"
+    ],
+    "sites": [
+     {
+      "line": 67,
+      "function": "transfer",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter EdgelessToken.transfer(address,uint256)._to (Target.sol#67) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-19-too-many-digits",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "too-many-digits",
+    "confirmed": false,
+    "functions": [
+     "burn"
+    ],
+    "sites": [
+     {
+      "line": 102,
+      "function": "burn",
+      "role": "function"
+     },
+     {
+      "line": 105,
+      "function": "burn",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "EdgelessToken.burn() (Target.sol#102-111) uses literals with too many digits:\n\t- difference = safeSub(balanceOf[owner],60000000) (Target.sol#105)\n"
+    }
+   },
+   {
+    "id": "slither-20-too-many-digits",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "too-many-digits",
+    "confirmed": false,
+    "functions": [
+     "transfer"
+    ],
+    "sites": [
+     {
+      "line": 67,
+      "function": "transfer",
+      "role": "function"
+     },
+     {
+      "line": 69,
+      "function": "transfer",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "EdgelessToken.transfer(address,uint256) (Target.sol#67-74) uses literals with too many digits:\n\t- msg.sender == owner && now < startTime + 220752000 && safeSub(balanceOf[msg.sender],_value) < 50000000 (Target.sol#69)\n"
+    }
+   },
+   {
+    "id": "slither-21-too-many-digits",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "too-many-digits",
+    "confirmed": false,
+    "functions": [
+     "EdgelessToken"
+    ],
+    "sites": [
+     {
+      "line": 60,
+      "function": "EdgelessToken",
+      "role": "function"
+     },
+     {
+      "line": 62,
+      "function": "EdgelessToken",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "EdgelessToken.EdgelessToken() (Target.sol#60-64) uses literals with too many digits:\n\t- balanceOf[owner] = 500000000 (Target.sol#62)\n"
+    }
+   },
+   {
+    "id": "slither-22-too-many-digits",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "too-many-digits",
+    "confirmed": false,
+    "functions": [
+     "transferFrom"
+    ],
+    "sites": [
+     {
+      "line": 86,
+      "function": "transferFrom",
+      "role": "function"
+     },
+     {
+      "line": 88,
+      "function": "transferFrom",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "EdgelessToken.transferFrom(address,address,uint256) (Target.sol#86-95) uses literals with too many digits:\n\t- _from == owner && now < startTime + 220752000 && safeSub(balanceOf[_from],_value) < 50000000 (Target.sol#88)\n"
+    }
+   },
+   {
+    "id": "slither-23-too-many-digits",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "too-many-digits",
+    "confirmed": false,
+    "functions": [
+     "EdgelessToken"
+    ],
+    "sites": [
+     {
+      "line": 60,
+      "function": "EdgelessToken",
+      "role": "function"
+     },
+     {
+      "line": 63,
+      "function": "EdgelessToken",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "EdgelessToken.EdgelessToken() (Target.sol#60-64) uses literals with too many digits:\n\t- totalSupply = 500000000 (Target.sol#63)\n"
+    }
+   },
+   {
+    "id": "slither-24-too-many-digits",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "too-many-digits",
+    "confirmed": false,
+    "functions": [
+     "burn"
+    ],
+    "sites": [
+     {
+      "line": 102,
+      "function": "burn",
+      "role": "function"
+     },
+     {
+      "line": 106,
+      "function": "burn",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "EdgelessToken.burn() (Target.sol#102-111) uses literals with too many digits:\n\t- balanceOf[owner] = 60000000 (Target.sol#106)\n"
+    }
+   },
+   {
+    "id": "slither-25-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 41,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "EdgelessToken.decimals (Target.sol#41) should be constant \n"
+    }
+   },
+   {
+    "id": "slither-26-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 38,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "EdgelessToken.standard (Target.sol#38) should be constant \n"
+    }
+   },
+   {
+    "id": "slither-27-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 45,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "EdgelessToken.startTime (Target.sol#45) should be constant \n"
+    }
+   },
+   {
+    "id": "slither-28-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 40,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "EdgelessToken.symbol (Target.sol#40) should be constant \n"
+    }
+   },
+   {
+    "id": "slither-29-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 39,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "EdgelessToken.name (Target.sol#39) should be constant \n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.45,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.45,
+   "cpu_s": 0.45,
+   "max_rss_kb_children": 45920
+  },
+  "contract": "EdgelessToken",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.75,
+  "cpu_s": 0.76,
+  "max_rss_kb": 45920,
+  "returncode": 0
+ }
+}

@@ -1,0 +1,211 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-ecfe4459532b-Conference",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-f400ad89a9a9",
+  "files": [
+   [
+    "Target.sol",
+    "f6a7ac83e651abc717b4e2fbdbaaea928512de9760b618c0fb81a76751b5bcaf"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "Conference"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-07T08:39:33Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-07T08:40:16Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-f400ad89a9a9",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-f400ad89a9a9",
+  "findings": [],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "buyTicket()",
+     "changeQuota(uint256)",
+     "destroy()",
+     "refundTicket(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 6 sequence check(s) inconclusive: destroy() -> refundTicket(address,uint256), destroy() -> destroy(), buyTicket() -> destroy(), destroy(), changeQuota(uint256) -> destroy(), refundTicket(address,uint256) -> destroy()"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.0bf7ab78",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.ba6d169e",
+    "functions": [
+     "changeQuota(uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 42.17,
+   "error": null
+  },
+  "contract": "Conference",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.14c6d469",
+    "functions": [
+     "buyTicket()"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; registrantsPaid: assigned msg.value; numRegistrants: read-modify-write (+ constant:1) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.1d4014ea",
+    "functions": [
+     "refundTicket(address,uint256)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v4/raw/cgt-ecfe4459532b-Conference/discovery/discovery.json",
+  "process": {
+   "wall_s": 42.17,
+   "cpu_s": 66.12,
+   "max_rss_kb_children": 400036
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "Conference",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": "0xa77ac0de",
+   "stub_selectors": 7,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "refundTicket(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "refundTicket(address,uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "destroy()"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:internal-error: WARNING  Encountered HalmosException: Unsupported opcode SELFDESTRUCT (see https://github.com/a16z/halmos/wiki/warnings#internal-error); global warning:internal-error: WARNING  Encountered HalmosException: Unsupported opcode SELFDESTRUCT (see https://github.com/a16z/halmos/wiki/warnings#internal-error); unmodeled behaviour: destroy(): selfdestruct (only partially modeled by halmos)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.0bf7ab78",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "organizer cannot be changed by an unauthorized caller",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.ba6d169e",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating changeQuota(uint256) with the same inputs changes nothing",
+    "functions": [
+     "changeQuota(uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 8.84
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt3/detection/aegisns_v4/raw/cgt-ecfe4459532b-Conference/discovery"
+ ],
+ "usage": {
+  "wall_s": 42.82,
+  "cpu_s": 67.1,
+  "max_rss_kb": 400036,
+  "returncode": 0
+ }
+}

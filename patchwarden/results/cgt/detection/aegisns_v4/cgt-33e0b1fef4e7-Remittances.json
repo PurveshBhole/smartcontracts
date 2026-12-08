@@ -1,0 +1,167 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-33e0b1fef4e7-Remittances",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-1a050d93edbd",
+  "files": [
+   [
+    "Target.sol",
+    "7e29585dd8199cfc565a3e78e78e1954636f635c11ab43981ba0cc4698f5cc96"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "Remittances"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T09:06:28Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T09:06:53Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-1a050d93edbd",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-1a050d93edbd",
+  "findings": [],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "collect(bytes8,bytes8)",
+     "returnToSender(bytes32)",
+     "sendTo(bytes32,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 8 sequence check(s) inconclusive: returnToSender(bytes32) -> collect(bytes8,bytes8), collect(bytes8,bytes8), returnToSender(bytes32) -> returnToSender(bytes32), returnToSender(bytes32), sendTo(bytes32,uint256) -> collect(bytes8,bytes8), sendTo(bytes32,uint256) -> returnToSender(bytes32"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 24.43,
+   "error": null
+  },
+  "contract": "Remittances",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.fb2e5a20",
+    "functions": [
+     "sendTo(bytes32,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; remittances: assigned expr"
+   }
+  ],
+  "discovery_path": "results/cgt/detection/aegisns_v4/raw/cgt-33e0b1fef4e7-Remittances/discovery/discovery.json",
+  "process": {
+   "wall_s": 24.43,
+   "cpu_s": 33.66,
+   "max_rss_kb_children": 371868
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "Remittances",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 6,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "collect(bytes8,bytes8)",
+     "returnToSender(bytes32)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "collect(bytes8,bytes8)"
+      ],
+      "status": "VIOLATED",
+      "reason": "a validated violating execution was found for the property",
+      "witness_steps": [
+       {
+        "function": "collect(bytes8,bytes8)",
+        "args": [
+         {
+          "name": "agentCode",
+          "local": "s0arg0",
+          "abi_type": "bytes8",
+          "value": "0x0000000000000000"
+         },
+         {
+          "name": "receiverCode",
+          "local": "s0arg1",
+          "abi_type": "bytes8",
+          "value": "0x0000000000000000"
+         }
+        ],
+        "caller": "0x00000000000000000000000000000000000d0000"
+       }
+      ]
+     }
+    ],
+    "status": "VIOLATED",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 4.78
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt/detection/aegisns_v4/raw/cgt-33e0b1fef4e7-Remittances/discovery"
+ ],
+ "usage": {
+  "wall_s": 24.95,
+  "cpu_s": 34.42,
+  "max_rss_kb": 371868,
+  "returncode": 0
+ }
+}

@@ -1,0 +1,983 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-57c45eb3bd77-EthToken",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-fc54f301c963",
+  "files": [
+   [
+    "Target.sol",
+    "a970105c31d5226caefd892ae5b669a73b916dec6ff8bde3e421a67724ba87a3"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "EthToken"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T08:16:09Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T08:16:10Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-fc54f301c963",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-fc54f301c963",
+  "findings": [
+   {
+    "id": "slither-0-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "deposit",
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 64,
+      "function": "deposit",
+      "role": "function"
+     },
+     {
+      "line": 60,
+      "function": "fallback",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "EthToken.deposit() (Target.sol#64-67) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n\t- EthToken.fallback() (Target.sol#60-62)\n"
+    }
+   },
+   {
+    "id": "slither-1-reentrancy-eth",
+    "claim": "finding",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-eth",
+    "confirmed": false,
+    "functions": [
+     "transferFrom",
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 97,
+      "function": "transferFrom",
+      "role": "function"
+     },
+     {
+      "line": 100,
+      "function": "transferFrom",
+      "role": "node"
+     },
+     {
+      "line": 76,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 101,
+      "function": "transferFrom",
+      "role": "node"
+     },
+     {
+      "line": 76,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 100,
+      "function": "transferFrom",
+      "role": "node"
+     },
+     {
+      "line": 75,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 76,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 101,
+      "function": "transferFrom",
+      "role": "node"
+     },
+     {
+      "line": 75,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 76,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 101,
+      "function": "transferFrom",
+      "role": "node"
+     },
+     {
+      "line": 74,
+      "function": "withdraw",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "Medium",
+     "description": "Reentrancy in EthToken.transferFrom(address,address,uint256) (Target.sol#97-109):\n\tExternal calls:\n\t- ! transferFrom(_from,msg.sender,_value) (Target.sol#100)\n\t\t- ! msg.sender.call.gas(msg.gas).value(_value)() (Target.sol#76)\n\t- withdraw(_value) (Target.sol#101)\n\t\t- ! msg.sender.call.gas(msg.gas).va"
+    }
+   },
+   {
+    "id": "slither-2-reentrancy-events",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-events",
+    "confirmed": false,
+    "functions": [
+     "transferFrom",
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 97,
+      "function": "transferFrom",
+      "role": "function"
+     },
+     {
+      "line": 100,
+      "function": "transferFrom",
+      "role": "node"
+     },
+     {
+      "line": 76,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 101,
+      "function": "transferFrom",
+      "role": "node"
+     },
+     {
+      "line": 76,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 100,
+      "function": "transferFrom",
+      "role": "node"
+     },
+     {
+      "line": 75,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 76,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 101,
+      "function": "transferFrom",
+      "role": "node"
+     },
+     {
+      "line": 75,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 76,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 78,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 101,
+      "function": "transferFrom",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Reentrancy in EthToken.transferFrom(address,address,uint256) (Target.sol#97-109):\n\tExternal calls:\n\t- ! transferFrom(_from,msg.sender,_value) (Target.sol#100)\n\t\t- ! msg.sender.call.gas(msg.gas).value(_value)() (Target.sol#76)\n\t- withdraw(_value) (Target.sol#101)\n\t\t- ! msg.sender.call.gas(msg.gas).va"
+    }
+   },
+   {
+    "id": "slither-3-reentrancy-events",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-events",
+    "confirmed": false,
+    "functions": [
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 73,
+      "function": "withdraw",
+      "role": "function"
+     },
+     {
+      "line": 76,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 75,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 76,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 78,
+      "function": "withdraw",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Reentrancy in EthToken.withdraw(uint256) (Target.sol#73-80):\n\tExternal calls:\n\t- ! msg.sender.call.gas(msg.gas).value(_value)() (Target.sol#76)\n\tExternal calls sending eth:\n\t- ! msg.sender.send(_value) (Target.sol#75)\n\t- ! msg.sender.call.gas(msg.gas).value(_value)() (Target.sol#76)\n\tEvent emitted a"
+    }
+   },
+   {
+    "id": "slither-4-return-bomb",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "return-bomb",
+    "confirmed": false,
+    "functions": [
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 73,
+      "function": "withdraw",
+      "role": "function"
+     },
+     {
+      "line": 76,
+      "function": "withdraw",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "EthToken.withdraw(uint256) (Target.sol#73-80) tries to limit the gas of an external call that controls implicit decoding\n\t! msg.sender.call.gas(msg.gas).value(_value)() (Target.sol#76)\n"
+    }
+   },
+   {
+    "id": "slither-5-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 76,
+      "function": "withdraw",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected ! msg.sender.call.gas(msg.gas).value(_value)() (Target.sol#76):\n\t- Usage of \"msg.gas\" should be replaced with \"gasleft()\"\n"
+    }
+   },
+   {
+    "id": "slither-6-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 76,
+      "function": "withdraw",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#76):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-7-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "approveAndCall"
+    ],
+    "sites": [
+     {
+      "line": 122,
+      "function": "approveAndCall",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#122):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-8-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "safeSubtract"
+    ],
+    "sites": [
+     {
+      "line": 39,
+      "function": "safeSubtract",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#39):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-9-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "transferFrom"
+    ],
+    "sites": [
+     {
+      "line": 100,
+      "function": "transferFrom",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#100):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-10-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "safeAdd"
+    ],
+    "sites": [
+     {
+      "line": 34,
+      "function": "safeAdd",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#34):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-11-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "transferFrom"
+    ],
+    "sites": [
+     {
+      "line": 98,
+      "function": "transferFrom",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#98):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-12-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-13-low-level-calls",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "low-level-calls",
+    "confirmed": false,
+    "functions": [
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 73,
+      "function": "withdraw",
+      "role": "function"
+     },
+     {
+      "line": 76,
+      "function": "withdraw",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Low level call in EthToken.withdraw(uint256) (Target.sol#73-80):\n\t- ! msg.sender.call.gas(msg.gas).value(_value)() (Target.sol#76)\n"
+    }
+   },
+   {
+    "id": "slither-14-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "approve"
+    ],
+    "sites": [
+     {
+      "line": 111,
+      "function": "approve",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter EthToken.approve(address,uint256)._spender (Target.sol#111) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-15-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 73,
+      "function": "withdraw",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter EthToken.withdraw(uint256)._value (Target.sol#73) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-16-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 7,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 8,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 9,
+      "function": null,
+      "role": "contract"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Contract tokenRecipient (Target.sol#7-9) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-17-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "approveAndCall"
+    ],
+    "sites": [
+     {
+      "line": 117,
+      "function": "approveAndCall",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter EthToken.approveAndCall(address,uint256)._value (Target.sol#117) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-18-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transferFrom"
+    ],
+    "sites": [
+     {
+      "line": 97,
+      "function": "transferFrom",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter EthToken.transferFrom(address,address,uint256)._from (Target.sol#97) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-19-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transfer"
+    ],
+    "sites": [
+     {
+      "line": 86,
+      "function": "transfer",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter EthToken.transfer(address,uint256)._value (Target.sol#86) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-20-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transferFrom"
+    ],
+    "sites": [
+     {
+      "line": 97,
+      "function": "transferFrom",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter EthToken.transferFrom(address,address,uint256)._value (Target.sol#97) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-21-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "balanceOf"
+    ],
+    "sites": [
+     {
+      "line": 82,
+      "function": "balanceOf",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter EthToken.balanceOf(address)._owner (Target.sol#82) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-22-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "allowance"
+    ],
+    "sites": [
+     {
+      "line": 125,
+      "function": "allowance",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter EthToken.allowance(address,address)._spender (Target.sol#125) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-23-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transfer"
+    ],
+    "sites": [
+     {
+      "line": 86,
+      "function": "transfer",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter EthToken.transfer(address,uint256)._to (Target.sol#86) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-24-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "allowance"
+    ],
+    "sites": [
+     {
+      "line": 125,
+      "function": "allowance",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter EthToken.allowance(address,address)._owner (Target.sol#125) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-25-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transferFrom"
+    ],
+    "sites": [
+     {
+      "line": 97,
+      "function": "transferFrom",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter EthToken.transferFrom(address,address,uint256)._to (Target.sol#97) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-26-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "approveAndCall"
+    ],
+    "sites": [
+     {
+      "line": 117,
+      "function": "approveAndCall",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter EthToken.approveAndCall(address,uint256)._spender (Target.sol#117) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-27-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "approve"
+    ],
+    "sites": [
+     {
+      "line": 111,
+      "function": "approve",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter EthToken.approve(address,uint256)._value (Target.sol#111) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-28-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "transferFrom",
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 97,
+      "function": "transferFrom",
+      "role": "function"
+     },
+     {
+      "line": 100,
+      "function": "transferFrom",
+      "role": "node"
+     },
+     {
+      "line": 75,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 101,
+      "function": "transferFrom",
+      "role": "node"
+     },
+     {
+      "line": 75,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 100,
+      "function": "transferFrom",
+      "role": "node"
+     },
+     {
+      "line": 75,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 76,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 101,
+      "function": "transferFrom",
+      "role": "node"
+     },
+     {
+      "line": 75,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 76,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 101,
+      "function": "transferFrom",
+      "role": "node"
+     },
+     {
+      "line": 74,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 78,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 101,
+      "function": "transferFrom",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in EthToken.transferFrom(address,address,uint256) (Target.sol#97-109):\n\tExternal calls:\n\t- ! transferFrom(_from,msg.sender,_value) (Target.sol#100)\n\t\t- ! msg.sender.send(_value) (Target.sol#75)\n\t- withdraw(_value) (Target.sol#101)\n\t\t- ! msg.sender.send(_value) (Target.sol#75)\n\tExternal ca"
+    }
+   },
+   {
+    "id": "slither-29-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 73,
+      "function": "withdraw",
+      "role": "function"
+     },
+     {
+      "line": 75,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 75,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 76,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 78,
+      "function": "withdraw",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in EthToken.withdraw(uint256) (Target.sol#73-80):\n\tExternal calls:\n\t- ! msg.sender.send(_value) (Target.sol#75)\n\tExternal calls sending eth:\n\t- ! msg.sender.send(_value) (Target.sol#75)\n\t- ! msg.sender.call.gas(msg.gas).value(_value)() (Target.sol#76)\n\tEvent emitted after the call(s):\n\t- "
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.53,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.53,
+   "cpu_s": 0.52,
+   "max_rss_kb_children": 46884
+  },
+  "contract": "EthToken",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.81,
+  "cpu_s": 0.81,
+  "max_rss_kb": 46884,
+  "returncode": 0
+ }
+}

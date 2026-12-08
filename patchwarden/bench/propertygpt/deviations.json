@@ -1,0 +1,187 @@
+{
+ "schema": "aegisns.deviations/1",
+ "protocol": "bench/propertygpt/protocol.json",
+ "protocol_sha256": "ed212005738e6068928085e60a82d8496ec615da7d7d6f4d8d80605d1ba2a7f5",
+ "deviations": [
+  {
+   "id": "D1",
+   "recorded_utc": "2026-12-03T15:21:29Z",
+   "decided_by": "the researcher (project owner), after the pre-registered results had been seen",
+   "what_changes": "the ground truth. Pre-registered: labels written by the evaluator (bench/propertygpt/labels.json: line-level root causes, an incident category, and a presence reading that made 7 inputs NOT_GRADABLE). Now: the benchmark's own labels only (bench/propertygpt/native_labels.json, built by scripts/pgpt_native.py labels): for CVEs the paper's Table IV type and the function the CVE description in RQ2 cve/CVEs_comparision.xlsx names (or the statement it quotes); for incidents the 'vul function' column of RQ2 smartInv/assets/SmartInvRQ1 -3-.xlsx. Every unit counts as vulnerable.",
+   "matching": "a claimed finding located in a labeled function and, where the benchmark gives a type, of a family compatible with it under the frozen CATEGORY_FAMILIES and the pre-registered type mapping (primary); any family (lenient). Where no function is labeled (CVE-2021-3004, CVE-2023-26488) the type alone.",
+   "reason": "the researcher's rule for all evaluations: use the benchmark's labels as ground truth and add no labels of our own",
+   "unchanged": "the detection runs (results/propertygpt/detection/) are the pre-registered ones and were not re-run; the pre-registered scoring (results/propertygpt/score.json, tables.md) is kept unchanged",
+   "outputs": "results/propertygpt/native/score.json, results/propertygpt/native/tables.md",
+   "files": {
+    "scripts/pgpt_native.py": "b881c716eeb5c7c58d291a21f560c411d1f826a510e52ac9ab14467440c4f1f9",
+    "bench/propertygpt/native_labels.json": "dace186e0a316a1359caa2b4fdfc1bf94cda4bc190fad21f4803a96b7a79d97a",
+    "results/propertygpt/native/score.json": "0e4d6e3f220fdf6319bde7058dda49f94277c1b2cfae3962f58282e8e4993169"
+   },
+   "revisions": [
+    "scripts/pgpt_native.py amended once after its first scoring run: a labeled name declared as a modifier (CVE-2018-17111 'onlyOwner') was reported as 'not in this input'. The amendment only changes that annotation; no detection verdict changed."
+   ]
+  },
+  {
+   "id": "D2",
+   "recorded_utc": "2026-12-04T05:58:49Z",
+   "decided_by": "the evaluator, before any rules-v3 benchmark run, after reading the v2 scores",
+   "what_changes": "an additional scoring column. The frozen type mapping sends the benchmark type 'logic error' to the category 'accounting', which has no entry in the frozen CATEGORY_FAMILIES, so under the primary criterion no finding of any family can match a 'logic error' unit (two units of the subset, both Track B). The corrected column places no family restriction on that type (location alone). The frozen primary column is kept and reported unchanged.",
+   "applies_to": "the v1, v2, v3 and model-arm records alike (re-scored from the existing records)",
+   "unchanged": "every detection record, the frozen scoring code and its outputs",
+   "protocol": "bench/propertygpt/protocol_v3.json",
+   "protocol_sha256": "ffebbbc6f9c79cfe16a1c2615fb4a512a535e6395569d951c058d1bd16f036b4"
+  },
+  {
+   "id": "D3",
+   "recorded_utc": "2026-12-04T06:04:27Z",
+   "decided_by": "the evaluator, after seeing the main-arm log line of pgpt-cve-2021-34273-orig (status 'completed', 3 claimed findings, 242.1 s) and before scoring either unit against its label; pgpt-cve-2021-33403 was still running",
+   "what_happened": "a development test (tests/integration/test_llmprops_synthetic.py, Halmos with two workers) ran on the same CPUs from 2026-12-04T06:02:47Z to 06:03:41Z while the main arm (aegisns_v3) was running, against the pre-registered condition of one unit at a time on CPUs 0-3. Overlap: the last ~33 s of pgpt-cve-2021-34273-orig (05:59:18-06:03:20) and the first ~21 s of pgpt-cve-2021-33403 (from 06:03:20). No other CPU-heavy work ran during the main arm besides the pre-registered proposal step",
+   "what_changes": "both units are re-run in the main arm under the pre-registered conditions after the main arm finishes, and the re-runs are the records scored, whatever they show. The overlapped records are kept unchanged under results/propertygpt_v3/detection/aegisns_v3/superseded/D3/ and reported next to the re-runs",
+   "applies_to": [
+    "pgpt-cve-2021-34273-orig",
+    "pgpt-cve-2021-33403"
+   ],
+   "protocol": "bench/propertygpt/protocol_v3.json",
+   "protocol_sha256": "ffebbbc6f9c79cfe16a1c2615fb4a512a535e6395569d951c058d1bd16f036b4",
+   "note": "renumbered D4 -> D3 at 06:05 UTC so that ids follow the order of recording (no other change); 'reruns' added at 2026-12-04T07:18:12Z: a machine-readable copy of applies_to for scripts/pgpt_v3.py supersede (no other change)",
+   "reruns": {
+    "aegisns_v3": [
+     "pgpt-cve-2021-34273-orig",
+     "pgpt-cve-2021-33403"
+    ]
+   }
+  },
+  {
+   "id": "D4",
+   "recorded_utc": "2026-12-04T07:18:12Z",
+   "decided_by": "the evaluator, after the proposal step (model calls only) and before any checking run of the model-proposed-properties arm; no arm result existed. The llmprops change was made at about 06:02 UTC while the main arm was running, which it does not affect (main-arm child processes never load src/aegisns/llmprops, and no rules_v3 file changed); this record, the script change and the re-proposals were made after the main arm finished",
+   "what_happened": "the arm's translation (src/aegisns/llmprops property_of) gave the model-proposed properties no constructor arguments. For every input whose analysed contract's constructor takes parameters, each proposed property therefore failed compilation ('constructor of X takes N argument(s); provide deployment.constructor_args'), in the proposal call and again in the repair call, which was sent those errors, so these inputs ended with no usable property (for AnySwap the model's own expression errors surfaced first; the constructor error would have followed). The rule-inferred properties of the main arm synthesize typed default arguments (discovery.infer.synthesize_value); the arm was meant to deploy contracts the same way",
+   "what_changes": "(1) src/aegisns/llmprops: a property gets the same synthesized constructor arguments as the rule-inferred properties, recorded as an assumption; nothing changes when the constructor takes no parameter (the other proposals keep their records). (2) The proposal step is re-run for the inputs whose analysed contract's constructor takes parameters (the units below, every one of them, whatever its first proposal); the first proposals are kept under results/propertygpt_v3/llm/proposals/superseded/D4/. (3) scripts/pgpt_v3.py: the locked-file check accepts the new hashes listed here; a 'supersede' command sets aside the records a deviation re-runs (never deleted); scoring reports set-aside records next to the re-runs and each record names the deviations whose code was in force. (4) Development tests: a unit test and a synthetic contract whose constructor takes parameters for the arm",
+   "files_changed": {
+    "src/aegisns/llmprops/__init__.py": {
+     "old_sha256": "b60bf34da7a85c7a7e31ec3f3943d6c79117ea8c7ac98b14f604e0e17a8c9fd7",
+     "new_sha256": "77ff34f83d63d9e4728b42f058baf09f71d017037e9ba9250ac179e027a10fbd"
+    },
+    "scripts/pgpt_v3.py": {
+     "old_sha256": "b2ef3d56e3979faaadcad8a97e505ce33e6cfc74ccb9e9d82b0ff3b2a82316ab",
+     "new_sha256": "6b7fc98775f6f8222d315b2999884d980a4185b18735e8d751eebe1f0e9faad5"
+    }
+   },
+   "development_tests_changed": {
+    "tests/unit/test_rules_v3.py": {
+     "old_sha256": "63a0f84ebb9d1b21517dbf5f59ced446e53927cc3361a10ffbbc3e68e8825f40",
+     "new_sha256": "e5d34bf586c779009e338c10aac89a4653681ccde2571850d8934c3e9663ef33"
+    },
+    "tests/integration/test_llmprops_synthetic.py": {
+     "old_sha256": "e792595a004e716997340bb90d02c97f779850aeb7bcaa51dbc59ba3448d69c5",
+     "new_sha256": "7e5568a69684b69b195ad7bd6ca3f61b12c129ef9fc30008213163df4c1ae97d"
+    }
+   },
+   "development_files_added": {
+    "tests/fixtures/rules_v3/handover-ctor.sol": "8c36a9b31cdc8bb7180ef4ced1a97c2db9c98ee09dcf20eef6ba379fde6918e2"
+   },
+   "reruns": {
+    "proposals": [
+     "pgpt-cve-2018-14087",
+     "pgpt-cve-2021-34272-orig",
+     "pgpt-inc-anyswap",
+     "pgpt-inc-cartel",
+     "pgpt-inc-melo",
+     "pgpt-inc-shadowfinance",
+     "pgpt-inc-sushiswap",
+     "pgpt-inc-vtf"
+    ]
+   },
+   "applies_to": [
+    "pgpt-cve-2018-14087",
+    "pgpt-cve-2021-34272-orig",
+    "pgpt-inc-anyswap",
+    "pgpt-inc-cartel",
+    "pgpt-inc-melo",
+    "pgpt-inc-shadowfinance",
+    "pgpt-inc-sushiswap",
+    "pgpt-inc-vtf"
+   ],
+   "unchanged": "the main arm, the rules (v1, v2, v3 files), the subset, the labels, the scoring criteria",
+   "protocol": "bench/propertygpt/protocol_v3.json",
+   "protocol_sha256": "ffebbbc6f9c79cfe16a1c2615fb4a512a535e6395569d951c058d1bd16f036b4"
+  },
+  {
+   "id": "D5",
+   "recorded_utc": "2026-12-04T09:11:28Z",
+   "kind": "erratum: corrects the stated reason of D2; no record, score or verdict changes",
+   "decided_by": "the evaluator, after the v3 scoring, on seeing a primary match on a 'logic error' unit (pgpt-cve-2018-14089-orig, rules v3, account_isolation in transferFrom)",
+   "what_happened": "D2 states that the type 'logic error' maps to the category 'accounting', which has no entry in the frozen CATEGORY_FAMILIES, so that under the primary criterion no finding can match a 'logic error' unit. That is wrong: scripts/pgpt_native.py imports aegisns.bench.phase6.scoring, which adds an 'accounting' entry (families accounting, asset_conservation, account_isolation, asset_outflow, authorization; additive, fixed before Phase 6) to CATEGORY_FAMILIES before any scoring. The v1, v2 and v3 scorings all ran with that entry. D2 was written after reading only src/aegisns/bench/rootcause.py",
+   "what_changes": "nothing is re-scored or re-run. The corrected column stays as D2 defines it (no family restriction for 'logic error'); it differs from the primary column only when a finding in the labeled function belongs to a family outside the accounting entry (in the v3 scoring: rules v3 on pgpt-cve-2018-18425-orig, idempotency findings; the model arm on pgpt-cve-2018-14089-orig, an arithmetic finding). The statements in docs/PROPERTYGPT_TRACK.md that no finding could match a 'logic error' unit are corrected; v2 missed the CVE-2018-14089 and CVE-2018-18425 originals because it had no finding in the labeled function",
+   "applies_to": "the stated reason of D2 and the description of the corrected column",
+   "protocol": "bench/propertygpt/protocol_v3.json",
+   "protocol_sha256": "ffebbbc6f9c79cfe16a1c2615fb4a512a535e6395569d951c058d1bd16f036b4"
+  },
+  {
+   "id": "V4-D1",
+   "recorded_utc": "2026-12-04T13:47:03Z",
+   "decided_by": "the evaluator, after the propose log line for this unit (status infrastructure_error, no model reply) and before any check or scoring of any v4 model arm",
+   "what_happened": "the model service answered 'HTTP 502: upstream request failed' on all three pre-registered attempts of the aegisns_v4_norag_glm proposal for pgpt-cve-2018-17987-orig (started 2026-12-04T13:46:22Z, finished 2026-12-04T13:46:22Z); no model reply was received, so the unit has no proposal. The service answered other calls of the same model normally before and after, and the model listing matched the pre-registered digest",
+   "what_changes": "as pre-registered for a model infrastructure error, the proposal for this unit is made again (one more run of the propose step for this unit only, with up to three attempts, same options and seeds), while the other units' proposals continue; the error record is kept unchanged under results/propertygpt_v4/llm/aegisns_v4_norag_glm/proposals/superseded/V4-D1/. If the new run also ends without a reply, the unit has no proposal and counts as not detected for this arm",
+   "applies_to": [
+    "pgpt-cve-2018-17987-orig"
+   ],
+   "protocol": "bench/propertygpt/protocol_v4.json",
+   "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+   "reruns": {
+    "aegisns_v4_norag_glm.proposals": [
+     "pgpt-cve-2018-17987-orig"
+    ]
+   }
+  },
+  {
+   "id": "V4-D2",
+   "recorded_utc": "2026-12-04T14:44:00Z",
+   "decided_by": "the evaluator, from the model-call records only (times and HTTP statuses of the requests), while the propose steps of the glm arms were running (aegisns_v4_rag_glm: 21 of 35 units proposed; aegisns_v4_norag_glm: 17 of 35) and before any check or scoring of a glm arm. The main arm's detection log and the gemma arm's check log had been seen; no detection result of a glm arm existed",
+   "what_happened": "Every failed model request of the v4 run ended after 300.1-300.4 s with 'HTTP 502: upstream request failed' (8 requests within calls that then got a reply, and every request of the failed proposals), while every reply that arrived took less than 300 s (at most 298.8 s). The connection between this machine and the model service cuts a non-streamed request whose reply is not complete within about 300 s, time spent waiting in the service's queue included (the queue wait of the replies that arrived: median 0.3 s, at most 115 s). The pre-registered per-call timeout is 1200 s; the 300 s limit was not known at pre-registration. A glm-5.3-flash reply that needs more than 300 s therefore never arrives: the client re-sends the request up to twice (each cut again at 300 s) and a pre-registered attempt then ends as an infrastructure error; asking again helps only when the model's next reply happens to be shorter (7 glm calls got their reply after one or two such cuts). Proposals that ended with no reply after all pre-registered attempts so far: pgpt-cve-2018-17987-orig in aegisns_v4_norag_glm (3 attempts, then 3 more under V4-D1), pgpt-inc-dodo in aegisns_v4_rag_glm (3 attempts); pgpt-cve-2018-14087-orig in aegisns_v4_norag_glm had failed 2 of its 3 attempts. V4-D1 read the failure as a transient service error; that reading was wrong. Diagnostic requests outside the benchmark (5 short requests between 14:22 and 14:42 UTC, scratch scripts v4dev/stream_probe.py, stream_probe2.py, plain_probe.py) were sent to the same service while the glm arms ran and may have added queue time to the arms' requests in that window; they showed that a streamed request is delivered piece by piece through this connection (505 pieces, the first after 113 s in the queue). A streamed reply longer than 300 s had not been observed when this was recorded",
+   "what_changes": "(1) scripts/pgpt_v4.py gets an optional '--transport stream' for the propose step: each model call goes out with \"stream\": true (same model, messages, options and seed) and the streamed pieces are joined into the reply a non-streamed request returns. The pre-registered 1200 s per call bounds the whole reply (a reply not complete by then is a spent call, as before); a stream that sends nothing for 300 s, ends early or reports an error is an infrastructure failure, as a dropped connection or a server error is. Without the flag nothing changes: the running propose and check steps, and every proposal made so far, run without it. (2) Every glm-arm unit whose proposal ends with no reply after the pre-registered attempts (status infrastructure_error) is proposed once more with the streamed transport (up to three attempts, same options and seeds), after both glm arms' propose steps have finished, so that the extra requests do not add queue time to the arms' own requests; its error records are kept under results/propertygpt_v4/llm/<arm>/proposals/superseded/V4-D2/. Units whose proposals got a reply keep them as made. If the streamed proposal also ends with no reply, the unit counts as not detected for that arm. The units are listed under 'reruns' (units whose proposals end that way later are added with a dated revision before they are re-proposed). (3) Reporting: the glm arms' numbers are given with these units re-proposed and, beside them, as pre-registered (these units not detected). (4) A development test of the transport: tests/unit/test_pgpt_v4_transport.py. (5) The pre-registered scripts/pgpt_v4.py (old_sha256 below) is kept unchanged at bench/propertygpt/code_before_deviation/V4-D2/scripts/pgpt_v4.py",
+   "applies_to": [
+    "pgpt-cve-2018-17987-orig",
+    "pgpt-inc-dodo",
+    "pgpt-inc-vtf"
+   ],
+   "reruns": {
+    "aegisns_v4_norag_glm.proposals": [
+     "pgpt-cve-2018-17987-orig",
+     "pgpt-inc-dodo",
+     "pgpt-inc-vtf"
+    ],
+    "aegisns_v4_rag_glm.proposals": [
+     "pgpt-inc-dodo",
+     "pgpt-inc-vtf"
+    ]
+   },
+   "revisions": [
+    {
+     "utc": "2026-12-04T18:26:21Z",
+     "reruns_added": {
+      "aegisns_v4_rag_glm.proposals": [
+       "pgpt-inc-vtf"
+      ],
+      "aegisns_v4_norag_glm.proposals": [
+       "pgpt-inc-dodo",
+       "pgpt-inc-vtf"
+      ]
+     },
+     "note": "proposals that ended with no reply after the pre-registered attempts (rule (2) of this record); added before any of them was re-proposed"
+    }
+   ],
+   "files_changed": {
+    "scripts/pgpt_v4.py": {
+     "old_sha256": "4dab86b00ad55d1acfb17d90747b2f143604394c36d8a9faa0ebf9d478a597ee",
+     "new_sha256": "f19d1dc7c194c76d8e7b8ecdffd2142fd6c54a5f7dad25aab382bc4173d9067f"
+    }
+   },
+   "development_files_added": {
+    "tests/unit/test_pgpt_v4_transport.py": "7789e9b5d53e848e1b734694615dba9774fd8e3dbd8398cce744019d90f61e1f"
+   },
+   "protocol": "bench/propertygpt/protocol_v4.json",
+   "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6"
+  }
+ ]
+}

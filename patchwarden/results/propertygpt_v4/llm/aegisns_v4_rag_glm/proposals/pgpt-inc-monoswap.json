@@ -1,0 +1,1347 @@
+{
+ "schema": "aegisns.pgpt_v4_proposal/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4_rag_glm.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-monoswap",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "in-8418dd89f6fa",
+  "files": [
+   [
+    "Target.sol",
+    "936fe310017a422c499ffb5a06f782a7654391a01b36778cc3efe245587d1a21"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "SimplifiedLiquidityPool"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T15:33:00Z",
+ "arm": "aegisns_v4_rag_glm",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "glm-5.3-flash",
+  "digest_listed": "0c238824336d",
+  "modified_at_listed": "2026-08-26T07:00:00-07:00",
+  "parameters_listed": "321323031390 (FP8)",
+  "context_length_listed": 1048576,
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 131072,
+   "num_predict": 65536
+  },
+  "seed": "0 for the first call of every arm on every unit; call n uses seed n-1",
+  "request_timeout_s": 1200.0,
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "retrieval": true,
+ "knowledge_base": {
+  "commit": "24a80982a6d3d69ad70a114490847d4cccc0609e",
+  "files": {
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality.csv": "ca068d2c90203400788b5a6fe54923acbfab5dc11b60b78a79df96045775beae",
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality_responses.csv": "ca09bd3764eb7607d685f430c197633df27be55082f1f16f8962e21318b6bce8"
+  }
+ },
+ "served_listing": {
+  "digest": "0c238824336d",
+  "modified_at": "2026-08-26T07:00:00-07:00",
+  "matches_preregistered": true
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties_v4/1",
+  "unit": "pgpt-inc-monoswap",
+  "contract": "SimplifiedLiquidityPool",
+  "view": {
+   "contract": "SimplifiedLiquidityPool",
+   "entry_points": [
+    {
+     "signature": "addLiquidity(address,uint256)",
+     "params": [
+      "token",
+      "amount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "removeLiquidity(address,address,uint256)",
+     "params": [
+      "token",
+      "to",
+      "amount"
+     ],
+     "payable": false
+    }
+   ],
+   "variables": [
+    {
+     "name": "owner",
+     "type": "address"
+    },
+    {
+     "name": "liquidityBalance",
+     "type": "mapping(address => mapping(address => uint256))"
+    }
+   ],
+   "views": [
+    "owner() returns address [public variable]",
+    "liquidityBalance(address key0, address key1) returns uint256 [public variable]"
+   ]
+  },
+  "calls": [
+   {
+    "purpose": "select",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 45588e31482b1ae3d7842ed20bb0a78fd2a31dfaf5bad1a6663f126d3979b069, 59424 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"selected\": [\n    {\n      \"id\": \"kb075\",\n      \"reason\": \"whoChangedUserState directly adapts to the core risk of this contract: removeLiquidity checks/decrements liquidityBalance[token][to] instead of the caller's entry, so any user can drain another user's recorded balance. A rule asserting that a transaction by user A does not change the liquidityBalance of another user B (B != A, i.e., only msg.sender's own entry may change) would immediately catch this missing authorization.\"\n    },\n    {\n      \"id\": \"kb160\",\n      \"reason\": \"inverseAddRemove idea applies cleanly: addLiquidity followed by removeLiquidity of the same amount (by the same user, same token) must restore liquidityBalance to its original value and not revert, verifying the deposit/withdrawal accounting is a proper inverse pair.\"\n    },\n    {\n      \"id\": \"kb170\",\n      \"reason\": \"The 'amount removed matches the balance change' idea maps to accounting integrity: after removeLiquidity, the decrease of the withdrawing account's balance must exactly equal the amount parameter (and after addLiquidity, the increase must equal amount). On this contract it exposes that the balance being debited belongs to `to`, not msg.sender.\"\n    },\n    {\n      \"id\": \"kb040\",\n      \"reason\": \"hl_whatShouldRevert adapts to validation behavior: removeLiquidity must revert when amount exceeds the credited balance (insufficient liquidity) and succeed otherwise; addLiquidity should never revert on overflow-relevant inputs beyond Solidity 0.8 checks. Specifying revert conditions pins down the check and highlights that the check is performed on the wrong account.\"\n    },\n    {\n      \"id\": \"kb051\",\n      \"reason\": \"Non-increasing balances idea fits a deposits/withdrawals mapping: after removeLiquidity no user's liquidityBalance should increase (total tracked liquidity is non-increasing), and addLiquidity must not decrease any entry. This monotonicity-style rule complements the exact-delta and authorization rules without duplicating them.\"\n    },\n    {\n      \"id\": \"kb098\",\n      \"reason\": \"withdraw_amount (same functionality kind: pool add/remove liquidity) motivates a generic withdrawal-correctness rule: withdrawals are only possible up to the recorded balance of the withdrawing user and deduct exactly the requested amount, which for this contract means the withdrawer must be the account whose balance is debited.\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 16138,
+    "record": {
+     "purpose": "select",
+     "call": 1,
+     "seed": 0,
+     "model": "glm-5.3-flash",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "fd543569578d47f2c437bcb34dd4aac464402b0cb63c00f928d20dabecde308c",
+     "started_utc": "2026-12-04T15:29:11Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T15:29:11Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 28.931
+      }
+     ],
+     "wall_s": 28.934,
+     "server_model": "glm-5.3-flash",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 13266,
+      "output_tokens": 4167,
+      "total_duration_s": 28.6472,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 2418,
+     "thinking_chars": 16138,
+     "content_sha256": "3503253931371d368a1821b4d0255fcfef918b38c7d45bf0e3fd7aac104920a5",
+     "outcome": "ok"
+    }
+   },
+   {
+    "purpose": "propose",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 d9e139bd06ef3be714052ef7d5bba94f465d1a5d67b046680aa950dd0a938dc4, 17133 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "{\"properties\": [\n  {\"title\": \"A removeLiquidity call naming a third party as recipient must not decrease that party's recorded liquidity and must not increase the attacker's own record\", \"family\": \"account_isolation\", \"kind\": \"function\", \"function\": \"removeLiquidity(address,address,uint256)\", \"require\": \"arg.to != caller && pre.liquidityBalance[arg.token][arg.to] > 0\", \"ensure\": \"post.liquidityBalance[arg.token][arg.to] >= pre.liquidityBalance[arg.token][arg.to] && post.liquidityBalance[arg.token][caller] <= pre.liquidityBalance[arg.token][caller]\"},\n  {\"title\": \"The attacker must not be able to reduce the liquidity recorded against the deployer by naming the deployer as the recipient of a removal\", \"family\": \"account_isolation\", \"kind\": \"function\", \"function\": \"removeLiquidity(address,address,uint256)\", \"require\": \"arg.to == deployer && pre.liquidityBalance[arg.token][deployer] > 0\", \"ensure\": \"post.liquidityBalance[arg.token][deployer] >= pre.liquidityBalance[arg.token][deployer] && post.liquidityBalance[arg.token][caller] <= pre.liquidityBalance[arg.token][caller]\"},\n  {\"title\": \"A successful removal of the caller's own liquidity must debit the caller's record by exactly the requested amount and leave the deployer and contract records untouched\", \"family\": \"accounting\", \"kind\": \"function\", \"function\": \"removeLiquidity(address,address,uint256)\", \"require\": \"arg.to == caller && pre.liquidityBalance[arg.token][caller] >= arg.amount\", \"ensure\": \"post.liquidityBalance[arg.token][caller] == pre.liquidityBalance[arg.token][caller] - arg.amount && post.liquidityBalance[arg.token][deployer] == pre.liquidityBalance[arg.token][deployer] && post.liquidityBalance[arg.token][target] == pre.liquidityBalance[arg.token][target]\"},\n  {\"title\": \"A self-removal must never wrap the caller's balance upward, so the caller's record after a successful removal never exceeds the record before\", \"family\": \"arithmetic\", \"kind\": \"function\", \"function\": \"removeLiquidity(address,address,uint256)\", \"require\": \"arg.to == caller\", \"ensure\": \"post.liquidityBalance[arg.token][caller] <= pre.liquidityBalance[arg.token][caller]\"},\n  {\"title\": \"addLiquidity must credit only the caller's own record and exactly by the stated amount, leaving the deployer and contract records unchanged\", \"family\": \"accounting\", \"kind\": \"function\", \"function\": \"addLiquidity(address,uint256)\", \"require\": \"true\", \"ensure\": \"post.liquidityBalance[arg.token][caller] >= pre.liquidityBalance[arg.token][caller] && post.liquidityBalance[arg.token][caller] - pre.liquidityBalance[arg.token][caller] == arg.amount && post.liquidityBalance[arg.token][deployer] == pre.liquidityBalance[arg.token][deployer] && post.liquidityBalance[arg.token][target] == pre.liquidityBalance[arg.token][target]\"},\n  {\"title\": \"A successful addLiquidity must never leave the caller's record smaller than before, ruling out an overflow wrap of the credit\", \"family\": \"arithmetic\", \"kind\": \"function\", \"function\": \"addLiquidity(address,uint256)\", \"require\": \"true\", \"ensure\": \"post.liquidityBalance[arg.token][caller] >= pre.liquidityBalance[arg.token][caller]\"},\n  {\"title\": \"No call by the attacker may ever change the contract's owner\", \"family\": \"authorization\", \"kind\": \"transition\", \"require\": \"true\", \"ensure\": \"post.owner == pre.owner\"},\n  {\"title\": \"The attacker can never become the owner of the pool\", \"family\": \"authorization\", \"kind\": \"invariant\", \"invariant\": \"post.owner != caller\"},\n  {\"title\": \"Any successful attacker call must leave the contract's ether balance unchanged\", \"family\": \"asset_conservation\", \"kind\": \"transition\", \"require\": \"true\", \"ensure\": \"post.eth(target) == pre.eth(target)\"},\n  {\"title\": \"The pool must never send ether to the attacker or to the deployer\", \"family\": \"asset_outflow\", \"kind\": \"transition\", \"require\": \"true\", \"ensure\": \"post.eth(caller) <= pre.eth(caller) && post.eth(deployer) <= pre.eth(deployer)\"},\n  {\"title\": \"Attacker calls must never change the deployer's own liquidity record, instantiated with the deployer address as the token key\", \"family\": \"account_isolation\", \"kind\": \"transition\", \"require\": \"pre.liquidityBalance[deployer][deployer] > 0\", \"ensure\": \"post.liquidityBalance[deployer][deployer] == pre.liquidityBalance[deployer][deployer]\"},\n  {\"title\": \"Attacker calls must never change any record held by the deployer, instantiated with the attacker address as the token key\", \"family\": \"account_isolation\", \"kind\": \"transition\", \"require\": \"pre.liquidityBalance[caller][deployer] > 0\", \"ensure\": \"post.liquidityBalance[caller][deployer] == pre.liquidityBalance[caller][deployer]\"},\n  {\"title\": \"The pool must never hold a liquidity record credited to itself\", \"family\": \"accounting\", \"kind\": \"invariant\", \"invariant\": \"post.liquidityBalance[target][target] == 0\"},\n  {\"title\": \"The pool must never hold ether\", \"family\": \"asset_conservation\", \"kind\": \"invariant\", \"invariant\": \"post.eth(target) == 0\"}\n]}",
+    "thinking_chars": 127298,
+    "record": {
+     "purpose": "propose",
+     "call": 2,
+     "seed": 1,
+     "model": "glm-5.3-flash",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 1
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "29854927fdb8f0b634ae5cdf2b5d14fade90013511251a5a81c611fabbc6d228",
+     "started_utc": "2026-12-04T15:29:40Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T15:29:40Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 199.954
+      }
+     ],
+     "wall_s": 199.954,
+     "server_model": "glm-5.3-flash",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 3922,
+      "output_tokens": 31747,
+      "total_duration_s": 199.5983,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 4931,
+     "thinking_chars": 127298,
+     "content_sha256": "50059f2b8ce71d43f93ca756ce4b70dddf12f5d7b9594821bcf141a0333b9bc0",
+     "outcome": "ok"
+    },
+    "round": 0,
+    "accepted": 14,
+    "errors": []
+   }
+  ],
+  "accepted": [
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.0",
+    "title": "A removeLiquidity call naming a third party as recipient must not decrease that party's recorded liquidity and must not increase the attacker's own record",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimplifiedLiquidityPool",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "removeLiquidity(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "removeLiquidity(address,address,uint256)",
+     "require": "arg.to != caller && pre.liquidityBalance[arg.token][arg.to] > 0",
+     "ensure": "post.liquidityBalance[arg.token][arg.to] >= pre.liquidityBalance[arg.token][arg.to] && post.liquidityBalance[arg.token][caller] <= pre.liquidityBalance[arg.token][caller]",
+     "observes": [
+      "liquidityBalance"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "account_isolation",
+      "raw": {
+       "title": "A removeLiquidity call naming a third party as recipient must not decrease that party's recorded liquidity and must not increase the attacker's own record",
+       "family": "account_isolation",
+       "kind": "function",
+       "function": "removeLiquidity(address,address,uint256)",
+       "require": "arg.to != caller && pre.liquidityBalance[arg.token][arg.to] > 0",
+       "ensure": "post.liquidityBalance[arg.token][arg.to] >= pre.liquidityBalance[arg.token][arg.to] && post.liquidityBalance[arg.token][caller] <= pre.liquidityBalance[arg.token][caller]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "removeLiquidity(address,address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.1",
+    "title": "The attacker must not be able to reduce the liquidity recorded against the deployer by naming the deployer as the recipient of a removal",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimplifiedLiquidityPool",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "removeLiquidity(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "removeLiquidity(address,address,uint256)",
+     "require": "arg.to == deployer && pre.liquidityBalance[arg.token][deployer] > 0",
+     "ensure": "post.liquidityBalance[arg.token][deployer] >= pre.liquidityBalance[arg.token][deployer] && post.liquidityBalance[arg.token][caller] <= pre.liquidityBalance[arg.token][caller]",
+     "observes": [
+      "liquidityBalance"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "account_isolation",
+      "raw": {
+       "title": "The attacker must not be able to reduce the liquidity recorded against the deployer by naming the deployer as the recipient of a removal",
+       "family": "account_isolation",
+       "kind": "function",
+       "function": "removeLiquidity(address,address,uint256)",
+       "require": "arg.to == deployer && pre.liquidityBalance[arg.token][deployer] > 0",
+       "ensure": "post.liquidityBalance[arg.token][deployer] >= pre.liquidityBalance[arg.token][deployer] && post.liquidityBalance[arg.token][caller] <= pre.liquidityBalance[arg.token][caller]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "removeLiquidity(address,address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.2",
+    "title": "A successful removal of the caller's own liquidity must debit the caller's record by exactly the requested amount and leave the deployer and contract records untouched",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimplifiedLiquidityPool",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "removeLiquidity(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "removeLiquidity(address,address,uint256)",
+     "require": "arg.to == caller && pre.liquidityBalance[arg.token][caller] >= arg.amount",
+     "ensure": "post.liquidityBalance[arg.token][caller] == pre.liquidityBalance[arg.token][caller] - arg.amount && post.liquidityBalance[arg.token][deployer] == pre.liquidityBalance[arg.token][deployer] && post.liquidityBalance[arg.token][target] == pre.liquidityBalance[arg.token][target]",
+     "observes": [
+      "liquidityBalance"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "A successful removal of the caller's own liquidity must debit the caller's record by exactly the requested amount and leave the deployer and contract records untouched",
+       "family": "accounting",
+       "kind": "function",
+       "function": "removeLiquidity(address,address,uint256)",
+       "require": "arg.to == caller && pre.liquidityBalance[arg.token][caller] >= arg.amount",
+       "ensure": "post.liquidityBalance[arg.token][caller] == pre.liquidityBalance[arg.token][caller] - arg.amount && post.liquidityBalance[arg.token][deployer] == pre.liquidityBalance[arg.token][deployer] && post.liquidityBalance[arg.token][target] == pre.liquidityBalance[arg.token][target]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "removeLiquidity(address,address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.3",
+    "title": "A self-removal must never wrap the caller's balance upward, so the caller's record after a successful removal never exceeds the record before",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimplifiedLiquidityPool",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "removeLiquidity(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "removeLiquidity(address,address,uint256)",
+     "require": "arg.to == caller",
+     "ensure": "post.liquidityBalance[arg.token][caller] <= pre.liquidityBalance[arg.token][caller]",
+     "observes": [
+      "liquidityBalance"
+     ],
+     "declared_family": "arithmetic"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "arithmetic",
+      "raw": {
+       "title": "A self-removal must never wrap the caller's balance upward, so the caller's record after a successful removal never exceeds the record before",
+       "family": "arithmetic",
+       "kind": "function",
+       "function": "removeLiquidity(address,address,uint256)",
+       "require": "arg.to == caller",
+       "ensure": "post.liquidityBalance[arg.token][caller] <= pre.liquidityBalance[arg.token][caller]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "removeLiquidity(address,address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.4",
+    "title": "addLiquidity must credit only the caller's own record and exactly by the stated amount, leaving the deployer and contract records unchanged",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimplifiedLiquidityPool",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "addLiquidity(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "addLiquidity(address,uint256)",
+     "require": "true",
+     "ensure": "post.liquidityBalance[arg.token][caller] >= pre.liquidityBalance[arg.token][caller] && post.liquidityBalance[arg.token][caller] - pre.liquidityBalance[arg.token][caller] == arg.amount && post.liquidityBalance[arg.token][deployer] == pre.liquidityBalance[arg.token][deployer] && post.liquidityBalance[arg.token][target] == pre.liquidityBalance[arg.token][target]",
+     "observes": [
+      "liquidityBalance"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "addLiquidity must credit only the caller's own record and exactly by the stated amount, leaving the deployer and contract records unchanged",
+       "family": "accounting",
+       "kind": "function",
+       "function": "addLiquidity(address,uint256)",
+       "require": "true",
+       "ensure": "post.liquidityBalance[arg.token][caller] >= pre.liquidityBalance[arg.token][caller] && post.liquidityBalance[arg.token][caller] - pre.liquidityBalance[arg.token][caller] == arg.amount && post.liquidityBalance[arg.token][deployer] == pre.liquidityBalance[arg.token][deployer] && post.liquidityBalance[arg.token][target] == pre.liquidityBalance[arg.token][target]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "addLiquidity(address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.5",
+    "title": "A successful addLiquidity must never leave the caller's record smaller than before, ruling out an overflow wrap of the credit",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimplifiedLiquidityPool",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "addLiquidity(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "addLiquidity(address,uint256)",
+     "require": "true",
+     "ensure": "post.liquidityBalance[arg.token][caller] >= pre.liquidityBalance[arg.token][caller]",
+     "observes": [
+      "liquidityBalance"
+     ],
+     "declared_family": "arithmetic"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "arithmetic",
+      "raw": {
+       "title": "A successful addLiquidity must never leave the caller's record smaller than before, ruling out an overflow wrap of the credit",
+       "family": "arithmetic",
+       "kind": "function",
+       "function": "addLiquidity(address,uint256)",
+       "require": "true",
+       "ensure": "post.liquidityBalance[arg.token][caller] >= pre.liquidityBalance[arg.token][caller]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "addLiquidity(address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.6",
+    "title": "No call by the attacker may ever change the contract's owner",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "SimplifiedLiquidityPool",
+     "functions": [
+      "addLiquidity(address,uint256)",
+      "removeLiquidity(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.owner == pre.owner",
+     "observes": [
+      "owner"
+     ],
+     "declared_family": "authorization"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "authorization",
+      "raw": {
+       "title": "No call by the attacker may ever change the contract's owner",
+       "family": "authorization",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.owner == pre.owner"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.7",
+    "title": "The attacker can never become the owner of the pool",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "SimplifiedLiquidityPool",
+     "functions": [
+      "addLiquidity(address,uint256)",
+      "removeLiquidity(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "post.owner != caller",
+     "observes": [
+      "owner"
+     ],
+     "declared_family": "authorization"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "authorization",
+      "raw": {
+       "title": "The attacker can never become the owner of the pool",
+       "family": "authorization",
+       "kind": "invariant",
+       "invariant": "post.owner != caller"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.8",
+    "title": "Any successful attacker call must leave the contract's ether balance unchanged",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "SimplifiedLiquidityPool",
+     "functions": [
+      "addLiquidity(address,uint256)",
+      "removeLiquidity(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.eth(target) == pre.eth(target)",
+     "observes": [],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "Any successful attacker call must leave the contract's ether balance unchanged",
+       "family": "asset_conservation",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.eth(target) == pre.eth(target)"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.9",
+    "title": "The pool must never send ether to the attacker or to the deployer",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "SimplifiedLiquidityPool",
+     "functions": [
+      "addLiquidity(address,uint256)",
+      "removeLiquidity(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.eth(caller) <= pre.eth(caller) && post.eth(deployer) <= pre.eth(deployer)",
+     "observes": [],
+     "declared_family": "asset_outflow"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_outflow",
+      "raw": {
+       "title": "The pool must never send ether to the attacker or to the deployer",
+       "family": "asset_outflow",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.eth(caller) <= pre.eth(caller) && post.eth(deployer) <= pre.eth(deployer)"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.10",
+    "title": "Attacker calls must never change the deployer's own liquidity record, instantiated with the deployer address as the token key",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "SimplifiedLiquidityPool",
+     "functions": [
+      "addLiquidity(address,uint256)",
+      "removeLiquidity(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "require": "pre.liquidityBalance[deployer][deployer] > 0",
+     "ensure": "post.liquidityBalance[deployer][deployer] == pre.liquidityBalance[deployer][deployer]",
+     "observes": [
+      "liquidityBalance"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "account_isolation",
+      "raw": {
+       "title": "Attacker calls must never change the deployer's own liquidity record, instantiated with the deployer address as the token key",
+       "family": "account_isolation",
+       "kind": "transition",
+       "require": "pre.liquidityBalance[deployer][deployer] > 0",
+       "ensure": "post.liquidityBalance[deployer][deployer] == pre.liquidityBalance[deployer][deployer]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.11",
+    "title": "Attacker calls must never change any record held by the deployer, instantiated with the attacker address as the token key",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "SimplifiedLiquidityPool",
+     "functions": [
+      "addLiquidity(address,uint256)",
+      "removeLiquidity(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "require": "pre.liquidityBalance[caller][deployer] > 0",
+     "ensure": "post.liquidityBalance[caller][deployer] == pre.liquidityBalance[caller][deployer]",
+     "observes": [
+      "liquidityBalance"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "account_isolation",
+      "raw": {
+       "title": "Attacker calls must never change any record held by the deployer, instantiated with the attacker address as the token key",
+       "family": "account_isolation",
+       "kind": "transition",
+       "require": "pre.liquidityBalance[caller][deployer] > 0",
+       "ensure": "post.liquidityBalance[caller][deployer] == pre.liquidityBalance[caller][deployer]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.12",
+    "title": "The pool must never hold a liquidity record credited to itself",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "SimplifiedLiquidityPool",
+     "functions": [
+      "addLiquidity(address,uint256)",
+      "removeLiquidity(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "post.liquidityBalance[target][target] == 0",
+     "observes": [
+      "liquidityBalance"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "The pool must never hold a liquidity record credited to itself",
+       "family": "accounting",
+       "kind": "invariant",
+       "invariant": "post.liquidityBalance[target][target] == 0"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.13",
+    "title": "The pool must never hold ether",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "SimplifiedLiquidityPool",
+     "functions": [
+      "addLiquidity(address,uint256)",
+      "removeLiquidity(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "post.eth(target) == 0",
+     "observes": [],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "The pool must never hold ether",
+       "family": "asset_conservation",
+       "kind": "invariant",
+       "invariant": "post.eth(target) == 0"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   }
+  ],
+  "rejected": [],
+  "duplicates": 0,
+  "limits": {
+   "max_calls": 11,
+   "max_repairs": 9,
+   "model_wall_s": 2400.0,
+   "max_properties": 16,
+   "max_source_chars": 120000,
+   "shortlist": 40,
+   "max_examples": 6,
+   "shortlist_rule_chars": 1200,
+   "example_rule_chars": 4000,
+   "invariant_depth": 3,
+   "transition_depth": 2
+  },
+  "retrieval": {
+   "query_words": [
+    "add",
+    "amount",
+    "balance",
+    "liquidity",
+    "owner",
+    "pool",
+    "remove",
+    "simplified",
+    "token"
+   ],
+   "shortlist": [
+    {
+     "id": "kb098",
+     "name": "withdraw_amount",
+     "score": 14.7836
+    },
+    {
+     "id": "kb100",
+     "name": "balance_vs_protocol_Liquidity",
+     "score": 14.7591
+    },
+    {
+     "id": "kb099",
+     "name": "balance_contract_GE_protocolFees",
+     "score": 14.7387
+    },
+    {
+     "id": "kb102",
+     "name": "protocolFees_state",
+     "score": 14.7215
+    },
+    {
+     "id": "kb282",
+     "name": "impliedRatesDoNotChangeOnRemoveLiquidity",
+     "score": 13.0796
+    },
+    {
+     "id": "kb103",
+     "name": "zeroBalancesAfterRebalance",
+     "score": 12.8054
+    },
+    {
+     "id": "kb105",
+     "name": "zeroBalancesAfterRebalance",
+     "score": 12.791
+    },
+    {
+     "id": "kb044",
+     "name": "cl_token_bal_eq_res_token",
+     "score": 11.4222
+    },
+    {
+     "id": "kb075",
+     "name": "whoChangedUserState",
+     "score": 11.224
+    },
+    {
+     "id": "kb097",
+     "name": "liquidity_GE_poolBalance0",
+     "score": 10.8772
+    },
+    {
+     "id": "kb107",
+     "name": "checkBurnExactLiquidity",
+     "score": 10.6784
+    },
+    {
+     "id": "kb048",
+     "name": "op_tokenIncentiveIssuerRefundUnchange",
+     "score": 10.6186
+    },
+    {
+     "id": "kb046",
+     "name": "op_tokenIncentivesForUsersUnchange",
+     "score": 10.335
+    },
+    {
+     "id": "kb040",
+     "name": "hl_whatShouldRevert",
+     "score": 10.1242
+    },
+    {
+     "id": "kb096",
+     "name": "empty_pool_state_reverse",
+     "score": 9.8528
+    },
+    {
+     "id": "kb032",
+     "name": "tr_pairOnlyChange",
+     "score": 9.8122
+    },
+    {
+     "id": "kb033",
+     "name": "tr_incentivesForUsersChanges",
+     "score": 9.773
+    },
+    {
+     "id": "kb094",
+     "name": "zero_totalSupply_zero_owed",
+     "score": 9.687
+    },
+    {
+     "id": "kb050",
+     "name": "tr_incentivesForUsersChanges",
+     "score": 9.6426
+    },
+    {
+     "id": "kb091",
+     "name": "empty_pool_state",
+     "score": 9.6292
+    },
+    {
+     "id": "kb154",
+     "name": "inverseAddRemoveLong",
+     "score": 9.4976
+    },
+    {
+     "id": "kb049",
+     "name": "cl_nonzero_user_pair_bal",
+     "score": 9.4658
+    },
+    {
+     "id": "kb109",
+     "name": "checkBurnLiquidityShare",
+     "score": 9.4627
+    },
+    {
+     "id": "kb051",
+     "name": "cl_pairAndTokenBalancesNonIncreasing",
+     "score": 9.4181
+    },
+    {
+     "id": "kb038",
+     "name": "transition_balThisZero",
+     "score": 9.3961
+    },
+    {
+     "id": "kb093",
+     "name": "totalSupply_vs_positionAmounts",
+     "score": 9.3741
+    },
+    {
+     "id": "kb108",
+     "name": "checkBurnAllLiquidity",
+     "score": 9.2962
+    },
+    {
+     "id": "kb034",
+     "name": "tr_incentiveIssuerRefundChanges",
+     "score": 9.2124
+    },
+    {
+     "id": "kb270",
+     "name": "riskAdjustedLiquidityTokenValueMatchesClaims",
+     "score": 9.0224
+    },
+    {
+     "id": "kb162",
+     "name": "inverseAddRemoveShort",
+     "score": 8.8967
+    },
+    {
+     "id": "kb164",
+     "name": "inverseAddRemoveShort",
+     "score": 8.8944
+    },
+    {
+     "id": "kb160",
+     "name": "inverseAddRemoveCollateral",
+     "score": 8.7969
+    },
+    {
+     "id": "kb271",
+     "name": "liquidityTokenValueMatchesClaims",
+     "score": 8.5712
+    },
+    {
+     "id": "kb281",
+     "name": "impliedRatesDoNotChangeOnAddLiquidity",
+     "score": 8.4379
+    },
+    {
+     "id": "kb170",
+     "name": "settleVault",
+     "score": 8.3363
+    },
+    {
+     "id": "kb418",
+     "name": "lastVaultBalance_LEQ_ATokenBalThis",
+     "score": 8.2082
+    },
+    {
+     "id": "kb419",
+     "name": "inv_sumAllBalance_eq_totalSupply__underline",
+     "score": 8.0706
+    },
+    {
+     "id": "kb077",
+     "name": "ideas",
+     "score": 7.9585
+    },
+    {
+     "id": "kb266",
+     "name": "netCashGroupValueAccountsForAllAssets",
+     "score": 7.8474
+    },
+    {
+     "id": "kb265",
+     "name": "portfolioIsAlwaysSorted",
+     "score": 7.5778
+    }
+   ],
+   "selected": [
+    {
+     "id": "kb075",
+     "reason": "whoChangedUserState directly adapts to the core risk of this contract: removeLiquidity checks/decrements liquidityBalance[token][to] instead of the caller's entry, so any user can drain another user's recorded balance. A rule asserting that a transaction by user A does not change the liquidityBalanc"
+    },
+    {
+     "id": "kb160",
+     "reason": "inverseAddRemove idea applies cleanly: addLiquidity followed by removeLiquidity of the same amount (by the same user, same token) must restore liquidityBalance to its original value and not revert, verifying the deposit/withdrawal accounting is a proper inverse pair."
+    },
+    {
+     "id": "kb170",
+     "reason": "The 'amount removed matches the balance change' idea maps to accounting integrity: after removeLiquidity, the decrease of the withdrawing account's balance must exactly equal the amount parameter (and after addLiquidity, the increase must equal amount). On this contract it exposes that the balance b"
+    },
+    {
+     "id": "kb040",
+     "reason": "hl_whatShouldRevert adapts to validation behavior: removeLiquidity must revert when amount exceeds the credited balance (insufficient liquidity) and succeed otherwise; addLiquidity should never revert on overflow-relevant inputs beyond Solidity 0.8 checks. Specifying revert conditions pins down the "
+    },
+    {
+     "id": "kb051",
+     "reason": "Non-increasing balances idea fits a deposits/withdrawals mapping: after removeLiquidity no user's liquidityBalance should increase (total tracked liquidity is non-increasing), and addLiquidity must not decrease any entry. This monotonicity-style rule complements the exact-delta and authorization rul"
+    },
+    {
+     "id": "kb098",
+     "reason": "withdraw_amount (same functionality kind: pool add/remove liquidity) motivates a generic withdrawal-correctness rule: withdrawals are only possible up to the recorded balance of the withdrawing user and deduct exactly the requested amount, which for this contract means the withdrawer must be the acc"
+    }
+   ],
+   "source": "model"
+  },
+  "properties": 14,
+  "budget": {
+   "max_calls": 11,
+   "calls": 2,
+   "budget_s": 2400.0,
+   "started_utc": "2026-12-04T15:29:11Z",
+   "elapsed_s": 228.903,
+   "remaining_s": 2171.097,
+   "expired": false,
+   "events": []
+  }
+ },
+ "status": "ok",
+ "child_wall_s": 229.73,
+ "child_peak_rss_kb": 75504,
+ "usage": {
+  "wall_s": 230.21,
+  "cpu_s": 0.93,
+  "max_rss_kb": 75504,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T15:33:00Z"
+}

@@ -1,0 +1,204 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-3c8cfb35514d-MPO",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-2e6f05e72c95",
+  "files": [
+   [
+    "Target.sol",
+    "2c7059b5607b2b6174f3fbc77fe816efd5ad7315c19d6d47017a9eaa4dc4676f"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "MPO"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T14:23:49Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T14:24:09Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-2e6f05e72c95",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-2e6f05e72c95",
+  "findings": [],
+  "checks": [
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.06e55b63",
+    "functions": [
+     "transferOwnership(address)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof); PROVED_BOUNDED for sequences up to 1 transaction(s), but no checked sequence longer than 0 executes completely under the property assumptions (effective depth)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.96f4bfee",
+    "functions": [
+     "updateReading(uint256,uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.f1dcac99",
+    "functions": [
+     "transferOwnership(address)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 19.66,
+   "error": null
+  },
+  "contract": "MPO",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.507ee99d",
+    "functions": [
+     "reqisterListening(address)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; listeners: assigned param:a; balanceOf: assigned storage:reading"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.96f4bfee",
+    "functions": [
+     "updateReading(uint256,uint256)"
+    ],
+    "reason": "unguarded_entry: guarded by an authorization predicate (privileged issuance); credits_a_single_entry_of_a_ledger: every credited ledger has several entries written (a transfer between accounts); ledger_keys_resolved: entries keyed by computed values: ['balanceOf[other]', 'balanceOf[storage:listeners"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v4/raw/cgt-3c8cfb35514d-MPO/discovery/discovery.json",
+  "process": {
+   "wall_s": 19.66,
+   "cpu_s": 20.35,
+   "max_rss_kb_children": 347340
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "MPO",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 13,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.06e55b63",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "operator cannot be changed by an unauthorized caller",
+    "functions": [
+     "transferOwnership(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transferOwnership(address)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.96f4bfee",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating updateReading(uint256,uint256) with the same inputs changes nothing",
+    "functions": [
+     "updateReading(uint256,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.f1dcac99",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating transferOwnership(address) with the same inputs changes nothing",
+    "functions": [
+     "transferOwnership(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 5.85
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt3/detection/aegisns_v4/raw/cgt-3c8cfb35514d-MPO/discovery"
+ ],
+ "usage": {
+  "wall_s": 20.23,
+  "cpu_s": 21.16,
+  "max_rss_kb": 347340,
+  "returncode": 0
+ }
+}

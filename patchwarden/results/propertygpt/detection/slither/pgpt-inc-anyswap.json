@@ -1,0 +1,1872 @@
+{
+  "schema": "aegisns.propertygpt_tool_run/1",
+  "protocol_sha256": "ed212005738e6068928085e60a82d8496ec615da7d7d6f4d8d80605d1ba2a7f5",
+  "tool": "slither",
+  "tool_info": {
+    "name": "slither",
+    "kind": "detection",
+    "repository": "https://github.com/crytic/slither",
+    "pinned": "slither-analyzer 0.11.6 (PyPI)",
+    "license": "AGPL-3.0",
+    "documented_inputs": "a Solidity file and the solc binary of its version",
+    "documented_requirements": "Python 3.8+, solc",
+    "scope": [
+      "reentrancy",
+      "unchecked_low_level_calls",
+      "access_control",
+      "time_manipulation",
+      "bad_randomness",
+      "denial_of_service"
+    ],
+    "inspected": "installed package; detector list (slither --list-detectors)",
+    "notes": [
+      "High/Medium impact = claimed finding; arithmetic overflow has no Slither detector for 0.4.x"
+    ]
+  },
+  "unit_id": "pgpt-inc-anyswap",
+  "inputs_given": {
+    "blind_id": "in-93172110457f",
+    "files": [
+      [
+        "Target.sol",
+        "e958f8b5d765724d5081c1bdfa06fffbb0c01034be85ec32d476d68da621371a"
+      ]
+    ],
+    "entry_file": "Target.sol",
+    "compiler": {
+      "evm_version": null,
+      "optimizer": false,
+      "optimizer_runs": 200,
+      "version": "0.8.0"
+    },
+    "contract_candidates": [
+      "AnyswapV4Router"
+    ]
+  },
+  "constraints": {
+    "sequential": true,
+    "cpus": "0,1",
+    "address_space_limit_bytes": 8589934592,
+    "budget_s": 240.0
+  },
+  "started_utc": "2026-12-03T14:58:18Z",
+  "status": "EXECUTED",
+  "finished_utc": "2026-12-03T14:58:19Z",
+  "findings_record": {
+    "schema": "aegisns.findings/1",
+    "tool": {
+      "name": "slither",
+      "version": "0.11.6",
+      "config": {}
+    },
+    "case_id": "in-93172110457f",
+    "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-93172110457f",
+    "findings": [
+      {
+        "id": "slither-0-arbitrary-send-erc20-permit",
+        "claim": "finding",
+        "family": "asset_outflow",
+        "requirement": "arbitrary-send-erc20-permit",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForNativeUnderlyingWithPermit"
+        ],
+        "sites": [
+          {
+            "line": 484,
+            "function": "anySwapOutExactTokensForNativeUnderlyingWithPermit",
+            "role": "function"
+          },
+          {
+            "line": 498,
+            "function": "anySwapOutExactTokensForNativeUnderlyingWithPermit",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "High",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapOutExactTokensForNativeUnderlyingWithPermit(address,uint256,uint256,address[],address,uint256,uint8,bytes32,bytes32,uint256) (Target.sol#484-511) uses arbitrary from in transferFrom in combination with permit: TransferHelper.safeTransferFrom(_underlying,from,path[0],amountIn) "
+        }
+      },
+      {
+        "id": "slither-1-arbitrary-send-erc20-permit",
+        "claim": "finding",
+        "family": "asset_outflow",
+        "requirement": "arbitrary-send-erc20-permit",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutUnderlyingWithPermit"
+        ],
+        "sites": [
+          {
+            "line": 265,
+            "function": "anySwapOutUnderlyingWithPermit",
+            "role": "function"
+          },
+          {
+            "line": 278,
+            "function": "anySwapOutUnderlyingWithPermit",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "High",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapOutUnderlyingWithPermit(address,address,address,uint256,uint256,uint8,bytes32,bytes32,uint256) (Target.sol#265-281) uses arbitrary from in transferFrom in combination with permit: TransferHelper.safeTransferFrom(_underlying,from,token,amount) (Target.sol#278)\n"
+        }
+      },
+      {
+        "id": "slither-2-arbitrary-send-erc20-permit",
+        "claim": "finding",
+        "family": "asset_outflow",
+        "requirement": "arbitrary-send-erc20-permit",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForTokensUnderlyingWithPermit"
+        ],
+        "sites": [
+          {
+            "line": 390,
+            "function": "anySwapOutExactTokensForTokensUnderlyingWithPermit",
+            "role": "function"
+          },
+          {
+            "line": 404,
+            "function": "anySwapOutExactTokensForTokensUnderlyingWithPermit",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "High",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapOutExactTokensForTokensUnderlyingWithPermit(address,uint256,uint256,address[],address,uint256,uint8,bytes32,bytes32,uint256) (Target.sol#390-417) uses arbitrary from in transferFrom in combination with permit: TransferHelper.safeTransferFrom(_underlying,from,path[0],amountIn) "
+        }
+      },
+      {
+        "id": "slither-3-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForNativeUnderlyingWithPermit"
+        ],
+        "sites": [
+          {
+            "line": 484,
+            "function": "anySwapOutExactTokensForNativeUnderlyingWithPermit",
+            "role": "function"
+          },
+          {
+            "line": 499,
+            "function": "anySwapOutExactTokensForNativeUnderlyingWithPermit",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapOutExactTokensForNativeUnderlyingWithPermit(address,uint256,uint256,address[],address,uint256,uint8,bytes32,bytes32,uint256) (Target.sol#484-511) ignores return value by AnyswapV1ERC20(path[0]).depositVault(amountIn,from) (Target.sol#499)\n"
+        }
+      },
+      {
+        "id": "slither-4-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForNative"
+        ],
+        "sites": [
+          {
+            "line": 456,
+            "function": "anySwapOutExactTokensForNative",
+            "role": "function"
+          },
+          {
+            "line": 464,
+            "function": "anySwapOutExactTokensForNative",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapOutExactTokensForNative(uint256,uint256,address[],address,uint256,uint256) (Target.sol#456-466) ignores return value by AnyswapV1ERC20(path[0]).burn(msg.sender,amountIn) (Target.sol#464)\n"
+        }
+      },
+      {
+        "id": "slither-5-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "getReserves"
+        ],
+        "sites": [
+          {
+            "line": 71,
+            "function": "getReserves",
+            "role": "function"
+          },
+          {
+            "line": 73,
+            "function": "getReserves",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "SushiswapV2Library.getReserves(address,address,address) (Target.sol#71-75) ignores return value by (reserve0,reserve1,None) = ISushiswapV2Pair(pairFor(factory,tokenA,tokenB)).getReserves() (Target.sol#73)\n"
+        }
+      },
+      {
+        "id": "slither-6-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutUnderlyingWithPermit"
+        ],
+        "sites": [
+          {
+            "line": 265,
+            "function": "anySwapOutUnderlyingWithPermit",
+            "role": "function"
+          },
+          {
+            "line": 279,
+            "function": "anySwapOutUnderlyingWithPermit",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapOutUnderlyingWithPermit(address,address,address,uint256,uint256,uint8,bytes32,bytes32,uint256) (Target.sol#265-281) ignores return value by AnyswapV1ERC20(token).depositVault(amount,from) (Target.sol#279)\n"
+        }
+      },
+      {
+        "id": "slither-7-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForNativeUnderlyingWithTransferPermit"
+        ],
+        "sites": [
+          {
+            "line": 514,
+            "function": "anySwapOutExactTokensForNativeUnderlyingWithTransferPermit",
+            "role": "function"
+          },
+          {
+            "line": 526,
+            "function": "anySwapOutExactTokensForNativeUnderlyingWithTransferPermit",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapOutExactTokensForNativeUnderlyingWithTransferPermit(address,uint256,uint256,address[],address,uint256,uint8,bytes32,bytes32,uint256) (Target.sol#514-530) ignores return value by IERC20(AnyswapV1ERC20(path[0]).underlying()).transferWithPermit(from,path[0],amountIn,deadline,v,r,"
+        }
+      },
+      {
+        "id": "slither-8-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "anySwapInAuto"
+        ],
+        "sites": [
+          {
+            "line": 324,
+            "function": "anySwapInAuto",
+            "role": "function"
+          },
+          {
+            "line": 329,
+            "function": "anySwapInAuto",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapInAuto(bytes32,address,address,uint256,uint256) (Target.sol#324-331) ignores return value by _anyToken.withdrawVault(to,amount,to) (Target.sol#329)\n"
+        }
+      },
+      {
+        "id": "slither-9-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "anySwapInUnderlying"
+        ],
+        "sites": [
+          {
+            "line": 318,
+            "function": "anySwapInUnderlying",
+            "role": "function"
+          },
+          {
+            "line": 320,
+            "function": "anySwapInUnderlying",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapInUnderlying(bytes32,address,address,uint256,uint256) (Target.sol#318-321) ignores return value by AnyswapV1ERC20(token).withdrawVault(to,amount,to) (Target.sol#320)\n"
+        }
+      },
+      {
+        "id": "slither-10-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForNativeUnderlying"
+        ],
+        "sites": [
+          {
+            "line": 469,
+            "function": "anySwapOutExactTokensForNativeUnderlying",
+            "role": "function"
+          },
+          {
+            "line": 478,
+            "function": "anySwapOutExactTokensForNativeUnderlying",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapOutExactTokensForNativeUnderlying(uint256,uint256,address[],address,uint256,uint256) (Target.sol#469-481) ignores return value by AnyswapV1ERC20(path[0]).depositVault(amountIn,msg.sender) (Target.sol#478)\n"
+        }
+      },
+      {
+        "id": "slither-11-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForTokensUnderlyingWithTransferPermit"
+        ],
+        "sites": [
+          {
+            "line": 420,
+            "function": "anySwapOutExactTokensForTokensUnderlyingWithTransferPermit",
+            "role": "function"
+          },
+          {
+            "line": 434,
+            "function": "anySwapOutExactTokensForTokensUnderlyingWithTransferPermit",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapOutExactTokensForTokensUnderlyingWithTransferPermit(address,uint256,uint256,address[],address,uint256,uint8,bytes32,bytes32,uint256) (Target.sol#420-436) ignores return value by AnyswapV1ERC20(path[0]).burn(from,amountIn) (Target.sol#434)\n"
+        }
+      },
+      {
+        "id": "slither-12-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "_anySwapIn"
+        ],
+        "sites": [
+          {
+            "line": 306,
+            "function": "_anySwapIn",
+            "role": "function"
+          },
+          {
+            "line": 307,
+            "function": "_anySwapIn",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router._anySwapIn(bytes32,address,address,uint256,uint256) (Target.sol#306-309) ignores return value by AnyswapV1ERC20(token).mint(to,amount) (Target.sol#307)\n"
+        }
+      },
+      {
+        "id": "slither-13-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "_anySwapOut"
+        ],
+        "sites": [
+          {
+            "line": 248,
+            "function": "_anySwapOut",
+            "role": "function"
+          },
+          {
+            "line": 249,
+            "function": "_anySwapOut",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router._anySwapOut(address,address,address,uint256,uint256) (Target.sol#248-251) ignores return value by AnyswapV1ERC20(token).burn(from,amount) (Target.sol#249)\n"
+        }
+      },
+      {
+        "id": "slither-14-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForTokensUnderlyingWithTransferPermit"
+        ],
+        "sites": [
+          {
+            "line": 420,
+            "function": "anySwapOutExactTokensForTokensUnderlyingWithTransferPermit",
+            "role": "function"
+          },
+          {
+            "line": 432,
+            "function": "anySwapOutExactTokensForTokensUnderlyingWithTransferPermit",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapOutExactTokensForTokensUnderlyingWithTransferPermit(address,uint256,uint256,address[],address,uint256,uint8,bytes32,bytes32,uint256) (Target.sol#420-436) ignores return value by IERC20(AnyswapV1ERC20(path[0]).underlying()).transferWithPermit(from,path[0],amountIn,deadline,v,r,"
+        }
+      },
+      {
+        "id": "slither-15-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutUnderlyingWithTransferPermit"
+        ],
+        "sites": [
+          {
+            "line": 283,
+            "function": "anySwapOutUnderlyingWithTransferPermit",
+            "role": "function"
+          },
+          {
+            "line": 295,
+            "function": "anySwapOutUnderlyingWithTransferPermit",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapOutUnderlyingWithTransferPermit(address,address,address,uint256,uint256,uint8,bytes32,bytes32,uint256) (Target.sol#283-297) ignores return value by AnyswapV1ERC20(token).depositVault(amount,from) (Target.sol#295)\n"
+        }
+      },
+      {
+        "id": "slither-16-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForTokensUnderlying"
+        ],
+        "sites": [
+          {
+            "line": 375,
+            "function": "anySwapOutExactTokensForTokensUnderlying",
+            "role": "function"
+          },
+          {
+            "line": 385,
+            "function": "anySwapOutExactTokensForTokensUnderlying",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapOutExactTokensForTokensUnderlying(uint256,uint256,address[],address,uint256,uint256) (Target.sol#375-387) ignores return value by AnyswapV1ERC20(path[0]).burn(msg.sender,amountIn) (Target.sol#385)\n"
+        }
+      },
+      {
+        "id": "slither-17-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForNativeUnderlying"
+        ],
+        "sites": [
+          {
+            "line": 469,
+            "function": "anySwapOutExactTokensForNativeUnderlying",
+            "role": "function"
+          },
+          {
+            "line": 479,
+            "function": "anySwapOutExactTokensForNativeUnderlying",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapOutExactTokensForNativeUnderlying(uint256,uint256,address[],address,uint256,uint256) (Target.sol#469-481) ignores return value by AnyswapV1ERC20(path[0]).burn(msg.sender,amountIn) (Target.sol#479)\n"
+        }
+      },
+      {
+        "id": "slither-18-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForNativeUnderlyingWithTransferPermit"
+        ],
+        "sites": [
+          {
+            "line": 514,
+            "function": "anySwapOutExactTokensForNativeUnderlyingWithTransferPermit",
+            "role": "function"
+          },
+          {
+            "line": 527,
+            "function": "anySwapOutExactTokensForNativeUnderlyingWithTransferPermit",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapOutExactTokensForNativeUnderlyingWithTransferPermit(address,uint256,uint256,address[],address,uint256,uint8,bytes32,bytes32,uint256) (Target.sol#514-530) ignores return value by AnyswapV1ERC20(path[0]).depositVault(amountIn,from) (Target.sol#527)\n"
+        }
+      },
+      {
+        "id": "slither-19-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForTokensUnderlyingWithPermit"
+        ],
+        "sites": [
+          {
+            "line": 390,
+            "function": "anySwapOutExactTokensForTokensUnderlyingWithPermit",
+            "role": "function"
+          },
+          {
+            "line": 406,
+            "function": "anySwapOutExactTokensForTokensUnderlyingWithPermit",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapOutExactTokensForTokensUnderlyingWithPermit(address,uint256,uint256,address[],address,uint256,uint8,bytes32,bytes32,uint256) (Target.sol#390-417) ignores return value by AnyswapV1ERC20(path[0]).burn(from,amountIn) (Target.sol#406)\n"
+        }
+      },
+      {
+        "id": "slither-20-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutUnderlyingWithTransferPermit"
+        ],
+        "sites": [
+          {
+            "line": 283,
+            "function": "anySwapOutUnderlyingWithTransferPermit",
+            "role": "function"
+          },
+          {
+            "line": 294,
+            "function": "anySwapOutUnderlyingWithTransferPermit",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapOutUnderlyingWithTransferPermit(address,address,address,uint256,uint256,uint8,bytes32,bytes32,uint256) (Target.sol#283-297) ignores return value by IERC20(AnyswapV1ERC20(token).underlying()).transferWithPermit(from,token,amount,deadline,v,r,s) (Target.sol#294)\n"
+        }
+      },
+      {
+        "id": "slither-21-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "anySwapFeeTo"
+        ],
+        "sites": [
+          {
+            "line": 334,
+            "function": "anySwapFeeTo",
+            "role": "function"
+          },
+          {
+            "line": 337,
+            "function": "anySwapFeeTo",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapFeeTo(address,uint256) (Target.sol#334-338) ignores return value by AnyswapV1ERC20(token).withdrawVault(_mpc,amount,_mpc) (Target.sol#337)\n"
+        }
+      },
+      {
+        "id": "slither-22-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForNativeUnderlyingWithPermit"
+        ],
+        "sites": [
+          {
+            "line": 484,
+            "function": "anySwapOutExactTokensForNativeUnderlyingWithPermit",
+            "role": "function"
+          },
+          {
+            "line": 500,
+            "function": "anySwapOutExactTokensForNativeUnderlyingWithPermit",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapOutExactTokensForNativeUnderlyingWithPermit(address,uint256,uint256,address[],address,uint256,uint8,bytes32,bytes32,uint256) (Target.sol#484-511) ignores return value by AnyswapV1ERC20(path[0]).burn(from,amountIn) (Target.sol#500)\n"
+        }
+      },
+      {
+        "id": "slither-23-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "_swap"
+        ],
+        "sites": [
+          {
+            "line": 348,
+            "function": "_swap",
+            "role": "function"
+          },
+          {
+            "line": 351,
+            "function": "_swap",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router._swap(uint256[],address[],address) (Target.sol#348-359) ignores return value by (token0,None) = SushiswapV2Library.sortTokens(input,output) (Target.sol#351)\n"
+        }
+      },
+      {
+        "id": "slither-24-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForTokensUnderlying"
+        ],
+        "sites": [
+          {
+            "line": 375,
+            "function": "anySwapOutExactTokensForTokensUnderlying",
+            "role": "function"
+          },
+          {
+            "line": 384,
+            "function": "anySwapOutExactTokensForTokensUnderlying",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapOutExactTokensForTokensUnderlying(uint256,uint256,address[],address,uint256,uint256) (Target.sol#375-387) ignores return value by AnyswapV1ERC20(path[0]).depositVault(amountIn,msg.sender) (Target.sol#384)\n"
+        }
+      },
+      {
+        "id": "slither-25-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForTokensUnderlyingWithPermit"
+        ],
+        "sites": [
+          {
+            "line": 390,
+            "function": "anySwapOutExactTokensForTokensUnderlyingWithPermit",
+            "role": "function"
+          },
+          {
+            "line": 405,
+            "function": "anySwapOutExactTokensForTokensUnderlyingWithPermit",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapOutExactTokensForTokensUnderlyingWithPermit(address,uint256,uint256,address[],address,uint256,uint8,bytes32,bytes32,uint256) (Target.sol#390-417) ignores return value by AnyswapV1ERC20(path[0]).depositVault(amountIn,from) (Target.sol#405)\n"
+        }
+      },
+      {
+        "id": "slither-26-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutUnderlying"
+        ],
+        "sites": [
+          {
+            "line": 259,
+            "function": "anySwapOutUnderlying",
+            "role": "function"
+          },
+          {
+            "line": 261,
+            "function": "anySwapOutUnderlying",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapOutUnderlying(address,address,uint256,uint256) (Target.sol#259-263) ignores return value by AnyswapV1ERC20(token).depositVault(amount,msg.sender) (Target.sol#261)\n"
+        }
+      },
+      {
+        "id": "slither-27-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForTokensUnderlyingWithTransferPermit"
+        ],
+        "sites": [
+          {
+            "line": 420,
+            "function": "anySwapOutExactTokensForTokensUnderlyingWithTransferPermit",
+            "role": "function"
+          },
+          {
+            "line": 433,
+            "function": "anySwapOutExactTokensForTokensUnderlyingWithTransferPermit",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapOutExactTokensForTokensUnderlyingWithTransferPermit(address,uint256,uint256,address[],address,uint256,uint8,bytes32,bytes32,uint256) (Target.sol#420-436) ignores return value by AnyswapV1ERC20(path[0]).depositVault(amountIn,from) (Target.sol#433)\n"
+        }
+      },
+      {
+        "id": "slither-28-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForTokens"
+        ],
+        "sites": [
+          {
+            "line": 362,
+            "function": "anySwapOutExactTokensForTokens",
+            "role": "function"
+          },
+          {
+            "line": 370,
+            "function": "anySwapOutExactTokensForTokens",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapOutExactTokensForTokens(uint256,uint256,address[],address,uint256,uint256) (Target.sol#362-372) ignores return value by AnyswapV1ERC20(path[0]).burn(msg.sender,amountIn) (Target.sol#370)\n"
+        }
+      },
+      {
+        "id": "slither-29-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForNativeUnderlyingWithTransferPermit"
+        ],
+        "sites": [
+          {
+            "line": 514,
+            "function": "anySwapOutExactTokensForNativeUnderlyingWithTransferPermit",
+            "role": "function"
+          },
+          {
+            "line": 528,
+            "function": "anySwapOutExactTokensForNativeUnderlyingWithTransferPermit",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapOutExactTokensForNativeUnderlyingWithTransferPermit(address,uint256,uint256,address[],address,uint256,uint8,bytes32,bytes32,uint256) (Target.sol#514-530) ignores return value by AnyswapV1ERC20(path[0]).burn(from,amountIn) (Target.sol#528)\n"
+        }
+      },
+      {
+        "id": "slither-30-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "anySwapFeeTo"
+        ],
+        "sites": [
+          {
+            "line": 334,
+            "function": "anySwapFeeTo",
+            "role": "function"
+          },
+          {
+            "line": 336,
+            "function": "anySwapFeeTo",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.anySwapFeeTo(address,uint256) (Target.sol#334-338) ignores return value by AnyswapV1ERC20(token).mint(_mpc,amount) (Target.sol#336)\n"
+        }
+      },
+      {
+        "id": "slither-31-missing-zero-check",
+        "claim": "candidate",
+        "family": "authorization",
+        "requirement": "missing-zero-check",
+        "confirmed": false,
+        "functions": [
+          "constructor"
+        ],
+        "sites": [
+          {
+            "line": 195,
+            "function": "constructor",
+            "role": "variable"
+          },
+          {
+            "line": 198,
+            "function": "constructor",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.constructor(address,address,address)._factory (Target.sol#195) lacks a zero-check on :\n\t\t- factory = _factory (Target.sol#198)\n"
+        }
+      },
+      {
+        "id": "slither-32-missing-zero-check",
+        "claim": "candidate",
+        "family": "authorization",
+        "requirement": "missing-zero-check",
+        "confirmed": false,
+        "functions": [
+          "constructor"
+        ],
+        "sites": [
+          {
+            "line": 195,
+            "function": "constructor",
+            "role": "variable"
+          },
+          {
+            "line": 196,
+            "function": "constructor",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.constructor(address,address,address)._mpc (Target.sol#195) lacks a zero-check on :\n\t\t- _newMPC = _mpc (Target.sol#196)\n"
+        }
+      },
+      {
+        "id": "slither-33-missing-zero-check",
+        "claim": "candidate",
+        "family": "authorization",
+        "requirement": "missing-zero-check",
+        "confirmed": false,
+        "functions": [
+          "constructor"
+        ],
+        "sites": [
+          {
+            "line": 195,
+            "function": "constructor",
+            "role": "variable"
+          },
+          {
+            "line": 199,
+            "function": "constructor",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.constructor(address,address,address)._wNATIVE (Target.sol#195) lacks a zero-check on :\n\t\t- wNATIVE = _wNATIVE (Target.sol#199)\n"
+        }
+      },
+      {
+        "id": "slither-34-calls-loop",
+        "claim": "candidate",
+        "family": "liveness",
+        "requirement": "calls-loop",
+        "confirmed": false,
+        "functions": [
+          "_swap"
+        ],
+        "sites": [
+          {
+            "line": 348,
+            "function": "_swap",
+            "role": "function"
+          },
+          {
+            "line": 355,
+            "function": "_swap",
+            "role": "node"
+          },
+          {
+            "line": 356,
+            "function": "_swap",
+            "role": "node"
+          },
+          {
+            "line": 357,
+            "function": "_swap",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router._swap(uint256[],address[],address) (Target.sol#348-359) has external calls inside a loop: ISushiswapV2Pair(SushiswapV2Library.pairFor(factory,input,output)).swap(amount0Out,amount1Out,to,new bytes(0)) (Target.sol#355-357)\n\tCalls stack containing the loop:\n\t\tAnyswapV4Router.anySwapInE"
+        }
+      },
+      {
+        "id": "slither-35-calls-loop",
+        "claim": "candidate",
+        "family": "liveness",
+        "requirement": "calls-loop",
+        "confirmed": false,
+        "functions": [
+          "_swap"
+        ],
+        "sites": [
+          {
+            "line": 348,
+            "function": "_swap",
+            "role": "function"
+          },
+          {
+            "line": 355,
+            "function": "_swap",
+            "role": "node"
+          },
+          {
+            "line": 356,
+            "function": "_swap",
+            "role": "node"
+          },
+          {
+            "line": 357,
+            "function": "_swap",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router._swap(uint256[],address[],address) (Target.sol#348-359) has external calls inside a loop: ISushiswapV2Pair(SushiswapV2Library.pairFor(factory,input,output)).swap(amount0Out,amount1Out,to,new bytes(0)) (Target.sol#355-357)\n\tCalls stack containing the loop:\n\t\tAnyswapV4Router.anySwapInE"
+        }
+      },
+      {
+        "id": "slither-36-calls-loop",
+        "claim": "candidate",
+        "family": "liveness",
+        "requirement": "calls-loop",
+        "confirmed": false,
+        "functions": [
+          "_anySwapIn"
+        ],
+        "sites": [
+          {
+            "line": 306,
+            "function": "_anySwapIn",
+            "role": "function"
+          },
+          {
+            "line": 307,
+            "function": "_anySwapIn",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router._anySwapIn(bytes32,address,address,uint256,uint256) (Target.sol#306-309) has external calls inside a loop: AnyswapV1ERC20(token).mint(to,amount) (Target.sol#307)\n\tCalls stack containing the loop:\n\t\tAnyswapV4Router.anySwapIn(bytes32[],address[],address[],uint256[],uint256[])\n"
+        }
+      },
+      {
+        "id": "slither-37-calls-loop",
+        "claim": "candidate",
+        "family": "liveness",
+        "requirement": "calls-loop",
+        "confirmed": false,
+        "functions": [
+          "_anySwapOut"
+        ],
+        "sites": [
+          {
+            "line": 248,
+            "function": "_anySwapOut",
+            "role": "function"
+          },
+          {
+            "line": 249,
+            "function": "_anySwapOut",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router._anySwapOut(address,address,address,uint256,uint256) (Target.sol#248-251) has external calls inside a loop: AnyswapV1ERC20(token).burn(from,amount) (Target.sol#249)\n\tCalls stack containing the loop:\n\t\tAnyswapV4Router.anySwapOut(address[],address[],uint256[],uint256[])\n"
+        }
+      },
+      {
+        "id": "slither-38-reentrancy-events",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-events",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutUnderlyingWithTransferPermit",
+          "_anySwapOut"
+        ],
+        "sites": [
+          {
+            "line": 283,
+            "function": "anySwapOutUnderlyingWithTransferPermit",
+            "role": "function"
+          },
+          {
+            "line": 294,
+            "function": "anySwapOutUnderlyingWithTransferPermit",
+            "role": "node"
+          },
+          {
+            "line": 295,
+            "function": "anySwapOutUnderlyingWithTransferPermit",
+            "role": "node"
+          },
+          {
+            "line": 296,
+            "function": "anySwapOutUnderlyingWithTransferPermit",
+            "role": "node"
+          },
+          {
+            "line": 249,
+            "function": "_anySwapOut",
+            "role": "node"
+          },
+          {
+            "line": 250,
+            "function": "_anySwapOut",
+            "role": "node"
+          },
+          {
+            "line": 296,
+            "function": "anySwapOutUnderlyingWithTransferPermit",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in AnyswapV4Router.anySwapOutUnderlyingWithTransferPermit(address,address,address,uint256,uint256,uint8,bytes32,bytes32,uint256) (Target.sol#283-297):\n\tExternal calls:\n\t- IERC20(AnyswapV1ERC20(token).underlying()).transferWithPermit(from,token,amount,deadline,v,r,s) (Target.sol#294)\n\t- An"
+        }
+      },
+      {
+        "id": "slither-39-reentrancy-events",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-events",
+        "confirmed": false,
+        "functions": [
+          "_anySwapIn"
+        ],
+        "sites": [
+          {
+            "line": 306,
+            "function": "_anySwapIn",
+            "role": "function"
+          },
+          {
+            "line": 307,
+            "function": "_anySwapIn",
+            "role": "node"
+          },
+          {
+            "line": 308,
+            "function": "_anySwapIn",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in AnyswapV4Router._anySwapIn(bytes32,address,address,uint256,uint256) (Target.sol#306-309):\n\tExternal calls:\n\t- AnyswapV1ERC20(token).mint(to,amount) (Target.sol#307)\n\tEvent emitted after the call(s):\n\t- LogAnySwapIn(txs,token,to,amount,fromChainID,cID()) (Target.sol#308)\n"
+        }
+      },
+      {
+        "id": "slither-40-reentrancy-events",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-events",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForNativeUnderlying"
+        ],
+        "sites": [
+          {
+            "line": 469,
+            "function": "anySwapOutExactTokensForNativeUnderlying",
+            "role": "function"
+          },
+          {
+            "line": 477,
+            "function": "anySwapOutExactTokensForNativeUnderlying",
+            "role": "node"
+          },
+          {
+            "line": 478,
+            "function": "anySwapOutExactTokensForNativeUnderlying",
+            "role": "node"
+          },
+          {
+            "line": 479,
+            "function": "anySwapOutExactTokensForNativeUnderlying",
+            "role": "node"
+          },
+          {
+            "line": 480,
+            "function": "anySwapOutExactTokensForNativeUnderlying",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in AnyswapV4Router.anySwapOutExactTokensForNativeUnderlying(uint256,uint256,address[],address,uint256,uint256) (Target.sol#469-481):\n\tExternal calls:\n\t- TransferHelper.safeTransferFrom(AnyswapV1ERC20(path[0]).underlying(),msg.sender,path[0],amountIn) (Target.sol#477)\n\t- AnyswapV1ERC20(pat"
+        }
+      },
+      {
+        "id": "slither-41-reentrancy-events",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-events",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForTokensUnderlyingWithTransferPermit"
+        ],
+        "sites": [
+          {
+            "line": 420,
+            "function": "anySwapOutExactTokensForTokensUnderlyingWithTransferPermit",
+            "role": "function"
+          },
+          {
+            "line": 432,
+            "function": "anySwapOutExactTokensForTokensUnderlyingWithTransferPermit",
+            "role": "node"
+          },
+          {
+            "line": 433,
+            "function": "anySwapOutExactTokensForTokensUnderlyingWithTransferPermit",
+            "role": "node"
+          },
+          {
+            "line": 434,
+            "function": "anySwapOutExactTokensForTokensUnderlyingWithTransferPermit",
+            "role": "node"
+          },
+          {
+            "line": 435,
+            "function": "anySwapOutExactTokensForTokensUnderlyingWithTransferPermit",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in AnyswapV4Router.anySwapOutExactTokensForTokensUnderlyingWithTransferPermit(address,uint256,uint256,address[],address,uint256,uint8,bytes32,bytes32,uint256) (Target.sol#420-436):\n\tExternal calls:\n\t- IERC20(AnyswapV1ERC20(path[0]).underlying()).transferWithPermit(from,path[0],amountIn,de"
+        }
+      },
+      {
+        "id": "slither-42-reentrancy-events",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-events",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForNative"
+        ],
+        "sites": [
+          {
+            "line": 456,
+            "function": "anySwapOutExactTokensForNative",
+            "role": "function"
+          },
+          {
+            "line": 464,
+            "function": "anySwapOutExactTokensForNative",
+            "role": "node"
+          },
+          {
+            "line": 465,
+            "function": "anySwapOutExactTokensForNative",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in AnyswapV4Router.anySwapOutExactTokensForNative(uint256,uint256,address[],address,uint256,uint256) (Target.sol#456-466):\n\tExternal calls:\n\t- AnyswapV1ERC20(path[0]).burn(msg.sender,amountIn) (Target.sol#464)\n\tEvent emitted after the call(s):\n\t- LogAnySwapTradeTokensForNative(path,msg.se"
+        }
+      },
+      {
+        "id": "slither-43-reentrancy-events",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-events",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForNativeUnderlyingWithPermit"
+        ],
+        "sites": [
+          {
+            "line": 484,
+            "function": "anySwapOutExactTokensForNativeUnderlyingWithPermit",
+            "role": "function"
+          },
+          {
+            "line": 497,
+            "function": "anySwapOutExactTokensForNativeUnderlyingWithPermit",
+            "role": "node"
+          },
+          {
+            "line": 498,
+            "function": "anySwapOutExactTokensForNativeUnderlyingWithPermit",
+            "role": "node"
+          },
+          {
+            "line": 499,
+            "function": "anySwapOutExactTokensForNativeUnderlyingWithPermit",
+            "role": "node"
+          },
+          {
+            "line": 500,
+            "function": "anySwapOutExactTokensForNativeUnderlyingWithPermit",
+            "role": "node"
+          },
+          {
+            "line": 509,
+            "function": "anySwapOutExactTokensForNativeUnderlyingWithPermit",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in AnyswapV4Router.anySwapOutExactTokensForNativeUnderlyingWithPermit(address,uint256,uint256,address[],address,uint256,uint8,bytes32,bytes32,uint256) (Target.sol#484-511):\n\tExternal calls:\n\t- IERC20(_underlying).permit(from,address(this),amountIn,deadline,v,r,s) (Target.sol#497)\n\t- Trans"
+        }
+      },
+      {
+        "id": "slither-44-reentrancy-events",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-events",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForNativeUnderlyingWithTransferPermit"
+        ],
+        "sites": [
+          {
+            "line": 514,
+            "function": "anySwapOutExactTokensForNativeUnderlyingWithTransferPermit",
+            "role": "function"
+          },
+          {
+            "line": 526,
+            "function": "anySwapOutExactTokensForNativeUnderlyingWithTransferPermit",
+            "role": "node"
+          },
+          {
+            "line": 527,
+            "function": "anySwapOutExactTokensForNativeUnderlyingWithTransferPermit",
+            "role": "node"
+          },
+          {
+            "line": 528,
+            "function": "anySwapOutExactTokensForNativeUnderlyingWithTransferPermit",
+            "role": "node"
+          },
+          {
+            "line": 529,
+            "function": "anySwapOutExactTokensForNativeUnderlyingWithTransferPermit",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in AnyswapV4Router.anySwapOutExactTokensForNativeUnderlyingWithTransferPermit(address,uint256,uint256,address[],address,uint256,uint8,bytes32,bytes32,uint256) (Target.sol#514-530):\n\tExternal calls:\n\t- IERC20(AnyswapV1ERC20(path[0]).underlying()).transferWithPermit(from,path[0],amountIn,de"
+        }
+      },
+      {
+        "id": "slither-45-reentrancy-events",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-events",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutUnderlyingWithPermit",
+          "_anySwapOut"
+        ],
+        "sites": [
+          {
+            "line": 265,
+            "function": "anySwapOutUnderlyingWithPermit",
+            "role": "function"
+          },
+          {
+            "line": 277,
+            "function": "anySwapOutUnderlyingWithPermit",
+            "role": "node"
+          },
+          {
+            "line": 278,
+            "function": "anySwapOutUnderlyingWithPermit",
+            "role": "node"
+          },
+          {
+            "line": 279,
+            "function": "anySwapOutUnderlyingWithPermit",
+            "role": "node"
+          },
+          {
+            "line": 280,
+            "function": "anySwapOutUnderlyingWithPermit",
+            "role": "node"
+          },
+          {
+            "line": 249,
+            "function": "_anySwapOut",
+            "role": "node"
+          },
+          {
+            "line": 250,
+            "function": "_anySwapOut",
+            "role": "node"
+          },
+          {
+            "line": 280,
+            "function": "anySwapOutUnderlyingWithPermit",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in AnyswapV4Router.anySwapOutUnderlyingWithPermit(address,address,address,uint256,uint256,uint8,bytes32,bytes32,uint256) (Target.sol#265-281):\n\tExternal calls:\n\t- IERC20(_underlying).permit(from,address(this),amount,deadline,v,r,s) (Target.sol#277)\n\t- TransferHelper.safeTransferFrom(_unde"
+        }
+      },
+      {
+        "id": "slither-46-reentrancy-events",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-events",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForTokens"
+        ],
+        "sites": [
+          {
+            "line": 362,
+            "function": "anySwapOutExactTokensForTokens",
+            "role": "function"
+          },
+          {
+            "line": 370,
+            "function": "anySwapOutExactTokensForTokens",
+            "role": "node"
+          },
+          {
+            "line": 371,
+            "function": "anySwapOutExactTokensForTokens",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in AnyswapV4Router.anySwapOutExactTokensForTokens(uint256,uint256,address[],address,uint256,uint256) (Target.sol#362-372):\n\tExternal calls:\n\t- AnyswapV1ERC20(path[0]).burn(msg.sender,amountIn) (Target.sol#370)\n\tEvent emitted after the call(s):\n\t- LogAnySwapTradeTokensForTokens(path,msg.se"
+        }
+      },
+      {
+        "id": "slither-47-reentrancy-events",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-events",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutUnderlying",
+          "_anySwapOut"
+        ],
+        "sites": [
+          {
+            "line": 259,
+            "function": "anySwapOutUnderlying",
+            "role": "function"
+          },
+          {
+            "line": 260,
+            "function": "anySwapOutUnderlying",
+            "role": "node"
+          },
+          {
+            "line": 261,
+            "function": "anySwapOutUnderlying",
+            "role": "node"
+          },
+          {
+            "line": 262,
+            "function": "anySwapOutUnderlying",
+            "role": "node"
+          },
+          {
+            "line": 249,
+            "function": "_anySwapOut",
+            "role": "node"
+          },
+          {
+            "line": 250,
+            "function": "_anySwapOut",
+            "role": "node"
+          },
+          {
+            "line": 262,
+            "function": "anySwapOutUnderlying",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in AnyswapV4Router.anySwapOutUnderlying(address,address,uint256,uint256) (Target.sol#259-263):\n\tExternal calls:\n\t- TransferHelper.safeTransferFrom(AnyswapV1ERC20(token).underlying(),msg.sender,token,amount) (Target.sol#260)\n\t- AnyswapV1ERC20(token).depositVault(amount,msg.sender) (Target."
+        }
+      },
+      {
+        "id": "slither-48-reentrancy-events",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-events",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForTokensUnderlying"
+        ],
+        "sites": [
+          {
+            "line": 375,
+            "function": "anySwapOutExactTokensForTokensUnderlying",
+            "role": "function"
+          },
+          {
+            "line": 383,
+            "function": "anySwapOutExactTokensForTokensUnderlying",
+            "role": "node"
+          },
+          {
+            "line": 384,
+            "function": "anySwapOutExactTokensForTokensUnderlying",
+            "role": "node"
+          },
+          {
+            "line": 385,
+            "function": "anySwapOutExactTokensForTokensUnderlying",
+            "role": "node"
+          },
+          {
+            "line": 386,
+            "function": "anySwapOutExactTokensForTokensUnderlying",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in AnyswapV4Router.anySwapOutExactTokensForTokensUnderlying(uint256,uint256,address[],address,uint256,uint256) (Target.sol#375-387):\n\tExternal calls:\n\t- TransferHelper.safeTransferFrom(AnyswapV1ERC20(path[0]).underlying(),msg.sender,path[0],amountIn) (Target.sol#383)\n\t- AnyswapV1ERC20(pat"
+        }
+      },
+      {
+        "id": "slither-49-reentrancy-events",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-events",
+        "confirmed": false,
+        "functions": [
+          "anySwapOutExactTokensForTokensUnderlyingWithPermit"
+        ],
+        "sites": [
+          {
+            "line": 390,
+            "function": "anySwapOutExactTokensForTokensUnderlyingWithPermit",
+            "role": "function"
+          },
+          {
+            "line": 403,
+            "function": "anySwapOutExactTokensForTokensUnderlyingWithPermit",
+            "role": "node"
+          },
+          {
+            "line": 404,
+            "function": "anySwapOutExactTokensForTokensUnderlyingWithPermit",
+            "role": "node"
+          },
+          {
+            "line": 405,
+            "function": "anySwapOutExactTokensForTokensUnderlyingWithPermit",
+            "role": "node"
+          },
+          {
+            "line": 406,
+            "function": "anySwapOutExactTokensForTokensUnderlyingWithPermit",
+            "role": "node"
+          },
+          {
+            "line": 415,
+            "function": "anySwapOutExactTokensForTokensUnderlyingWithPermit",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in AnyswapV4Router.anySwapOutExactTokensForTokensUnderlyingWithPermit(address,uint256,uint256,address[],address,uint256,uint8,bytes32,bytes32,uint256) (Target.sol#390-417):\n\tExternal calls:\n\t- IERC20(_underlying).permit(from,address(this),amountIn,deadline,v,r,s) (Target.sol#403)\n\t- Trans"
+        }
+      },
+      {
+        "id": "slither-50-reentrancy-events",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-events",
+        "confirmed": false,
+        "functions": [
+          "_anySwapOut"
+        ],
+        "sites": [
+          {
+            "line": 248,
+            "function": "_anySwapOut",
+            "role": "function"
+          },
+          {
+            "line": 249,
+            "function": "_anySwapOut",
+            "role": "node"
+          },
+          {
+            "line": 250,
+            "function": "_anySwapOut",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in AnyswapV4Router._anySwapOut(address,address,address,uint256,uint256) (Target.sol#248-251):\n\tExternal calls:\n\t- AnyswapV1ERC20(token).burn(from,amount) (Target.sol#249)\n\tEvent emitted after the call(s):\n\t- LogAnySwapOut(token,from,to,amount,cID(),toChainID) (Target.sol#250)\n"
+        }
+      },
+      {
+        "id": "slither-51-timestamp",
+        "claim": "candidate",
+        "family": "environment_dependence",
+        "requirement": "timestamp",
+        "confirmed": false,
+        "functions": [
+          "mpc"
+        ],
+        "sites": [
+          {
+            "line": 223,
+            "function": "mpc",
+            "role": "function"
+          },
+          {
+            "line": 224,
+            "function": "mpc",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "AnyswapV4Router.mpc() (Target.sol#223-228) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- block.timestamp >= _newMPCEffectiveTime (Target.sol#224)\n"
+        }
+      },
+      {
+        "id": "slither-52-assembly",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "assembly",
+        "confirmed": false,
+        "functions": [
+          "cID"
+        ],
+        "sites": [
+          {
+            "line": 230,
+            "function": "cID",
+            "role": "function"
+          },
+          {
+            "line": 231,
+            "function": "cID",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "AnyswapV4Router.cID() (Target.sol#230-232) uses assembly\n\t- INLINE ASM (Target.sol#231)\n"
+        }
+      },
+      {
+        "id": "slither-53-solc-version",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "solc-version",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 23,
+            "function": null,
+            "role": "pragma"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Version constraint >=0.8.0 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess\n\t- AbiReencodingHeadOverflowWithStaticArrayCleanup\n\t- DirtyBytesArrayToStorage\n\t- DataLocationCh"
+        }
+      },
+      {
+        "id": "slither-54-low-level-calls",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "low-level-calls",
+        "confirmed": false,
+        "functions": [
+          "safeTransfer"
+        ],
+        "sites": [
+          {
+            "line": 134,
+            "function": "safeTransfer",
+            "role": "function"
+          },
+          {
+            "line": 136,
+            "function": "safeTransfer",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Low level call in TransferHelper.safeTransfer(address,address,uint256) (Target.sol#134-138):\n\t- (success,data) = token.call(abi.encodeWithSelector(0xa9059cbb,to,value)) (Target.sol#136)\n"
+        }
+      },
+      {
+        "id": "slither-55-low-level-calls",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "low-level-calls",
+        "confirmed": false,
+        "functions": [
+          "safeTransferFrom"
+        ],
+        "sites": [
+          {
+            "line": 140,
+            "function": "safeTransferFrom",
+            "role": "function"
+          },
+          {
+            "line": 142,
+            "function": "safeTransferFrom",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Low level call in TransferHelper.safeTransferFrom(address,address,address,uint256) (Target.sol#140-144):\n\t- (success,data) = token.call(abi.encodeWithSelector(0x23b872dd,from,to,value)) (Target.sol#142)\n"
+        }
+      },
+      {
+        "id": "slither-56-low-level-calls",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "low-level-calls",
+        "confirmed": false,
+        "functions": [
+          "safeApprove"
+        ],
+        "sites": [
+          {
+            "line": 128,
+            "function": "safeApprove",
+            "role": "function"
+          },
+          {
+            "line": 130,
+            "function": "safeApprove",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Low level call in TransferHelper.safeApprove(address,address,uint256) (Target.sol#128-132):\n\t- (success,data) = token.call(abi.encodeWithSelector(0x095ea7b3,to,value)) (Target.sol#130)\n"
+        }
+      },
+      {
+        "id": "slither-57-low-level-calls",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "low-level-calls",
+        "confirmed": false,
+        "functions": [
+          "safeTransferNative"
+        ],
+        "sites": [
+          {
+            "line": 146,
+            "function": "safeTransferNative",
+            "role": "function"
+          },
+          {
+            "line": 147,
+            "function": "safeTransferNative",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Low level call in TransferHelper.safeTransferNative(address,uint256) (Target.sol#146-149):\n\t- (success,None) = to.call{value: value}(new bytes(0)) (Target.sol#147)\n"
+        }
+      }
+    ],
+    "checks": [],
+    "run": {
+      "status": "completed",
+      "wall_s": 0.89,
+      "error": null
+    },
+    "process": {
+      "returncode": 0,
+      "timed_out": false,
+      "wall_s": 0.89,
+      "cpu_s": 0.83,
+      "max_rss_kb_children": 60736
+    },
+    "contract": "AnyswapV4Router"
+  },
+  "raw": [
+    "results/propertygpt/detection/slither/raw/pgpt-inc-anyswap/slither.json"
+  ],
+  "usage": {
+    "wall_s": 1.11,
+    "cpu_s": 1.04,
+    "max_rss_kb": 60736,
+    "returncode": 0
+  }
+}

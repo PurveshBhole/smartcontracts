@@ -1,0 +1,289 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-e1c9f22af278-ThrottledFaucet",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-f2810916b455",
+  "files": [
+   [
+    "Target.sol",
+    "acd75ee9b674a2ebb898314b31f1cf3d20993f29e09162df0f4a6f8578a73baa"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "ThrottledFaucet"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-07T08:29:37Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-07T08:30:03Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-f2810916b455",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-f2810916b455",
+  "findings": [
+   {
+    "id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "requirement": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "setGiveAway(uint256)",
+     "giveTo(address)"
+    ],
+    "observed": [],
+    "sites": [
+     {
+      "line": 48,
+      "function": "setGiveAway(uint256)",
+      "step_function": "setGiveAway(uint256)",
+      "role": "enabling",
+      "kind": "write",
+      "expression": "giveAway = _giveAway",
+      "variable": "giveAway"
+     },
+     {
+      "line": 93,
+      "function": "give(address)",
+      "step_function": "giveTo(address)",
+      "role": "direct",
+      "kind": "transfer",
+      "expression": "who.call.value(giveAway)()",
+      "variable": null
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "setGiveAway(uint256)",
+       "caller": "0x00000000000000000000000000000000a77ac0de"
+      },
+      {
+       "function": "giveTo(address)",
+       "caller": "0x00000000000000000000000000000000a77ac0de"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "giveForce(address)",
+     "giveMe()",
+     "giveTo(address)",
+     "setGiveAway(uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "functions": [
+     "setOwner(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: setOwner(address)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.af913b03",
+    "functions": [
+     "setGiveAway(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: setGiveAway(uint256) -> setGiveAway(uint256)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.1d4765ca",
+    "functions": [
+     "setOwner(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: setOwner(address) -> setOwner(address)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 25.12,
+   "error": null
+  },
+  "contract": "ThrottledFaucet",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.ab994416",
+    "functions": [
+     "giveMe()"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; nextTimestamp: assigned expr; nextTimestamp: assigned other; no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.ff3d7a96",
+    "functions": [
+     "giveForce(address)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; nextTimestamp: assigned expr; nextTimestamp: assigned other; no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.8b9a83be",
+    "functions": [
+     "giveTo(address)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; nextTimestamp: assigned expr; nextTimestamp: assigned other; no_external_effects: sends ether / calls out"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v4/raw/cgt-e1c9f22af278-ThrottledFaucet/discovery/discovery.json",
+  "process": {
+   "wall_s": 25.12,
+   "cpu_s": 40.68,
+   "max_rss_kb_children": 409444
+  },
+  "raw_sources_removed": [
+   {
+    "path": "discovery/replays/x0/replay_1/src/Target.sol",
+    "sha256": "acd75ee9b674a2ebb898314b31f1cf3d20993f29e09162df0f4a6f8578a73baa",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x1/replay_1/src/Target.sol",
+    "sha256": "acd75ee9b674a2ebb898314b31f1cf3d20993f29e09162df0f4a6f8578a73baa",
+    "is_the_input": true
+   }
+  ]
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "ThrottledFaucet",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": "0xa77ac0de",
+   "stub_selectors": 10,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "owner cannot be changed by an unauthorized caller",
+    "functions": [
+     "setOwner(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "setOwner(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:parsing-error: WARNING  Skipped FaucetI.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error); global warning:parsing-error: WARNING  Skipped BasicFaucet.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.af913b03",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setGiveAway(uint256) with the same inputs changes nothing",
+    "functions": [
+     "setGiveAway(uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.1d4765ca",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setOwner(address) with the same inputs changes nothing",
+    "functions": [
+     "setOwner(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 5.15
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt3/detection/aegisns_v4/raw/cgt-e1c9f22af278-ThrottledFaucet/discovery"
+ ],
+ "usage": {
+  "wall_s": 25.89,
+  "cpu_s": 41.79,
+  "max_rss_kb": 409444,
+  "returncode": 0
+ }
+}

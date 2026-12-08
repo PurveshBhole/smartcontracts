@@ -1,0 +1,277 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-aa5104d26e73-NoFeePonzi",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-69397352e4f7",
+  "files": [
+   [
+    "Target.sol",
+    "e57dc7b41c416689f5b8a0eff8f95e60bf04a24ceb2beaf0f79739b3d501bbd2"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "NoFeePonzi"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T10:05:29Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T10:05:29Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-69397352e4f7",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-69397352e4f7",
+  "findings": [
+   {
+    "id": "slither-0-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 21,
+      "function": "fallback",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "NoFeePonzi.fallback() (Target.sol#21-36) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n"
+    }
+   },
+   {
+    "id": "slither-1-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 21,
+      "function": "fallback",
+      "role": "function"
+     },
+     {
+      "line": 33,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "NoFeePonzi.fallback() (Target.sol#21-36) ignores return value by payouts[payoutIndex].addr.send(payouts[payoutIndex].yield) (Target.sol#33)\n"
+    }
+   },
+   {
+    "id": "slither-2-calls-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "calls-loop",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 21,
+      "function": "fallback",
+      "role": "function"
+     },
+     {
+      "line": 33,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "NoFeePonzi.fallback() (Target.sol#21-36) has external calls inside a loop: payouts[payoutIndex].addr.send(payouts[payoutIndex].yield) (Target.sol#33)\n"
+    }
+   },
+   {
+    "id": "slither-3-costly-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "costly-loop",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 21,
+      "function": "fallback",
+      "role": "function"
+     },
+     {
+      "line": 34,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "NoFeePonzi.fallback() (Target.sol#21-36) has costly operations inside a loop:\n\t- payoutIndex += 1 (Target.sol#34)\n"
+    }
+   },
+   {
+    "id": "slither-4-costly-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "costly-loop",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 21,
+      "function": "fallback",
+      "role": "function"
+     },
+     {
+      "line": 32,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "NoFeePonzi.fallback() (Target.sol#21-36) has costly operations inside a loop:\n\t- payoutTotal += payouts[payoutIndex].yield (Target.sol#32)\n"
+    }
+   },
+   {
+    "id": "slither-5-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 23,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#23):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-6-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-7-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 21,
+      "function": "fallback",
+      "role": "function"
+     },
+     {
+      "line": 33,
+      "function": "fallback",
+      "role": "node"
+     },
+     {
+      "line": 34,
+      "function": "fallback",
+      "role": "node"
+     },
+     {
+      "line": 32,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in NoFeePonzi.fallback() (Target.sol#21-36):\n\tExternal calls:\n\t- payouts[payoutIndex].addr.send(payouts[payoutIndex].yield) (Target.sol#33)\n\tState variables written after the call(s):\n\t- payoutIndex += 1 (Target.sol#34)\n\t- payoutTotal += payouts[payoutIndex].yield (Target.sol#32)\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.35,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.35,
+   "cpu_s": 0.35,
+   "max_rss_kb_children": 44056
+  },
+  "contract": "NoFeePonzi",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.59,
+  "cpu_s": 0.6,
+  "max_rss_kb": 44056,
+  "returncode": 0
+ }
+}

@@ -1,0 +1,106 @@
+{
+  "schema": "aegisns.codemap/1",
+  "task_id": "pgpt-inc-templedao",
+  "status": "OK",
+  "error": null,
+  "contracts": {
+    "SimpleStakeMigration": {
+      "kind": "contract",
+      "deployable": true,
+      "lines": [
+        4,
+        20
+      ],
+      "inheritance": [],
+      "functions": {
+        "migrateStake(address,uint256)": {
+          "name": "migrateStake",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            9,
+            15
+          ],
+          "header": 9,
+          "lines": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "writes": [
+            {
+              "variable": "oldBalances",
+              "line": 12,
+              "op": "rmw",
+              "operator": "-",
+              "expression": "oldBalances[oldStaking] -= amount",
+              "via": "function"
+            },
+            {
+              "variable": "balances",
+              "line": 14,
+              "op": "rmw",
+              "operator": "+",
+              "expression": "balances[msg.sender] += amount",
+              "via": "function"
+            }
+          ],
+          "transfers": [],
+          "calls": [],
+          "guards": [
+            {
+              "variable": "oldBalances",
+              "line": 10,
+              "expression": "require(bool,string)(oldBalances[oldStaking] >= amount,Insufficient balance in old staking contract)"
+            }
+          ],
+          "reads": [
+            "balances",
+            "oldBalances"
+          ],
+          "condition_reads": [
+            "oldBalances"
+          ],
+          "auth_vars": []
+        },
+        "simulateOldStake(address,uint256)": {
+          "name": "simulateOldStake",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            17,
+            19
+          ],
+          "header": 17,
+          "lines": [
+            17,
+            18,
+            19
+          ],
+          "writes": [
+            {
+              "variable": "oldBalances",
+              "line": 18,
+              "op": "rmw",
+              "operator": "+",
+              "expression": "oldBalances[staker] += amount",
+              "via": "function"
+            }
+          ],
+          "transfers": [],
+          "calls": [],
+          "guards": [],
+          "reads": [
+            "oldBalances"
+          ],
+          "condition_reads": [],
+          "auth_vars": []
+        }
+      }
+    }
+  }
+}

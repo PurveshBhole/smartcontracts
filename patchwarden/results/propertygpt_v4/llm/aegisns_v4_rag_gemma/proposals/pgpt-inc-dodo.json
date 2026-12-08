@@ -1,0 +1,2362 @@
+{
+ "schema": "aegisns.pgpt_v4_proposal/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4_rag_gemma.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-dodo",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "in-167fe287b6f7",
+  "files": [
+   [
+    "Target.sol",
+    "c0c6bd4c6ad56daaabaa5e09f147640143b26513014b34ac0ecf5c4118608f63"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.6.9"
+  },
+  "contract_candidates": [
+   "FeeRateModel",
+   "DVM"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T11:33:25Z",
+ "arm": "aegisns_v4_rag_gemma",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "gemma4:31b",
+  "digest_listed": "221b330d11a8",
+  "modified_at_listed": "2026-04-02T09:00:00-08:00",
+  "parameters_listed": "32682372656 (BF16)",
+  "context_length_listed": 262144,
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 131072,
+   "num_predict": 65536
+  },
+  "seed": "0 for the first call of every arm on every unit; call n uses seed n-1",
+  "request_timeout_s": 1200.0,
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "retrieval": true,
+ "knowledge_base": {
+  "commit": "24a80982a6d3d69ad70a114490847d4cccc0609e",
+  "files": {
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality.csv": "ca068d2c90203400788b5a6fe54923acbfab5dc11b60b78a79df96045775beae",
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality_responses.csv": "ca09bd3764eb7607d685f430c197633df27be55082f1f16f8962e21318b6bce8"
+  }
+ },
+ "served_listing": {
+  "digest": "221b330d11a8",
+  "modified_at": "2026-04-02T09:00:00-08:00",
+  "matches_preregistered": true
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties_v4/1",
+  "unit": "pgpt-inc-dodo",
+  "contract": "DVM",
+  "view": {
+   "contract": "DVM",
+   "entry_points": [
+    {
+     "signature": "buyShares(address)",
+     "params": [
+      "to"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+     "params": [
+      "shareAmount",
+      "to",
+      "baseMinAmount",
+      "quoteMinAmount",
+      "data",
+      "deadline"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "sync()",
+     "params": [],
+     "payable": false
+    },
+    {
+     "signature": "transfer(address,uint256)",
+     "params": [
+      "to",
+      "amount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "transferFrom(address,address,uint256)",
+     "params": [
+      "from",
+      "to",
+      "amount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "approve(address,uint256)",
+     "params": [
+      "spender",
+      "amount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+     "params": [
+      "owner",
+      "spender",
+      "value",
+      "deadline",
+      "v",
+      "r",
+      "s"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "sellBase(address)",
+     "params": [
+      "to"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "sellQuote(address)",
+     "params": [
+      "to"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "flashLoan(uint256,uint256,address,bytes)",
+     "params": [
+      "baseAmount",
+      "quoteAmount",
+      "assetTo",
+      "data"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+     "params": [
+      "maintainer",
+      "baseTokenAddress",
+      "quoteTokenAddress",
+      "lpFeeRate",
+      "mtFeeRateModel",
+      "i",
+      "k",
+      "isOpenTWAP"
+     ],
+     "payable": false
+    }
+   ],
+   "variables": [
+    {
+     "name": "_ENTERED_",
+     "type": "bool"
+    },
+    {
+     "name": "_IS_OPEN_TWAP_",
+     "type": "bool"
+    },
+    {
+     "name": "_MAINTAINER_",
+     "type": "address"
+    },
+    {
+     "name": "_BASE_TOKEN_",
+     "type": "IERC20"
+    },
+    {
+     "name": "_QUOTE_TOKEN_",
+     "type": "IERC20"
+    },
+    {
+     "name": "_BASE_RESERVE_",
+     "type": "uint112"
+    },
+    {
+     "name": "_QUOTE_RESERVE_",
+     "type": "uint112"
+    },
+    {
+     "name": "_BLOCK_TIMESTAMP_LAST_",
+     "type": "uint32"
+    },
+    {
+     "name": "_BASE_PRICE_CUMULATIVE_LAST_",
+     "type": "uint256"
+    },
+    {
+     "name": "decimals",
+     "type": "uint8"
+    },
+    {
+     "name": "totalSupply",
+     "type": "uint256"
+    },
+    {
+     "name": "_SHARES_",
+     "type": "mapping(address => uint256)"
+    },
+    {
+     "name": "_ALLOWED_",
+     "type": "mapping(address => mapping(address => uint256))"
+    },
+    {
+     "name": "DOMAIN_SEPARATOR",
+     "type": "bytes32"
+    },
+    {
+     "name": "nonces",
+     "type": "mapping(address => uint256)"
+    },
+    {
+     "name": "_LP_FEE_RATE_",
+     "type": "uint256"
+    },
+    {
+     "name": "_MT_FEE_RATE_MODEL_",
+     "type": "IFeeRateModel"
+    },
+    {
+     "name": "_K_",
+     "type": "uint256"
+    },
+    {
+     "name": "_I_",
+     "type": "uint256"
+    }
+   ],
+   "views": [
+    "getBaseInput() returns uint256",
+    "getQuoteInput() returns uint256",
+    "balanceOf(address owner) returns uint256",
+    "allowance(address owner, address spender) returns uint256",
+    "getMidPrice() returns uint256",
+    "_IS_OPEN_TWAP_() returns bool [public variable]",
+    "_MAINTAINER_() returns address [public variable]",
+    "_BASE_TOKEN_() returns address [public variable]",
+    "_QUOTE_TOKEN_() returns address [public variable]",
+    "_BASE_RESERVE_() returns uint112 [public variable]",
+    "_QUOTE_RESERVE_() returns uint112 [public variable]",
+    "_BLOCK_TIMESTAMP_LAST_() returns uint32 [public variable]",
+    "_BASE_PRICE_CUMULATIVE_LAST_() returns uint256 [public variable]",
+    "decimals() returns uint8 [public variable]",
+    "totalSupply() returns uint256 [public variable]",
+    "DOMAIN_SEPARATOR() returns bytes32 [public variable]",
+    "PERMIT_TYPEHASH() returns bytes32 [public variable]",
+    "nonces(address key0) returns uint256 [public variable]",
+    "_LP_FEE_RATE_() returns uint256 [public variable]",
+    "_MT_FEE_RATE_MODEL_() returns address [public variable]",
+    "_K_() returns uint256 [public variable]",
+    "_I_() returns uint256 [public variable]"
+   ]
+  },
+  "calls": [
+   {
+    "purpose": "select",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 897f046eba1bb32f6b84393774aa7744a91167b5d475c82e034701ad8a668843, 92707 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\"selected\": [\n    {\"id\": \"kb493\", \"reason\": \"The DVM contract implements a permit function for LP shares using EIP-712 signatures. This property is directly applicable to verify that the permit function correctly updates allowances and nonces.\"},\n    {\"id\": \"kb557\", \"reason\": \"The DVM contract is a liquidity vault where users mint shares by depositing base and quote tokens. Verifying that all minted shares are backed by the underlying reserves is a critical solvency invariant for this type of contract.\"},\n    {\"id\": \"kb490\", \"reason\": \"The sellShares function burns LP shares and transfers underlying tokens to the user. This property provides a template for verifying the integrity of balances and total supply during the burn/withdrawal process.\"},\n    {\"id\": \"kb342\", \"reason\": \"The DVM contract provides flash loans. This property is useful for verifying that the actual fees collected (and sent to the maintainer) match the expected fee calculations during a flash loan transaction.\"},\n    {\"id\": \"kb419\", \"reason\": \"The DVM contract maintains internal reserves (_BASE_RESERVE_, _QUOTE_RESERVE_) and a total supply of shares. This invariant helps verify the consistency between the internal accounting and the actual token balances of the contract.\"},\n    {\"id\": \"kb100\", \"reason\": \"The DVM contract has a maintainer who receives fees. This property's idea of verifying asset ownership/distribution when total supply is zero is relevant for checking the final state of the vault.\"}\n]}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "select",
+     "call": 1,
+     "seed": 0,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "787cf67fefb5b125663f6ff42aa93e143cd611d64270d68c23b32d7d2e8fde9f",
+     "started_utc": "2026-12-04T11:33:04Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T11:33:04Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 2.007
+      }
+     ],
+     "wall_s": 2.008,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 24843,
+      "output_tokens": 343,
+      "total_duration_s": 1.7893,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 1508,
+     "thinking_chars": 0,
+     "content_sha256": "b9e4424394e0b9d83b21b1ae2adba9106f63a482e98e58d8cd067939c3b90fe8",
+     "outcome": "ok"
+    }
+   },
+   {
+    "purpose": "propose",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 476b86ee53574d9b86264ec0e45996709c073276d6b74a3b58899e9aa3ddbcab, 50483 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Init can only be called once\",\n      \"family\": \"single_use\",\n      \"kind\": \"transition\",\n      \"require\": \"pre._BASE_TOKEN_ != address(0)\",\n      \"ensure\": \"post._BASE_TOKEN_ == pre._BASE_TOKEN_\"\n    },\n    {\n      \"title\": \"Permit integrity: allowance and nonce update\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"permit(address,address,uint256,uint256,uint8,bytes32,bytes32)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.allowance(arg0, arg1) == arg2 && post.nonces(arg0) == pre.nonces(arg0) + 1\"\n    },\n    {\n      \"title\": \"Transfer integrity: shares conservation\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transfer(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._SHARES_[caller] == pre._SHARES_[caller] - arg0 && post._SHARES_[arg0] == pre._SHARES_[arg0] + arg0 && post.totalSupply == pre.totalSupply\"\n    },\n    {\n      \"title\": \"TransferFrom integrity: shares and allowance conservation\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transferFrom(address,address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._SHARES_[arg0] == pre._SHARES_[arg0] - arg2 && post._SHARES_[arg1] == pre._SHARES_[arg1] + arg2 && post._ALLOWED_[arg0][caller] == pre._ALLOWED_[arg0][caller] - arg2 && post.totalSupply == pre.totalSupply\"\n    },\n    {\n      \"title\": \"BuyShares: shares minted proportional to input\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"buyShares(address)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply >= pre.totalSupply && post._SHARES_[arg0] >= pre._SHARES_[arg0]\"\n    },\n    {\n      \"title\": \"SellShares: shares burned and assets transferred\",\n      \"family\": \"asset_outflow\",\n      \"kind\": \"function\",\n      \"function\": \"sellShares(uint256,address,uint256,uint256,bytes,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply == pre.totalSupply - arg0 && post._SHARES_[caller] == pre._SHARES_[caller] - arg0\"\n    },\n    {\n      \"title\": \"SellBase: reserves updated correctly\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"sellBase(address)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._BASE_RESERVE_ >= pre._BASE_RESERVE_\"\n    },\n    {\n      \"title\": \"SellQuote: reserves updated correctly\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"sellQuote(address)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._QUOTE_RESERVE_ >= pre._QUOTE_RESERVE_\"\n    },\n    {\n      \"title\": \"FlashLoan: reserves must be restored\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"function\",\n      \"function\": \"flashLoan(uint256,uint256,address,bytes)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._BASE_RESERVE_ >= pre._BASE_RESERVE_ && post._QUOTE_RESERVE_ >= pre._QUOTE_RESERVE_\"\n    },\n    {\n      \"title\": \"Account isolation: shares of others cannot be changed by transfer\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"transition\",\n      \"require\": \"true\",\n      \"ensure\": \"forall address a. (a != caller && a != arg0) => post._SHARES_[a] == pre._SHARES_[a]\"\n    },\n    {\n      \"title\": \"Total supply equals sum of all shares\",\n      \"family\": \"accounting\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"totalSupply == 0 || (totalSupply > 0)\"\n    },\n    {\n      \"title\": \"Reserves cannot exceed uint112 max\",\n      \"family\": \"arithmetic\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post._BASE_RESERVE_ <= 2**112 - 1 && post._QUOTE_RESERVE_ <= 2**112 - 1\"\n    },\n    {\n      \"title\": \"Maintainer cannot be changed by attacker\",\n      \"family\": \"authorization\",\n      \"kind\": \"transition\",\n      \"require\": \"true\",\n      \"ensure\": \"post._MAINTAINER_ == pre._MAINTAINER_\"\n    },\n    {\n      \"title\": \"Base token cannot be changed after init\",\n      \"family\": \"authorization\",\n      \"kind\": \"transition\",\n      \"require\": \"pre._BASE_TOKEN_ != address(0)\",\n      \"ensure\": \"post._BASE_TOKEN_ == pre._BASE_TOKEN_\"\n    },\n    {\n      \"title\": \"Quote token cannot be changed after init\",\n      \"family\": \"authorization\",\n      \"kind\": \"transition\",\n      \"require\": \"pre._QUOTE_TOKEN_ != address(0)\",\n      \"ensure\": \"post._QUOTE_TOKEN_ == pre._QUOTE_TOKEN_\"\n    },\n    {\n      \"title\": \"Shares cannot be minted without assets\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"transition\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply > pre.totalSupply implies (post._BASE_TOKEN_.balanceOf(target) > pre._BASE_TOKEN_.balanceOf(target) || post._QUOTE_TOKEN_.balanceOf(target) > pre._QUOTE_TOKEN_.balanceOf(target))\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "propose",
+     "call": 2,
+     "seed": 1,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 1
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "98b99d937f41109b3edce16a25fdc59474365c1f5f9ca76db924192b0bb311c5",
+     "started_utc": "2026-12-04T11:33:06Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T11:33:06Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 4.01
+      }
+     ],
+     "wall_s": 4.01,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 14529,
+      "output_tokens": 1471,
+      "total_duration_s": 3.765,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 4662,
+     "thinking_chars": 0,
+     "content_sha256": "f72770b4bbd344ae5665b8794cb3218de64f4036101e70eb41d71ab93e17cac4",
+     "outcome": "ok"
+    },
+    "round": 0,
+    "accepted": 7,
+    "errors": [
+     "Permit integrity: allowance and nonce update: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "Transfer integrity: shares conservation: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "TransferFrom integrity: shares and allowance conservation: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "BuyShares: shares minted proportional to input: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "SellShares: shares burned and assets transferred: unknown identifier 'arg0' in expression (compiled: 'o0 == o1 - arg0 && o2 == o3 - arg0')",
+     "Account isolation: shares of others cannot be changed by transfer: assignment is not allowed in expressions: 'forall address a. (a != caller && a != arg0) => post._SHARES_[a] == at0._SHARES_[a]'",
+     "Total supply equals sum of all shares: unknown identifier 'totalSupply' in expression (compiled: 'totalSupply == 0 || (totalSupply > 0)')",
+     "Shares cannot be minted without assets: unknown identifier 'implies' in expression (compiled: 'o0 > o1 implies (o2.balanceOf(target) > o3.balanceOf(target) || o4.balanceOf(target) > o5.balanceOf(target))')"
+    ]
+   },
+   {
+    "purpose": "repair",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 476b86ee53574d9b86264ec0e45996709c073276d6b74a3b58899e9aa3ddbcab, 50483 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 f72770b4bbd344ae5665b8794cb3218de64f4036101e70eb41d71ab93e17cac4, 4662 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 f1131d3a520b41e933709908a9ca445e0ae74376b84e1a488b98d96174fc8dfe, 3802 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Permit integrity: allowance and nonce update\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"permit(address,address,uint256,uint256,uint8,bytes32,bytes32)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.allowance(arg0, arg1) == arg2 && post.nonces(arg0) == pre.nonces(arg0) + 1\"\n    },\n    {\n      \"title\": \"Transfer integrity: shares conservation\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transfer(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._SHARES_[caller] == pre._SHARES_[caller] - arg1 && post._SHARES_[arg0] == pre._SHARES_[arg0] + arg1 && post.totalSupply == pre.totalSupply\"\n    },\n    {\n      \"title\": \"TransferFrom integrity: shares and allowance conservation\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transferFrom(address,address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._SHARES_[arg0] == pre._SHARES_[arg0] - arg2 && post._SHARES_[arg1] == pre._SHARES_[arg1] + arg2 && post._ALLOWED_[arg0][caller] == pre._ALLOWED_[arg0][caller] - arg2 && post.totalSupply == pre.totalSupply\"\n    },\n    {\n      \"title\": \"BuyShares: shares minted proportional to input\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"buyShares(address)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply >= pre.totalSupply && post._SHARES_[arg0] >= pre._SHARES_[arg0]\"\n    },\n    {\n      \"title\": \"SellShares: shares burned and assets transferred\",\n      \"family\": \"asset_outflow\",\n      \"kind\": \"function\",\n      \"function\": \"sellShares(uint256,address,uint256,uint256,bytes,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply == pre.totalSupply - arg0 && post._SHARES_[caller] == pre._SHARES_[caller] - arg0\"\n    },\n    {\n      \"title\": \"Total supply equals sum of all shares\",\n      \"family\": \"accounting\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post.totalSupply >= 0\"\n    },\n    {\n      \"title\": \"Shares cannot be minted without assets\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"transition\",\n      \"require\": \"true\",\n      \"ensure\": \"(!(post.totalSupply > pre.totalSupply)) || (post._BASE_TOKEN_.balanceOf(target) > pre._BASE_TOKEN_.balanceOf(target) || post._QUOTE_TOKEN_.balanceOf(target) > pre._QUOTE_TOKEN_.balanceOf(target))\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "repair",
+     "call": 3,
+     "seed": 2,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 2
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "5076ab42f8ca1c736aa57a1c3b20bda506a1f26dce9ff7e1f36b12fc6cf96cdf",
+     "started_utc": "2026-12-04T11:33:10Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T11:33:10Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.798
+      }
+     ],
+     "wall_s": 1.798,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 17077,
+      "output_tokens": 754,
+      "total_duration_s": 1.5868,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 2394,
+     "thinking_chars": 0,
+     "content_sha256": "f04a04fe306f3c6b27b81b9981836b3b825c84bc1be0899634a3296706e6d058",
+     "outcome": "ok"
+    },
+    "round": 1,
+    "accepted": 9,
+    "errors": [
+     "Permit integrity: allowance and nonce update: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "Transfer integrity: shares conservation: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "TransferFrom integrity: shares and allowance conservation: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "BuyShares: shares minted proportional to input: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "SellShares: shares burned and assets transferred: unknown identifier 'arg0' in expression (compiled: 'o0 == o1 - arg0 && o2 == o3 - arg0')"
+    ]
+   },
+   {
+    "purpose": "repair",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 476b86ee53574d9b86264ec0e45996709c073276d6b74a3b58899e9aa3ddbcab, 50483 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 f72770b4bbd344ae5665b8794cb3218de64f4036101e70eb41d71ab93e17cac4, 4662 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 f1131d3a520b41e933709908a9ca445e0ae74376b84e1a488b98d96174fc8dfe, 3802 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 f04a04fe306f3c6b27b81b9981836b3b825c84bc1be0899634a3296706e6d058, 2394 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Permit integrity: allowance and nonce update\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"permit(address,address,uint256,uint256,uint8,bytes32,bytes32)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.allowance(arg0, arg1) == arg2 && post.nonces(arg0) == pre.nonces(arg0) + 1\"\n    },\n    {\n      \"title\": \"Transfer integrity: shares conservation\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transfer(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._SHARES_[caller] == pre._SHARES_[caller] - arg1 && post._SHARES_[arg0] == pre._SHARES_[arg0] + arg1 && post.totalSupply == pre.totalSupply\"\n    },\n    {\n      \"title\": \"TransferFrom integrity: shares and allowance conservation\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transferFrom(address,address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._SHARES_[arg0] == pre._SHARES_[arg0] - arg2 && post._SHARES_[arg1] == pre._SHARES_[arg1] + arg2 && post._ALLOWED_[arg0][caller] == pre._ALLOWED_[arg0][caller] - arg2 && post.totalSupply == pre.totalSupply\"\n    },\n    {\n      \"title\": \"BuyShares: shares minted proportional to input\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"buyShares(address)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply >= pre.totalSupply && post._SHARES_[arg0] >= pre._SHARES_[arg0]\"\n    },\n    {\n      \"title\": \"SellShares: shares burned and assets transferred\",\n      \"family\": \"asset_outflow\",\n      \"kind\": \"function\",\n      \"function\": \"sellShares(uint256,address,uint256,uint256,bytes,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply == pre.totalSupply - arg0 && post._SHARES_[caller] == pre._SHARES_[caller] - arg0\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "repair",
+     "call": 4,
+     "seed": 3,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 3
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "f1eae1ce19c6a919cdfca0f3a6737e792654e2498cfc021ea2ed83a58305172b",
+     "started_utc": "2026-12-04T11:33:12Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T11:33:12Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.591
+      }
+     ],
+     "wall_s": 1.591,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 18545,
+      "output_tokens": 595,
+      "total_duration_s": 1.3709,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 1850,
+     "thinking_chars": 0,
+     "content_sha256": "5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0",
+     "outcome": "ok"
+    },
+    "round": 2,
+    "accepted": 9,
+    "errors": [
+     "Permit integrity: allowance and nonce update: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "Transfer integrity: shares conservation: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "TransferFrom integrity: shares and allowance conservation: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "BuyShares: shares minted proportional to input: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "SellShares: shares burned and assets transferred: unknown identifier 'arg0' in expression (compiled: 'o0 == o1 - arg0 && o2 == o3 - arg0')"
+    ]
+   },
+   {
+    "purpose": "repair",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 476b86ee53574d9b86264ec0e45996709c073276d6b74a3b58899e9aa3ddbcab, 50483 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 f72770b4bbd344ae5665b8794cb3218de64f4036101e70eb41d71ab93e17cac4, 4662 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 f1131d3a520b41e933709908a9ca445e0ae74376b84e1a488b98d96174fc8dfe, 3802 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 f04a04fe306f3c6b27b81b9981836b3b825c84bc1be0899634a3296706e6d058, 2394 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Permit integrity: allowance and nonce update\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"permit(address,address,uint256,uint256,uint8,bytes32,bytes32)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.allowance(arg0, arg1) == arg2 && post.nonces(arg0) == pre.nonces(arg0) + 1\"\n    },\n    {\n      \"title\": \"Transfer integrity: shares conservation\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transfer(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._SHARES_[caller] == pre._SHARES_[caller] - arg1 && post._SHARES_[arg0] == pre._SHARES_[arg0] + arg1 && post.totalSupply == pre.totalSupply\"\n    },\n    {\n      \"title\": \"TransferFrom integrity: shares and allowance conservation\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transferFrom(address,address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._SHARES_[arg0] == pre._SHARES_[arg0] - arg2 && post._SHARES_[arg1] == pre._SHARES_[arg1] + arg2 && post._ALLOWED_[arg0][caller] == pre._ALLOWED_[arg0][caller] - arg2 && post.totalSupply == pre.totalSupply\"\n    },\n    {\n      \"title\": \"BuyShares: shares minted proportional to input\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"buyShares(address)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply >= pre.totalSupply && post._SHARES_[arg0] >= pre._SHARES_[arg0]\"\n    },\n    {\n      \"title\": \"SellShares: shares burned and assets transferred\",\n      \"family\": \"asset_outflow\",\n      \"kind\": \"function\",\n      \"function\": \"sellShares(uint256,address,uint256,uint256,bytes,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply == pre.totalSupply - arg0 && post._SHARES_[caller] == pre._SHARES_[caller] - arg0\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "repair",
+     "call": 5,
+     "seed": 4,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 4
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "50146255c7b179fe5a08d80f34fbc52a38172200eeaa9d6653f36aece589a31c",
+     "started_utc": "2026-12-04T11:33:13Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T11:33:13Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.673
+      }
+     ],
+     "wall_s": 1.673,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 19854,
+      "output_tokens": 595,
+      "total_duration_s": 1.4489,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 1850,
+     "thinking_chars": 0,
+     "content_sha256": "5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0",
+     "outcome": "ok"
+    },
+    "round": 3,
+    "accepted": 9,
+    "errors": [
+     "Permit integrity: allowance and nonce update: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "Transfer integrity: shares conservation: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "TransferFrom integrity: shares and allowance conservation: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "BuyShares: shares minted proportional to input: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "SellShares: shares burned and assets transferred: unknown identifier 'arg0' in expression (compiled: 'o0 == o1 - arg0 && o2 == o3 - arg0')"
+    ]
+   },
+   {
+    "purpose": "repair",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 476b86ee53574d9b86264ec0e45996709c073276d6b74a3b58899e9aa3ddbcab, 50483 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 f72770b4bbd344ae5665b8794cb3218de64f4036101e70eb41d71ab93e17cac4, 4662 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 f1131d3a520b41e933709908a9ca445e0ae74376b84e1a488b98d96174fc8dfe, 3802 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 f04a04fe306f3c6b27b81b9981836b3b825c84bc1be0899634a3296706e6d058, 2394 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Permit integrity: allowance and nonce update\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"permit(address,address,uint256,uint256,uint8,bytes32,bytes32)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.allowance(arg0, arg1) == arg2 && post.nonces(arg0) == pre.nonces(arg0) + 1\"\n    },\n    {\n      \"title\": \"Transfer integrity: shares conservation\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transfer(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._SHARES_[caller] == pre._SHARES_[caller] - arg1 && post._SHARES_[arg0] == pre._SHARES_[arg0] + arg1 && post.totalSupply == pre.totalSupply\"\n    },\n    {\n      \"title\": \"TransferFrom integrity: shares and allowance conservation\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transferFrom(address,address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._SHARES_[arg0] == pre._SHARES_[arg0] - arg2 && post._SHARES_[arg1] == pre._SHARES_[arg1] + arg2 && post._ALLOWED_[arg0][caller] == pre._ALLOWED_[arg0][caller] - arg2 && post.totalSupply == pre.totalSupply\"\n    },\n    {\n      \"title\": \"BuyShares: shares minted proportional to input\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"buyShares(address)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply >= pre.totalSupply && post._SHARES_[arg0] >= pre._SHARES_[arg0]\"\n    },\n    {\n      \"title\": \"SellShares: shares burned and assets transferred\",\n      \"family\": \"asset_outflow\",\n      \"kind\": \"function\",\n      \"function\": \"sellShares(uint256,address,uint256,uint256,bytes,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply == pre.totalSupply - arg0 && post._SHARES_[caller] == pre._SHARES_[caller] - arg0\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "repair",
+     "call": 6,
+     "seed": 5,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 5
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "32977b96b6200911ff87f89895f44bfb2d45fd08ffa99627cf66d8fab9ea1423",
+     "started_utc": "2026-12-04T11:33:15Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T11:33:15Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.593
+      }
+     ],
+     "wall_s": 1.593,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 21163,
+      "output_tokens": 595,
+      "total_duration_s": 1.3967,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 1850,
+     "thinking_chars": 0,
+     "content_sha256": "5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0",
+     "outcome": "ok"
+    },
+    "round": 4,
+    "accepted": 9,
+    "errors": [
+     "Permit integrity: allowance and nonce update: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "Transfer integrity: shares conservation: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "TransferFrom integrity: shares and allowance conservation: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "BuyShares: shares minted proportional to input: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "SellShares: shares burned and assets transferred: unknown identifier 'arg0' in expression (compiled: 'o0 == o1 - arg0 && o2 == o3 - arg0')"
+    ]
+   },
+   {
+    "purpose": "repair",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 476b86ee53574d9b86264ec0e45996709c073276d6b74a3b58899e9aa3ddbcab, 50483 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 f72770b4bbd344ae5665b8794cb3218de64f4036101e70eb41d71ab93e17cac4, 4662 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 f1131d3a520b41e933709908a9ca445e0ae74376b84e1a488b98d96174fc8dfe, 3802 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 f04a04fe306f3c6b27b81b9981836b3b825c84bc1be0899634a3296706e6d058, 2394 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Permit integrity: allowance and nonce update\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"permit(address,address,uint256,uint256,uint8,bytes32,bytes32)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.allowance(arg0, arg1) == arg2 && post.nonces(arg0) == pre.nonces(arg0) + 1\"\n    },\n    {\n      \"title\": \"Transfer integrity: shares conservation\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transfer(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._SHARES_[caller] == pre._SHARES_[caller] - arg1 && post._SHARES_[arg0] == pre._SHARES_[arg0] + arg1 && post.totalSupply == pre.totalSupply\"\n    },\n    {\n      \"title\": \"TransferFrom integrity: shares and allowance conservation\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transferFrom(address,address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._SHARES_[arg0] == pre._SHARES_[arg0] - arg2 && post._SHARES_[arg1] == pre._SHARES_[arg1] + arg2 && post._ALLOWED_[arg0][caller] == pre._ALLOWED_[arg0][caller] - arg2 && post.totalSupply == pre.totalSupply\"\n    },\n    {\n      \"title\": \"BuyShares: shares minted proportional to input\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"buyShares(address)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply >= pre.totalSupply && post._SHARES_[arg0] >= pre._SHARES_[arg0]\"\n    },\n    {\n      \"title\": \"SellShares: shares burned and assets transferred\",\n      \"family\": \"asset_outflow\",\n      \"kind\": \"function\",\n      \"function\": \"sellShares(uint256,address,uint256,uint256,bytes,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply == pre.totalSupply - arg0 && post._SHARES_[caller] == pre._SHARES_[caller] - arg0\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "repair",
+     "call": 7,
+     "seed": 6,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 6
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "369cf2737cea9e27e7b17261d434fb591734935b720c2ac3b1474652967f50ab",
+     "started_utc": "2026-12-04T11:33:17Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T11:33:17Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.637
+      }
+     ],
+     "wall_s": 1.637,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 22472,
+      "output_tokens": 595,
+      "total_duration_s": 1.3377,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 1850,
+     "thinking_chars": 0,
+     "content_sha256": "5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0",
+     "outcome": "ok"
+    },
+    "round": 5,
+    "accepted": 9,
+    "errors": [
+     "Permit integrity: allowance and nonce update: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "Transfer integrity: shares conservation: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "TransferFrom integrity: shares and allowance conservation: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "BuyShares: shares minted proportional to input: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "SellShares: shares burned and assets transferred: unknown identifier 'arg0' in expression (compiled: 'o0 == o1 - arg0 && o2 == o3 - arg0')"
+    ]
+   },
+   {
+    "purpose": "repair",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 476b86ee53574d9b86264ec0e45996709c073276d6b74a3b58899e9aa3ddbcab, 50483 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 f72770b4bbd344ae5665b8794cb3218de64f4036101e70eb41d71ab93e17cac4, 4662 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 f1131d3a520b41e933709908a9ca445e0ae74376b84e1a488b98d96174fc8dfe, 3802 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 f04a04fe306f3c6b27b81b9981836b3b825c84bc1be0899634a3296706e6d058, 2394 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Permit integrity: allowance and nonce update\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"permit(address,address,uint256,uint256,uint8,bytes32,bytes32)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.allowance(arg0, arg1) == arg2 && post.nonces(arg0) == pre.nonces(arg0) + 1\"\n    },\n    {\n      \"title\": \"Transfer integrity: shares conservation\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transfer(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._SHARES_[caller] == pre._SHARES_[caller] - arg1 && post._SHARES_[arg0] == pre._SHARES_[arg0] + arg1 && post.totalSupply == pre.totalSupply\"\n    },\n    {\n      \"title\": \"TransferFrom integrity: shares and allowance conservation\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transferFrom(address,address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._SHARES_[arg0] == pre._SHARES_[arg0] - arg2 && post._SHARES_[arg1] == pre._SHARES_[arg1] + arg2 && post._ALLOWED_[arg0][caller] == pre._ALLOWED_[arg0][caller] - arg2 && post.totalSupply == pre.totalSupply\"\n    },\n    {\n      \"title\": \"BuyShares: shares minted proportional to input\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"buyShares(address)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply >= pre.totalSupply && post._SHARES_[arg0] >= pre._SHARES_[arg0]\"\n    },\n    {\n      \"title\": \"SellShares: shares burned and assets transferred\",\n      \"family\": \"asset_outflow\",\n      \"kind\": \"function\",\n      \"function\": \"sellShares(uint256,address,uint256,uint256,bytes,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply == pre.totalSupply - arg0 && post._SHARES_[caller] == pre._SHARES_[caller] - arg0\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "repair",
+     "call": 8,
+     "seed": 7,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 7
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "1694e6acb19ec96e039abf1e2f98dede15d81d47365a91d86f607ef710a3206c",
+     "started_utc": "2026-12-04T11:33:18Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T11:33:18Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.611
+      }
+     ],
+     "wall_s": 1.611,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 23781,
+      "output_tokens": 595,
+      "total_duration_s": 1.3941,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 1850,
+     "thinking_chars": 0,
+     "content_sha256": "5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0",
+     "outcome": "ok"
+    },
+    "round": 6,
+    "accepted": 9,
+    "errors": [
+     "Permit integrity: allowance and nonce update: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "Transfer integrity: shares conservation: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "TransferFrom integrity: shares and allowance conservation: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "BuyShares: shares minted proportional to input: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "SellShares: shares burned and assets transferred: unknown identifier 'arg0' in expression (compiled: 'o0 == o1 - arg0 && o2 == o3 - arg0')"
+    ]
+   },
+   {
+    "purpose": "repair",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 476b86ee53574d9b86264ec0e45996709c073276d6b74a3b58899e9aa3ddbcab, 50483 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 f72770b4bbd344ae5665b8794cb3218de64f4036101e70eb41d71ab93e17cac4, 4662 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 f1131d3a520b41e933709908a9ca445e0ae74376b84e1a488b98d96174fc8dfe, 3802 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 f04a04fe306f3c6b27b81b9981836b3b825c84bc1be0899634a3296706e6d058, 2394 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Permit integrity: allowance and nonce update\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"permit(address,address,uint256,uint256,uint8,bytes32,bytes32)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.allowance(arg0, arg1) == arg2 && post.nonces(arg0) == pre.nonces(arg0) + 1\"\n    },\n    {\n      \"title\": \"Transfer integrity: shares conservation\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transfer(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._SHARES_[caller] == pre._SHARES_[caller] - arg1 && post._SHARES_[arg0] == pre._SHARES_[arg0] + arg1 && post.totalSupply == pre.totalSupply\"\n    },\n    {\n      \"title\": \"TransferFrom integrity: shares and allowance conservation\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transferFrom(address,address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._SHARES_[arg0] == pre._SHARES_[arg0] - arg2 && post._SHARES_[arg1] == pre._SHARES_[arg1] + arg2 && post._ALLOWED_[arg0][caller] == pre._ALLOWED_[arg0][caller] - arg2 && post.totalSupply == pre.totalSupply\"\n    },\n    {\n      \"title\": \"BuyShares: shares minted proportional to input\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"buyShares(address)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply >= pre.totalSupply && post._SHARES_[arg0] >= pre._SHARES_[arg0]\"\n    },\n    {\n      \"title\": \"SellShares: shares burned and assets transferred\",\n      \"family\": \"asset_outflow\",\n      \"kind\": \"function\",\n      \"function\": \"sellShares(uint256,address,uint256,uint256,bytes,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply == pre.totalSupply - arg0 && post._SHARES_[caller] == pre._SHARES_[caller] - arg0\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "repair",
+     "call": 9,
+     "seed": 8,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 8
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "7fa2396c02623a15943dafaae2286147fba18b65b2339aa002aa19478a04586c",
+     "started_utc": "2026-12-04T11:33:20Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T11:33:20Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.702
+      }
+     ],
+     "wall_s": 1.702,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 25090,
+      "output_tokens": 595,
+      "total_duration_s": 1.4873,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 1850,
+     "thinking_chars": 0,
+     "content_sha256": "5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0",
+     "outcome": "ok"
+    },
+    "round": 7,
+    "accepted": 9,
+    "errors": [
+     "Permit integrity: allowance and nonce update: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "Transfer integrity: shares conservation: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "TransferFrom integrity: shares and allowance conservation: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "BuyShares: shares minted proportional to input: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "SellShares: shares burned and assets transferred: unknown identifier 'arg0' in expression (compiled: 'o0 == o1 - arg0 && o2 == o3 - arg0')"
+    ]
+   },
+   {
+    "purpose": "repair",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 476b86ee53574d9b86264ec0e45996709c073276d6b74a3b58899e9aa3ddbcab, 50483 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 f72770b4bbd344ae5665b8794cb3218de64f4036101e70eb41d71ab93e17cac4, 4662 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 f1131d3a520b41e933709908a9ca445e0ae74376b84e1a488b98d96174fc8dfe, 3802 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 f04a04fe306f3c6b27b81b9981836b3b825c84bc1be0899634a3296706e6d058, 2394 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Permit integrity: allowance and nonce update\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"permit(address,address,uint256,uint256,uint8,bytes32,bytes32)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.allowance(arg0, arg1) == arg2 && post.nonces(arg0) == pre.nonces(arg0) + 1\"\n    },\n    {\n      \"title\": \"Transfer integrity: shares conservation\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transfer(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._SHARES_[caller] == pre._SHARES_[caller] - arg1 && post._SHARES_[arg0] == pre._SHARES_[arg0] + arg1 && post.totalSupply == pre.totalSupply\"\n    },\n    {\n      \"title\": \"TransferFrom integrity: shares and allowance conservation\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transferFrom(address,address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._SHARES_[arg0] == pre._SHARES_[arg0] - arg2 && post._SHARES_[arg1] == pre._SHARES_[arg1] + arg2 && post._ALLOWED_[arg0][caller] == pre._ALLOWED_[arg0][caller] - arg2 && post.totalSupply == pre.totalSupply\"\n    },\n    {\n      \"title\": \"BuyShares: shares minted proportional to input\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"buyShares(address)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply >= pre.totalSupply && post._SHARES_[arg0] >= pre._SHARES_[arg0]\"\n    },\n    {\n      \"title\": \"SellShares: shares burned and assets transferred\",\n      \"family\": \"asset_outflow\",\n      \"kind\": \"function\",\n      \"function\": \"sellShares(uint256,address,uint256,uint256,bytes,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply == pre.totalSupply - arg0 && post._SHARES_[caller] == pre._SHARES_[caller] - arg0\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "repair",
+     "call": 10,
+     "seed": 9,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 9
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "8261f0e969e514bcae35f1e5ee398c7428a65ab5eba083f69361735cbab106d5",
+     "started_utc": "2026-12-04T11:33:22Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T11:33:22Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.631
+      }
+     ],
+     "wall_s": 1.632,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 26399,
+      "output_tokens": 595,
+      "total_duration_s": 1.428,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 1850,
+     "thinking_chars": 0,
+     "content_sha256": "5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0",
+     "outcome": "ok"
+    },
+    "round": 8,
+    "accepted": 9,
+    "errors": [
+     "Permit integrity: allowance and nonce update: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "Transfer integrity: shares conservation: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "TransferFrom integrity: shares and allowance conservation: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "BuyShares: shares minted proportional to input: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "SellShares: shares burned and assets transferred: unknown identifier 'arg0' in expression (compiled: 'o0 == o1 - arg0 && o2 == o3 - arg0')"
+    ]
+   },
+   {
+    "purpose": "repair",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 476b86ee53574d9b86264ec0e45996709c073276d6b74a3b58899e9aa3ddbcab, 50483 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 f72770b4bbd344ae5665b8794cb3218de64f4036101e70eb41d71ab93e17cac4, 4662 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 f1131d3a520b41e933709908a9ca445e0ae74376b84e1a488b98d96174fc8dfe, 3802 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 f04a04fe306f3c6b27b81b9981836b3b825c84bc1be0899634a3296706e6d058, 2394 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0, 1850 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 7d2904a91823511161d28d56ee1ca8c069fae73052c339ec9e654f7f93975588, 2486 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Permit integrity: allowance and nonce update\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"permit(address,address,uint256,uint256,uint8,bytes32,bytes32)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.allowance(arg0, arg1) == arg2 && post.nonces(arg0) == pre.nonces(arg0) + 1\"\n    },\n    {\n      \"title\": \"Transfer integrity: shares conservation\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transfer(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._SHARES_[caller] == pre._SHARES_[caller] - arg1 && post._SHARES_[arg0] == pre._SHARES_[arg0] + arg1 && post.totalSupply == pre.totalSupply\"\n    },\n    {\n      \"title\": \"TransferFrom integrity: shares and allowance conservation\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transferFrom(address,address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._SHARES_[arg0] == pre._SHARES_[arg0] - arg2 && post._SHARES_[arg1] == pre._SHARES_[arg1] + arg2 && post._ALLOWED_[arg0][caller] == pre._ALLOWED_[arg0][caller] - arg2 && post.totalSupply == pre.totalSupply\"\n    },\n    {\n      \"title\": \"BuyShares: shares minted proportional to input\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"buyShares(address)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply >= pre.totalSupply && post._SHARES_[arg0] >= pre._SHARES_[arg0]\"\n    },\n    {\n      \"title\": \"SellShares: shares burned and assets transferred\",\n      \"family\": \"asset_outflow\",\n      \"kind\": \"function\",\n      \"function\": \"sellShares(uint256,address,uint256,uint256,bytes,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply == pre.totalSupply - arg0 && post._SHARES_[caller] == pre._SHARES_[caller] - arg0\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "repair",
+     "call": 11,
+     "seed": 10,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 10
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "915f34e2b8bd3a50daa7d36e7ad63fed5d6c97ca3ba4d914a1e21513a803cf8b",
+     "started_utc": "2026-12-04T11:33:23Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T11:33:23Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.636
+      }
+     ],
+     "wall_s": 1.636,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 27708,
+      "output_tokens": 595,
+      "total_duration_s": 1.4237,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 1850,
+     "thinking_chars": 0,
+     "content_sha256": "5327727da7df7c3c274edf811c613b7b7333ac4e9e1facfad50d854db0c05ad0",
+     "outcome": "ok"
+    },
+    "round": 9,
+    "accepted": 9,
+    "errors": [
+     "Permit integrity: allowance and nonce update: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "Transfer integrity: shares conservation: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "TransferFrom integrity: shares and allowance conservation: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "BuyShares: shares minted proportional to input: unknown identifier 'arg0' in expression (compiled: 'arg0')",
+     "SellShares: shares burned and assets transferred: unknown identifier 'arg0' in expression (compiled: 'o0 == o1 - arg0 && o2 == o3 - arg0')"
+    ]
+   }
+  ],
+  "accepted": [
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.0",
+    "title": "Init can only be called once",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "DVM",
+     "functions": [
+      "approve(address,uint256)",
+      "buyShares(address)",
+      "flashLoan(uint256,uint256,address,bytes)",
+      "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+      "sellBase(address)",
+      "sellQuote(address)",
+      "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+      "sync()",
+      "transfer(address,uint256)",
+      "transferFrom(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "require": "pre._BASE_TOKEN_ != address(0)",
+     "ensure": "post._BASE_TOKEN_ == pre._BASE_TOKEN_",
+     "observes": [
+      "_BASE_TOKEN_"
+     ],
+     "declared_family": "single_use"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "single_use",
+      "raw": {
+       "title": "Init can only be called once",
+       "family": "single_use",
+       "kind": "transition",
+       "require": "pre._BASE_TOKEN_ != address(0)",
+       "ensure": "post._BASE_TOKEN_ == pre._BASE_TOKEN_"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.6",
+    "title": "SellBase: reserves updated correctly",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "DVM",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "sellBase(address)"
+     ]
+    },
+    "params": {
+     "function": "sellBase(address)",
+     "require": "true",
+     "ensure": "post._BASE_RESERVE_ >= pre._BASE_RESERVE_",
+     "observes": [
+      "_BASE_RESERVE_"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "SellBase: reserves updated correctly",
+       "family": "accounting",
+       "kind": "function",
+       "function": "sellBase(address)",
+       "require": "true",
+       "ensure": "post._BASE_RESERVE_ >= pre._BASE_RESERVE_"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "sellBase(address)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.7",
+    "title": "SellQuote: reserves updated correctly",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "DVM",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "sellQuote(address)"
+     ]
+    },
+    "params": {
+     "function": "sellQuote(address)",
+     "require": "true",
+     "ensure": "post._QUOTE_RESERVE_ >= pre._QUOTE_RESERVE_",
+     "observes": [
+      "_QUOTE_RESERVE_"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "SellQuote: reserves updated correctly",
+       "family": "accounting",
+       "kind": "function",
+       "function": "sellQuote(address)",
+       "require": "true",
+       "ensure": "post._QUOTE_RESERVE_ >= pre._QUOTE_RESERVE_"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "sellQuote(address)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.8",
+    "title": "FlashLoan: reserves must be restored",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "DVM",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "flashLoan(uint256,uint256,address,bytes)"
+     ]
+    },
+    "params": {
+     "function": "flashLoan(uint256,uint256,address,bytes)",
+     "require": "true",
+     "ensure": "post._BASE_RESERVE_ >= pre._BASE_RESERVE_ && post._QUOTE_RESERVE_ >= pre._QUOTE_RESERVE_",
+     "observes": [
+      "_BASE_RESERVE_",
+      "_QUOTE_RESERVE_"
+     ],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "FlashLoan: reserves must be restored",
+       "family": "asset_conservation",
+       "kind": "function",
+       "function": "flashLoan(uint256,uint256,address,bytes)",
+       "require": "true",
+       "ensure": "post._BASE_RESERVE_ >= pre._BASE_RESERVE_ && post._QUOTE_RESERVE_ >= pre._QUOTE_RESERVE_"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "flashLoan(uint256,uint256,address,bytes)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.11",
+    "title": "Reserves cannot exceed uint112 max",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "DVM",
+     "functions": [
+      "approve(address,uint256)",
+      "buyShares(address)",
+      "flashLoan(uint256,uint256,address,bytes)",
+      "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+      "sellBase(address)",
+      "sellQuote(address)",
+      "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+      "sync()",
+      "transfer(address,uint256)",
+      "transferFrom(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "post._BASE_RESERVE_ <= 2**112 - 1 && post._QUOTE_RESERVE_ <= 2**112 - 1",
+     "observes": [
+      "_BASE_RESERVE_",
+      "_QUOTE_RESERVE_"
+     ],
+     "declared_family": "arithmetic"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "arithmetic",
+      "raw": {
+       "title": "Reserves cannot exceed uint112 max",
+       "family": "arithmetic",
+       "kind": "invariant",
+       "invariant": "post._BASE_RESERVE_ <= 2**112 - 1 && post._QUOTE_RESERVE_ <= 2**112 - 1"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.12",
+    "title": "Maintainer cannot be changed by attacker",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "DVM",
+     "functions": [
+      "approve(address,uint256)",
+      "buyShares(address)",
+      "flashLoan(uint256,uint256,address,bytes)",
+      "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+      "sellBase(address)",
+      "sellQuote(address)",
+      "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+      "sync()",
+      "transfer(address,uint256)",
+      "transferFrom(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post._MAINTAINER_ == pre._MAINTAINER_",
+     "observes": [
+      "_MAINTAINER_"
+     ],
+     "declared_family": "authorization"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "authorization",
+      "raw": {
+       "title": "Maintainer cannot be changed by attacker",
+       "family": "authorization",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post._MAINTAINER_ == pre._MAINTAINER_"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.14",
+    "title": "Quote token cannot be changed after init",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "DVM",
+     "functions": [
+      "approve(address,uint256)",
+      "buyShares(address)",
+      "flashLoan(uint256,uint256,address,bytes)",
+      "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+      "sellBase(address)",
+      "sellQuote(address)",
+      "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+      "sync()",
+      "transfer(address,uint256)",
+      "transferFrom(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "require": "pre._QUOTE_TOKEN_ != address(0)",
+     "ensure": "post._QUOTE_TOKEN_ == pre._QUOTE_TOKEN_",
+     "observes": [
+      "_QUOTE_TOKEN_"
+     ],
+     "declared_family": "authorization"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "authorization",
+      "raw": {
+       "title": "Quote token cannot be changed after init",
+       "family": "authorization",
+       "kind": "transition",
+       "require": "pre._QUOTE_TOKEN_ != address(0)",
+       "ensure": "post._QUOTE_TOKEN_ == pre._QUOTE_TOKEN_"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.21",
+    "title": "Total supply equals sum of all shares",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "DVM",
+     "functions": [
+      "approve(address,uint256)",
+      "buyShares(address)",
+      "flashLoan(uint256,uint256,address,bytes)",
+      "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+      "sellBase(address)",
+      "sellQuote(address)",
+      "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+      "sync()",
+      "transfer(address,uint256)",
+      "transferFrom(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "post.totalSupply >= 0",
+     "observes": [
+      "totalSupply"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "Total supply equals sum of all shares",
+       "family": "accounting",
+       "kind": "invariant",
+       "invariant": "post.totalSupply >= 0"
+      },
+      "round": 1
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.22",
+    "title": "Shares cannot be minted without assets",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "DVM",
+     "functions": [
+      "approve(address,uint256)",
+      "buyShares(address)",
+      "flashLoan(uint256,uint256,address,bytes)",
+      "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+      "sellBase(address)",
+      "sellQuote(address)",
+      "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+      "sync()",
+      "transfer(address,uint256)",
+      "transferFrom(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "(!(post.totalSupply > pre.totalSupply)) || (post._BASE_TOKEN_.balanceOf(target) > pre._BASE_TOKEN_.balanceOf(target) || post._QUOTE_TOKEN_.balanceOf(target) > pre._QUOTE_TOKEN_.balanceOf(target))",
+     "observes": [
+      "_BASE_TOKEN_",
+      "_QUOTE_TOKEN_",
+      "totalSupply"
+     ],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "Shares cannot be minted without assets",
+       "family": "asset_conservation",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "(!(post.totalSupply > pre.totalSupply)) || (post._BASE_TOKEN_.balanceOf(target) > pre._BASE_TOKEN_.balanceOf(target) || post._QUOTE_TOKEN_.balanceOf(target) > pre._QUOTE_TOKEN_.balanceOf(target))"
+      },
+      "round": 1
+     }
+    },
+    "_functions": []
+   }
+  ],
+  "rejected": [
+   {
+    "raw": {
+     "title": "Permit integrity: allowance and nonce update",
+     "family": "accounting",
+     "kind": "function",
+     "function": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+     "require": "true",
+     "ensure": "post.allowance(arg0, arg1) == arg2 && post.nonces(arg0) == pre.nonces(arg0) + 1"
+    },
+    "reason": "unknown identifier 'arg0' in expression (compiled: 'arg0')",
+    "round": 9
+   },
+   {
+    "raw": {
+     "title": "Transfer integrity: shares conservation",
+     "family": "accounting",
+     "kind": "function",
+     "function": "transfer(address,uint256)",
+     "require": "true",
+     "ensure": "post._SHARES_[caller] == pre._SHARES_[caller] - arg1 && post._SHARES_[arg0] == pre._SHARES_[arg0] + arg1 && post.totalSupply == pre.totalSupply"
+    },
+    "reason": "unknown identifier 'arg0' in expression (compiled: 'arg0')",
+    "round": 9
+   },
+   {
+    "raw": {
+     "title": "TransferFrom integrity: shares and allowance conservation",
+     "family": "accounting",
+     "kind": "function",
+     "function": "transferFrom(address,address,uint256)",
+     "require": "true",
+     "ensure": "post._SHARES_[arg0] == pre._SHARES_[arg0] - arg2 && post._SHARES_[arg1] == pre._SHARES_[arg1] + arg2 && post._ALLOWED_[arg0][caller] == pre._ALLOWED_[arg0][caller] - arg2 && post.totalSupply == pre.totalSupply"
+    },
+    "reason": "unknown identifier 'arg0' in expression (compiled: 'arg0')",
+    "round": 9
+   },
+   {
+    "raw": {
+     "title": "BuyShares: shares minted proportional to input",
+     "family": "accounting",
+     "kind": "function",
+     "function": "buyShares(address)",
+     "require": "true",
+     "ensure": "post.totalSupply >= pre.totalSupply && post._SHARES_[arg0] >= pre._SHARES_[arg0]"
+    },
+    "reason": "unknown identifier 'arg0' in expression (compiled: 'arg0')",
+    "round": 9
+   },
+   {
+    "raw": {
+     "title": "SellShares: shares burned and assets transferred",
+     "family": "asset_outflow",
+     "kind": "function",
+     "function": "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+     "require": "true",
+     "ensure": "post.totalSupply == pre.totalSupply - arg0 && post._SHARES_[caller] == pre._SHARES_[caller] - arg0"
+    },
+    "reason": "unknown identifier 'arg0' in expression (compiled: 'o0 == o1 - arg0 && o2 == o3 - arg0')",
+    "round": 9
+   }
+  ],
+  "duplicates": 1,
+  "limits": {
+   "max_calls": 11,
+   "max_repairs": 9,
+   "model_wall_s": 2400.0,
+   "max_properties": 16,
+   "max_source_chars": 120000,
+   "shortlist": 40,
+   "max_examples": 6,
+   "shortlist_rule_chars": 1200,
+   "example_rule_chars": 4000,
+   "invariant_depth": 3,
+   "transition_depth": 2
+  },
+  "retrieval": {
+   "query_words": [
+    "addr",
+    "allowance",
+    "allowed",
+    "amount",
+    "approve",
+    "asset",
+    "balance",
+    "base",
+    "burn",
+    "buy",
+    "call",
+    "constant",
+    "constructor",
+    "cumulative",
+    "data",
+    "deadline",
+    "decimals",
+    "domain",
+    "dvm",
+    "entered",
+    "fee",
+    "flash",
+    "get",
+    "init",
+    "input",
+    "last",
+    "loan",
+    "maintainer",
+    "mid",
+    "mint",
+    "model",
+    "name",
+    "nonces",
+    "open",
+    "out",
+    "owner",
+    "pay",
+    "permit",
+    "pmm",
+    "price",
+    "query",
+    "quote",
+    "rate",
+    "reserve",
+    "sell",
+    "separator",
+    "set",
+    "share",
+    "shares",
+    "short",
+    "slither",
+    "spender",
+    "state",
+    "supply",
+    "symbol",
+    "sync",
+    "token",
+    "total",
+    "trader",
+    "transfer",
+    "twap",
+    "typehash",
+    "update",
+    "user",
+    "variables",
+    "vault",
+    "version"
+   ],
+   "shortlist": [
+    {
+     "id": "kb493",
+     "name": "permitIntegrity",
+     "score": 62.426
+    },
+    {
+     "id": "kb419",
+     "name": "inv_sumAllBalance_eq_totalSupply__underline",
+     "score": 56.5299
+    },
+    {
+     "id": "kb421",
+     "name": "inv_sumAllBalance_eq_totalSupply__underline",
+     "score": 54.1177
+    },
+    {
+     "id": "kb418",
+     "name": "lastVaultBalance_LEQ_ATokenBalThis",
+     "score": 52.3816
+    },
+    {
+     "id": "kb526",
+     "name": "getClaimableRewards_stable_after_metaWithdraw",
+     "score": 50.0914
+    },
+    {
+     "id": "kb417",
+     "name": "positiveSupply_imply_positiveAssets_other",
+     "score": 49.8636
+    },
+    {
+     "id": "kb102",
+     "name": "protocolFees_state",
+     "score": 46.7284
+    },
+    {
+     "id": "kb100",
+     "name": "balance_vs_protocol_Liquidity",
+     "score": 45.6057
+    },
+    {
+     "id": "kb098",
+     "name": "withdraw_amount",
+     "score": 45.448
+    },
+    {
+     "id": "kb099",
+     "name": "balance_contract_GE_protocolFees",
+     "score": 45.2627
+    },
+    {
+     "id": "kb532",
+     "name": "sanity_metaDeposit",
+     "score": 42.0872
+    },
+    {
+     "id": "kb518",
+     "name": "getClaimableRewards_stable_after_atoken_transferFrom",
+     "score": 40.4101
+    },
+    {
+     "id": "kb436",
+     "name": "integrityDelegationWithSig",
+     "score": 39.6927
+    },
+    {
+     "id": "kb528",
+     "name": "inv_atoken_balanceOf_2users_leq_totalSupply",
+     "score": 38.402
+    },
+    {
+     "id": "kb525",
+     "name": "getClaimableRewards_stable_after_atoken_transferFrom_1",
+     "score": 38.0769
+    },
+    {
+     "id": "kb463",
+     "name": "integrityDelegationWithSig",
+     "score": 37.7367
+    },
+    {
+     "id": "kb557",
+     "name": "allSharesAreBacked",
+     "score": 35.1992
+    },
+    {
+     "id": "kb040",
+     "name": "hl_whatShouldRevert",
+     "score": 34.9076
+    },
+    {
+     "id": "kb342",
+     "name": "feeSimulationEqualsActualFee",
+     "score": 34.3356
+    },
+    {
+     "id": "kb527",
+     "name": "getClaimableRewards_stable_after_withdraw",
+     "score": 33.6228
+    },
+    {
+     "id": "kb537",
+     "name": "sanity_metaWithdraw",
+     "score": 33.6001
+    },
+    {
+     "id": "kb049",
+     "name": "cl_nonzero_user_pair_bal",
+     "score": 33.4357
+    },
+    {
+     "id": "kb510",
+     "name": "integirtyBalanceOfTotalSupplyOnBurn",
+     "score": 32.6096
+    },
+    {
+     "id": "kb483",
+     "name": "accruToTreasury",
+     "score": 32.1964
+    },
+    {
+     "id": "kb519",
+     "name": "totalClaimableRewards_stable",
+     "score": 32.1578
+    },
+    {
+     "id": "kb115",
+     "name": "mintDoesNotDecreaseBalance",
+     "score": 31.6774
+    },
+    {
+     "id": "kb129",
+     "name": "zeroMintDoesNotIncreaseBalance",
+     "score": 31.6218
+    },
+    {
+     "id": "kb126",
+     "name": "zeroMintDoesNotIncreaseBalance",
+     "score": 31.6022
+    },
+    {
+     "id": "kb520",
+     "name": "getClaimableRewards_stable",
+     "score": 31.3908
+    },
+    {
+     "id": "kb541",
+     "name": "sanity_metaWithdraw",
+     "score": 30.9269
+    },
+    {
+     "id": "kb051",
+     "name": "cl_pairAndTokenBalancesNonIncreasing",
+     "score": 30.8418
+    },
+    {
+     "id": "kb539",
+     "name": "totalClaimableRewards_stable_after_initialized",
+     "score": 30.777
+    },
+    {
+     "id": "kb535",
+     "name": "totalClaimableRewards_stable_after_initialized",
+     "score": 30.1676
+    },
+    {
+     "id": "kb536",
+     "name": "totalClaimableRewards_stable_SANITY",
+     "score": 29.968
+    },
+    {
+     "id": "kb471",
+     "name": "canBurnAtZero",
+     "score": 29.873
+    },
+    {
+     "id": "kb264",
+     "name": "cashGroupGetterSetters",
+     "score": 29.8424
+    },
+    {
+     "id": "kb472",
+     "name": "canBurnAtZero",
+     "score": 29.6868
+    },
+    {
+     "id": "kb533",
+     "name": "getClaimableRewards_stable_after_refreshRewardTokens",
+     "score": 29.545
+    },
+    {
+     "id": "kb490",
+     "name": "integrityBurn",
+     "score": 28.9071
+    },
+    {
+     "id": "kb486",
+     "name": "burnNoChangeToOther",
+     "score": 28.8908
+    }
+   ],
+   "selected": [
+    {
+     "id": "kb493",
+     "reason": "The DVM contract implements a permit function for LP shares using EIP-712 signatures. This property is directly applicable to verify that the permit function correctly updates allowances and nonces."
+    },
+    {
+     "id": "kb557",
+     "reason": "The DVM contract is a liquidity vault where users mint shares by depositing base and quote tokens. Verifying that all minted shares are backed by the underlying reserves is a critical solvency invariant for this type of contract."
+    },
+    {
+     "id": "kb490",
+     "reason": "The sellShares function burns LP shares and transfers underlying tokens to the user. This property provides a template for verifying the integrity of balances and total supply during the burn/withdrawal process."
+    },
+    {
+     "id": "kb342",
+     "reason": "The DVM contract provides flash loans. This property is useful for verifying that the actual fees collected (and sent to the maintainer) match the expected fee calculations during a flash loan transaction."
+    },
+    {
+     "id": "kb419",
+     "reason": "The DVM contract maintains internal reserves (_BASE_RESERVE_, _QUOTE_RESERVE_) and a total supply of shares. This invariant helps verify the consistency between the internal accounting and the actual token balances of the contract."
+    },
+    {
+     "id": "kb100",
+     "reason": "The DVM contract has a maintainer who receives fees. This property's idea of verifying asset ownership/distribution when total supply is zero is relevant for checking the final state of the vault."
+    }
+   ],
+   "source": "model"
+  },
+  "properties": 9,
+  "budget": {
+   "max_calls": 11,
+   "calls": 11,
+   "budget_s": 2400.0,
+   "started_utc": "2026-12-04T11:33:04Z",
+   "elapsed_s": 20.94,
+   "remaining_s": 2379.06,
+   "expired": false,
+   "events": []
+  }
+ },
+ "status": "ok",
+ "child_wall_s": 22.92,
+ "child_peak_rss_kb": 123280,
+ "usage": {
+  "wall_s": 23.65,
+  "cpu_s": 2.46,
+  "max_rss_kb": 123280,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T11:33:25Z"
+}

@@ -1,0 +1,374 @@
+{
+  "schema": "aegisns.codemap/1",
+  "task_id": "pgpt-inc-bgld",
+  "status": "OK",
+  "error": null,
+  "contracts": {
+    "SimplifiedDeflationaryToken": {
+      "kind": "contract",
+      "deployable": true,
+      "lines": [
+        4,
+        57
+      ],
+      "inheritance": [],
+      "functions": {
+        "constructor": {
+          "name": "constructor",
+          "entry_point": true,
+          "constructor": true,
+          "span": [
+            15,
+            19
+          ],
+          "header": 15,
+          "lines": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "writes": [
+            {
+              "variable": "owner",
+              "line": 16,
+              "op": "assign",
+              "operator": null,
+              "expression": "owner = msg.sender",
+              "via": "function"
+            },
+            {
+              "variable": "balances",
+              "line": 17,
+              "op": "assign",
+              "operator": null,
+              "expression": "balances[owner] = totalSupply",
+              "via": "function"
+            },
+            {
+              "variable": "isExcludedFromFee",
+              "line": 18,
+              "op": "assign",
+              "operator": null,
+              "expression": "isExcludedFromFee[owner] = true",
+              "via": "function"
+            }
+          ],
+          "transfers": [],
+          "calls": [],
+          "guards": [],
+          "reads": [
+            "owner",
+            "totalSupply"
+          ],
+          "condition_reads": [],
+          "auth_vars": []
+        },
+        "transfer(address,uint256)": {
+          "name": "transfer",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            21,
+            37
+          ],
+          "header": 21,
+          "lines": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37
+          ],
+          "writes": [
+            {
+              "variable": "balances",
+              "line": 28,
+              "op": "rmw",
+              "operator": "+",
+              "expression": "balances[owner] += fee",
+              "via": "function"
+            },
+            {
+              "variable": "balances",
+              "line": 31,
+              "op": "rmw",
+              "operator": "-",
+              "expression": "balances[msg.sender] -= amount",
+              "via": "function"
+            },
+            {
+              "variable": "balances",
+              "line": 32,
+              "op": "rmw",
+              "operator": "+",
+              "expression": "balances[to] += amount",
+              "via": "function"
+            }
+          ],
+          "transfers": [],
+          "calls": [],
+          "guards": [
+            {
+              "variable": "balances",
+              "line": 22,
+              "expression": "require(bool,string)(balances[msg.sender] >= amount,Insufficient balance)"
+            }
+          ],
+          "reads": [
+            "balances",
+            "isExcludedFromFee",
+            "owner",
+            "transactionFeePercent"
+          ],
+          "condition_reads": [
+            "balances",
+            "isExcludedFromFee"
+          ],
+          "auth_vars": [
+            "isExcludedFromFee"
+          ]
+        },
+        "calculateFee(uint256)": {
+          "name": "calculateFee",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            39,
+            41
+          ],
+          "header": 39,
+          "lines": [
+            39,
+            40,
+            41
+          ],
+          "writes": [],
+          "transfers": [],
+          "calls": [],
+          "guards": [],
+          "reads": [
+            "transactionFeePercent"
+          ],
+          "condition_reads": [],
+          "auth_vars": []
+        },
+        "excludeFromFee(address)": {
+          "name": "excludeFromFee",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            43,
+            46
+          ],
+          "header": 43,
+          "lines": [
+            43,
+            44,
+            45,
+            46
+          ],
+          "writes": [
+            {
+              "variable": "isExcludedFromFee",
+              "line": 45,
+              "op": "assign",
+              "operator": null,
+              "expression": "isExcludedFromFee[account] = true",
+              "via": "function"
+            }
+          ],
+          "transfers": [],
+          "calls": [],
+          "guards": [
+            {
+              "variable": "owner",
+              "line": 44,
+              "expression": "require(bool,string)(msg.sender == owner,Only owner can exclude from fee)"
+            }
+          ],
+          "reads": [
+            "owner"
+          ],
+          "condition_reads": [
+            "owner"
+          ],
+          "auth_vars": [
+            "owner"
+          ]
+        },
+        "includeInFee(address)": {
+          "name": "includeInFee",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            48,
+            51
+          ],
+          "header": 48,
+          "lines": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "writes": [
+            {
+              "variable": "isExcludedFromFee",
+              "line": 50,
+              "op": "assign",
+              "operator": null,
+              "expression": "isExcludedFromFee[account] = false",
+              "via": "function"
+            }
+          ],
+          "transfers": [],
+          "calls": [],
+          "guards": [
+            {
+              "variable": "owner",
+              "line": 49,
+              "expression": "require(bool,string)(msg.sender == owner,Only owner can include in fee)"
+            }
+          ],
+          "reads": [
+            "owner"
+          ],
+          "condition_reads": [
+            "owner"
+          ],
+          "auth_vars": [
+            "owner"
+          ]
+        },
+        "balanceOf(address)": {
+          "name": "balanceOf",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            54,
+            56
+          ],
+          "header": 54,
+          "lines": [
+            54,
+            55,
+            56
+          ],
+          "writes": [],
+          "transfers": [],
+          "calls": [],
+          "guards": [],
+          "reads": [
+            "balances"
+          ],
+          "condition_reads": [],
+          "auth_vars": []
+        },
+        "slitherConstructorVariables()": {
+          "name": "slitherConstructorVariables",
+          "entry_point": false,
+          "constructor": false,
+          "span": [
+            4,
+            57
+          ],
+          "header": 4,
+          "lines": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57
+          ],
+          "writes": [
+            {
+              "variable": "totalSupply",
+              "line": 8,
+              "op": "assign",
+              "operator": null,
+              "expression": "totalSupply = 1000000 * (10 ** 18)",
+              "via": "function"
+            },
+            {
+              "variable": "transactionFeePercent",
+              "line": 9,
+              "op": "assign",
+              "operator": null,
+              "expression": "transactionFeePercent = 10",
+              "via": "function"
+            }
+          ],
+          "transfers": [],
+          "calls": [],
+          "guards": [],
+          "reads": [],
+          "condition_reads": [],
+          "auth_vars": []
+        }
+      }
+    }
+  }
+}

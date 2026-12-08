@@ -1,0 +1,317 @@
+{
+ "schema": "aegisns.cgt2_run/1",
+ "protocol_sha256": "b599052261617bafb6d962d6bfc75da64c72bd053225b3299b2da22598018765",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-8acdd6588a8d-tickingBomb",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-7de88b77282b",
+  "files": [
+   [
+    "Target.sol",
+    "d9def7a68183688e550edf2a708282208ee3374243579c27f4e6ef03b1cfbcb3"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "tickingBomb"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T21:10:29Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T21:13:14Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-7de88b77282b",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt2_mat/cg-7de88b77282b",
+  "findings": [],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "checkIfExploded()",
+     "collectBalance()",
+     "fallback",
+     "helpBlue()",
+     "helpRed()",
+     "newOwner(address)",
+     "sendBalance(address)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "supply_consistency",
+    "candidate_id": "asset_consistency.supply_consistency.5b862689",
+    "functions": [
+     "checkIfExploded()",
+     "collectBalance()",
+     "fallback",
+     "helpBlue()",
+     "helpRed()",
+     "newOwner(address)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.bc6bfd84",
+    "functions": [
+     "newOwner(address)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.ad128db2",
+    "functions": [
+     "newOwner(address)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 163.03,
+   "error": null
+  },
+  "contract": "tickingBomb",
+  "applicability_rejections": [
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.731450e9",
+    "functions": [
+     "collectBalance()"
+    ],
+    "reason": "boolean_marker: value type uint256; marker_set_to_true: assigned constant:0"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.6f3ecd45",
+    "functions": [
+     "helpRed()"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balances: read-modify-write (+ constant:1000000000000000000) accumulates on every call; balances: read-modify-write (+ constant:1000000000000000000) accumulates on every call; historyWinner: assigned constant:Tie between Red and Bl"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.63b18bee",
+    "functions": [
+     "helpBlue()"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balances: read-modify-write (+ constant:1000000000000000000) accumulates on every call; balances: read-modify-write (+ constant:1000000000000000000) accumulates on every call; historyWinner: assigned constant:Tie between Red and Bl"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.323c9017",
+    "functions": [
+     "checkIfExploded()"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balances: read-modify-write (+ constant:1000000000000000000) accumulates on every call; balances: read-modify-write (+ constant:1000000000000000000) accumulates on every call; historyWinner: assigned constant:Tie between Red and Bl"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.f0a1c8fa",
+    "functions": [
+     "collectBalance()"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   }
+  ],
+  "discovery_path": "results/cgt2/detection/aegisns_v4/raw/cgt-8acdd6588a8d-tickingBomb/discovery/discovery.json",
+  "process": {
+   "wall_s": 163.03,
+   "cpu_s": 328.01,
+   "max_rss_kb_children": 397528
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "tickingBomb",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": "0xa77ac0de",
+   "stub_selectors": 12,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "helpRed()",
+     "helpBlue()",
+     "fallback",
+     "collectBalance()",
+     "sendBalance(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "helpRed()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "helpBlue()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "collectBalance()"
+      ],
+      "status": "VIOLATED",
+      "reason": "a validated violating execution was found for the property",
+      "witness_steps": [
+       {
+        "function": "collectBalance()",
+        "args": [],
+        "caller": "0x00000000000000000000000000000000a77ac0de"
+       }
+      ]
+     }
+    ],
+    "status": "VIOLATED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.supply_consistency.5b862689",
+    "template": "supply_consistency",
+    "family": "asset_consistency",
+    "title": "collectBalance() changes the total of balances exactly as it changes nothing (no supply update)",
+    "functions": [
+     "collectBalance()"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "collectBalance()"
+      ],
+      "status": "VIOLATED",
+      "reason": "a validated violating execution was found for the property",
+      "witness_steps": [
+       {
+        "function": "collectBalance()",
+        "args": [],
+        "caller": "0x00000000000000000000000000000000a77ac0de"
+       }
+      ]
+     }
+    ],
+    "status": "VIOLATED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.bc6bfd84",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "creator cannot be changed by an unauthorized caller",
+    "functions": [
+     "newOwner(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "newOwner(address)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.ad128db2",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating newOwner(address) with the same inputs changes nothing",
+    "functions": [
+     "newOwner(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 18.33
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt2/detection/aegisns_v4/raw/cgt-8acdd6588a8d-tickingBomb/discovery"
+ ],
+ "usage": {
+  "wall_s": 164.31,
+  "cpu_s": 330.11,
+  "max_rss_kb": 397528,
+  "returncode": 0
+ }
+}

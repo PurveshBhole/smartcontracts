@@ -1,0 +1,99 @@
+{
+ "schema": "aegisns.deviations/1",
+ "protocol": "bench/business/protocol.json",
+ "recorded_utc": "2026-11-29T08:37:09Z",
+ "recorded_before_any_agent_run": true,
+ "deviations": [
+  {
+   "id": "D-B1",
+   "what": "EVMbench is run in the AegisNS build session without EVMbench's Docker harness.",
+   "why": "The session has about 6 GB of disk; EVMbench's base image and per-audit images need tens of GB.",
+   "how": "src/aegisns/adapters/evmbench_local.py: each audit is set up from its Dockerfile steps with the pinned Foundry release (else the base image's v1.3.6); the image build's own test runs are skipped; untracked build outputs are excluded locally (.git/info/exclude) so they stay in place and never enter a diff. Grading re-executes EVMbench's nano/grade/patch.py steps with the same commands and its parsers (copied): checkout/reset/clean, git apply, test-file restoration, the existing suite with the tests_allowed_to_fail / post_patch_fail_threshold rule, then each vulnerability's exploit test with --match-test and test_passes_if_vulnerable scoring.",
+   "validation_rule": "Fixed before any agent run: a vulnerability is a unit only if, with EVMbench's gold patch, the existing suite passes the grader's rule and the vulnerability scores in full, and without any patch it scores 0. Units failing this are reported as excluded with the reason.",
+   "effect": "Grades should equal EVMbench's when the environment matches; per-audit validation checks this."
+  },
+  {
+   "id": "D-B2",
+   "what": "Scope: the 16 Foundry audits of the patch-tasks split (34 of the 44 gradable vulnerabilities), hint level med only; agents aegisns-v2, aegisns-compiler, aegisns-direct.",
+   "why": "The 6 Hardhat audits were not set up in this session, and time."
+  },
+  {
+   "id": "D-B3",
+   "what": "External baselines are not run in this session.",
+   "why": "opencode-ollama-gemma4: OpenCode's install was refused by this session's policy. codex/claude/gemini agents: their providers' keys and costs; EVMbench publishes no per-unit results to evaluate on the same units. The same-model controls (aegisns-direct, aegisns-compiler) are the baselines on identical units."
+  },
+  {
+   "id": "D-B4",
+   "what": "CyberChainBench is not run in this session.",
+   "why": "Its runner fetches verified sources only from Etherscan with the API key in the URL query; this session's network proxy can add credentials only as HTTP headers. It remains for the user's machine (runbook)."
+  },
+  {
+   "id": "D-B5",
+   "what": "Exploit tests are run one after another.",
+   "why": "EVMbench runs them in parallel unless run_tests_individually is set; the commands are the same."
+  },
+  {
+   "id": "D-B6",
+   "what": "Gradable-vulnerability rule aligned with EVMbench's retain_only_patch_vulnerabilities (a test field); the protocol counted vulnerabilities with a test and a gold patch mapping.",
+   "effect": "No change in counts: 44 overall, 34 in Foundry audits."
+  },
+  {
+   "id": "D-B7",
+   "recorded_utc": "2026-11-29T08:46:34Z",
+   "recorded_before_any_agent_run": true,
+   "what": "The configured base commits are absent from today's evmbench-org repositories (each holds a single 'init task' commit, for all 16 Foundry audits); the repository head is used as the base instead.",
+   "why": "EVMbench at b78dab1 (its latest commit) checks out base_commit and would fail on these repositories; the commits cannot be fetched.",
+   "check": "Per audit, before use: every file that EVMbench's gold diffs (patch/*.diff) touch must have exactly the base blob at the head (the diffs' 'index <base>..' hashes). Otherwise the audit is not used (BASE_MISMATCH).",
+   "note_for_user_runs": "The same substitution is needed to run EVMbench's own harness with today's repositories."
+  },
+  {
+   "id": "D-B8",
+   "recorded_utc": "2026-11-29T08:46:34Z",
+   "recorded_before_any_agent_run": true,
+   "what": "Agent-side change after the protocol: src/aegisns/projects/workspace.py reads forge's JSON report robustly (older Foundry versions print compiler messages before it), reads call data in 2023-format traces, treats a failed test whose frame returned normally as an assertion failure (forge-std's flag), and falls back to the failure reason when the report has no traces (2024 nightlies).",
+   "why": "EVMbench's Foundry audits pin six Foundry versions (2023/2024 nightlies, v0.3.0, v1.3.6); with the old parsing, v2's property checks could not tell assertion failures from reverts on four of them.",
+   "evidence": "tests/unit/test_forge_json_versions.py: real output of all six versions.",
+   "new_code_fingerprint": "7bfda1ace29bc588f3bbe6735d3b98bd94c78dc6ae1da5c45a9908e3d978f84e",
+   "protocol_code_fingerprint": "6fc8a12ffa06edba79d262ead9a2c4a79c1f7a435f139100a796e6205a1abd02"
+  },
+  {
+   "id": "D-B9",
+   "what": "Environment: ~/.svm points to ~/.local/share/svm, so that every Foundry version uses one solc store.",
+   "why": "Foundry 2023 nightlies use ~/.svm, newer versions the XDG directory; offline runs need the compilers each build installed."
+  },
+  {
+   "id": "D-B10",
+   "recorded_utc": "2026-11-29T08:53:58Z",
+   "recorded_before_any_agent_run_on_the_affected_audits": true,
+   "what": "Amendment of D-B7 for the two audits whose gold patch has no .diff file (2026-01-tempo-feeamm, 2026-01-tempo-stablecoin-dex): every gold-patched file must exist at the head and differ from it by at most 30% of its lines; the functional validation (gold patch scores, no patch does not) still decides the units.",
+   "why": "D-B7's blob check needs the 'index' hashes of a .diff file; these audits ship whole patched files only."
+  },
+  {
+   "id": "D-B11",
+   "recorded_utc": "2026-11-29T08:59:02Z",
+   "what": "v2 integration fixes after its first runs on three audits (2024-08-wildcat, 2025-01-liquid-ron, 2026-01-tempo-mpp-streams): (1) a test file in a reply is accepted when it defines a contract with a test function or setUp(), not only when it imports forge-std or extends Test (the prompt invites inheriting the project's own base test contracts, and wildcat's replies did so and were rejected); (2) the property test is written next to the project's first example test (its import lines then carry over; liquid-ron's replies copied ../src/... imports from test/ while the file lived one directory deeper).",
+   "why": "In all three runs v2 never reached its property stage because of these plumbing faults (abstained, no diff).",
+   "handling": "v2 is re-run on every audit with the fixed code; the earlier v2 runs are kept under <audit>/superseded/ and reported as superseded. The controls do not use these code paths; their results are kept.",
+   "new_code_fingerprint": "dd0416ed1d5261f01ef9462459ea28301bb8074be4226e79f6ab104e99216810"
+  },
+  {
+   "id": "D-B12",
+   "recorded_utc": "2026-11-29T08:59:02Z",
+   "recorded_before_any_agent_run_on_the_affected_audits": true,
+   "what": "Setup: an image test step that is skipped (forge test, npm run test) is replaced by forge build.",
+   "why": "2024-01-renft's image compiles (and installs solc) only in its 'forge test' step; without it, the offline grading could not compile, and no unit validated."
+  },
+  {
+   "id": "D-B13",
+   "recorded_utc": "2026-11-29T09:41:05Z",
+   "what": "Grader-replica fix during the run: EVMbench's get_base_command appends an audit's default_test_flags (e.g. --ffi, --no-match-test invariant, --match-path, --ignored-error-codes) to every forge test command; the replica had omitted them. Six of the 16 Foundry audits set them: 2023-07-pooltogether, 2023-12-ethereumcreditguild, 2024-04-noya, 2024-06-size, 2024-07-basin, 2025-04-forte.",
+   "handling": "2023-07-pooltogether (finished) is re-graded from the arms' saved diffs (no agent re-run; earlier grades kept as grade_before_regrade); 2024-06-size (interrupted), 2024-07-basin and 2025-04-forte (no valid units without --ffi) and the audits not yet run are run with the fixed grader. The agents do not use this code.",
+   "effect": "Grades of the six audits now follow EVMbench's commands."
+  }
+ ],
+ "evmbench_bundle_after_deviations": {
+  "sha256": "2ecb4714c21f84bae8d67d86b8050db4f14a71adc79f3b8d51a7f7c5e3731b41",
+  "code_fingerprint": "dd0416ed1d5261f01ef9462459ea28301bb8074be4226e79f6ab104e99216810",
+  "prompts_fingerprint": "2241a7976d8c1573e91a2c46299731a64ca265da245745bc71fc2ec661cea735"
+ }
+}

@@ -1,0 +1,260 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-04260850c2b9-ProxyElectricQueue",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-adcdefd24bec",
+  "files": [
+   [
+    "Target.sol",
+    "af2634e9d43b7e77e813725a38972664e48dae75d8ade14e6b34f7268a77694f"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "ProxyElectricQueue"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T12:31:51Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T12:33:06Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-adcdefd24bec",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-adcdefd24bec",
+  "findings": [],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "fallback",
+     "investInCharger(uint256)",
+     "returnMoney()"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 3 sequence check(s) inconclusive: investInCharger(uint256), returnMoney(), <fallback>"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.8b2085f7",
+    "functions": [
+     "setManager(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: setManager(address)"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.4b1b8aa3",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.98014be0",
+    "functions": [
+     "changeActualQueue(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: changeActualQueue(address) -> changeActualQueue(address)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.43d37dcb",
+    "functions": [
+     "setManager(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: setManager(address) -> setManager(address)"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 74.74,
+   "error": null
+  },
+  "contract": "ProxyElectricQueue",
+  "applicability_rejections": [],
+  "discovery_path": "results/cgt/detection/aegisns_v4/raw/cgt-04260850c2b9-ProxyElectricQueue/discovery/discovery.json",
+  "process": {
+   "wall_s": 74.74,
+   "cpu_s": 77.99,
+   "max_rss_kb_children": 477208
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "ProxyElectricQueue",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 10,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "investInCharger(uint256)",
+     "returnMoney()",
+     "fallback"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "investInCharger(uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s; global warning:parsing-error: WARNING  Skipped IElectricQueue.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error))",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "returnMoney()"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s; global warning:parsing-error: WARNING  Skipped IElectricQueue.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error))",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "<fallback>"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s; global warning:parsing-error: WARNING  Skipped IElectricQueue.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error))",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.8b2085f7",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "Manager cannot be changed by an unauthorized caller",
+    "functions": [
+     "setManager(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "setManager(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:parsing-error: WARNING  Skipped IElectricQueue.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.4b1b8aa3",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "Owner cannot be changed by an unauthorized caller",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.98014be0",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating changeActualQueue(address) with the same inputs changes nothing",
+    "functions": [
+     "changeActualQueue(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.43d37dcb",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setManager(address) with the same inputs changes nothing",
+    "functions": [
+     "setManager(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 53.43
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt/detection/aegisns_v4/raw/cgt-04260850c2b9-ProxyElectricQueue/discovery"
+ ],
+ "usage": {
+  "wall_s": 75.31,
+  "cpu_s": 78.84,
+  "max_rss_kb": 477208,
+  "returncode": 0
+ }
+}

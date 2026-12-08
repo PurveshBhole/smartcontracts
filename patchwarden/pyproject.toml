@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "patchwarden"
+version = "0.1.0"
+description = "PatchWarden Phase 1: evidence-guided smart-contract vulnerability detection and counterexample confirmation (static analysis + bounded symbolic property checking + concrete replay)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "slither-analyzer==0.11.6",
+    "crytic-compile==0.4.2",
+    "halmos==0.3.3",
+    "z3-solver==4.12.6.0",
+    "solc-select==1.2.0",
+    "pydantic>=2.6,<3",
+    "eth-abi>=5",
+    "eth-utils>=4",
+    "pycryptodome>=3.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+patchwarden = "patchwarden.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+patchwarden = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: requires external tools (forge, halmos/z3, solc) and runs them for real",
+    "dataset: requires the cloned datasets under data/datasets",
+]
+addopts = "-ra"

@@ -1,0 +1,289 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-feaa8e721d32-DiceRoll",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-d185ca143e28",
+  "files": [
+   [
+    "Target.sol",
+    "ecfe516ce57063fd1365e4b546b0a2cac16e20b2b7f27cf082c0ddc1f56f2820"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.11"
+  },
+  "contract_candidates": [
+   "DiceRoll"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T13:50:40Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T13:53:51Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-d185ca143e28",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-d185ca143e28",
+  "findings": [
+   {
+    "id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "requirement": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "claim": "candidate",
+    "confirmed": false,
+    "applicability": "applicable",
+    "functions": [
+     "roll(uint8)"
+    ],
+    "observed": [],
+    "sites": [
+     {
+      "line": 125,
+      "function": "roll(uint8)",
+      "step_function": "roll(uint8)",
+      "role": "direct",
+      "kind": "transfer",
+      "expression": "! msg.sender.send(payout)",
+      "variable": null
+     }
+    ],
+    "evidence": {
+     "conclusion": "unconfirmed_counterexample",
+     "replay": "UNCONFIRMED",
+     "witness_steps": [
+      {
+       "function": "roll(uint8)",
+       "caller": "0x0000000000000000000010000000000000000000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "functions": [
+     "transferOwnership(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: transferOwnership(address)"
+   },
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "roll(uint8)"
+    ],
+    "status": "inconclusive",
+    "outcome": "violated_unconfirmed",
+    "budget_status": "completed",
+    "reason": "symbolic counterexample not confirmed by concrete replay"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_overflow_expr",
+    "candidate_id": "arithmetic.no_overflow_expr.a0a9cfb3",
+    "functions": [
+     "roll(uint8)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 3 sequence check(s) inconclusive: roll(uint8), roll(uint8) -> roll(uint8), roll(uint8) -> roll(uint8) -> roll(uint8)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.f1dcac99",
+    "functions": [
+     "transferOwnership(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: transferOwnership(address) -> transferOwnership(address)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 190.81,
+   "error": null
+  },
+  "contract": "DiceRoll",
+  "applicability_rejections": [
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.06bf67d5",
+    "functions": [
+     "roll(uint8)"
+    ],
+    "reason": "boolean_marker: value type None; marker_set_to_true: assigned constant:2; marker_not_reset_by_same_function: the function writes the marker more than once"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.3fde9612",
+    "functions": [
+     "roll(uint8)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; games: assigned other; games: assigned constant:2; games: assigned constant:1; no_external_effects: sends ether / calls out"
+   }
+  ],
+  "discovery_path": "results/cgt/detection/aegisns_v4/raw/cgt-feaa8e721d32-DiceRoll/discovery/discovery.json",
+  "process": {
+   "wall_s": 190.81,
+   "cpu_s": 514.7,
+   "max_rss_kb_children": 1545488
+  },
+  "raw_sources_removed": [
+   {
+    "path": "discovery/replays/x0/replay_1/src/Target.sol",
+    "sha256": "ecfe516ce57063fd1365e4b546b0a2cac16e20b2b7f27cf082c0ddc1f56f2820",
+    "is_the_input": true
+   }
+  ]
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "DiceRoll",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 7,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "owner cannot be changed by an unauthorized caller",
+    "functions": [
+     "transferOwnership(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transferOwnership(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:parsing-error: WARNING  Skipped DiceRoll.json due to parsing failure: KeyError: 'ast' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error); global warning:parsing-error: WARNING  Skipped owned.json due to parsing failure: KeyError: 'ast' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "roll(uint8)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "roll(uint8)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s; global warning:parsing-error: WARNING  Skipped DiceRoll.json due to parsing failure: KeyError: 'ast' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error); global warning:parsing-error: WARNING  Skipped owned.json due to parsing failure: KeyError: 'ast' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error))",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_overflow_expr.a0a9cfb3",
+    "template": "no_overflow_expr",
+    "family": "arithmetic",
+    "title": "roll(uint8): msg.value * constant:100 does not overflow uint256",
+    "functions": [
+     "roll(uint8)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "roll(uint8)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s; global warning:parsing-error: WARNING  Skipped DiceRoll.json due to parsing failure: KeyError: 'ast' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error); global warning:parsing-error: WARNING  Skipped owned.json due to parsing failure: KeyError: 'ast' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error))",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.f1dcac99",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating transferOwnership(address) with the same inputs changes nothing",
+    "functions": [
+     "transferOwnership(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 36.66
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt/detection/aegisns_v4/raw/cgt-feaa8e721d32-DiceRoll/discovery"
+ ],
+ "usage": {
+  "wall_s": 191.51,
+  "cpu_s": 515.77,
+  "max_rss_kb": 1545488,
+  "returncode": 0
+ }
+}

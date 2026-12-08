@@ -1,0 +1,258 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-54d2cc062475-Etheropt",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-0d6e1c082bff",
+  "files": [
+   [
+    "Target.sol",
+    "3260d275494311e6b532b506632314a4e6831cb5c82f40607696ce18a42597d9"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "Etheropt"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T11:00:59Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T11:04:06Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-0d6e1c082bff",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-0d6e1c082bff",
+  "findings": [],
+  "checks": [
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.dc0dccac",
+    "functions": [
+     "addFunds()",
+     "expire(uint256,uint8,bytes32,bytes32,bytes32)",
+     "orderMatch(uint256,uint256,int256,uint256,uint256,address,uint8,bytes32,bytes32,int256)",
+     "withdrawFunds(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 21 sequence check(s) inconclusive: orderMatch(uint256,uint256,int256,uint256,uint256,address,uint8,bytes32,bytes32,int256), addFunds() -> orderMatch(uint256,uint256,int256,uint256,uint256,address,uint8,bytes32,bytes32,int256), addFunds() -> expire(uint256,uint8,bytes32,bytes32,bytes32)"
+   },
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "addFunds()",
+     "expire(uint256,uint8,bytes32,bytes32,bytes32)",
+     "marketMaker(string)",
+     "orderMatch(uint256,uint256,int256,uint256,uint256,address,uint8,bytes32,bytes32,int256)",
+     "withdrawFunds(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 12 sequence check(s) inconclusive: withdrawFunds(uint256), expire(uint256,uint8,bytes32,bytes32,bytes32) -> withdrawFunds(uint256), expire(uint256,uint8,bytes32,bytes32,bytes32), addFunds() -> withdrawFunds(uint256), expire(uint256,uint8,bytes32,bytes32,bytes32) -> expire(uint256,uint8"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 184.02,
+   "error": null
+  },
+  "contract": "Etheropt",
+  "applicability_rejections": [
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.50d90dd8",
+    "functions": [
+     "marketMaker(string)"
+    ],
+    "reason": "boolean_marker: value type uint256; marker_set_to_true: assigned constant:2; marker_not_reset_by_same_function: the function writes the marker more than once"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.697e0601",
+    "functions": [
+     "expire(uint256,uint8,bytes32,bytes32,bytes32)"
+    ],
+    "reason": "marker_set_on_every_successful_call: expired is written on some paths only: a successful call that does not set it may be repeated legitimately (rules v3)"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.d26a4f0f",
+    "functions": [
+     "orderMatch(uint256,uint256,int256,uint256,uint256,address,uint8,bytes32,bytes32,int256)"
+    ],
+    "reason": "boolean_marker: value type None; marker_not_reset_by_same_function: the function writes the marker more than once"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.426c4e6d",
+    "functions": [
+     "addFunds()"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; accounts: read-modify-write (+ msg.value) accumulates on every call; numAccounts: read-modify-write (+ constant:1) accumulates on every call; accounts: assigned msg.sender; accounts: read-modify-write (+ msg.value) accumulates on e"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.65f08c8d",
+    "functions": [
+     "withdrawFunds(uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; accounts: read-modify-write (- param:amount) accumulates on every call; no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.5aa3e267",
+    "functions": [
+     "marketMaker(string)"
+    ],
+    "reason": "fixed_size_arguments: dynamic-size argument"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.9f19a56e",
+    "functions": [
+     "expire(uint256,uint8,bytes32,bytes32,bytes32)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.dc0dccac",
+    "functions": [
+     "orderMatch(uint256,uint256,int256,uint256,uint256,address,uint8,bytes32,bytes32,int256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; accounts: read-modify-write (+ msg.value) accumulates on every call; numAccounts: read-modify-write (+ constant:1) accumulates on every call; accounts: assigned msg.sender; accounts: read-modify-write (+ msg.value) accumulates on e"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v4/raw/cgt-54d2cc062475-Etheropt/discovery/discovery.json",
+  "process": {
+   "wall_s": 184.02,
+   "cpu_s": 513.38,
+   "max_rss_kb_children": 417116
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "Etheropt",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 29,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.no_free_credit.dc0dccac",
+    "template": "no_free_credit",
+    "family": "asset_consistency",
+    "title": "orderMatch(uint256,uint256,int256,uint256,uint256,address,uint8,bytes32,bytes32,int256) cannot increase recorded balances without payment",
+    "functions": [
+     "orderMatch(uint256,uint256,int256,uint256,uint256,address,uint8,bytes32,bytes32,int256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "orderMatch(uint256,uint256,int256,uint256,uint256,address,uint8,bytes32,bytes32,int256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: le (the default) or payable.\n        pnl += moneySumAtSettlement(user, optionID, positionChange, settlement);\n               ^--------------------------------------------------------------^\nWarning: Function state mutability can be restricted to view\nsrc/Target.sol:300:3: Warning: Function state mutability can be restricted to view\n  function moneySumAtSettlement(address user, uint optionID, int positionChange, uint settlement) internal returns(int) {\n  ^ (Relevant source part starts here and spans across multiple lines).\nWarning: Function state mutability can be restricted to pure\nsrc/Target.sol:311:3: Warning: Function state mutability can be restricted to pure\n  function min(uint a, uint b) constant returns(uint) {\n  ^ (Relevant source part starts here and spans across multiple lines).\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "withdrawFunds(uint256)",
+     "expire(uint256,uint8,bytes32,bytes32,bytes32)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "withdrawFunds(uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s)",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "expire(uint256,uint8,bytes32,bytes32,bytes32)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 37.95
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt3/detection/aegisns_v4/raw/cgt-54d2cc062475-Etheropt/discovery"
+ ],
+ "usage": {
+  "wall_s": 187.17,
+  "cpu_s": 515.45,
+  "max_rss_kb": 417116,
+  "returncode": 0
+ }
+}

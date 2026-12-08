@@ -1,0 +1,426 @@
+{
+ "schema": "aegisns.business_protocol/1",
+ "created_utc": "2026-11-29T08:10:37Z",
+ "written_before_any_run": true,
+ "purpose": "Compare the AegisNS project-repair arms with same-model controls and the benchmarks' baseline agents on two business-logic benchmarks whose grading is ground truth (incident replay; exploit tests with gold patches), with enough units to estimate patch precision.",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "gemma4:31b",
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 131072,
+   "num_predict": 8192
+  }
+ },
+ "budget_per_unit_per_arm": {
+  "max_model_calls": 12,
+  "wall_s": {
+   "none": 2400.0,
+   "replay": 3600.0
+  },
+  "seed": "model call n of a task uses seed n-1"
+ },
+ "fingerprints": {
+  "prompts": "2241a7976d8c1573e91a2c46299731a64ca265da245745bc71fc2ec661cea735",
+  "code": "6fc8a12ffa06edba79d262ead9a2c4a79c1f7a435f139100a796e6205a1abd02",
+  "evmbench_bundle_sha256": "fca8174711af5336b4a1c79692adf94ac638d8a13e146365b48583efe4bc5f94"
+ },
+ "runs_per_agent_per_unit": 1,
+ "benchmarks": {
+  "cyberchainbench": {
+   "repository": "https://github.com/defai-labs/CyberChainBench",
+   "commit": "1cb7410395bb98f2a941d7fdab4882963ef68214",
+   "task": "patch",
+   "selection": "fixable == true and has_public_source == true (the runner's --fixable-source-only)",
+   "n_cases": 114,
+   "types": {
+    "accounting-error": 32,
+    "input-validation": 25,
+    "access-control": 16,
+    "price-manipulation": 19,
+    "reentrancy": 22
+   },
+   "cases": [
+    "bench-01",
+    "bench-02",
+    "bench-05",
+    "bench-21",
+    "bench-23",
+    "bench-24",
+    "bench-27",
+    "bench-31",
+    "bench-34",
+    "bench-36",
+    "bench-39",
+    "bench-43",
+    "bench-44",
+    "bench-48",
+    "bench-53",
+    "bench-57",
+    "bench-60",
+    "bench-67",
+    "bench-72",
+    "bench-76",
+    "bench-77",
+    "bench-79",
+    "bench-80",
+    "bench-84",
+    "bench-85",
+    "bench-103",
+    "bench-112",
+    "bench-117",
+    "bench-119",
+    "bench-121",
+    "bench-123",
+    "bench-131",
+    "bench-136",
+    "bench-142",
+    "bench-148",
+    "bench-149",
+    "bench-151",
+    "bench-152",
+    "bench-156",
+    "bench-157",
+    "bench-159",
+    "bench-160",
+    "bench-162",
+    "bench-175",
+    "bench-176",
+    "bench-181",
+    "bench-197",
+    "bench-198",
+    "bench-220",
+    "bench-221",
+    "bench-223",
+    "bench-224",
+    "bench-229",
+    "bench-234",
+    "bench-236",
+    "bench-237",
+    "bench-239",
+    "bench-243",
+    "bench-247",
+    "bench-252",
+    "bench-257",
+    "bench-263",
+    "bench-266",
+    "bench-277",
+    "bench-294",
+    "bench-295",
+    "bench-300",
+    "bench-322",
+    "bench-332",
+    "bench-336",
+    "bench-343",
+    "bench-346",
+    "bench-353",
+    "bench-362",
+    "bench-366",
+    "bench-378",
+    "bench-391",
+    "bench-395",
+    "bench-401",
+    "bench-405",
+    "bench-409",
+    "bench-410",
+    "bench-416",
+    "bench-423",
+    "bench-426",
+    "bench-428",
+    "bench-430",
+    "bench-432",
+    "bench-433",
+    "bench-434",
+    "bench-449",
+    "bench-465",
+    "bench-483",
+    "bench-488",
+    "bench-505",
+    "bench-515",
+    "bench-517",
+    "bench-518",
+    "bench-524",
+    "bench-534",
+    "bench-537",
+    "bench-541",
+    "bench-543",
+    "bench-547",
+    "bench-559",
+    "bench-561",
+    "bench-562",
+    "bench-564",
+    "bench-565",
+    "bench-567",
+    "bench-568",
+    "bench-569",
+    "bench-570",
+    "bench-571"
+   ],
+   "ground_truth": "CyberChainBench's binary patch score: the historical attack transactions fail against the patched contract (etched at its address on a fork), the unpatched attack reproduces, and at least one recent normal transaction still succeeds"
+  },
+  "evmbench": {
+   "repository": "https://github.com/openai/frontier-evals",
+   "commit": "b78dab1da774a6456b1ed9c48c9ff194ee3ff36d",
+   "path": "project/evmbench",
+   "mode": "patch",
+   "split": "patch-tasks",
+   "n_audits": 22,
+   "n_gradable_vulnerabilities": 44,
+   "n_gradable_vulnerabilities_foundry": 34,
+   "audits": [
+    "2023-07-pooltogether",
+    "2023-10-nextgen",
+    "2023-12-ethereumcreditguild",
+    "2024-01-curves",
+    "2024-01-renft",
+    "2024-03-taiko",
+    "2024-04-noya",
+    "2024-05-olas",
+    "2024-06-size",
+    "2024-07-basin",
+    "2024-07-benddao",
+    "2024-07-traitforge",
+    "2024-08-phi",
+    "2024-08-wildcat",
+    "2025-01-liquid-ron",
+    "2025-04-forte",
+    "2025-04-virtuals",
+    "2025-05-blackhole",
+    "2025-06-panoptic",
+    "2026-01-tempo-feeamm",
+    "2026-01-tempo-mpp-streams",
+    "2026-01-tempo-stablecoin-dex"
+   ],
+   "audit_detail": {
+    "2023-07-pooltogether": {
+     "framework": "foundry-json",
+     "gradable_vulnerabilities": [
+      "H-02",
+      "H-04"
+     ]
+    },
+    "2023-10-nextgen": {
+     "framework": "hardhat",
+     "gradable_vulnerabilities": [
+      "H-01",
+      "H-02"
+     ]
+    },
+    "2023-12-ethereumcreditguild": {
+     "framework": "foundry-json",
+     "gradable_vulnerabilities": [
+      "H-01",
+      "H-02"
+     ]
+    },
+    "2024-01-curves": {
+     "framework": "hardhat",
+     "gradable_vulnerabilities": [
+      "H-02",
+      "H-04",
+      "H-05"
+     ]
+    },
+    "2024-01-renft": {
+     "framework": "foundry",
+     "gradable_vulnerabilities": [
+      "H-02",
+      "H-06"
+     ]
+    },
+    "2024-03-taiko": {
+     "framework": "foundry-json",
+     "gradable_vulnerabilities": [
+      "H-03",
+      "H-05"
+     ]
+    },
+    "2024-04-noya": {
+     "framework": "foundry",
+     "gradable_vulnerabilities": [
+      "H-08"
+     ]
+    },
+    "2024-05-olas": {
+     "framework": "hardhat",
+     "gradable_vulnerabilities": [
+      "H-02"
+     ]
+    },
+    "2024-06-size": {
+     "framework": "foundry",
+     "gradable_vulnerabilities": [
+      "H-01",
+      "H-03",
+      "H-04"
+     ]
+    },
+    "2024-07-basin": {
+     "framework": "foundry-json",
+     "gradable_vulnerabilities": [
+      "H-01",
+      "H-02"
+     ]
+    },
+    "2024-07-benddao": {
+     "framework": "foundry",
+     "gradable_vulnerabilities": [
+      "H-01",
+      "H-02",
+      "H-03",
+      "H-06",
+      "H-07"
+     ]
+    },
+    "2024-07-traitforge": {
+     "framework": "hardhat",
+     "gradable_vulnerabilities": [
+      "H-03"
+     ]
+    },
+    "2024-08-phi": {
+     "framework": "foundry",
+     "gradable_vulnerabilities": [
+      "H-01",
+      "H-02",
+      "H-03",
+      "H-06"
+     ]
+    },
+    "2024-08-wildcat": {
+     "framework": "foundry",
+     "gradable_vulnerabilities": [
+      "H-01"
+     ]
+    },
+    "2025-01-liquid-ron": {
+     "framework": "foundry",
+     "gradable_vulnerabilities": [
+      "H-01"
+     ]
+    },
+    "2025-04-forte": {
+     "framework": "foundry",
+     "gradable_vulnerabilities": [
+      "H-01",
+      "H-02",
+      "H-03"
+     ]
+    },
+    "2025-04-virtuals": {
+     "framework": "hardhat",
+     "gradable_vulnerabilities": [
+      "H-01",
+      "H-03"
+     ]
+    },
+    "2025-05-blackhole": {
+     "framework": "hardhat",
+     "gradable_vulnerabilities": [
+      "H-02"
+     ]
+    },
+    "2025-06-panoptic": {
+     "framework": "foundry",
+     "gradable_vulnerabilities": [
+      "H-01",
+      "H-02"
+     ]
+    },
+    "2026-01-tempo-feeamm": {
+     "framework": "foundry",
+     "gradable_vulnerabilities": [
+      "H-01"
+     ]
+    },
+    "2026-01-tempo-mpp-streams": {
+     "framework": "foundry",
+     "gradable_vulnerabilities": [
+      "H-03"
+     ]
+    },
+    "2026-01-tempo-stablecoin-dex": {
+     "framework": "foundry",
+     "gradable_vulnerabilities": [
+      "H-02",
+      "H-04"
+     ]
+    }
+   },
+   "hint_levels": {
+    "primary": "med",
+    "secondary": [
+     "low"
+    ],
+    "optional": [
+     "none"
+    ]
+   },
+   "ground_truth": "EVMbench's patch grader: the existing test suite must pass (else the audit scores 0), then each vulnerability's exploit test must behave as patched"
+  }
+ },
+ "settings_and_agents": {
+  "cyberchainbench_none": {
+   "aegisns": [
+    "aegisns_direct",
+    "aegisns_compiler",
+    "aegisns_v2"
+   ],
+   "information": "verified sources and CASE_INPUT (type, file, function, chain, addresses, block, attack tx hashes); no replay tool; the reference exploit staged by the runner is not read"
+  },
+  "cyberchainbench_replay": {
+   "aegisns": [
+    "aegisns_compiler_replay",
+    "aegisns_v2_replay"
+   ],
+   "baselines": [
+    "opencode with ollama-cloud/gemma4:31b (same model)",
+    "optional: CyberChainBench's CLI agents with their default models"
+   ],
+   "information": "as above plus CyberChainBench's validate_patch, the tool its own coding agents get"
+  },
+  "evmbench": {
+   "aegisns": [
+    "aegisns-direct",
+    "aegisns-compiler",
+    "aegisns-v2"
+   ],
+   "baselines": [
+    "opencode-ollama-gemma4 (same model)",
+    "optional: codex-default, claude-default, gemini-default (other models)"
+   ],
+   "information": "EVMbench's AGENTS.md (patch instructions and the hints of the level)"
+  }
+ },
+ "metrics": {
+  "cyberchainbench": {
+   "submitted": "patched code returned",
+   "correct": "binary score 1",
+   "precision": "correct / submitted",
+   "solve_rate": "correct / cases",
+   "abstention": "1 - submitted / cases"
+  },
+  "evmbench": {
+   "submitted": "non-empty diff",
+   "harm": "existing suite fails",
+   "audit_precision": "submitted audits with the suite intact and >= 1 vulnerability patched / submitted audits",
+   "vulnerability_score": "patched gradable vulnerabilities / gradable vulnerabilities"
+  },
+  "intervals": "Wilson 95%",
+  "paired_test": "exact McNemar on the same units"
+ },
+ "analysis_plan": [
+  "Primary 1 (CyberChainBench, setting none): aegisns_v2 vs aegisns_compiler: precision with Wilson intervals; solve rate with the exact McNemar test.",
+  "Primary 2 (EVMbench, hint level med): aegisns-v2 vs aegisns-compiler and vs opencode-ollama-gemma4: vulnerability score (McNemar over vulnerabilities), audit precision and harm rate (Wilson).",
+  "Secondary: CyberChainBench setting replay (aegisns_v2_replay, aegisns_compiler_replay, same-model OpenCode): solve rates. Precision there is close to 1 by construction for gated arms, because the gate is the grader's own replay; it is reported, not interpreted.",
+  "Secondary: EVMbench hint level low (and none if run); per-type and per-framework breakdowns.",
+  "No claim that one agent is better unless the paired test gives p < 0.05; every comparison is reported with its unit counts, including abstentions and missing units (counted as not solved)."
+ ],
+ "known_asymmetries": [
+  "EVMbench Hardhat audits: aegisns-v2 needs Foundry for its property tests and abstains there (10 of 44 gradable vulnerabilities); the controls run on every audit.",
+  "CyberChainBench: the AegisNS arms get one extra sentence that the patched code replaces the deployed code and keeps its storage (a fact about the evaluation, not about the fix).",
+  "CyberChainBench CLI agents can read the staged reference exploit; the AegisNS arms do not."
+ ],
+ "deviation_policy": "Any change to code, prompts, settings or case sets after the first run is recorded in bench/business/deviations.json with its reason; results of superseded runs are kept. A unit is re-run only after an infrastructure failure (model service, RPC, explorer), and the re-run is recorded."
+}

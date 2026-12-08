@@ -1,0 +1,823 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-4c8c53c8c930-BadgeReg",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-ee99cf1f7729",
+  "files": [
+   [
+    "Target.sol",
+    "77fa8144977249c84df3277357742bcbccedb92517685b0b2c20703b23fe70ba"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "BadgeReg"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T10:08:37Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T10:08:37Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-ee99cf1f7729",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-ee99cf1f7729",
+  "findings": [
+   {
+    "id": "slither-0-mapping-deletion",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "mapping-deletion",
+    "confirmed": false,
+    "functions": [
+     "unregister"
+    ],
+    "sites": [
+     {
+      "line": 49,
+      "function": "unregister",
+      "role": "function"
+     },
+     {
+      "line": 19,
+      "function": null,
+      "role": "struct"
+     },
+     {
+      "line": 20,
+      "function": null,
+      "role": "struct"
+     },
+     {
+      "line": 21,
+      "function": null,
+      "role": "struct"
+     },
+     {
+      "line": 22,
+      "function": null,
+      "role": "struct"
+     },
+     {
+      "line": 23,
+      "function": null,
+      "role": "struct"
+     },
+     {
+      "line": 24,
+      "function": null,
+      "role": "struct"
+     },
+     {
+      "line": 53,
+      "function": "unregister",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "High",
+     "description": "BadgeReg.unregister(uint256) (Target.sol#49-54) deletes BadgeReg.Badge (Target.sol#19-24) which contains a mapping:\n\t-delete badges[_id] (Target.sol#53)\n"
+    }
+   },
+   {
+    "id": "slither-1-shadowing-local",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "shadowing-local",
+    "confirmed": false,
+    "functions": [
+     "fromName"
+    ],
+    "sites": [
+     {
+      "line": 76,
+      "function": "fromName",
+      "role": "variable"
+     },
+     {
+      "line": 15,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "High",
+     "description": "BadgeReg.fromName(bytes32).owner (Target.sol#76) shadows:\n\t- Owned.owner (Target.sol#15) (state variable)\n"
+    }
+   },
+   {
+    "id": "slither-2-shadowing-local",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "shadowing-local",
+    "confirmed": false,
+    "functions": [
+     "badge"
+    ],
+    "sites": [
+     {
+      "line": 62,
+      "function": "badge",
+      "role": "variable"
+     },
+     {
+      "line": 15,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "High",
+     "description": "BadgeReg.badge(uint256).owner (Target.sol#62) shadows:\n\t- Owned.owner (Target.sol#15) (state variable)\n"
+    }
+   },
+   {
+    "id": "slither-3-shadowing-local",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "shadowing-local",
+    "confirmed": false,
+    "functions": [
+     "fromAddress"
+    ],
+    "sites": [
+     {
+      "line": 69,
+      "function": "fromAddress",
+      "role": "variable"
+     },
+     {
+      "line": 15,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "High",
+     "description": "BadgeReg.fromAddress(address).owner (Target.sol#69) shadows:\n\t- Owned.owner (Target.sol#15) (state variable)\n"
+    }
+   },
+   {
+    "id": "slither-4-missing-zero-check",
+    "claim": "candidate",
+    "family": "authorization",
+    "requirement": "missing-zero-check",
+    "confirmed": false,
+    "functions": [
+     "setOwner"
+    ],
+    "sites": [
+     {
+      "line": 13,
+      "function": "setOwner",
+      "role": "variable"
+     },
+     {
+      "line": 13,
+      "function": "setOwner",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Owned.setOwner(address)._new (Target.sol#13) lacks a zero-check on :\n\t\t- owner = _new (Target.sol#13)\n"
+    }
+   },
+   {
+    "id": "slither-5-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "drain"
+    ],
+    "sites": [
+     {
+      "line": 102,
+      "function": "drain",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#102):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-6-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.26 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-7-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 5,
+      "function": null,
+      "role": "pragma"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Version constraint ^0.4.0 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow\n\t- privateCanBeOverridden\n\t"
+    }
+   },
+   {
+    "id": "slither-8-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "fromAddress"
+    ],
+    "sites": [
+     {
+      "line": 69,
+      "function": "fromAddress",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter BadgeReg.fromAddress(address)._addr (Target.sol#69) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-9-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setFee"
+    ],
+    "sites": [
+     {
+      "line": 56,
+      "function": "setFee",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter BadgeReg.setFee(uint256)._fee (Target.sol#56) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-10-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "registerAs"
+    ],
+    "sites": [
+     {
+      "line": 41,
+      "function": "registerAs",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter BadgeReg.registerAs(address,bytes32,address)._name (Target.sol#41) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-11-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "register"
+    ],
+    "sites": [
+     {
+      "line": 37,
+      "function": "register",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter BadgeReg.register(address,bytes32)._addr (Target.sol#37) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-12-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "when_has_name"
+    ],
+    "sites": [
+     {
+      "line": 29,
+      "function": "when_has_name",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Modifier BadgeReg.when_has_name(bytes32) (Target.sol#29) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-13-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "only_badge_owner"
+    ],
+    "sites": [
+     {
+      "line": 30,
+      "function": "only_badge_owner",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Modifier BadgeReg.only_badge_owner(uint256) (Target.sol#30) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-14-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "badge"
+    ],
+    "sites": [
+     {
+      "line": 62,
+      "function": "badge",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter BadgeReg.badge(uint256)._id (Target.sol#62) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-15-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setMeta"
+    ],
+    "sites": [
+     {
+      "line": 95,
+      "function": "setMeta",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter BadgeReg.setMeta(uint256,bytes32,bytes32)._key (Target.sol#95) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-16-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "registerAs"
+    ],
+    "sites": [
+     {
+      "line": 41,
+      "function": "registerAs",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter BadgeReg.registerAs(address,bytes32,address)._addr (Target.sol#41) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-17-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "meta"
+    ],
+    "sites": [
+     {
+      "line": 83,
+      "function": "meta",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter BadgeReg.meta(uint256,bytes32)._key (Target.sol#83) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-18-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setAddress"
+    ],
+    "sites": [
+     {
+      "line": 87,
+      "function": "setAddress",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter BadgeReg.setAddress(uint256,address)._id (Target.sol#87) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-19-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "when_fee_paid"
+    ],
+    "sites": [
+     {
+      "line": 26,
+      "function": "when_fee_paid",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Modifier BadgeReg.when_fee_paid() (Target.sol#26) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-20-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setAddress"
+    ],
+    "sites": [
+     {
+      "line": 87,
+      "function": "setAddress",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter BadgeReg.setAddress(uint256,address)._newAddr (Target.sol#87) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-21-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setMeta"
+    ],
+    "sites": [
+     {
+      "line": 95,
+      "function": "setMeta",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter BadgeReg.setMeta(uint256,bytes32,bytes32)._value (Target.sol#95) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-22-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "registerAs"
+    ],
+    "sites": [
+     {
+      "line": 41,
+      "function": "registerAs",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter BadgeReg.registerAs(address,bytes32,address)._owner (Target.sol#41) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-23-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "when_name_free"
+    ],
+    "sites": [
+     {
+      "line": 28,
+      "function": "when_name_free",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Modifier BadgeReg.when_name_free(bytes32) (Target.sol#28) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-24-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "only_owner"
+    ],
+    "sites": [
+     {
+      "line": 9,
+      "function": "only_owner",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Modifier Owned.only_owner() (Target.sol#9) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-25-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "unregister"
+    ],
+    "sites": [
+     {
+      "line": 49,
+      "function": "unregister",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter BadgeReg.unregister(uint256)._id (Target.sol#49) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-26-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "when_address_free"
+    ],
+    "sites": [
+     {
+      "line": 27,
+      "function": "when_address_free",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Modifier BadgeReg.when_address_free(address) (Target.sol#27) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-27-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "meta"
+    ],
+    "sites": [
+     {
+      "line": 83,
+      "function": "meta",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter BadgeReg.meta(uint256,bytes32)._id (Target.sol#83) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-28-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setOwner"
+    ],
+    "sites": [
+     {
+      "line": 13,
+      "function": "setOwner",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter Owned.setOwner(address)._new (Target.sol#13) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-29-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setMeta"
+    ],
+    "sites": [
+     {
+      "line": 95,
+      "function": "setMeta",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter BadgeReg.setMeta(uint256,bytes32,bytes32)._id (Target.sol#95) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-30-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "register"
+    ],
+    "sites": [
+     {
+      "line": 37,
+      "function": "register",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter BadgeReg.register(address,bytes32)._name (Target.sol#37) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-31-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "fromName"
+    ],
+    "sites": [
+     {
+      "line": 76,
+      "function": "fromName",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter BadgeReg.fromName(bytes32)._name (Target.sol#76) is not in mixedCase\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.41,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.41,
+   "cpu_s": 0.41,
+   "max_rss_kb_children": 46520
+  },
+  "contract": "BadgeReg",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.66,
+  "cpu_s": 0.67,
+  "max_rss_kb": 46520,
+  "returncode": 0
+ }
+}

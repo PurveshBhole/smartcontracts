@@ -1,0 +1,962 @@
+{
+ "schema": "aegisns.pgpt_v4_proposal/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4_rag_gemma.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-nomad",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "in-2e2777a20155",
+  "files": [
+   [
+    "Target.sol",
+    "d7adf630c5278593c23166d996f4ce15a1d3a3a326562c1f870e05c09c609d7f"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "VulnerableContract"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T11:34:20Z",
+ "arm": "aegisns_v4_rag_gemma",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "gemma4:31b",
+  "digest_listed": "221b330d11a8",
+  "modified_at_listed": "2026-04-02T09:00:00-08:00",
+  "parameters_listed": "32682372656 (BF16)",
+  "context_length_listed": 262144,
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 131072,
+   "num_predict": 65536
+  },
+  "seed": "0 for the first call of every arm on every unit; call n uses seed n-1",
+  "request_timeout_s": 1200.0,
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "retrieval": true,
+ "knowledge_base": {
+  "commit": "24a80982a6d3d69ad70a114490847d4cccc0609e",
+  "files": {
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality.csv": "ca068d2c90203400788b5a6fe54923acbfab5dc11b60b78a79df96045775beae",
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality_responses.csv": "ca09bd3764eb7607d685f430c197633df27be55082f1f16f8962e21318b6bce8"
+  }
+ },
+ "served_listing": {
+  "digest": "221b330d11a8",
+  "modified_at": "2026-04-02T09:00:00-08:00",
+  "matches_preregistered": true
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties_v4/1",
+  "unit": "pgpt-inc-nomad",
+  "contract": "VulnerableContract",
+  "view": {
+   "contract": "VulnerableContract",
+   "entry_points": [
+    {
+     "signature": "initialize()",
+     "params": [],
+     "payable": false
+    },
+    {
+     "signature": "process(bytes32)",
+     "params": [
+      "_messageHash"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "prove(bytes32,bytes32)",
+     "params": [
+      "_messageHash",
+      "_root"
+     ],
+     "payable": false
+    }
+   ],
+   "variables": [
+    {
+     "name": "messages",
+     "type": "mapping(bytes32 => bytes32)"
+    },
+    {
+     "name": "confirmAt",
+     "type": "mapping(bytes32 => uint256)"
+    }
+   ],
+   "views": [
+    "acceptableRoot(bytes32 _root) returns bool",
+    "messages(bytes32 key0) returns bytes32 [public variable]",
+    "confirmAt(bytes32 key0) returns uint256 [public variable]"
+   ]
+  },
+  "calls": [
+   {
+    "purpose": "select",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 820433f997d9b662607c736ce3eff97893c837fd26335882698b61ee425f1e64, 55663 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\"selected\": [\n    {\n        \"id\": \"kb176\",\n        \"reason\": \"The contract uses a timestamp-based check in `acceptableRoot` to determine if a root is valid. This property verifies the logic of checking if an operation is 'ready' based on a timestamp, which is directly analogous to the `block.timestamp >= _time` check in the target contract.\"\n    },\n    {\n        \"id\": \"kb189\",\n        \"reason\": \"The target contract has an `initialize()` function that sets a default root's timestamp. This property focuses on verifying the effects of an initialization function on the contract state.\"\n    },\n    {\n        \"id\": \"kb588\",\n        \"reason\": \"The `process` function in the target contract relies on the state of `messages` and `confirmAt`. This property checks for duplicate processing/execution, which is a critical risk for functions that process messages or hashes.\"\n    },\n    {\n        \"id\": \"kb576\",\n        \"reason\": \"The target contract manages the state of messages via `prove` and `process`. This property verifies state consistency after processing a message from a root, which is the core logic of the `process` function.\"\n    },\n    {\n        \"id\": \"kb596\",\n        \"reason\": \"The `prove` function modifies the `messages` mapping. It is important to verify that state-changing functions only modify the intended variables and do not accidentally alter other critical state variables (like `confirmAt`).\"\n    }\n]}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "select",
+     "call": 1,
+     "seed": 0,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "d797efb396a24f8a2977463c1a7407ad6f46c71c4bd144ac01874d133bc397f2",
+     "started_utc": "2026-12-04T11:34:14Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T11:34:14Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.642
+      }
+     ],
+     "wall_s": 1.643,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 14874,
+      "output_tokens": 349,
+      "total_duration_s": 1.4259,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 1439,
+     "thinking_chars": 0,
+     "content_sha256": "ffcc8c56ee654614b9377da44f62c578efb6957d4f42483ceba6b4c68cedf07e",
+     "outcome": "ok"
+    }
+   },
+   {
+    "purpose": "propose",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 bdc9b2cf0f8b6541a40fb11b9ffeb68bc7ba0dedfcff76dccae6f3016bbab235, 10173 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Messages cannot be mapped to the zero root\",\n      \"family\": \"state_transition\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"for (bytes32 m) post.messages[m] != 0x0000000000000000000000000000000000000000000000000000000000000000\"\n    },\n    {\n      \"title\": \"Prove function must not allow setting the zero root\",\n      \"family\": \"state_transition\",\n      \"kind\": \"function\",\n      \"function\": \"prove(bytes32,bytes32)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.messages[arg._messageHash] != 0x0000000000000000000000000000000000000000000000000000000000000000\"\n    },\n    {\n      \"title\": \"Process requires a root that has been confirmed\",\n      \"family\": \"authorization\",\n      \"kind\": \"function\",\n      \"function\": \"process(bytes32)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.f.acceptableRoot(pre.messages[arg._messageHash]) == true\"\n    },\n    {\n      \"title\": \"Initialize sets the default root timestamp\",\n      \"family\": \"state_transition\",\n      \"kind\": \"function\",\n      \"function\": \"initialize()\",\n      \"require\": \"true\",\n      \"ensure\": \"post.confirmAt[0x0000000000000000000000000000000000000000000000000000000000000000] != 0\"\n    },\n    {\n      \"title\": \"Prove function only modifies the specific message hash provided\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"prove(bytes32,bytes32)\",\n      \"require\": \"true\",\n      \"ensure\": \"for (bytes32 m) (m == arg._messageHash) || (post.messages[m] == pre.messages[m])\"\n    },\n    {\n      \"title\": \"Process function does not modify state mappings\",\n      \"family\": \"state_transition\",\n      \"kind\": \"function\",\n      \"function\": \"process(bytes32)\",\n      \"require\": \"true\",\n      \"ensure\": \"for (bytes32 m) post.messages[m] == pre.messages[m] && for (bytes32 r) post.confirmAt[r] == pre.confirmAt[r]\"\n    },\n    {\n      \"title\": \"Acceptable root logic consistency\",\n      \"family\": \"accounting\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"for (bytes32 r) (post.f.acceptableRoot(r) == (post.confirmAt[r] != 0))\"\n    },\n    {\n      \"title\": \"ConfirmAt values should not be modified by prove or process\",\n      \"family\": \"state_transition\",\n      \"kind\": \"transition\",\n      \"require\": \"true\",\n      \"ensure\": \"for (bytes32 r) post.confirmAt[r] == pre.confirmAt[r] || (r == 0x0000000000000000000000000000000000000000000000000000000000000000)\"\n    },\n    {\n      \"title\": \"Initialize should only be called once to prevent timestamp reset\",\n      \"family\": \"single_use\",\n      \"kind\": \"transition\",\n      \"require\": \"pre.confirmAt[0x0000000000000000000000000000000000000000000000000000000000000000] != 0\",\n      \"ensure\": \"post.confirmAt[0x0000000000000000000000000000000000000000000000000000000000000000] == pre.confirmAt[0x0000000000000000000000000000000000000000000000000000000000000000]\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "propose",
+     "call": 2,
+     "seed": 1,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 1
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "a1b4a0a144cf335ca4730f01c617ed7072721a1e630dda642a63ee39695954aa",
+     "started_utc": "2026-12-04T11:34:15Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T11:34:15Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 2.819
+      }
+     ],
+     "wall_s": 2.819,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 2655,
+      "output_tokens": 1214,
+      "total_duration_s": 2.6037,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 2860,
+     "thinking_chars": 0,
+     "content_sha256": "32cb1ca42888d80f48dafa8da0d92e7fccf195b4819219e73e71eb6dc4164392",
+     "outcome": "ok"
+    },
+    "round": 0,
+    "accepted": 3,
+    "errors": [
+     "Messages cannot be mapped to the zero root: unknown identifier 'm' in expression (compiled: 'm')",
+     "Process requires a root that has been confirmed: unknown state variable 'f' (known: ['confirmAt', 'messages'])",
+     "Prove function only modifies the specific message hash provided: unknown identifier 'm' in expression (compiled: 'm')",
+     "Process function does not modify state mappings: unknown identifier 'm' in expression (compiled: 'm')",
+     "Acceptable root logic consistency: unknown state variable 'f' (known: ['confirmAt', 'messages'])",
+     "ConfirmAt values should not be modified by prove or process: unknown identifier 'r' in expression (compiled: 'r')"
+    ]
+   },
+   {
+    "purpose": "repair",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 bdc9b2cf0f8b6541a40fb11b9ffeb68bc7ba0dedfcff76dccae6f3016bbab235, 10173 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 32cb1ca42888d80f48dafa8da0d92e7fccf195b4819219e73e71eb6dc4164392, 2860 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 6617217c6ff5869236d357095179ee13fd05fbe479b32cd065daace78e9455b2, 2483 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Process requires a root that has been confirmed\",\n      \"family\": \"authorization\",\n      \"kind\": \"function\",\n      \"function\": \"process(bytes32)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.acceptableRoot(pre.messages[arg._messageHash]) == true\"\n    },\n    {\n      \"title\": \"Acceptable root logic consistency\",\n      \"family\": \"accounting\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post.acceptableRoot(0x0000000000000000000000000000000000000000000000000000000000000000) == (post.confirmAt[0x0000000000000000000000000000000000000000000000000000000000000000] != 0)\"\n    },\n    {\n      \"title\": \"Process function does not modify state mappings\",\n      \"family\": \"state_transition\",\n      \"kind\": \"function\",\n      \"function\": \"process(bytes32)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.messages[arg._messageHash] == pre.messages[arg._messageHash]\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "repair",
+     "call": 3,
+     "seed": 2,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 2
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "163165dda83cdc36a43d902244bcdc85b8bf7608f82650d45659a1d95fa526a5",
+     "started_utc": "2026-12-04T11:34:18Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T11:34:18Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.093
+      }
+     ],
+     "wall_s": 1.093,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 4650,
+      "output_tokens": 371,
+      "total_duration_s": 0.8859,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 927,
+     "thinking_chars": 0,
+     "content_sha256": "27fd5e1d3ee6274bb1510b8db6b8675d8a291cfdbedfabdb1289ad2f9e56496f",
+     "outcome": "ok"
+    },
+    "round": 1,
+    "accepted": 6,
+    "errors": []
+   }
+  ],
+  "accepted": [
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.1",
+    "title": "Prove function must not allow setting the zero root",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "prove(bytes32,bytes32)"
+     ]
+    },
+    "params": {
+     "function": "prove(bytes32,bytes32)",
+     "require": "true",
+     "ensure": "post.messages[arg._messageHash] != 0x0000000000000000000000000000000000000000000000000000000000000000",
+     "observes": [
+      "messages"
+     ],
+     "declared_family": "state_transition"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "state_transition",
+      "raw": {
+       "title": "Prove function must not allow setting the zero root",
+       "family": "state_transition",
+       "kind": "function",
+       "function": "prove(bytes32,bytes32)",
+       "require": "true",
+       "ensure": "post.messages[arg._messageHash] != 0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "prove(bytes32,bytes32)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.3",
+    "title": "Initialize sets the default root timestamp",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "initialize()"
+     ]
+    },
+    "params": {
+     "function": "initialize()",
+     "require": "true",
+     "ensure": "post.confirmAt[0x0000000000000000000000000000000000000000000000000000000000000000] != 0",
+     "observes": [
+      "confirmAt"
+     ],
+     "declared_family": "state_transition"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "state_transition",
+      "raw": {
+       "title": "Initialize sets the default root timestamp",
+       "family": "state_transition",
+       "kind": "function",
+       "function": "initialize()",
+       "require": "true",
+       "ensure": "post.confirmAt[0x0000000000000000000000000000000000000000000000000000000000000000] != 0"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "initialize()"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.8",
+    "title": "Initialize should only be called once to prevent timestamp reset",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "initialize()",
+      "process(bytes32)",
+      "prove(bytes32,bytes32)"
+     ]
+    },
+    "params": {
+     "require": "pre.confirmAt[0x0000000000000000000000000000000000000000000000000000000000000000] != 0",
+     "ensure": "post.confirmAt[0x0000000000000000000000000000000000000000000000000000000000000000] == pre.confirmAt[0x0000000000000000000000000000000000000000000000000000000000000000]",
+     "observes": [
+      "confirmAt"
+     ],
+     "declared_family": "single_use"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "single_use",
+      "raw": {
+       "title": "Initialize should only be called once to prevent timestamp reset",
+       "family": "single_use",
+       "kind": "transition",
+       "require": "pre.confirmAt[0x0000000000000000000000000000000000000000000000000000000000000000] != 0",
+       "ensure": "post.confirmAt[0x0000000000000000000000000000000000000000000000000000000000000000] == pre.confirmAt[0x0000000000000000000000000000000000000000000000000000000000000000]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.9",
+    "title": "Process requires a root that has been confirmed",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "process(bytes32)"
+     ]
+    },
+    "params": {
+     "function": "process(bytes32)",
+     "require": "true",
+     "ensure": "post.acceptableRoot(pre.messages[arg._messageHash]) == true",
+     "observes": [
+      "confirmAt",
+      "messages"
+     ],
+     "declared_family": "authorization"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "authorization",
+      "raw": {
+       "title": "Process requires a root that has been confirmed",
+       "family": "authorization",
+       "kind": "function",
+       "function": "process(bytes32)",
+       "require": "true",
+       "ensure": "post.acceptableRoot(pre.messages[arg._messageHash]) == true"
+      },
+      "round": 1
+     }
+    },
+    "_functions": [
+     "process(bytes32)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.10",
+    "title": "Acceptable root logic consistency",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "initialize()",
+      "process(bytes32)",
+      "prove(bytes32,bytes32)"
+     ]
+    },
+    "params": {
+     "invariant": "post.acceptableRoot(0x0000000000000000000000000000000000000000000000000000000000000000) == (post.confirmAt[0x0000000000000000000000000000000000000000000000000000000000000000] != 0)",
+     "observes": [
+      "confirmAt"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "Acceptable root logic consistency",
+       "family": "accounting",
+       "kind": "invariant",
+       "invariant": "post.acceptableRoot(0x0000000000000000000000000000000000000000000000000000000000000000) == (post.confirmAt[0x0000000000000000000000000000000000000000000000000000000000000000] != 0)"
+      },
+      "round": 1
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.11",
+    "title": "Process function does not modify state mappings",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "process(bytes32)"
+     ]
+    },
+    "params": {
+     "function": "process(bytes32)",
+     "require": "true",
+     "ensure": "post.messages[arg._messageHash] == pre.messages[arg._messageHash]",
+     "observes": [
+      "messages"
+     ],
+     "declared_family": "state_transition"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "state_transition",
+      "raw": {
+       "title": "Process function does not modify state mappings",
+       "family": "state_transition",
+       "kind": "function",
+       "function": "process(bytes32)",
+       "require": "true",
+       "ensure": "post.messages[arg._messageHash] == pre.messages[arg._messageHash]"
+      },
+      "round": 1
+     }
+    },
+    "_functions": [
+     "process(bytes32)"
+    ]
+   }
+  ],
+  "rejected": [],
+  "duplicates": 0,
+  "limits": {
+   "max_calls": 11,
+   "max_repairs": 9,
+   "model_wall_s": 2400.0,
+   "max_properties": 16,
+   "max_source_chars": 120000,
+   "shortlist": 40,
+   "max_examples": 6,
+   "shortlist_rule_chars": 1200,
+   "example_rule_chars": 4000,
+   "invariant_depth": 3,
+   "transition_depth": 2
+  },
+  "retrieval": {
+   "query_words": [
+    "acceptable",
+    "confirm",
+    "hash",
+    "initialize",
+    "message",
+    "messages",
+    "process",
+    "prove",
+    "root",
+    "vulnerable"
+   ],
+   "shortlist": [
+    {
+     "id": "kb577",
+     "name": "processMessageFromRootReachability",
+     "score": 23.0454
+    },
+    {
+     "id": "kb585",
+     "name": "queuePriviliged",
+     "score": 22.3723
+    },
+    {
+     "id": "kb589",
+     "name": "afterQueueHashQueued",
+     "score": 21.1153
+    },
+    {
+     "id": "kb590",
+     "name": "expiredForever",
+     "score": 20.0099
+    },
+    {
+     "id": "kb595",
+     "name": "sameExecutionTimesReverts",
+     "score": 19.9106
+    },
+    {
+     "id": "kb597",
+     "name": "sameExecutionTimesReverts",
+     "score": 19.8125
+    },
+    {
+     "id": "kb593",
+     "name": "queuedChangedCounter",
+     "score": 16.5401
+    },
+    {
+     "id": "kb578",
+     "name": "holdYourHorses",
+     "score": 16.4183
+    },
+    {
+     "id": "kb588",
+     "name": "actionDuplicate",
+     "score": 16.3925
+    },
+    {
+     "id": "kb596",
+     "name": "queueDoesntModifyStateVariables",
+     "score": 16.2923
+    },
+    {
+     "id": "kb598",
+     "name": "queueDoesntModifyStateVariables",
+     "score": 16.1905
+    },
+    {
+     "id": "kb575",
+     "name": "queueCannotCancel",
+     "score": 15.8755
+    },
+    {
+     "id": "kb576",
+     "name": "queuedStateConsistency",
+     "score": 15.8501
+    },
+    {
+     "id": "kb592",
+     "name": "noIncarnations1",
+     "score": 15.4945
+    },
+    {
+     "id": "kb584",
+     "name": "noIncarnations3",
+     "score": 15.3647
+    },
+    {
+     "id": "kb583",
+     "name": "minDelayLtMaxDelay",
+     "score": 15.2157
+    },
+    {
+     "id": "kb579",
+     "name": "onlyCancelCanCancel",
+     "score": 14.3075
+    },
+    {
+     "id": "kb546",
+     "name": "cross-layerRewardDistribution",
+     "score": 8.3366
+    },
+    {
+     "id": "kb176",
+     "name": "readyCheck",
+     "score": 8.0518
+    },
+    {
+     "id": "kb175",
+     "name": "cancelChange",
+     "score": 7.9082
+    },
+    {
+     "id": "kb565",
+     "name": "airdropNotMutualized",
+     "score": 7.7602
+    },
+    {
+     "id": "kb536",
+     "name": "totalClaimableRewards_stable_SANITY",
+     "score": 7.5559
+    },
+    {
+     "id": "kb540",
+     "name": "totalClaimableRewards_stable_SANITY",
+     "score": 7.5559
+    },
+    {
+     "id": "kb166",
+     "name": "redeem",
+     "score": 7.3024
+    },
+    {
+     "id": "kb556",
+     "name": "depositWithdrawReversed",
+     "score": 7.1735
+    },
+    {
+     "id": "kb057",
+     "name": "sameReturnOfSplitAndSplitResults",
+     "score": 7.1474
+    },
+    {
+     "id": "kb549",
+     "name": "depositWithdrawReversed",
+     "score": 7.1326
+    },
+    {
+     "id": "kb072",
+     "name": "cannotFrontRunSplitThreeSameUsers",
+     "score": 7.0905
+    },
+    {
+     "id": "kb055",
+     "name": "cannotFrontRunSplitGeneralCase",
+     "score": 7.0739
+    },
+    {
+     "id": "kb547",
+     "name": "integrityOfDepositExpanded",
+     "score": 6.3185
+    },
+    {
+     "id": "kb555",
+     "name": "depositWithdrawReversed",
+     "score": 6.3044
+    },
+    {
+     "id": "kb550",
+     "name": "integrityOfDepositExpanded",
+     "score": 6.2486
+    },
+    {
+     "id": "kb414",
+     "name": "viewFunctionsDoNotRevert",
+     "score": 5.4713
+    },
+    {
+     "id": "kb416",
+     "name": "viewFunctionsDoNotRevert",
+     "score": 5.4298
+    },
+    {
+     "id": "kb410",
+     "name": "legacyRolesAreNotUsedInNewRoles",
+     "score": 5.4216
+    },
+    {
+     "id": "kb188",
+     "name": "reinitVersionCheckGrandchild",
+     "score": 5.3673
+    },
+    {
+     "id": "kb189",
+     "name": "initalizeEffects",
+     "score": 5.3576
+    },
+    {
+     "id": "kb569",
+     "name": "LendIsBackedByAaveIncInitialize",
+     "score": 5.3142
+    },
+    {
+     "id": "kb058",
+     "name": "correctnessOfHashSplits",
+     "score": 5.231
+    },
+    {
+     "id": "kb553",
+     "name": "initializeIntegrity",
+     "score": 5.2113
+    }
+   ],
+   "selected": [
+    {
+     "id": "kb176",
+     "reason": "The contract uses a timestamp-based check in `acceptableRoot` to determine if a root is valid. This property verifies the logic of checking if an operation is 'ready' based on a timestamp, which is directly analogous to the `block.timestamp >= _time` check in the target contract."
+    },
+    {
+     "id": "kb189",
+     "reason": "The target contract has an `initialize()` function that sets a default root's timestamp. This property focuses on verifying the effects of an initialization function on the contract state."
+    },
+    {
+     "id": "kb588",
+     "reason": "The `process` function in the target contract relies on the state of `messages` and `confirmAt`. This property checks for duplicate processing/execution, which is a critical risk for functions that process messages or hashes."
+    },
+    {
+     "id": "kb576",
+     "reason": "The target contract manages the state of messages via `prove` and `process`. This property verifies state consistency after processing a message from a root, which is the core logic of the `process` function."
+    },
+    {
+     "id": "kb596",
+     "reason": "The `prove` function modifies the `messages` mapping. It is important to verify that state-changing functions only modify the intended variables and do not accidentally alter other critical state variables (like `confirmAt`)."
+    }
+   ],
+   "source": "model"
+  },
+  "properties": 6,
+  "budget": {
+   "max_calls": 11,
+   "calls": 3,
+   "budget_s": 2400.0,
+   "started_utc": "2026-12-04T11:34:14Z",
+   "elapsed_s": 5.575,
+   "remaining_s": 2394.425,
+   "expired": false,
+   "events": []
+  }
+ },
+ "status": "ok",
+ "child_wall_s": 6.13,
+ "child_peak_rss_kb": 75344,
+ "usage": {
+  "wall_s": 6.63,
+  "cpu_s": 0.81,
+  "max_rss_kb": 75344,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T11:34:20Z"
+}

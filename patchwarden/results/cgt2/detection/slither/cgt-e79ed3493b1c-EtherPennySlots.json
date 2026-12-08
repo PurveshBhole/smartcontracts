@@ -1,0 +1,217 @@
+{
+ "schema": "aegisns.cgt2_run/1",
+ "protocol_sha256": "b599052261617bafb6d962d6bfc75da64c72bd053225b3299b2da22598018765",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-e79ed3493b1c-EtherPennySlots",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-dfb29141aa53",
+  "files": [
+   [
+    "Target.sol",
+    "e04a1cdec0bd41cd12e3cc980bcdee0f087bf177b7e1402963b9bf8ce28b7207"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "EtherPennySlots"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T16:48:52Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T16:48:52Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-dfb29141aa53",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt2_mat/cg-dfb29141aa53",
+  "findings": [
+   {
+    "id": "slither-0-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "placeWager"
+    ],
+    "sites": [
+     {
+      "line": 14,
+      "function": "placeWager",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "EtherPennySlots.placeWager() (Target.sol#14-32) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n"
+    }
+   },
+   {
+    "id": "slither-1-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-2-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 1,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 2,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 3,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 4,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 5,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 6,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 7,
+      "function": null,
+      "role": "contract"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Contract mortal (Target.sol#1-7) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-3-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "placeWager"
+    ],
+    "sites": [
+     {
+      "line": 14,
+      "function": "placeWager",
+      "role": "function"
+     },
+     {
+      "line": 26,
+      "function": "placeWager",
+      "role": "node"
+     },
+     {
+      "line": 28,
+      "function": "placeWager",
+      "role": "node"
+     },
+     {
+      "line": 27,
+      "function": "placeWager",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in EtherPennySlots.placeWager() (Target.sol#14-32):\n\tExternal calls:\n\t- hotAccount.send(100000000000000000) && randomEntry.send(500000000000000000) (Target.sol#26)\n\tState variables written after the call(s):\n\t- currentTicketHolders.length = 0 (Target.sol#28)\n\t- lastWinner = randomEntry (T"
+    }
+   },
+   {
+    "id": "slither-4-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 10,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "EtherPennySlots.hotAccount (Target.sol#10) should be constant \n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.45,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.45,
+   "cpu_s": 0.44,
+   "max_rss_kb_children": 44244
+  },
+  "contract": "EtherPennySlots",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.7,
+  "cpu_s": 0.69,
+  "max_rss_kb": 44244,
+  "returncode": 0
+ }
+}

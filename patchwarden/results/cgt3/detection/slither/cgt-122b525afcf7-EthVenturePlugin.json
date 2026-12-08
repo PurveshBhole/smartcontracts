@@ -1,0 +1,191 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-122b525afcf7-EthVenturePlugin",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-8357790b884f",
+  "files": [
+   [
+    "Target.sol",
+    "1314473517bbc5922a99c3b3070781ec2262d56fef4c7fd7d284235ad8b2e8b0"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "EthVenturePlugin"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T10:06:02Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T10:06:02Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-8357790b884f",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-8357790b884f",
+  "findings": [
+   {
+    "id": "slither-0-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 14,
+      "function": "fallback",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "EthVenturePlugin.fallback() (Target.sol#14-41) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n"
+    }
+   },
+   {
+    "id": "slither-1-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 14,
+      "function": "fallback",
+      "role": "function"
+     },
+     {
+      "line": 25,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "EthVenturePlugin.fallback() (Target.sol#14-41) ignores return value by owner.send(Fees) (Target.sol#25)\n"
+    }
+   },
+   {
+    "id": "slither-2-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 14,
+      "function": "fallback",
+      "role": "function"
+     },
+     {
+      "line": 34,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "EthVenturePlugin.fallback() (Target.sol#14-41) ignores return value by owner.send(minimal) (Target.sol#34)\n"
+    }
+   },
+   {
+    "id": "slither-3-calls-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "calls-loop",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 14,
+      "function": "fallback",
+      "role": "function"
+     },
+     {
+      "line": 34,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "EthVenturePlugin.fallback() (Target.sol#14-41) has external calls inside a loop: owner.send(minimal) (Target.sol#34)\n"
+    }
+   },
+   {
+    "id": "slither-4-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.47,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.47,
+   "cpu_s": 0.47,
+   "max_rss_kb_children": 43668
+  },
+  "contract": "EthVenturePlugin",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.76,
+  "cpu_s": 0.76,
+  "max_rss_kb": 43668,
+  "returncode": 0
+ }
+}

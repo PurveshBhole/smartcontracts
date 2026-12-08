@@ -1,0 +1,108 @@
+{
+  "schema": "aegisns.bench_external/1",
+  "note": "Independent benign controls for the Phase 3 external benchmark.",
+  "examples": [
+    {
+      "id": "benign-owned-vault",
+      "file": "benign/BenignOwnedVault.sol",
+      "main_contract": "BenignOwnedVault",
+      "solc": "0.8.28",
+      "optimizer": false,
+      "optimizer_runs": 200,
+      "evm_version": "shanghai",
+      "family": "access_control",
+      "variant": "benign",
+      "description": "Owner-guarded vault built on OpenZeppelin Ownable (flattened).",
+      "intended_requirement": "owner-only admin, per-account deposit ledger, checked arithmetic",
+      "benign_for": [
+        "authorization",
+        "accounting",
+        "asset_outflow",
+        "arithmetic"
+      ],
+      "provenance": {
+        "basis": "OpenZeppelin Ownable v5.0.1",
+        "source": "FORGE-Curated vendored openzeppelin-contracts (OIF Broadcaster Audit source)",
+        "independent_of_aegisns": true
+      },
+      "labels": [
+        {
+          "family": "authorization",
+          "category": "access_control"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "benign-owned-vault:authority",
+          "kind": "requirement",
+          "match": {
+            "template": "authority_integrity",
+            "variables": [
+              "_owner"
+            ]
+          },
+          "defect": false,
+          "expressible": true,
+          "statement": "owner changes only through OpenZeppelin's guarded transfer",
+          "label_source": "openzeppelin_design"
+        },
+        {
+          "id": "benign-owned-vault:outflow",
+          "kind": "requirement",
+          "match": {
+            "template": "ether_outflow_bounded"
+          },
+          "defect": false,
+          "expressible": true,
+          "statement": "a caller cannot withdraw more than its deposits",
+          "label_source": "openzeppelin_design"
+        }
+      ]
+    },
+    {
+      "id": "benign-token",
+      "file": "benign/BenignToken.sol",
+      "main_contract": "BenignToken",
+      "solc": "0.8.28",
+      "optimizer": false,
+      "optimizer_runs": 200,
+      "evm_version": "shanghai",
+      "family": "arithmetic",
+      "variant": "benign",
+      "description": "ERC20 token built on OpenZeppelin ERC20 (flattened); checked arithmetic, supply-conserving transfers.",
+      "intended_requirement": "transfers conserve supply; checked arithmetic",
+      "benign_for": [
+        "arithmetic",
+        "asset_conservation",
+        "accounting"
+      ],
+      "provenance": {
+        "basis": "OpenZeppelin ERC20 v5.0.1",
+        "source": "FORGE-Curated vendored openzeppelin-contracts (OIF Broadcaster Audit source)",
+        "independent_of_aegisns": true
+      },
+      "labels": [
+        {
+          "family": "asset_conservation",
+          "category": "arithmetic"
+        }
+      ],
+      "annotations": [
+        {
+          "id": "benign-token:conserve",
+          "kind": "requirement",
+          "match": {
+            "template": "transfer_conservation",
+            "functions": [
+              "transfer(address,uint256)"
+            ]
+          },
+          "defect": false,
+          "expressible": true,
+          "statement": "transfer conserves balances (checked arithmetic)",
+          "label_source": "openzeppelin_design"
+        }
+      ]
+    }
+  ]
+}

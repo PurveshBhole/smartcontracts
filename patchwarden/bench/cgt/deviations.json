@@ -1,0 +1,34 @@
+{
+ "schema": "aegisns.deviations/1",
+ "protocol": "bench/cgt/protocol.json",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "deviations": [
+  {
+   "id": "CGT-D1",
+   "recorded_utc": "2026-12-05T08:26:27Z",
+   "decided_by": "the evaluator, from the Halmos error fields of the run records (operational data: every check of the six AegisNS runs ended UNKNOWN with 'halmos produced no test results' about 0.3 s after it started), after six AegisNS units and before any scoring. The Slither run had finished; its progress log (status and number of claimed findings per opaque unit) had been seen, no label and no score",
+   "what_happened": "The CGT driver script (scratch, not in the repository) did not put Foundry's bin folder (~/.foundry/bin) on PATH. AegisNS finds forge itself (configured name, PATH, the virtualenv, then ~/.foundry/bin), but Halmos 0.3.3 starts 'forge build' from PATH, so every Halmos call of the first six AegisNS runs (08:16:15 to 08:17:30 UTC) failed at startup with FileNotFoundError: 'forge' (reproduced by hand on a plumbing unit) and every check was recorded UNKNOWN. The PropertyGPT v4 runs, whose detector and constraints this track reuses, were started by drivers that export PATH=$PWD/.venv/bin:$HOME/.foundry/bin:$PATH. The AegisNS plumbing runs before the pre-registration had the same problem; the plumbing check looked at run status only and did not catch it",
+   "what_changes": "The run was stopped at 08:17:36 UTC. The driver now exports the same PATH as the v4 drivers (verified on the two plumbing units: Halmos ran every check, none failed to start). The six records and their raw output are kept under results/cgt/superseded/CGT-D1/ and the six units are run again, first, in the same order; no code, rule, input, constraint or scoring rule changes. The Slither records stand: the adapter compiles the single input file with the given solc binary and never calls Foundry (its child already puts the virtualenv first on PATH). The AegisNS plumbing records are kept under results/cgt/plumbing/attempt1_aegisns_halmos_without_forge/ and the plumbing units run again with the corrected PATH",
+   "applies_to": [
+    "cgt-04a8004f4d16-IntegerOverflowMultiTxOneFuncFeasible",
+    "cgt-1d911a75645a-InchainICO",
+    "cgt-e131f0a499e3-squareRootPonzi",
+    "cgt-b7c50dbb90de-testing",
+    "cgt-cfbb1e31b237-AmIOnTheFork",
+    "cgt-c5197f7ce2c3-LibManager"
+   ],
+   "protocol": "bench/cgt/protocol.json",
+   "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+   "reruns": {
+    "aegisns_v4": [
+     "cgt-04a8004f4d16-IntegerOverflowMultiTxOneFuncFeasible",
+     "cgt-1d911a75645a-InchainICO",
+     "cgt-e131f0a499e3-squareRootPonzi",
+     "cgt-b7c50dbb90de-testing",
+     "cgt-cfbb1e31b237-AmIOnTheFork",
+     "cgt-c5197f7ce2c3-LibManager"
+    ]
+   }
+  }
+ ]
+}

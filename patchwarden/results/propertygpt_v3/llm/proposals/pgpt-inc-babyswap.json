@@ -1,0 +1,672 @@
+{
+ "schema": "aegisns.pgpt_v3_proposal/1",
+ "protocol_sha256": "ffebbbc6f9c79cfe16a1c2615fb4a512a535e6395569d951c058d1bd16f036b4",
+ "tool": "aegisns_v3_llm.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+ "unit_id": "pgpt-inc-babyswap",
+ "inputs_given": {
+  "blind_id": "in-71d2a6916943",
+  "files": [
+   [
+    "Target.sol",
+    "d9085682a91cae12ed1e542afcb1370b371a02333d83ff43052e4987869d838c"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "VulnerableTokenSwap"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T06:01:03Z",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "gemma4:31b",
+  "digest_listed": "221b330d11a8",
+  "modified_at_listed": "2026-04-02T09:00:00-08:00",
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 65536,
+   "num_predict": 4096
+  },
+  "seed": "0 for the first call of every arm on every case; attempt n uses seed n-1",
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties/1",
+  "unit": "pgpt-inc-babyswap",
+  "contract": "VulnerableTokenSwap",
+  "view": {
+   "contract": "VulnerableTokenSwap",
+   "entry_points": [
+    {
+     "signature": "swapExactTokensForTokens(uint256,uint256,address[],address[])",
+     "params": [
+      "amountIn",
+      "amountOutMin",
+      "path",
+      "factories"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "setFactoryTokenPair(address,address,address)",
+     "params": [
+      "factory",
+      "token1",
+      "token2"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "deposit(address,uint256)",
+     "params": [
+      "token",
+      "amount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "withdraw(address,uint256)",
+     "params": [
+      "token",
+      "amount"
+     ],
+     "payable": false
+    }
+   ],
+   "variables": [
+    {
+     "name": "balances",
+     "type": "mapping(address => mapping(address => uint256))"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 58aa3bca3e6acbcdde6f874b0b931c6f1a5caa442d93542d7cdf2631457d32be, 5612 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Total token balance across all users should not increase unexpectedly during swaps\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"false\" \n    },\n    {\n      \"title\": \"Swap should not increase the total supply of tokens in the system\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"function\",\n      \"function\": \"swapExactTokensForTokens(uint256,uint256,address[],address[])\",\n      \"require\": \"true\",\n      \"ensure\": \"post.balances[caller][arg.path[arg.path.length - 1]] <= pre.balances[caller][arg.path[arg.path.length - 1]] + arg.amountIn\"\n    },\n    {\n      \"title\": \"User balance of a token should not be decreased by another user\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post.balances[deployer][0] >= 0\"\n    },\n    {\n      \"title\": \"Withdrawal should only decrease the caller's balance by the specified amount\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"withdraw(address,uint256)\",\n      \"require\": \"pre.balances[caller][arg.token] >= arg.amount\",\n      \"ensure\": \"post.balances[caller][arg.token] == pre.balances[caller][arg.token] - arg.amount\"\n    },\n    {\n      \"title\": \"Deposit should only increase the caller's balance by the specified amount\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"deposit(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.balances[caller][arg.token] == pre.balances[caller][arg.token] + arg.amount\"\n    },\n    {\n      \"title\": \"Swap should not allow creating tokens out of thin air via circular paths\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"swapExactTokensForTokens(uint256,uint256,address[],address[])\",\n      \"require\": \"true\",\n      \"ensure\": \"post.balances[caller][arg.path[0]] <= pre.balances[caller][arg.path[0]]\"\n    },\n    {\n      \"title\": \"The sum of balances for a specific token should remain constant during a swap\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"function\",\n      \"function\": \"swapExactTokensForTokens(uint256,uint256,address[],address[])\",\n      \"require\": \"true\",\n      \"ensure\": \"post.balances[caller][arg.path[0]] + post.balances[caller][arg.path[arg.path.length - 1]] == pre.balances[caller][arg.path[0]] + pre.balances[caller][arg.path[arg.path.length - 1]]\"\n    },\n    {\n      \"title\": \"User cannot withdraw more than their current balance\",\n      \"family\": \"asset_outflow\",\n      \"kind\": \"function\",\n      \"function\": \"withdraw(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.balances[caller][arg.token] <= pre.balances[caller][arg.token]\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "propose",
+     "call": 1,
+     "seed": 0,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 65536,
+      "num_predict": 4096,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "7cd5ed45d05693add2f62adac0a2e5154f956d825a307b3ea187e11d49e8f905",
+     "started_utc": "2026-12-04T06:01:01Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T06:01:01Z",
+       "timeout_s": 600.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 2.215
+      }
+     ],
+     "wall_s": 2.215,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 1452,
+      "output_tokens": 820,
+      "total_duration_s": 1.9729,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 2711,
+     "thinking_chars": 0,
+     "content_sha256": "c2234d0a1c21a5e160123d092fb8c288308c9ae9da8afc34d3165874c58e28ba",
+     "outcome": "ok"
+    },
+    "errors": []
+   }
+  ],
+  "accepted": [
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.0",
+    "title": "Total token balance across all users should not increase unexpectedly during swaps",
+    "kind": "state_invariant",
+    "template": "llm_invariant",
+    "target": {
+     "contract": "VulnerableTokenSwap",
+     "functions": [
+      "deposit(address,uint256)",
+      "setFactoryTokenPair(address,address,address)",
+      "swapExactTokensForTokens(uint256,uint256,address[],address[])",
+      "withdraw(address,uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "false",
+     "observes": [],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "Total token balance across all users should not increase unexpectedly during swaps",
+       "family": "asset_conservation",
+       "kind": "invariant",
+       "invariant": "false"
+      }
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.1",
+    "title": "Swap should not increase the total supply of tokens in the system",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "VulnerableTokenSwap",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "swapExactTokensForTokens(uint256,uint256,address[],address[])"
+     ]
+    },
+    "params": {
+     "function": "swapExactTokensForTokens(uint256,uint256,address[],address[])",
+     "require": "true",
+     "ensure": "post.balances[caller][arg.path[arg.path.length - 1]] <= pre.balances[caller][arg.path[arg.path.length - 1]] + arg.amountIn",
+     "observes": [
+      "balances"
+     ],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "Swap should not increase the total supply of tokens in the system",
+       "family": "asset_conservation",
+       "kind": "function",
+       "function": "swapExactTokensForTokens(uint256,uint256,address[],address[])",
+       "require": "true",
+       "ensure": "post.balances[caller][arg.path[arg.path.length - 1]] <= pre.balances[caller][arg.path[arg.path.length - 1]] + arg.amountIn"
+      }
+     }
+    },
+    "_functions": [
+     "swapExactTokensForTokens(uint256,uint256,address[],address[])"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.2",
+    "title": "User balance of a token should not be decreased by another user",
+    "kind": "state_invariant",
+    "template": "llm_invariant",
+    "target": {
+     "contract": "VulnerableTokenSwap",
+     "functions": [
+      "deposit(address,uint256)",
+      "setFactoryTokenPair(address,address,address)",
+      "swapExactTokensForTokens(uint256,uint256,address[],address[])",
+      "withdraw(address,uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "post.balances[deployer][0] >= 0",
+     "observes": [
+      "balances"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "account_isolation",
+      "raw": {
+       "title": "User balance of a token should not be decreased by another user",
+       "family": "account_isolation",
+       "kind": "invariant",
+       "invariant": "post.balances[deployer][0] >= 0"
+      }
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.3",
+    "title": "Withdrawal should only decrease the caller's balance by the specified amount",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "VulnerableTokenSwap",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "withdraw(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "withdraw(address,uint256)",
+     "require": "pre.balances[caller][arg.token] >= arg.amount",
+     "ensure": "post.balances[caller][arg.token] == pre.balances[caller][arg.token] - arg.amount",
+     "observes": [
+      "balances"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "Withdrawal should only decrease the caller's balance by the specified amount",
+       "family": "accounting",
+       "kind": "function",
+       "function": "withdraw(address,uint256)",
+       "require": "pre.balances[caller][arg.token] >= arg.amount",
+       "ensure": "post.balances[caller][arg.token] == pre.balances[caller][arg.token] - arg.amount"
+      }
+     }
+    },
+    "_functions": [
+     "withdraw(address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.4",
+    "title": "Deposit should only increase the caller's balance by the specified amount",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "VulnerableTokenSwap",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "deposit(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "deposit(address,uint256)",
+     "require": "true",
+     "ensure": "post.balances[caller][arg.token] == pre.balances[caller][arg.token] + arg.amount",
+     "observes": [
+      "balances"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "Deposit should only increase the caller's balance by the specified amount",
+       "family": "accounting",
+       "kind": "function",
+       "function": "deposit(address,uint256)",
+       "require": "true",
+       "ensure": "post.balances[caller][arg.token] == pre.balances[caller][arg.token] + arg.amount"
+      }
+     }
+    },
+    "_functions": [
+     "deposit(address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.5",
+    "title": "Swap should not allow creating tokens out of thin air via circular paths",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "VulnerableTokenSwap",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "swapExactTokensForTokens(uint256,uint256,address[],address[])"
+     ]
+    },
+    "params": {
+     "function": "swapExactTokensForTokens(uint256,uint256,address[],address[])",
+     "require": "true",
+     "ensure": "post.balances[caller][arg.path[0]] <= pre.balances[caller][arg.path[0]]",
+     "observes": [
+      "balances"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "Swap should not allow creating tokens out of thin air via circular paths",
+       "family": "accounting",
+       "kind": "function",
+       "function": "swapExactTokensForTokens(uint256,uint256,address[],address[])",
+       "require": "true",
+       "ensure": "post.balances[caller][arg.path[0]] <= pre.balances[caller][arg.path[0]]"
+      }
+     }
+    },
+    "_functions": [
+     "swapExactTokensForTokens(uint256,uint256,address[],address[])"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.6",
+    "title": "The sum of balances for a specific token should remain constant during a swap",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "VulnerableTokenSwap",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "swapExactTokensForTokens(uint256,uint256,address[],address[])"
+     ]
+    },
+    "params": {
+     "function": "swapExactTokensForTokens(uint256,uint256,address[],address[])",
+     "require": "true",
+     "ensure": "post.balances[caller][arg.path[0]] + post.balances[caller][arg.path[arg.path.length - 1]] == pre.balances[caller][arg.path[0]] + pre.balances[caller][arg.path[arg.path.length - 1]]",
+     "observes": [
+      "balances"
+     ],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "The sum of balances for a specific token should remain constant during a swap",
+       "family": "asset_conservation",
+       "kind": "function",
+       "function": "swapExactTokensForTokens(uint256,uint256,address[],address[])",
+       "require": "true",
+       "ensure": "post.balances[caller][arg.path[0]] + post.balances[caller][arg.path[arg.path.length - 1]] == pre.balances[caller][arg.path[0]] + pre.balances[caller][arg.path[arg.path.length - 1]]"
+      }
+     }
+    },
+    "_functions": [
+     "swapExactTokensForTokens(uint256,uint256,address[],address[])"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.7",
+    "title": "User cannot withdraw more than their current balance",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "VulnerableTokenSwap",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "withdraw(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "withdraw(address,uint256)",
+     "require": "true",
+     "ensure": "post.balances[caller][arg.token] <= pre.balances[caller][arg.token]",
+     "observes": [
+      "balances"
+     ],
+     "declared_family": "asset_outflow"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "asset_outflow",
+      "raw": {
+       "title": "User cannot withdraw more than their current balance",
+       "family": "asset_outflow",
+       "kind": "function",
+       "function": "withdraw(address,uint256)",
+       "require": "true",
+       "ensure": "post.balances[caller][arg.token] <= pre.balances[caller][arg.token]"
+      }
+     }
+    },
+    "_functions": [
+     "withdraw(address,uint256)"
+    ]
+   }
+  ],
+  "rejected": [],
+  "limits": {
+   "max_calls": 2,
+   "model_wall_s": 900.0,
+   "max_properties": 8,
+   "max_source_chars": 120000
+  },
+  "properties": 8
+ },
+ "status": "ok",
+ "child_wall_s": 2.44,
+ "child_peak_rss_kb": 68452,
+ "usage": {
+  "wall_s": 2.89,
+  "cpu_s": 0.68,
+  "max_rss_kb": 68452,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T06:01:03Z"
+}

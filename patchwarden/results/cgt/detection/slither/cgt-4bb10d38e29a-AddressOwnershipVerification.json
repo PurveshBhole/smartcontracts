@@ -1,0 +1,414 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-4bb10d38e29a-AddressOwnershipVerification",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-607ea056622e",
+  "files": [
+   [
+    "Target.sol",
+    "4672cb67d066c89af8947277079aff48e72a05adc764e9f81895a0b10fa1b3ff"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "AddressOwnershipVerification"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T08:13:52Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T08:13:53Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-607ea056622e",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-607ea056622e",
+  "findings": [
+   {
+    "id": "slither-0-reentrancy-events",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-events",
+    "confirmed": false,
+    "functions": [
+     "revoke"
+    ],
+    "sites": [
+     {
+      "line": 90,
+      "function": "revoke",
+      "role": "function"
+     },
+     {
+      "line": 107,
+      "function": "revoke",
+      "role": "node"
+     },
+     {
+      "line": 111,
+      "function": "revoke",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Reentrancy in AddressOwnershipVerification.revoke(address,address) (Target.sol#90-112):\n\tExternal calls:\n\t- ! transactee.call.value(deposit).gas(23000)() (Target.sol#107)\n\tEvent emitted after the call(s):\n\t- RevokeEvent(transactor,transactee,deposit) (Target.sol#111)\n"
+    }
+   },
+   {
+    "id": "slither-1-return-bomb",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "return-bomb",
+    "confirmed": false,
+    "functions": [
+     "revoke"
+    ],
+    "sites": [
+     {
+      "line": 90,
+      "function": "revoke",
+      "role": "function"
+     },
+     {
+      "line": 107,
+      "function": "revoke",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "AddressOwnershipVerification.revoke(address,address) (Target.sol#90-112) tries to limit the gas of an external call that controls implicit decoding\n\t! transactee.call.value(deposit).gas(23000)() (Target.sol#107)\n"
+    }
+   },
+   {
+    "id": "slither-2-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "request"
+    ],
+    "sites": [
+     {
+      "line": 54,
+      "function": "request",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#54):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-3-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "request"
+    ],
+    "sites": [
+     {
+      "line": 49,
+      "function": "request",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#49):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-4-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "revoke"
+    ],
+    "sites": [
+     {
+      "line": 93,
+      "function": "revoke",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#93):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-5-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "request"
+    ],
+    "sites": [
+     {
+      "line": 58,
+      "function": "request",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#58):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-6-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "request"
+    ],
+    "sites": [
+     {
+      "line": 44,
+      "function": "request",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#44):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-7-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "request"
+    ],
+    "sites": [
+     {
+      "line": 39,
+      "function": "request",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#39):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-8-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 20,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#20):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-9-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "revoke"
+    ],
+    "sites": [
+     {
+      "line": 108,
+      "function": "revoke",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#108):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-10-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "removeRequest"
+    ],
+    "sites": [
+     {
+      "line": 75,
+      "function": "removeRequest",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#75):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-11-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "revoke"
+    ],
+    "sites": [
+     {
+      "line": 98,
+      "function": "revoke",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#98):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-12-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 1,
+      "function": null,
+      "role": "pragma"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Version constraint ^0.4.2 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow\n\t- privateCanBeOverridden\n\t"
+    }
+   },
+   {
+    "id": "slither-13-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.26 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-14-low-level-calls",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "low-level-calls",
+    "confirmed": false,
+    "functions": [
+     "revoke"
+    ],
+    "sites": [
+     {
+      "line": 90,
+      "function": "revoke",
+      "role": "function"
+     },
+     {
+      "line": 107,
+      "function": "revoke",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Low level call in AddressOwnershipVerification.revoke(address,address) (Target.sol#90-112):\n\t- ! transactee.call.value(deposit).gas(23000)() (Target.sol#107)\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.41,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.41,
+   "cpu_s": 0.41,
+   "max_rss_kb_children": 45384
+  },
+  "contract": "AddressOwnershipVerification",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.65,
+  "cpu_s": 0.65,
+  "max_rss_kb": 45384,
+  "returncode": 0
+ }
+}

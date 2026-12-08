@@ -1,0 +1,231 @@
+{
+ "schema": "aegisns.cgt2_run/1",
+ "protocol_sha256": "b599052261617bafb6d962d6bfc75da64c72bd053225b3299b2da22598018765",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-b5df1f498ad8-GameRegistry",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-409b2d9aecf7",
+  "files": [
+   [
+    "Target.sol",
+    "7d9dc75d3e6bc9d0330090ca9fc27af8290f9a167a153cf4fc05c27214acd529"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "GameRegistry"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T19:23:01Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T19:25:26Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-409b2d9aecf7",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt2_mat/cg-409b2d9aecf7",
+  "findings": [],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "distributeValue()",
+     "getOwner(address)",
+     "getRecord(address)",
+     "getRecordAtIndex(uint256)",
+     "getTime(address)",
+     "getTotalRecords()",
+     "isRegistered(address)",
+     "register(address,string,string)",
+     "transfer(address,address)",
+     "unregister(address)",
+     "update(address,string,string)",
+     "withdraw(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 6 sequence check(s) inconclusive: register(address,string,string) -> transfer(address,address), update(address,string,string) -> register(address,string,string), update(address,string,string) -> transfer(address,address), unregister(address) -> register(address,string,string), unregist"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 143.62,
+   "error": null
+  },
+  "contract": "GameRegistry",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.b67b86aa",
+    "functions": [
+     "register(address,string,string)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; records: assigned other; records: assigned msg.sender; records: assigned other; keys: assigned param:key; records: assigned param:description; records: assigned param:url; numRecords: read-modify-write (+ constant:1) accumulates on"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.5aacf2e9",
+    "functions": [
+     "update(address,string,string)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; records: assigned param:description; records: assigned param:url; fixed_size_arguments: dynamic-size argument"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.ba0d5fb1",
+    "functions": [
+     "unregister(address)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; records: delete; numRecords: read-modify-write (- constant:1) accumulates on every call; keys: assigned storage:keys; records: assigned storage:records"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.545cdd4f",
+    "functions": [
+     "transfer(address,address)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; records: assigned param:newOwner; no_external_effects: sends ether / calls out"
+   }
+  ],
+  "discovery_path": "results/cgt2/detection/aegisns_v4/raw/cgt-b5df1f498ad8-GameRegistry/discovery/discovery.json",
+  "process": {
+   "wall_s": 143.62,
+   "cpu_s": 295.05,
+   "max_rss_kb_children": 406580
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "GameRegistry",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 16,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "distributeValue()",
+     "register(address,string,string)",
+     "transfer(address,address)",
+     "withdraw(uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "distributeValue()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "register(address,string,string)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "transfer(address,address)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "withdraw(uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "owner cannot be changed by an unauthorized caller",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 14.95
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt2/detection/aegisns_v4/raw/cgt-b5df1f498ad8-GameRegistry/discovery"
+ ],
+ "usage": {
+  "wall_s": 144.57,
+  "cpu_s": 297.11,
+  "max_rss_kb": 406580,
+  "returncode": 0
+ }
+}

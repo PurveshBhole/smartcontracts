@@ -1,0 +1,243 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-4bb10d38e29a-AddressOwnershipVerification",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-607ea056622e",
+  "files": [
+   [
+    "Target.sol",
+    "4672cb67d066c89af8947277079aff48e72a05adc764e9f81895a0b10fa1b3ff"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "AddressOwnershipVerification"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T10:27:58Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T10:29:42Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-607ea056622e",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-607ea056622e",
+  "findings": [
+   {
+    "id": "asset_consistency.no_free_credit.5ca58fef",
+    "family": "accounting",
+    "template": "no_free_credit",
+    "requirement": "request(address,uint32) cannot increase recorded balances without payment",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "request(address,uint32)"
+    ],
+    "observed": [
+     "_requestsReverse"
+    ],
+    "sites": [
+     {
+      "line": 117,
+      "function": "_saveRequest(address,address,uint32)",
+      "step_function": "request(address,uint32)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "_requestsReverse[transactee][transactor] = deposit",
+      "variable": "_requestsReverse"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "request(address,uint32)",
+       "caller": "0x00000000000000000000000000000000009c0020"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.5ca58fef",
+    "functions": [
+     "request(address,uint32)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "fallback",
+     "getRequest(address,address)",
+     "removeRequest(address,address)",
+     "request(address,uint32)",
+     "revoke(address,address)",
+     "verify(address,address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 3 sequence check(s) inconclusive: revoke(address,address), revoke(address,address) -> revoke(address,address), <fallback> -> revoke(address,address)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 102.68,
+   "error": null
+  },
+  "contract": "AddressOwnershipVerification",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.5ca58fef",
+    "functions": [
+     "request(address,uint32)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; _requests: assigned msg.sender; _requestsReverse: assigned param:deposit"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.75841e79",
+    "functions": [
+     "removeRequest(address,address)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; _requests: delete; _requestsReverse: delete"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.1f235bff",
+    "functions": [
+     "revoke(address,address)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; _verifications: delete; no_external_effects: sends ether / calls out"
+   }
+  ],
+  "discovery_path": "results/cgt/detection/aegisns_v4/raw/cgt-4bb10d38e29a-AddressOwnershipVerification/discovery/discovery.json",
+  "process": {
+   "wall_s": 102.68,
+   "cpu_s": 173.09,
+   "max_rss_kb_children": 434768
+  },
+  "raw_sources_removed": [
+   {
+    "path": "discovery/replays/x0/replay_1/src/Target.sol",
+    "sha256": "4672cb67d066c89af8947277079aff48e72a05adc764e9f81895a0b10fa1b3ff",
+    "is_the_input": true
+   }
+  ]
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "AddressOwnershipVerification",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": "0xa77ac0de",
+   "stub_selectors": 5,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "revoke(address,address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "revoke(address,address)"
+      ],
+      "status": "VIOLATED",
+      "reason": "a validated violating execution was found for the property",
+      "witness_steps": [
+       {
+        "function": "revoke(address,address)",
+        "args": [
+         {
+          "name": "transactor",
+          "local": "s0arg0",
+          "abi_type": "address",
+          "value": "0xf31551c5bc188727240019ed627eda59d22d1174"
+         },
+         {
+          "name": "transactee",
+          "local": "s0arg1",
+          "abi_type": "address",
+          "value": "0x00000000000000000000000000000000a77ac0de"
+         }
+        ],
+        "caller": "0x00000000000000000000000000000000a77ac0de"
+       }
+      ]
+     }
+    ],
+    "status": "VIOLATED",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 8.68
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt/detection/aegisns_v4/raw/cgt-4bb10d38e29a-AddressOwnershipVerification/discovery"
+ ],
+ "usage": {
+  "wall_s": 103.42,
+  "cpu_s": 174.72,
+  "max_rss_kb": 434768,
+  "returncode": 0
+ }
+}

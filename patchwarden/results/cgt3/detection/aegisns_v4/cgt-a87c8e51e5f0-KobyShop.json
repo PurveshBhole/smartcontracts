@@ -1,0 +1,183 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-a87c8e51e5f0-KobyShop",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-f9f013285a0b",
+  "files": [
+   [
+    "Target.sol",
+    "abc6244ac7239dacf678961f17f642bb78d660a04106039b7404b70fa147e9df"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "KobyShop"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-07T09:09:18Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-07T09:09:56Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-f9f013285a0b",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-f9f013285a0b",
+  "findings": [],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "buy(string)",
+     "sell(string,uint256)",
+     "withdraw()"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (after Phase 2 per-function non-vacuity refinement); PROVED_BOUNDED for every sequence of up to 2 transaction(s); 2 sequence(s) cannot execute any step and hold in the unchanged post-setup state; effective depth 2"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 37.47,
+   "error": null
+  },
+  "contract": "KobyShop",
+  "applicability_rejections": [
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.be8d3537",
+    "functions": [
+     "withdraw()"
+    ],
+    "reason": "boolean_marker: value type uint256; marker_set_to_true: assigned constant:0; marker_not_reset_by_same_function: the function writes the marker more than once"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.fe6771cc",
+    "functions": [
+     "sell(string,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; items: assigned param:_price; items: assigned constant:true; items: assigned expr; fixed_size_arguments: dynamic-size argument"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.c9f34064",
+    "functions": [
+     "buy(string)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; pendingWithdrawals: read-modify-write (+ other) accumulates on every call; no_external_effects: sends ether / calls out; fixed_size_arguments: dynamic-size argument"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.dfea82f3",
+    "functions": [
+     "withdraw()"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v4/raw/cgt-a87c8e51e5f0-KobyShop/discovery/discovery.json",
+  "process": {
+   "wall_s": 37.47,
+   "cpu_s": 53.34,
+   "max_rss_kb_children": 370788
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "KobyShop",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 3,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "buy(string)",
+     "withdraw()"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "buy(string)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "withdraw()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 9.62
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt3/detection/aegisns_v4/raw/cgt-a87c8e51e5f0-KobyShop/discovery"
+ ],
+ "usage": {
+  "wall_s": 38.04,
+  "cpu_s": 54.18,
+  "max_rss_kb": 370788,
+  "returncode": 0
+ }
+}

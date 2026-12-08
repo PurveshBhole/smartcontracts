@@ -1,0 +1,44 @@
+{
+ "schema": "patchwarden.scripted_proposals/1",
+ "note": "Pre-written proposals for the Phase 5 loop demonstration (NOT produced by a language model): attempt 1 passes the Phase 4.1 preliminary stages without tests but changes unrelated state; the independent verifier rejects it with a counterexample; attempt 2 is the minimal guard.",
+ "proposals": [
+  {
+   "requirement_id": "authority_integrity:owner",
+   "summary": "Only the owner may propose; reset the fee on transfer.",
+   "edits": [
+    {
+     "file": "Target.sol",
+     "location_id": "L1",
+     "anchor": {
+      "contract": "OwnedVault",
+      "function": "proposeOwner(address)",
+      "start_line": 21,
+      "end_line": 23
+     },
+     "original": "        pendingOwner = next;",
+     "replacement": "        require(msg.sender == owner, \"not owner\");\n        feeBps = 0;\n        pendingOwner = next;",
+     "explanation": "guard the proposal (and reset the fee)"
+    }
+   ]
+  },
+  {
+   "requirement_id": "authority_integrity:owner",
+   "summary": "Only the current owner may propose a new owner.",
+   "edits": [
+    {
+     "file": "Target.sol",
+     "location_id": "L1",
+     "anchor": {
+      "contract": "OwnedVault",
+      "function": "proposeOwner(address)",
+      "start_line": 21,
+      "end_line": 23
+     },
+     "original": "        pendingOwner = next;",
+     "replacement": "        require(msg.sender == owner, \"not owner\");\n        pendingOwner = next;",
+     "explanation": "proposeOwner wrote pendingOwner for any caller"
+    }
+   ]
+  }
+ ]
+}

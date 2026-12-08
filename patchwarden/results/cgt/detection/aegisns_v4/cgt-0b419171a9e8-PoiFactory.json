@@ -1,0 +1,166 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-0b419171a9e8-PoiFactory",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-add2ef570902",
+  "files": [
+   [
+    "Target.sol",
+    "41ffab4fc7e3bf9c0d0cd2a4148e43ef853d00d49b46ca7fd6ff6297fb1d40fc"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "PoiFactory"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T12:33:06Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T12:33:24Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-add2ef570902",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-add2ef570902",
+  "findings": [],
+  "checks": [
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.2167143e",
+    "functions": [
+     "submitUsers(address[])"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof); PROVED_BOUNDED for sequences up to 1 transaction(s), but no checked sequence longer than 0 executes completely under the property assumptions (effective depth)"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.b50be931",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 17.69,
+   "error": null
+  },
+  "contract": "POI",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.a53db850",
+    "functions": [
+     "submitUsers(address[])"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; Poi: assigned constant:true"
+   }
+  ],
+  "discovery_path": "results/cgt/detection/aegisns_v4/raw/cgt-0b419171a9e8-PoiFactory/discovery/discovery.json",
+  "process": {
+   "wall_s": 17.69,
+   "cpu_s": 18.32,
+   "max_rss_kb_children": 328764
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "POI",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 3,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.2167143e",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "Poi cannot be changed by an unauthorized caller",
+    "functions": [
+     "submitUsers(address[])"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "submitUsers(address[])"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: lity specified. Defaulting to \"public\".\nsrc/Target.sol:4:5: Warning: No visibility specified. Defaulting to \"public\". \n    function POI(address _proofOfIndividuality) {\n    ^ (Relevant source part starts here and spans across multiple lines).\nWarning: No visibility specified. Defaulting to \"public\".\nsrc/Target.sol:19:5: Warning: No visibility specified. Defaulting to \"public\". \n    function newPoiContract(address _proofOfIndividuality) returns (address) {\n    ^ (Relevant source part starts here and spans across multiple lines).\nWarning: Function state mutability can be restricted to view\nsrc/Target.sol:13:5: Warning: Function state mutability can be restricted to view\n    function verifyPOI() public returns (bool) {\n    ^ (Relevant source part starts here and spans across multiple lines).\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.b50be931",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "ProofOfIndividuality cannot be changed by an unauthorized caller",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 3.03
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt/detection/aegisns_v4/raw/cgt-0b419171a9e8-PoiFactory/discovery"
+ ],
+ "usage": {
+  "wall_s": 18.15,
+  "cpu_s": 19.01,
+  "max_rss_kb": 328764,
+  "returncode": 0
+ }
+}

@@ -1,0 +1,385 @@
+{
+ "schema": "aegisns.cgt2_run/1",
+ "protocol_sha256": null,
+ "tool": "slither",
+ "role": "plumbing",
+ "unit_id": "cgt-a165ee7c076d-Remittances",
+ "rules": null,
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-dac5ed381e5f",
+  "files": [
+   [
+    "Target.sol",
+    "7538e72625302f5326e32c26c032a71fad8387c5823c717dbb5a367ba47f65f1"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "Remittances"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T16:34:19Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T16:34:19Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-dac5ed381e5f",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt2_mat/cg-dac5ed381e5f",
+  "findings": [
+   {
+    "id": "slither-0-arbitrary-send-eth",
+    "claim": "finding",
+    "family": "asset_outflow",
+    "requirement": "arbitrary-send-eth",
+    "confirmed": false,
+    "functions": [
+     "collect"
+    ],
+    "sites": [
+     {
+      "line": 82,
+      "function": "collect",
+      "role": "function"
+     },
+     {
+      "line": 91,
+      "function": "collect",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "Medium",
+     "description": "Remittances.collect(bytes8,bytes8) (Target.sol#82-96) sends eth to arbitrary user\n\tDangerous calls:\n\t- ! msg.sender.call.value(amount)() (Target.sol#91)\n"
+    }
+   },
+   {
+    "id": "slither-1-reentrancy-events",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-events",
+    "confirmed": false,
+    "functions": [
+     "collect"
+    ],
+    "sites": [
+     {
+      "line": 82,
+      "function": "collect",
+      "role": "function"
+     },
+     {
+      "line": 91,
+      "function": "collect",
+      "role": "node"
+     },
+     {
+      "line": 94,
+      "function": "collect",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Reentrancy in Remittances.collect(bytes8,bytes8) (Target.sol#82-96):\n\tExternal calls:\n\t- ! msg.sender.call.value(amount)() (Target.sol#91)\n\tEvent emitted after the call(s):\n\t- LogRemittanceCollected(remittance.sender,hash,agentCode,receiverCode) (Target.sol#94)\n"
+    }
+   },
+   {
+    "id": "slither-2-reentrancy-events",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-events",
+    "confirmed": false,
+    "functions": [
+     "returnToSender"
+    ],
+    "sites": [
+     {
+      "line": 103,
+      "function": "returnToSender",
+      "role": "function"
+     },
+     {
+      "line": 111,
+      "function": "returnToSender",
+      "role": "node"
+     },
+     {
+      "line": 114,
+      "function": "returnToSender",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Reentrancy in Remittances.returnToSender(bytes32) (Target.sol#103-116):\n\tExternal calls:\n\t- ! remittance.sender.call.value(amount)() (Target.sol#111)\n\tEvent emitted after the call(s):\n\t- LogRemittanceReturned(remittance.sender,hash) (Target.sol#114)\n"
+    }
+   },
+   {
+    "id": "slither-3-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "returnToSender"
+    ],
+    "sites": [
+     {
+      "line": 107,
+      "function": "returnToSender",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#107):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-4-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "sendTo"
+    ],
+    "sites": [
+     {
+      "line": 64,
+      "function": "sendTo",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#64):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-5-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "collect"
+    ],
+    "sites": [
+     {
+      "line": 92,
+      "function": "collect",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#92):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-6-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "anonymise"
+    ],
+    "sites": [
+     {
+      "line": 51,
+      "function": "anonymise",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected sha3()(agentCode,receiverCode) (Target.sol#51):\n\t- Usage of \"sha3()\" should be replaced with \"keccak256()\"\n"
+    }
+   },
+   {
+    "id": "slither-7-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "collect"
+    ],
+    "sites": [
+     {
+      "line": 87,
+      "function": "collect",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#87):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-8-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "returnToSender"
+    ],
+    "sites": [
+     {
+      "line": 112,
+      "function": "returnToSender",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#112):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-9-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 1,
+      "function": null,
+      "role": "pragma"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Version constraint ^0.4.2 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow\n\t- privateCanBeOverridden\n\t"
+    }
+   },
+   {
+    "id": "slither-10-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.26 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-11-low-level-calls",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "low-level-calls",
+    "confirmed": false,
+    "functions": [
+     "returnToSender"
+    ],
+    "sites": [
+     {
+      "line": 103,
+      "function": "returnToSender",
+      "role": "function"
+     },
+     {
+      "line": 111,
+      "function": "returnToSender",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Low level call in Remittances.returnToSender(bytes32) (Target.sol#103-116):\n\t- ! remittance.sender.call.value(amount)() (Target.sol#111)\n"
+    }
+   },
+   {
+    "id": "slither-12-low-level-calls",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "low-level-calls",
+    "confirmed": false,
+    "functions": [
+     "collect"
+    ],
+    "sites": [
+     {
+      "line": 82,
+      "function": "collect",
+      "role": "function"
+     },
+     {
+      "line": 91,
+      "function": "collect",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Low level call in Remittances.collect(bytes8,bytes8) (Target.sol#82-96):\n\t- ! msg.sender.call.value(amount)() (Target.sol#91)\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.39,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.39,
+   "cpu_s": 0.38,
+   "max_rss_kb_children": 44616
+  },
+  "contract": "Remittances",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.63,
+  "cpu_s": 0.63,
+  "max_rss_kb": 44616,
+  "returncode": 0
+ }
+}

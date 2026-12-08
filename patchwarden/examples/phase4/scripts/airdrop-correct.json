@@ -1,0 +1,23 @@
+{
+ "schema": "patchwarden.scripted_proposals/1",
+ "note": "Pre-written patch proposals for the deterministic demonstration (NOT produced by a language model).",
+ "proposals": [
+  {
+   "requirement_id": "single_use:claim",
+   "summary": "A second claim by the same address must revert.",
+   "edits": [
+    {
+     "file": "Target.sol",
+     "location_id": "L1",
+     "anchor": {
+      "contract": "Airdrop",
+      "function": "claim()"
+     },
+     "original": "        claimed[msg.sender] = true;",
+     "replacement": "        require(!claimed[msg.sender], \"already claimed\");\n        claimed[msg.sender] = true;",
+     "explanation": "claim() set the claimed marker but never checked it, so the witness claimed twice."
+    }
+   ]
+  }
+ ]
+}

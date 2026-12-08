@@ -1,0 +1,26 @@
+{
+  "schema": "patchwarden.property_set/1",
+  "description": "A correctly specified, executable access-control property: an unauthorized caller (any address that is not the current owner, under the EOA adversary model) must not change the contract's `owner`. Includes non-vacuity covers so a PROVED_BOUNDED result is not vacuous.",
+  "properties": [
+    {
+      "schema": "patchwarden.property/1",
+      "id": "ac-owner-integrity",
+      "title": "owner integrity under unauthorized callers",
+      "kind": "access_control",
+      "template": "authority_integrity",
+      "target": { "contract": "*", "functions": ["*"] },
+      "params": { "variable": "owner" },
+      "assumptions": {
+        "attacker_model": "eoa",
+        "caller_unauthorized": true,
+        "authorization_from_analysis": true,
+        "callers": "single"
+      },
+      "bounds": { "sequence_depth": 1, "loop": 3 },
+      "evidence": {
+        "source": "user",
+        "justification": "The contract exposes a privileged `owner` address used in authorization checks; a correct contract must not let a non-owner reassign it."
+      }
+    }
+  ]
+}

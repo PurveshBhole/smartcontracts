@@ -1,0 +1,699 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-7659ad29230d-testingToken",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-b84c05e8663c",
+  "files": [
+   [
+    "Target.sol",
+    "de1c37eae61458ac114649e1ef498e88aef45a927c8ba1d9f1a2b824b373e166"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "testingToken"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-07T01:41:38Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-07T01:46:40Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-b84c05e8663c",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-b84c05e8663c",
+  "findings": [
+   {
+    "id": "single_use.single_use.08c8f11d",
+    "family": "single_use",
+    "template": "single_use",
+    "requirement": "offerTrade(uint256,uint256) succeeds at most once per caller",
+    "claim": "hypothesis",
+    "confirmed": true,
+    "applicability": "unresolved",
+    "functions": [
+     "offerTrade(uint256,uint256)",
+     "offerTrade(uint256,uint256)"
+    ],
+    "observed": [
+     "tradeActive"
+    ],
+    "sites": [
+     {
+      "line": 66,
+      "function": "offerTrade(uint256,uint256)",
+      "step_function": "offerTrade(uint256,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "tradeActive[msg.sender] = true",
+      "variable": "tradeActive"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unresolved_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "offerTrade(uint256,uint256)",
+       "caller": "0x0000000000000800000000000000000000000000"
+      },
+      {
+       "function": "offerTrade(uint256,uint256)",
+       "caller": "0x0000000000000800000000000000000000000000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "asset_consistency.no_free_credit.d4c758e0",
+    "family": "accounting",
+    "template": "no_free_credit",
+    "requirement": "offerTrade(uint256,uint256) cannot increase recorded balances without payment",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "offerTrade(uint256,uint256)"
+    ],
+    "observed": [
+     "tokensOfferedOf",
+     "weiWantedOf"
+    ],
+    "sites": [
+     {
+      "line": 64,
+      "function": "offerTrade(uint256,uint256)",
+      "step_function": "offerTrade(uint256,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "weiWantedOf[msg.sender] = _weiWanted",
+      "variable": "weiWantedOf"
+     },
+     {
+      "line": 65,
+      "function": "offerTrade(uint256,uint256)",
+      "step_function": "offerTrade(uint256,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "tokensOfferedOf[msg.sender] = _tokensOffered",
+      "variable": "tokensOfferedOf"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "offerTrade(uint256,uint256)",
+       "caller": "0x0001000000000000000000000000000000000000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "account_isolation",
+    "template": "account_isolation",
+    "candidate_id": "asset_consistency.account_isolation.52b56260",
+    "functions": [
+     "agreeToTrade(address)",
+     "approve(address,uint256)",
+     "offerTrade(uint256,uint256)",
+     "setTaxes(uint256,uint256)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 15 of 27 sequences before the time limit; only 15 of 27 required sequence checks produced a result; 11 sequence check(s) inconclusive: agreeToTrade(address), transfer(address,uint256) -> transfer(address,uint256), transfer(address,uint256) -> transferFrom(address,address,uint2"
+   },
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.82d62f3d",
+    "functions": [
+     "agreeToTrade(address)",
+     "extractWei(uint256)",
+     "offerTrade(uint256,uint256)",
+     "setTaxes(uint256,uint256)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)",
+     "transferOwnership(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 11 of 18 sequences before the time limit; only 11 of 18 required sequence checks produced a result; 5 sequence check(s) inconclusive: agreeToTrade(address), offerTrade(uint256,uint256) -> agreeToTrade(address), agreeToTrade(address) -> agreeToTrade(address), transferFrom(addre"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "transfer_conservation",
+    "candidate_id": "asset_consistency.transfer_conservation.5fd803e5",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: transfer(address,uint256)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.2ad43a36",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 1 of 44 sequences before the time limit; only 1 of 44 required sequence checks produced a result"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.4381dc2a",
+    "functions": [
+     "transferOwnership(address)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof); PROVED_BOUNDED for sequences up to 1 transaction(s), but no checked sequence longer than 0 executes completely under the property assumptions (effective depth)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.9a80fa86",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 1 of 33 sequences before the time limit; only 1 of 33 required sequence checks produced a result; 1 sequence check(s) inconclusive: transfer(address,uint256)"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.08c8f11d",
+    "functions": [
+     "offerTrade(uint256,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_unresolved",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis whose applicability is unresolved (the code does not show the behaviour is forbidden); review required, not a vulnerability"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_overflow_expr",
+    "candidate_id": "arithmetic.no_overflow_expr.1f3c89fd.probe",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 1 of 33 sequences before the time limit; only 1 of 33 required sequence checks produced a result"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_overflow_expr",
+    "candidate_id": "arithmetic.no_overflow_expr.71fcdecd.probe",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 1 of 44 sequences before the time limit; only 1 of 44 required sequence checks produced a result"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.d4c758e0",
+    "functions": [
+     "offerTrade(uint256,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_overflow_expr",
+    "candidate_id": "arithmetic.no_overflow_expr.1f3c89fd",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 1 of 33 sequences before the time limit; only 1 of 33 required sequence checks produced a result"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_overflow_expr",
+    "candidate_id": "arithmetic.no_overflow_expr.71fcdecd",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 1 of 44 sequences before the time limit; only 1 of 44 required sequence checks produced a result"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.dd55d57f",
+    "functions": [
+     "setTaxes(uint256,uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.d4c758e0",
+    "functions": [
+     "offerTrade(uint256,uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.f1dcac99",
+    "functions": [
+     "transferOwnership(address)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 300.12,
+   "error": null
+  },
+  "contract": "testingToken",
+  "applicability_rejections": [
+   {
+    "family": "accounting",
+    "template": "ledger_credit",
+    "candidate_id": "asset_consistency.ledger_credit.f4e950f6",
+    "functions": [
+     "agreeToTrade(address)"
+    ],
+    "reason": "credit_operand_is_msg_value: operand is 'expr'; no_ether_sent: function also sends ether"
+   },
+   {
+    "family": "account_isolation",
+    "template": "account_isolation",
+    "candidate_id": "asset_consistency.account_isolation.82d62f3d",
+    "functions": [
+     "agreeToTrade(address)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "reason": "victim_can_be_funded: no parameter-less payable credit function to fund a second account in the initial state"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.5d59eb62",
+    "functions": [
+     "agreeToTrade(address)"
+    ],
+    "reason": "marker_set_to_true: assigned constant:false"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.3b88ef57",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balanceOf: read-modify-write (- param:_value) accumulates on every call; balanceOf: read-modify-write (+ expr) accumulates on every call; balanceOf: read-modify-write (+ expr) accumulates on every call; balanceOf: read-modify-write"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.4b6685e7",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; approvalList: read-modify-write (- param:_value) accumulates on every call; balanceOf: read-modify-write (- param:_value) accumulates on every call; balanceOf: read-modify-write (+ expr) accumulates on every call; balanceOf: read-m"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.9f0bb8a9",
+    "functions": [
+     "approve(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; approvalList: assigned param:_value"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.d16f1c07",
+    "functions": [
+     "agreeToTrade(address)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.3b88ef57",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "reason": "credits_a_single_entry_of_a_ledger: every credited ledger has several entries written (a transfer between accounts)"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.4b6685e7",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "reason": "credits_a_single_entry_of_a_ledger: every credited ledger has several entries written (a transfer between accounts)"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v4/raw/cgt-7659ad29230d-testingToken/discovery/discovery.json",
+  "process": {
+   "wall_s": 300.12,
+   "cpu_s": 830.91,
+   "max_rss_kb_children": 1541996
+  },
+  "raw_sources_removed": [
+   {
+    "path": "discovery/replays/x0/replay_1/src/Target.sol",
+    "sha256": "de1c37eae61458ac114649e1ef498e88aef45a927c8ba1d9f1a2b824b373e166",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x1/replay_1/src/Target.sol",
+    "sha256": "de1c37eae61458ac114649e1ef498e88aef45a927c8ba1d9f1a2b824b373e166",
+    "is_the_input": true
+   }
+  ]
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "testingToken",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": "0xa77ac0de",
+   "stub_selectors": 14,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.account_isolation.52b56260",
+    "template": "account_isolation",
+    "family": "asset_consistency",
+    "title": "transactions by other accounts never decrease balanceOf[@deployer]",
+    "functions": [
+     "agreeToTrade(address)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transferFrom(address,address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.82d62f3d",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "agreeToTrade(address)",
+     "extractWei(uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "agreeToTrade(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.transfer_conservation.5fd803e5",
+    "template": "transfer_conservation",
+    "family": "asset_consistency",
+    "title": "transfer(address,uint256) conserves the total of balanceOf across sender and recipient",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transfer(address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_wraparound.2ad43a36",
+    "template": "no_wraparound",
+    "family": "arithmetic",
+    "title": "transferFrom(address,address,uint256) does not wrap balanceOf[_from] around (subtraction)",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.4381dc2a",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "bank cannot be changed by an unauthorized caller",
+    "functions": [
+     "transferOwnership(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transferOwnership(address)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_wraparound.9a80fa86",
+    "template": "no_wraparound",
+    "family": "arithmetic",
+    "title": "transfer(address,uint256) does not wrap balanceOf[msg.sender] around (subtraction)",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_overflow_expr.1f3c89fd.probe",
+    "template": "no_overflow_expr",
+    "family": "arithmetic",
+    "title": "transfer(address,uint256): param:_value * storage:tokenTaxRate does not overflow uint256 (probe: s{L}.arg1 = 2**255)",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transfer(address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: stopped at the hard per-contract time limit)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_overflow_expr.71fcdecd.probe",
+    "template": "no_overflow_expr",
+    "family": "arithmetic",
+    "title": "transferFrom(address,address,uint256): param:_value * storage:tokenTaxRate does not overflow uint256 (probe: s{L}.arg2 = 2**255)",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_overflow_expr.1f3c89fd",
+    "template": "no_overflow_expr",
+    "family": "arithmetic",
+    "title": "transfer(address,uint256): param:_value * storage:tokenTaxRate does not overflow uint256",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_overflow_expr.71fcdecd",
+    "template": "no_overflow_expr",
+    "family": "arithmetic",
+    "title": "transferFrom(address,address,uint256): param:_value * storage:tokenTaxRate does not overflow uint256",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.dd55d57f",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setTaxes(uint256,uint256) with the same inputs changes nothing",
+    "functions": [
+     "setTaxes(uint256,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.d4c758e0",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating offerTrade(uint256,uint256) with the same inputs changes nothing",
+    "functions": [
+     "offerTrade(uint256,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.f1dcac99",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating transferOwnership(address) with the same inputs changes nothing",
+    "functions": [
+     "transferOwnership(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 60.04
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt3/detection/aegisns_v4/raw/cgt-7659ad29230d-testingToken/discovery"
+ ],
+ "usage": {
+  "wall_s": 301.48,
+  "cpu_s": 833.29,
+  "max_rss_kb": 1541996,
+  "returncode": 0
+ }
+}

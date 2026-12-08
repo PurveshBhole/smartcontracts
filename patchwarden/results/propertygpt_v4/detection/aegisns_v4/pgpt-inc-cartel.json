@@ -1,0 +1,332 @@
+{
+ "schema": "aegisns.propertygpt_v4_run/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-cartel",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "in-1b0581ac0f0a",
+  "files": [
+   [
+    "Target.sol",
+    "b27717e970a82e38634fa867d09372e29432088a3973fafb207463760bc08aeb"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "VulnerableERC20"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T12:49:16Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-04T12:53:50Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "in-1b0581ac0f0a",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-1b0581ac0f0a",
+  "findings": [],
+  "checks": [
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.4b6685e7",
+    "functions": [
+     "approve(address,uint256)",
+     "decreaseAllowance(address,uint256)",
+     "increaseAllowance(address,uint256)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 24 of 31 sequences before the time limit; only 24 of 31 required sequence checks produced a result; 23 sequence check(s) inconclusive: decreaseAllowance(address,uint256) -> transferFrom(address,address,uint256), transfer(address,uint256) -> transferFrom(address,address,uint256"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "transfer_conservation",
+    "candidate_id": "asset_consistency.transfer_conservation.d1e7e95b",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 272.79,
+   "error": null
+  },
+  "contract": "VulnerableERC20",
+  "applicability_rejections": [
+   {
+    "family": "account_isolation",
+    "template": "account_isolation",
+    "candidate_id": "asset_consistency.account_isolation.aaba076f",
+    "functions": [
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "reason": "victim_can_be_funded: no parameter-less payable credit function to fund a second account in the initial state"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.5e9103ca",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "reason": "wrapping_arithmetic_possible: solc 0.8 >= 0.8 and the update is checked: an overflow/underflow reverts instead of wrapping"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.2d2db3f7",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "reason": "wrapping_arithmetic_possible: solc 0.8 >= 0.8 and the update is checked: an overflow/underflow reverts instead of wrapping"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.f6133c72",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "reason": "wrapping_arithmetic_possible: solc 0.8 >= 0.8 and the update is checked: an overflow/underflow reverts instead of wrapping"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.09a00493",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "reason": "wrapping_arithmetic_possible: solc 0.8 >= 0.8 and the update is checked: an overflow/underflow reverts instead of wrapping"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.3b88ef57",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; _balances: read-modify-write (- param:amount) accumulates on every call; _balances: read-modify-write (+ param:amount) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.9f0bb8a9",
+    "functions": [
+     "approve(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; _allowances: assigned param:amount"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.4b6685e7",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; _balances: read-modify-write (- param:amount) accumulates on every call; _balances: read-modify-write (+ param:amount) accumulates on every call; _allowances: assigned expr"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.8d645723",
+    "functions": [
+     "increaseAllowance(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; _allowances: assigned expr"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.a600a1df",
+    "functions": [
+     "decreaseAllowance(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; _allowances: assigned expr"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.3b88ef57",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "reason": "credits_a_single_entry_of_a_ledger: every credited ledger has several entries written (a transfer between accounts)"
+   }
+  ],
+  "discovery_path": "results/propertygpt_v4/detection/aegisns_v4/raw/pgpt-inc-cartel/discovery/discovery.json",
+  "process": {
+   "wall_s": 272.79,
+   "cpu_s": 570.53,
+   "max_rss_kb_children": 464448
+  }
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "VulnerableERC20",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [
+   {
+    "tier": "symbolic_state",
+    "candidate_id": "asset_consistency.account_isolation.7f9ae03b",
+    "template": "account_isolation",
+    "title": "transactions by other accounts never decrease _balances[@user1] (from an arbitrary state)",
+    "functions": [
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "variables": [
+     "_balances"
+    ],
+    "assumptions": [
+     "EOA adversary: externally owned accounts only, no adversary contract code; each transaction is mined in its own block on the pinned environment schedule",
+     "the adversary is not authorized by any authorization predicate of the contract in the pre-state",
+     "the adversary is not the victim (@user1)",
+     "initial state: no deployed state gives the victim a balance: checked from an ARBITRARY symbolic storage state (tier 2, never replayed, reported separately)",
+     "deployment: constructor arguments synthesized from their types (name=AegisNS, symbol=AegisNS); a typical configuration, not the production one"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transferFrom(address,address,uint256)"
+      ],
+      "status": "VIOLATED",
+      "reason": "a validated violating execution was found for the property",
+      "witness_steps": [
+       {
+        "function": "transferFrom(address,address,uint256)",
+        "args": [
+         {
+          "name": "sender",
+          "local": "s0arg0",
+          "abi_type": "address",
+          "value": "0x00000000000000000000000000000000a6e15001"
+         },
+         {
+          "name": "recipient",
+          "local": "s0arg1",
+          "abi_type": "address",
+          "value": {
+           "ref": "target"
+          }
+         },
+         {
+          "name": "amount",
+          "local": "s0arg2",
+          "abi_type": "uint256",
+          "value": 775
+         }
+        ],
+        "caller": "0x0000000000000000000000000004000000010000"
+       }
+      ]
+     }
+    ],
+    "status": "VIOLATED",
+    "replayed": false
+   }
+  ],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 11,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 11.43,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.no_free_credit.4b6685e7",
+    "template": "no_free_credit",
+    "family": "asset_consistency",
+    "title": "transferFrom(address,address,uint256) cannot increase recorded balances without payment",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transferFrom(address,address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: me, string memory symbol) {\n   |                                     ^^^^^^^^^^^^^^^^^^^^\nNote: The shadowed declaration is here:\n  --> src/Target.sol:26:5:\n   |\n26 |     function symbol() public view returns (string memory) {\n   |     ^ (Relevant source part starts here and spans across multiple lines).\n\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_asset_consistency_no_free_credit_4b6685e7__m0.t.sol:105:59:\n    |\n105 |             bytes32 o5_s1 = keccak256(abi.encode(address((caller)), uint256(o5_s0)));\n    |                                                           ^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.transfer_conservation.d1e7e95b",
+    "template": "transfer_conservation",
+    "family": "asset_consistency",
+    "title": "transfer(address,uint256) conserves the total of _balances across sender and recipient",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transfer(address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 21.28
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/propertygpt_v4/detection/aegisns_v4/raw/pgpt-inc-cartel/discovery"
+ ],
+ "usage": {
+  "wall_s": 273.88,
+  "cpu_s": 572.9,
+  "max_rss_kb": 464448,
+  "returncode": 0
+ }
+}

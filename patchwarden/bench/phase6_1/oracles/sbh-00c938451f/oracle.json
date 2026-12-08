@@ -1,0 +1,57 @@
+{
+ "schema": "aegisns.phase61_repair_oracle/1",
+ "case_id": "sbh-00c938451f",
+ "contract": "Caller",
+ "vulnerability_class": "unchecked_low_level_calls",
+ "requirement": {
+  "id": "caller.failed_call_not_ignored",
+  "statement": "callAddress(a) must not complete successfully when the low-level call to a fails: the failure is propagated (the call reverts).",
+  "formal": "the call to a fails => callAddress(a) reverts",
+  "functions": [
+   "callAddress(address)"
+  ],
+  "variables": []
+ },
+ "justification": [
+  {
+   "kind": "dataset_documentation",
+   "ref": "sb-heists@ac0fbc21196e smartbugs-curated/0.4.x/contracts/dataset/unchecked_low_level_calls/0x0cbe050f75bc8f8c2d6c0d249fea125fd6e1acc9.sol: DASP category directory and @vulnerable_at_lines 12"
+  },
+  {
+   "kind": "weakness_classification",
+   "ref": "SWC-104 Unchecked Call Return Value",
+   "url": "https://swcregistry.io/docs/SWC-104"
+  },
+  {
+   "kind": "note",
+   "ref": "the contract has no state and no outputs, so propagation (revert) is the only observable handling; other handling would need human review"
+  }
+ ],
+ "legitimate_behaviour": [
+  "a call to an accepting contract succeeds",
+  "a call to an account without code succeeds"
+ ],
+ "observations": [],
+ "tests": {
+  "security": "Security.t.sol",
+  "preservation": "Preservation.t.sol"
+ },
+ "authoring": {
+  "author": "AegisNS Phase 6.1 maintainers",
+  "written_from": [
+   "the justification references listed",
+   "the original (vulnerable) source"
+  ],
+  "independent_of": [
+   "AegisNS findings, discovery records and repair tasks",
+   "every repair tool's patches",
+   "reference fixes and corrected twins"
+  ],
+  "frozen_before_patch_evaluation": true
+ },
+ "review": {
+  "required": 2,
+  "reviews": [],
+  "adjudications": []
+ }
+}

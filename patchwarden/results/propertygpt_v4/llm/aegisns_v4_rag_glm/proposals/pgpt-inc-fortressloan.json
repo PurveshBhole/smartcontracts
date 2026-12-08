@@ -1,0 +1,1101 @@
+{
+ "schema": "aegisns.pgpt_v4_proposal/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4_rag_glm.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-fortressloan",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "in-7b539883b02e",
+  "files": [
+   [
+    "Target.sol",
+    "ebb6266c59403334312b13e57a1f7f4fdc8d16a76790bf2be892d373fa203a3f"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "VulnerableSubmit"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T16:40:54Z",
+ "arm": "aegisns_v4_rag_glm",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "glm-5.3-flash",
+  "digest_listed": "0c238824336d",
+  "modified_at_listed": "2026-08-26T07:00:00-07:00",
+  "parameters_listed": "321323031390 (FP8)",
+  "context_length_listed": 1048576,
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 131072,
+   "num_predict": 65536
+  },
+  "seed": "0 for the first call of every arm on every unit; call n uses seed n-1",
+  "request_timeout_s": 1200.0,
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "retrieval": true,
+ "knowledge_base": {
+  "commit": "24a80982a6d3d69ad70a114490847d4cccc0609e",
+  "files": {
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality.csv": "ca068d2c90203400788b5a6fe54923acbfab5dc11b60b78a79df96045775beae",
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality_responses.csv": "ca09bd3764eb7607d685f430c197633df27be55082f1f16f8962e21318b6bce8"
+  }
+ },
+ "served_listing": {
+  "digest": "0c238824336d",
+  "modified_at": "2026-08-26T07:00:00-07:00",
+  "matches_preregistered": true
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties_v4/1",
+  "unit": "pgpt-inc-fortressloan",
+  "contract": "VulnerableSubmit",
+  "view": {
+   "contract": "VulnerableSubmit",
+   "entry_points": [
+    {
+     "signature": "submit(uint256,string)",
+     "params": [
+      "_dataTimestamp",
+      "_data"
+     ],
+     "payable": false
+    }
+   ],
+   "variables": [
+    {
+     "name": "lastDataTimestamp",
+     "type": "uint256"
+    }
+   ],
+   "views": [
+    "lastDataTimestamp() returns uint256 [public variable]"
+   ]
+  },
+  "calls": [
+   {
+    "purpose": "select",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 25456954f72c2e8fda582d6a1815883fa95588729331076189c51e10f3879237, 53035 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"selected\": [\n    {\n      \"id\": \"kb291\",\n      \"reason\": \"Set/get integrity pattern: after a setter succeeds, stored values must exactly equal the inputs. Directly maps to VulnerableSubmit's core update: after a successful submit(_dataTimestamp, _data), lastDataTimestamp must equal _dataTimestamp.\"\n    },\n    {\n      \"id\": \"kb028\",\n      \"reason\": \"Monotonic-increase pattern: an accumulated value must strictly increase after an update call. Maps to the key safety notion of this contract: every successful submit must strictly increase lastDataTimestamp (the chain of submissions is monotonic). Its use of e.block.timestamp preconditions also transfers well to a timestamp-driven contract.\"\n    },\n    {\n      \"id\": \"kb471\",\n      \"reason\": \"Expect-revert style rule: the operation must revert when its enabling condition fails. Adapt to: submit with _dataTimestamp <= lastDataTimestamp must revert (lastReverted) and leave state untouched, verifying the guard that protects monotonicity.\"\n    },\n    {\n      \"id\": \"kb598\",\n      \"reason\": \"Before/after snapshot of state variables to prove a call modifies nothing unintended. Adapt: a submit call must not modify any state variable other than lastDataTimestamp, and the same snapshot pattern proves reverted submissions leave all state intact.\"\n    },\n    {\n      \"id\": \"kb605\",\n      \"reason\": \"whoChangedStateVariables pattern: determine which methods/callers are able to change a state variable. For VulnerableSubmit this surfaces the main risk: lastDataTimestamp should only move via submit, and instantiating this pattern reveals that any address can advance it (no access control in submit).\"\n    },\n    {\n      \"id\": \"kb416\",\n      \"reason\": \"View functions should never revert. The contract's only view entry point is the public lastDataTimestamp() getter, which must always succeed regardless of state - a cheap hygiene property complementing the mutation-focused rules above.\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 33839,
+    "record": {
+     "purpose": "select",
+     "call": 1,
+     "seed": 0,
+     "model": "glm-5.3-flash",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "e43cb8f14654bc681b34943da662bc29258cdda2a9c1d91ade6c2af486ef519d",
+     "started_utc": "2026-12-04T16:37:17Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T16:37:17Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 51.707
+      }
+     ],
+     "wall_s": 51.707,
+     "server_model": "glm-5.3-flash",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 12041,
+      "output_tokens": 8253,
+      "total_duration_s": 51.4267,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 1969,
+     "thinking_chars": 33839,
+     "content_sha256": "fe92a5798c45cdf4db23a270a0f9e59bce67235f95847c065322fd7ae94b6596",
+     "outcome": "ok"
+    }
+   },
+   {
+    "purpose": "propose",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 0fff649e45cc2a3160eb539b93169b71347f7c3c7dc7f45d66881f52a8dd9886, 12745 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "{\"properties\": [\n  {\"title\": \"Only the deployer, the authorized account, can have a successful submit call.\", \"family\": \"authorization\", \"kind\": \"function\", \"function\": \"submit(uint256,string)\", \"require\": \"true\", \"ensure\": \"caller == deployer\"},\n  {\"title\": \"An unauthorized account cannot change lastDataTimestamp with any successful call.\", \"family\": \"authorization\", \"kind\": \"transition\", \"require\": \"true\", \"ensure\": \"post.lastDataTimestamp == pre.lastDataTimestamp || caller == deployer\"},\n  {\"title\": \"lastDataTimestamp never decreases as a result of any call.\", \"family\": \"state_transition\", \"kind\": \"transition\", \"require\": \"true\", \"ensure\": \"post.lastDataTimestamp >= pre.lastDataTimestamp\"},\n  {\"title\": \"A successful submission of a fresh timestamp records exactly the submitted timestamp.\", \"family\": \"accounting\", \"kind\": \"function\", \"function\": \"submit(uint256,string)\", \"require\": \"arg._dataTimestamp > pre.lastDataTimestamp\", \"ensure\": \"post.lastDataTimestamp == arg._dataTimestamp\"},\n  {\"title\": \"A submission carrying a stale or duplicate timestamp cannot take effect, meaning no state update may occur if it succeeds.\", \"family\": \"single_use\", \"kind\": \"function\", \"function\": \"submit(uint256,string)\", \"require\": \"arg._dataTimestamp <= pre.lastDataTimestamp\", \"ensure\": \"post.lastDataTimestamp == pre.lastDataTimestamp\"},\n  {\"title\": \"Any successful submit call must strictly advance the stored timestamp, so an already used timestamp can never be accepted.\", \"family\": \"single_use\", \"kind\": \"function\", \"function\": \"submit(uint256,string)\", \"require\": \"true\", \"ensure\": \"post.lastDataTimestamp > pre.lastDataTimestamp\"},\n  {\"title\": \"The stored timestamp can never be pushed beyond any realistic future value, which would permanently block all legitimate submissions.\", \"family\": \"state_transition\", \"kind\": \"invariant\", \"invariant\": \"post.lastDataTimestamp < 340282366920938463463374607431768211456\"},\n  {\"title\": \"Any change to lastDataTimestamp must come from an authorized submission that stores exactly its own timestamp argument.\", \"family\": \"authorization\", \"kind\": \"function\", \"function\": \"submit(uint256,string)\", \"require\": \"true\", \"ensure\": \"post.lastDataTimestamp == pre.lastDataTimestamp || (post.lastDataTimestamp == arg._dataTimestamp && caller == deployer)\"},\n  {\"title\": \"No call may move ether into or out of the contract.\", \"family\": \"asset_outflow\", \"kind\": \"transition\", \"require\": \"true\", \"ensure\": \"post.eth(target) == pre.eth(target)\"},\n  {\"title\": \"An attacker cannot overwrite or corrupt the timestamp recorded by an authorized submission.\", \"family\": \"account_isolation\", \"kind\": \"function\", \"function\": \"submit(uint256,string)\", \"require\": \"pre.lastDataTimestamp > 0\", \"ensure\": \"post.lastDataTimestamp == pre.lastDataTimestamp || caller == deployer\"}\n]}",
+    "thinking_chars": 125807,
+    "record": {
+     "purpose": "propose",
+     "call": 2,
+     "seed": 1,
+     "model": "glm-5.3-flash",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 1
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "6fbc15e4053d46af69473d084c316af971a1ea6f481ceace2bb35418454a0f51",
+     "started_utc": "2026-12-04T16:38:09Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T16:38:09Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 164.883
+      }
+     ],
+     "wall_s": 164.883,
+     "server_model": "glm-5.3-flash",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 2919,
+      "output_tokens": 29522,
+      "total_duration_s": 164.5314,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 2803,
+     "thinking_chars": 125807,
+     "content_sha256": "c39aa0c7f9a6682cf3bbe9f855c5d3b8dba04b5818b7150c9b609486e5845986",
+     "outcome": "ok"
+    },
+    "round": 0,
+    "accepted": 10,
+    "errors": []
+   }
+  ],
+  "accepted": [
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.0",
+    "title": "Only the deployer, the authorized account, can have a successful submit call.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableSubmit",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "submit(uint256,string)"
+     ]
+    },
+    "params": {
+     "function": "submit(uint256,string)",
+     "require": "true",
+     "ensure": "caller == deployer",
+     "observes": [],
+     "declared_family": "authorization"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "authorization",
+      "raw": {
+       "title": "Only the deployer, the authorized account, can have a successful submit call.",
+       "family": "authorization",
+       "kind": "function",
+       "function": "submit(uint256,string)",
+       "require": "true",
+       "ensure": "caller == deployer"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "submit(uint256,string)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.1",
+    "title": "An unauthorized account cannot change lastDataTimestamp with any successful call.",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "VulnerableSubmit",
+     "functions": [
+      "submit(uint256,string)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.lastDataTimestamp == pre.lastDataTimestamp || caller == deployer",
+     "observes": [
+      "lastDataTimestamp"
+     ],
+     "declared_family": "authorization"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "authorization",
+      "raw": {
+       "title": "An unauthorized account cannot change lastDataTimestamp with any successful call.",
+       "family": "authorization",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.lastDataTimestamp == pre.lastDataTimestamp || caller == deployer"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.2",
+    "title": "lastDataTimestamp never decreases as a result of any call.",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "VulnerableSubmit",
+     "functions": [
+      "submit(uint256,string)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.lastDataTimestamp >= pre.lastDataTimestamp",
+     "observes": [
+      "lastDataTimestamp"
+     ],
+     "declared_family": "state_transition"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "state_transition",
+      "raw": {
+       "title": "lastDataTimestamp never decreases as a result of any call.",
+       "family": "state_transition",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.lastDataTimestamp >= pre.lastDataTimestamp"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.3",
+    "title": "A successful submission of a fresh timestamp records exactly the submitted timestamp.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableSubmit",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "submit(uint256,string)"
+     ]
+    },
+    "params": {
+     "function": "submit(uint256,string)",
+     "require": "arg._dataTimestamp > pre.lastDataTimestamp",
+     "ensure": "post.lastDataTimestamp == arg._dataTimestamp",
+     "observes": [
+      "lastDataTimestamp"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "A successful submission of a fresh timestamp records exactly the submitted timestamp.",
+       "family": "accounting",
+       "kind": "function",
+       "function": "submit(uint256,string)",
+       "require": "arg._dataTimestamp > pre.lastDataTimestamp",
+       "ensure": "post.lastDataTimestamp == arg._dataTimestamp"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "submit(uint256,string)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.4",
+    "title": "A submission carrying a stale or duplicate timestamp cannot take effect, meaning no state update may occur if it succeeds.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableSubmit",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "submit(uint256,string)"
+     ]
+    },
+    "params": {
+     "function": "submit(uint256,string)",
+     "require": "arg._dataTimestamp <= pre.lastDataTimestamp",
+     "ensure": "post.lastDataTimestamp == pre.lastDataTimestamp",
+     "observes": [
+      "lastDataTimestamp"
+     ],
+     "declared_family": "single_use"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "single_use",
+      "raw": {
+       "title": "A submission carrying a stale or duplicate timestamp cannot take effect, meaning no state update may occur if it succeeds.",
+       "family": "single_use",
+       "kind": "function",
+       "function": "submit(uint256,string)",
+       "require": "arg._dataTimestamp <= pre.lastDataTimestamp",
+       "ensure": "post.lastDataTimestamp == pre.lastDataTimestamp"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "submit(uint256,string)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.5",
+    "title": "Any successful submit call must strictly advance the stored timestamp, so an already used timestamp can never be accepted.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableSubmit",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "submit(uint256,string)"
+     ]
+    },
+    "params": {
+     "function": "submit(uint256,string)",
+     "require": "true",
+     "ensure": "post.lastDataTimestamp > pre.lastDataTimestamp",
+     "observes": [
+      "lastDataTimestamp"
+     ],
+     "declared_family": "single_use"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "single_use",
+      "raw": {
+       "title": "Any successful submit call must strictly advance the stored timestamp, so an already used timestamp can never be accepted.",
+       "family": "single_use",
+       "kind": "function",
+       "function": "submit(uint256,string)",
+       "require": "true",
+       "ensure": "post.lastDataTimestamp > pre.lastDataTimestamp"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "submit(uint256,string)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.6",
+    "title": "The stored timestamp can never be pushed beyond any realistic future value, which would permanently block all legitimate submissions.",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "VulnerableSubmit",
+     "functions": [
+      "submit(uint256,string)"
+     ]
+    },
+    "params": {
+     "invariant": "post.lastDataTimestamp < 340282366920938463463374607431768211456",
+     "observes": [
+      "lastDataTimestamp"
+     ],
+     "declared_family": "state_transition"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "state_transition",
+      "raw": {
+       "title": "The stored timestamp can never be pushed beyond any realistic future value, which would permanently block all legitimate submissions.",
+       "family": "state_transition",
+       "kind": "invariant",
+       "invariant": "post.lastDataTimestamp < 340282366920938463463374607431768211456"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.7",
+    "title": "Any change to lastDataTimestamp must come from an authorized submission that stores exactly its own timestamp argument.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableSubmit",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "submit(uint256,string)"
+     ]
+    },
+    "params": {
+     "function": "submit(uint256,string)",
+     "require": "true",
+     "ensure": "post.lastDataTimestamp == pre.lastDataTimestamp || (post.lastDataTimestamp == arg._dataTimestamp && caller == deployer)",
+     "observes": [
+      "lastDataTimestamp"
+     ],
+     "declared_family": "authorization"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "authorization",
+      "raw": {
+       "title": "Any change to lastDataTimestamp must come from an authorized submission that stores exactly its own timestamp argument.",
+       "family": "authorization",
+       "kind": "function",
+       "function": "submit(uint256,string)",
+       "require": "true",
+       "ensure": "post.lastDataTimestamp == pre.lastDataTimestamp || (post.lastDataTimestamp == arg._dataTimestamp && caller == deployer)"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "submit(uint256,string)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.8",
+    "title": "No call may move ether into or out of the contract.",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "VulnerableSubmit",
+     "functions": [
+      "submit(uint256,string)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.eth(target) == pre.eth(target)",
+     "observes": [],
+     "declared_family": "asset_outflow"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_outflow",
+      "raw": {
+       "title": "No call may move ether into or out of the contract.",
+       "family": "asset_outflow",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.eth(target) == pre.eth(target)"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.9",
+    "title": "An attacker cannot overwrite or corrupt the timestamp recorded by an authorized submission.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableSubmit",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "submit(uint256,string)"
+     ]
+    },
+    "params": {
+     "function": "submit(uint256,string)",
+     "require": "pre.lastDataTimestamp > 0",
+     "ensure": "post.lastDataTimestamp == pre.lastDataTimestamp || caller == deployer",
+     "observes": [
+      "lastDataTimestamp"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "account_isolation",
+      "raw": {
+       "title": "An attacker cannot overwrite or corrupt the timestamp recorded by an authorized submission.",
+       "family": "account_isolation",
+       "kind": "function",
+       "function": "submit(uint256,string)",
+       "require": "pre.lastDataTimestamp > 0",
+       "ensure": "post.lastDataTimestamp == pre.lastDataTimestamp || caller == deployer"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "submit(uint256,string)"
+    ]
+   }
+  ],
+  "rejected": [],
+  "duplicates": 0,
+  "limits": {
+   "max_calls": 11,
+   "max_repairs": 9,
+   "model_wall_s": 2400.0,
+   "max_properties": 16,
+   "max_source_chars": 120000,
+   "shortlist": 40,
+   "max_examples": 6,
+   "shortlist_rule_chars": 1200,
+   "example_rule_chars": 4000,
+   "invariant_depth": 3,
+   "transition_depth": 2
+  },
+  "retrieval": {
+   "query_words": [
+    "constructor",
+    "data",
+    "last",
+    "slither",
+    "submit",
+    "variables",
+    "vulnerable"
+   ],
+   "shortlist": [
+    {
+     "id": "kb598",
+     "name": "queueDoesntModifyStateVariables",
+     "score": 8.5919
+    },
+    {
+     "id": "kb596",
+     "name": "queueDoesntModifyStateVariables",
+     "score": 8.5565
+    },
+    {
+     "id": "kb099",
+     "name": "balance_contract_GE_protocolFees",
+     "score": 7.3408
+    },
+    {
+     "id": "kb100",
+     "name": "balance_vs_protocol_Liquidity",
+     "score": 7.3235
+    },
+    {
+     "id": "kb102",
+     "name": "protocolFees_state",
+     "score": 7.2926
+    },
+    {
+     "id": "kb098",
+     "name": "withdraw_amount",
+     "score": 7.0435
+    },
+    {
+     "id": "kb583",
+     "name": "minDelayLtMaxDelay",
+     "score": 6.0301
+    },
+    {
+     "id": "kb291",
+     "name": "getAndSetAccountContext",
+     "score": 6.0263
+    },
+    {
+     "id": "kb605",
+     "name": "minDelayLtMaxDelay",
+     "score": 5.9997
+    },
+    {
+     "id": "kb290",
+     "name": "noChangeToOther",
+     "score": 5.9512
+    },
+    {
+     "id": "kb410",
+     "name": "legacyRolesAreNotUsedInNewRoles",
+     "score": 5.9449
+    },
+    {
+     "id": "kb414",
+     "name": "viewFunctionsDoNotRevert",
+     "score": 5.8421
+    },
+    {
+     "id": "kb105",
+     "name": "zeroBalancesAfterRebalance",
+     "score": 5.8109
+    },
+    {
+     "id": "kb416",
+     "name": "viewFunctionsDoNotRevert",
+     "score": 5.7977
+    },
+    {
+     "id": "kb103",
+     "name": "zeroBalancesAfterRebalance",
+     "score": 5.7772
+    },
+    {
+     "id": "kb189",
+     "name": "initalizeEffects",
+     "score": 5.7515
+    },
+    {
+     "id": "kb111",
+     "name": "integrityOfMulDiv",
+     "score": 5.2437
+    },
+    {
+     "id": "kb469",
+     "name": "additiveBurn",
+     "score": 4.6091
+    },
+    {
+     "id": "kb081",
+     "name": "whoChangedBalanceOfUserId",
+     "score": 4.5908
+    },
+    {
+     "id": "kb028",
+     "name": "updatePool_increases_accRJoePerShare",
+     "score": 4.4007
+    },
+    {
+     "id": "kb471",
+     "name": "canBurnAtZero",
+     "score": 4.3403
+    },
+    {
+     "id": "kb468",
+     "name": "burnZeroDoesntChangeBalance",
+     "score": 4.3062
+    },
+    {
+     "id": "kb466",
+     "name": "burnNoChangeToOther",
+     "score": 4.2952
+    },
+    {
+     "id": "kb404",
+     "name": "no_promoting_without_upvotes",
+     "score": 4.2936
+    },
+    {
+     "id": "kb486",
+     "name": "burnNoChangeToOther",
+     "score": 4.2787
+    },
+    {
+     "id": "kb420",
+     "name": "getCLMFees_LEQ_ATokenBAL_RW",
+     "score": 4.2441
+    },
+    {
+     "id": "kb434",
+     "name": "burnNoChangeToOther",
+     "score": 4.1033
+    },
+    {
+     "id": "kb465",
+     "name": "integrityBurn",
+     "score": 4.0977
+    },
+    {
+     "id": "kb437",
+     "name": "burnZeroDoesntChangeBalance",
+     "score": 4.0864
+    },
+    {
+     "id": "kb440",
+     "name": "additiveBurn",
+     "score": 4.0864
+    },
+    {
+     "id": "kb439",
+     "name": "integrityOfBurn",
+     "score": 4.0641
+    },
+    {
+     "id": "kb491",
+     "name": "additiveBurn",
+     "score": 4.0585
+    },
+    {
+     "id": "kb490",
+     "name": "integrityBurn",
+     "score": 4.0475
+    },
+    {
+     "id": "kb472",
+     "name": "canBurnAtZero",
+     "score": 3.8351
+    },
+    {
+     "id": "kb510",
+     "name": "integirtyBalanceOfTotalSupplyOnBurn",
+     "score": 3.7564
+    },
+    {
+     "id": "kb422",
+     "name": "getCLMFees_LEQ_ATokenBAL_DM_other",
+     "score": 3.6596
+    },
+    {
+     "id": "kb438",
+     "name": "inverseMintBurn",
+     "score": 3.5973
+    },
+    {
+     "id": "kb470",
+     "name": "inverseMintBurn",
+     "score": 3.5973
+    },
+    {
+     "id": "kb286",
+     "name": "oracleRatesBlandedIntoRateWindow",
+     "score": 3.5231
+    },
+    {
+     "id": "kb284",
+     "name": "oracleRatesBlandedIntoRateWindow",
+     "score": 3.5178
+    }
+   ],
+   "selected": [
+    {
+     "id": "kb291",
+     "reason": "Set/get integrity pattern: after a setter succeeds, stored values must exactly equal the inputs. Directly maps to VulnerableSubmit's core update: after a successful submit(_dataTimestamp, _data), lastDataTimestamp must equal _dataTimestamp."
+    },
+    {
+     "id": "kb028",
+     "reason": "Monotonic-increase pattern: an accumulated value must strictly increase after an update call. Maps to the key safety notion of this contract: every successful submit must strictly increase lastDataTimestamp (the chain of submissions is monotonic). Its use of e.block.timestamp preconditions also tran"
+    },
+    {
+     "id": "kb471",
+     "reason": "Expect-revert style rule: the operation must revert when its enabling condition fails. Adapt to: submit with _dataTimestamp <= lastDataTimestamp must revert (lastReverted) and leave state untouched, verifying the guard that protects monotonicity."
+    },
+    {
+     "id": "kb598",
+     "reason": "Before/after snapshot of state variables to prove a call modifies nothing unintended. Adapt: a submit call must not modify any state variable other than lastDataTimestamp, and the same snapshot pattern proves reverted submissions leave all state intact."
+    },
+    {
+     "id": "kb605",
+     "reason": "whoChangedStateVariables pattern: determine which methods/callers are able to change a state variable. For VulnerableSubmit this surfaces the main risk: lastDataTimestamp should only move via submit, and instantiating this pattern reveals that any address can advance it (no access control in submit)"
+    },
+    {
+     "id": "kb416",
+     "reason": "View functions should never revert. The contract's only view entry point is the public lastDataTimestamp() getter, which must always succeed regardless of state - a cheap hygiene property complementing the mutation-focused rules above."
+    }
+   ],
+   "source": "model"
+  },
+  "properties": 10,
+  "budget": {
+   "max_calls": 11,
+   "calls": 2,
+   "budget_s": 2400.0,
+   "started_utc": "2026-12-04T16:37:17Z",
+   "elapsed_s": 216.597,
+   "remaining_s": 2183.403,
+   "expired": false,
+   "events": []
+  }
+ },
+ "status": "ok",
+ "child_wall_s": 217.25,
+ "child_peak_rss_kb": 75460,
+ "usage": {
+  "wall_s": 217.66,
+  "cpu_s": 0.73,
+  "max_rss_kb": 75460,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T16:40:54Z"
+}

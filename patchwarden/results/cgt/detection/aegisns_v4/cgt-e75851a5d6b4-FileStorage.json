@@ -1,0 +1,175 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-e75851a5d6b4-FileStorage",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-fe719bb427fc",
+  "files": [
+   [
+    "Target.sol",
+    "dbb619fb982d1f3777f3a4216a43e63159c4f24f69b3af2a459e62021d849aa4"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "FileStorage"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T15:22:10Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T15:22:31Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-fe719bb427fc",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-fe719bb427fc",
+  "findings": [],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "Kill()",
+     "StoreFile(uint256,bytes32,string,string,string,string,string,uint256,bytes)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 2 sequence check(s) inconclusive: StoreFile(uint256,bytes32,string,string,string,string,string,uint256,bytes), Kill()"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 19.77,
+   "error": null
+  },
+  "contract": "FileStorage",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.2e2a2b93",
+    "functions": [
+     "StoreFile(uint256,bytes32,string,string,string,string,string,uint256,bytes)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; files: assigned other; no_external_effects: sends ether / calls out; fixed_size_arguments: dynamic-size argument"
+   }
+  ],
+  "discovery_path": "results/cgt/detection/aegisns_v4/raw/cgt-e75851a5d6b4-FileStorage/discovery/discovery.json",
+  "process": {
+   "wall_s": 19.77,
+   "cpu_s": 19.53,
+   "max_rss_kb_children": 333628
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "FileStorage",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 3,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "StoreFile(uint256,bytes32,string,string,string,string,string,uint256,bytes)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "StoreFile(uint256,bytes32,string,string,string,string,string,uint256,bytes)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: t.sol:25:2: Warning: No visibility specified. Defaulting to \"public\". \n\tfunction StoreFile(uint storePrice, bytes32 key, string title, string category, string extension, string created, string updated, uint version, bytes data)\n ^ (Relevant source part starts here and spans across multiple lines).\nWarning: No visibility specified. Defaulting to \"public\".\nsrc/Target.sol:45:2: Warning: No visibility specified. Defaulting to \"public\". \n\tfunction GetFileLocation(bytes32 key) constant returns (uint Loc) {\n ^ (Relevant source part starts here and spans across multiple lines).\nWarning: No visibility specified. Defaulting to \"public\".\nsrc/Target.sol:49:2: Warning: No visibility specified. Defaulting to \"public\". \n\tfunction() {\n ^ (Relevant source part starts here and spans across multiple lines).\n",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "Kill()"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:internal-error: WARNING  Encountered HalmosException: Unsupported opcode SELFDESTRUCT (see https://github.com/a16z/halmos/wiki/warnings#internal-error); global warning:internal-error: WARNING  Encountered HalmosException: Unsupported opcode SELFDESTRUCT (see https://github.com/a16z/halmos/wiki/warnings#internal-error); unmodeled behaviour: Kill(): selfdestruct (only partially modeled by halmos)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "owner cannot be changed by an unauthorized caller",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 8.03
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt/detection/aegisns_v4/raw/cgt-e75851a5d6b4-FileStorage/discovery"
+ ],
+ "usage": {
+  "wall_s": 20.35,
+  "cpu_s": 20.3,
+  "max_rss_kb": 333628,
+  "returncode": 0
+ }
+}

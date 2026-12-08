@@ -1,0 +1,134 @@
+{
+  "schema": "aegisns.propertygpt_tool_run/1",
+  "protocol_sha256": "ed212005738e6068928085e60a82d8496ec615da7d7d6f4d8d80605d1ba2a7f5",
+  "tool": "aegisns",
+  "tool_info": {
+    "name": "aegisns",
+    "kind": "detection",
+    "repository": "this repository",
+    "pinned": "rules hash f0acc0e40298cddf (frozen at Phase 3.1)",
+    "license": "-",
+    "documented_inputs": "the blind task view (sanitized sources, compiler)",
+    "documented_requirements": "Slither, Halmos/Z3, Foundry",
+    "scope": [
+      "access_control",
+      "arithmetic",
+      "state_transition",
+      "accounting",
+      "multi_transaction"
+    ],
+    "inspected": "frozen detector; Phase 3.1 protocol (hard per-contract limit)",
+    "notes": []
+  },
+  "unit_id": "pgpt-inc-gymnetwork",
+  "inputs_given": {
+    "blind_id": "in-c1c89c0ee7ae",
+    "files": [
+      [
+        "Target.sol",
+        "b2c0ccb6f873a551dcab8e8c42c5b287dcf511444d3c3c9d68ac85c787c1dc82"
+      ]
+    ],
+    "entry_file": "Target.sol",
+    "compiler": {
+      "evm_version": null,
+      "optimizer": false,
+      "optimizer_runs": 200,
+      "version": "0.8.0"
+    },
+    "contract_candidates": [
+      "VulnerableContract"
+    ]
+  },
+  "constraints": {
+    "sequential": true,
+    "cpus": "0,1",
+    "address_space_limit_bytes": 8589934592,
+    "budget_s": 240.0
+  },
+  "started_utc": "2026-12-03T14:44:56Z",
+  "status": "EXECUTED",
+  "finished_utc": "2026-12-03T14:45:07Z",
+  "findings_record": {
+    "schema": "aegisns.findings/1",
+    "tool": {
+      "name": "aegisns",
+      "version": "rules f0acc0e40298cddf",
+      "config": {
+        "time_limit_s": 240.0,
+        "mode": "blind"
+      }
+    },
+    "case_id": "in-c1c89c0ee7ae",
+    "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-c1c89c0ee7ae",
+    "findings": [],
+    "checks": [
+      {
+        "family": "authorization",
+        "template": "authority_integrity",
+        "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+        "functions": [
+          "depositFromOtherContract(uint256,address)",
+          "setOwnerOnlyValue(uint256)"
+        ],
+        "status": "decided",
+        "outcome": "held",
+        "budget_status": "completed",
+        "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+      },
+      {
+        "family": "idempotency",
+        "template": "idempotent",
+        "candidate_id": "idempotency.idempotent.38cf55c4",
+        "functions": [
+          "setOwnerOnlyValue(uint256)"
+        ],
+        "status": "decided",
+        "outcome": "held",
+        "budget_status": "completed",
+        "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+      }
+    ],
+    "run": {
+      "status": "completed",
+      "wall_s": 11.0,
+      "error": null
+    },
+    "contract": "VulnerableContract",
+    "applicability_rejections": [
+      {
+        "family": "arithmetic",
+        "template": "no_wraparound",
+        "candidate_id": "arithmetic.no_wraparound.fabb4928",
+        "functions": [
+          "depositFromOtherContract(uint256,address)"
+        ],
+        "reason": "wrapping_arithmetic_possible: solc 0.8 >= 0.8 and the update is checked: an overflow/underflow reverts instead of wrapping"
+      },
+      {
+        "family": "idempotency",
+        "template": "idempotent",
+        "candidate_id": "idempotency.idempotent.ecf0320f",
+        "functions": [
+          "depositFromOtherContract(uint256,address)"
+        ],
+        "reason": "assigns_from_inputs: no observable assignment from inputs/constants; deposits: read-modify-write (+ param:_depositAmount) accumulates on every call"
+      }
+    ],
+    "discovery_path": "results/propertygpt/detection/aegisns/raw/pgpt-inc-gymnetwork/discovery/discovery.json",
+    "process": {
+      "wall_s": 11.0,
+      "cpu_s": 11.35,
+      "max_rss_kb_children": 329068
+    }
+  },
+  "raw": [
+    "results/propertygpt/detection/aegisns/raw/pgpt-inc-gymnetwork/discovery"
+  ],
+  "usage": {
+    "wall_s": 11.45,
+    "cpu_s": 11.98,
+    "max_rss_kb": 329068,
+    "returncode": 0
+  }
+}

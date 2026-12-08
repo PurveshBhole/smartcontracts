@@ -1,0 +1,234 @@
+{
+ "schema": "aegisns.cgt2_run/1",
+ "protocol_sha256": "b599052261617bafb6d962d6bfc75da64c72bd053225b3299b2da22598018765",
+ "tool": "aegisns_v5",
+ "role": "sample",
+ "unit_id": "cgt-44fc11010c22-Registry",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-f8081d119687",
+  "files": [
+   [
+    "Target.sol",
+    "d638432f47c71e9bba4b1ef8f24aece3707bc20baaa9d5d900b79acc972e845d"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "Registry"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T00:45:39Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T00:49:40Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-f8081d119687",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt2_mat/cg-f8081d119687",
+  "findings": [],
+  "checks": [
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.0e1733ef",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.700e0709",
+    "functions": [
+     "register(string,string)",
+     "remove(string)",
+     "transfer(string,address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 12 sequence check(s) inconclusive: remove(string) -> register(string,string), transfer(string,address) -> register(string,string), register(string,string) -> register(string,string) -> register(string,string), transfer(string,address) -> transfer(string,address) -> register(string,stri"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.8510d2fa",
+    "functions": [
+     "register(string,string)",
+     "remove(string)",
+     "transfer(string,address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 11 sequence check(s) inconclusive: remove(string), transfer(string,address) -> remove(string), remove(string) -> remove(string), register(string,string) -> remove(string) -> remove(string), register(string,string) -> register(string,string) -> remove(string), transfer(string,address) -"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.eceadf4a",
+    "functions": [
+     "register(string,string)",
+     "remove(string)",
+     "transfer(string,address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 12 sequence check(s) inconclusive: transfer(string,address) -> register(string,string), remove(string) -> register(string,string), register(string,string) -> transfer(string,address) -> register(string,string), register(string,string) -> remove(string) -> register(string,string), regis"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 240.08,
+   "error": null
+  },
+  "contract": "Registry",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.88c579aa",
+    "functions": [
+     "register(string,string)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; records: assigned storage:maxRecords; maxRecords: read-modify-write (+ constant:1) accumulates on every call; records: assigned param:value; records: assigned msg.sender; records: assigned constant:true; currentRecords: read-modify"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.8d525b10",
+    "functions": [
+     "transfer(string,address)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; records: assigned param:to; fixed_size_arguments: dynamic-size argument"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.0fdee40f",
+    "functions": [
+     "remove(string)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; records: assigned constant:false; currentRecords: read-modify-write (- constant:1) accumulates on every call; fixed_size_arguments: dynamic-size argument"
+   }
+  ],
+  "discovery_path": "results/cgt2/detection/aegisns_v5/raw/cgt-44fc11010c22-Registry/discovery/discovery.json",
+  "process": {
+   "wall_s": 240.08,
+   "cpu_s": 761.13,
+   "max_rss_kb_children": 366680
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "Registry",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 9,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.0e1733ef",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "nic cannot be changed by an unauthorized caller",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 0.0,
+  "rules_v5": {
+   "new_candidates": [
+    {
+     "id": "arithmetic.no_wraparound.eceadf4a",
+     "template": "no_wraparound",
+     "rule": "A1",
+     "status": "proposed",
+     "functions": [
+      "register(string,string)"
+     ]
+    },
+    {
+     "id": "arithmetic.no_wraparound.700e0709",
+     "template": "no_wraparound",
+     "rule": "A1",
+     "status": "proposed",
+     "functions": [
+      "register(string,string)"
+     ]
+    },
+    {
+     "id": "arithmetic.no_wraparound.8510d2fa",
+     "template": "no_wraparound",
+     "rule": "A1",
+     "status": "proposed",
+     "functions": [
+      "remove(string)"
+     ]
+    }
+   ],
+   "dropped_as_v4_duplicates": 0,
+   "rule_errors": [],
+   "tail": {
+    "tail_candidates": 3,
+    "tail_units": 39,
+    "tail_started_s": 0.23,
+    "tail_units_checked": 43,
+    "head_units_checked": 0,
+    "tail_first_confirmed_s": null
+   },
+   "modular_tier": "v4's candidates only"
+  }
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd",
+ "raw": [
+  "results/cgt2/detection/aegisns_v5/raw/cgt-44fc11010c22-Registry/discovery"
+ ],
+ "usage": {
+  "wall_s": 240.87,
+  "cpu_s": 762.34,
+  "max_rss_kb": 366680,
+  "returncode": 0
+ }
+}

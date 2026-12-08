@@ -1,0 +1,1228 @@
+{
+ "schema": "aegisns.pgpt_v4_proposal/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4_rag_glm.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-elasticswap",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "in-cdbe7d0922ae",
+  "files": [
+   [
+    "Target.sol",
+    "032e6be8b2b66a3d48d0f6e0a925c30042068709c76b27ca440f150d7af3bbbe"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "ElasticTokenSwap"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T15:29:10Z",
+ "arm": "aegisns_v4_rag_glm",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "glm-5.3-flash",
+  "digest_listed": "0c238824336d",
+  "modified_at_listed": "2026-08-26T07:00:00-07:00",
+  "parameters_listed": "321323031390 (FP8)",
+  "context_length_listed": 1048576,
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 131072,
+   "num_predict": 65536
+  },
+  "seed": "0 for the first call of every arm on every unit; call n uses seed n-1",
+  "request_timeout_s": 1200.0,
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "retrieval": true,
+ "knowledge_base": {
+  "commit": "24a80982a6d3d69ad70a114490847d4cccc0609e",
+  "files": {
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality.csv": "ca068d2c90203400788b5a6fe54923acbfab5dc11b60b78a79df96045775beae",
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality_responses.csv": "ca09bd3764eb7607d685f430c197633df27be55082f1f16f8962e21318b6bce8"
+  }
+ },
+ "served_listing": {
+  "digest": "0c238824336d",
+  "modified_at": "2026-08-26T07:00:00-07:00",
+  "matches_preregistered": true
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties_v4/1",
+  "unit": "pgpt-inc-elasticswap",
+  "contract": "ElasticTokenSwap",
+  "view": {
+   "contract": "ElasticTokenSwap",
+   "entry_points": [
+    {
+     "signature": "rebase(uint256)",
+     "params": [
+      "newSupply"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "addLiquidity(uint256,uint256)",
+     "params": [
+      "baseAmount",
+      "quoteAmount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "removeLiquidity(uint256)",
+     "params": [
+      "liquidity"
+     ],
+     "payable": false
+    }
+   ],
+   "variables": [
+    {
+     "name": "baseTokenReserve",
+     "type": "uint256"
+    },
+    {
+     "name": "quoteTokenReserve",
+     "type": "uint256"
+    },
+    {
+     "name": "totalLiquidity",
+     "type": "uint256"
+    },
+    {
+     "name": "baseTokenTotalSupply",
+     "type": "uint256"
+    },
+    {
+     "name": "liquidityBalance",
+     "type": "mapping(address => uint256)"
+    }
+   ],
+   "views": [
+    "baseTokenReserve() returns uint256 [public variable]",
+    "quoteTokenReserve() returns uint256 [public variable]",
+    "totalLiquidity() returns uint256 [public variable]",
+    "baseTokenTotalSupply() returns uint256 [public variable]",
+    "liquidityBalance(address key0) returns uint256 [public variable]"
+   ]
+  },
+  "calls": [
+   {
+    "purpose": "select",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 77a5598f6a37ff1271cc89d2f8e24405cacf8353d2d44b6116b56fedf7a98ac9, 60554 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"selected\": [\n    {\n      \"id\": \"kb098\",\n      \"reason\": \"The 'empty pool state' idea (liquidity == 0 IFF totalSupply == 0) maps directly to this AMM: totalLiquidity == 0 should imply baseTokenReserve == 0 && quoteTokenReserve == 0. Here the constructor seeds reserves (1000/500) with totalLiquidity == 0, so the first depositor's shares ignore existing reserves - an invariant of this shape would catch the unbacked-reserves/donation issue.\"\n    },\n    {\n      \"id\": \"kb510\",\n      \"reason\": \"The balance-vs-total-supply integrity idea (user balance changes must track total supply changes on mint/burn) applies to LP share accounting: any change to a user's liquidityBalance from addLiquidity/removeLiquidity must equal the change in totalLiquidity, and the sum of all liquidityBalance entries must equal totalLiquidity.\"\n    },\n    {\n      \"id\": \"kb116\",\n      \"reason\": \"The 'state changed only by designated methods' idea is critical here: baseTokenTotalSupply should only be modified by rebase(), and reserves/totalLiquidity only by addLiquidity/removeLiquidity. Since rebase() is public with no access control, a rule of this shape documents the unauthorized-rebase risk even though baseTokenTotalSupply is currently unused in calculations.\"\n    },\n    {\n      \"id\": \"kb282\",\n      \"reason\": \"The idea that removing liquidity must not alter pricing/rates transfers well: removeLiquidity withdraws both assets proportionally, so the exchange ratio baseTokenReserve/quoteTokenReserve (and thus the implied price) should be preserved by any removeLiquidity call, and totalLiquidity/reserves should shrink by the same fraction.\"\n    },\n    {\n      \"id\": \"kb270\",\n      \"reason\": \"The 'liquidity token value matches claims' idea fits exactly: the payout of removeLiquidity (liquidity * reserve / totalLiquidity) must match the caller's proportional claim on reserves, and redeeming the entire totalLiquidity must return exactly baseTokenReserve and quoteTokenReserve - catching share-valuation and rounding drain bugs.\"\n    },\n    {\n      \"id\": \"kb040\",\n      \"reason\": \"The 'what should revert' idea applies to entry-point validation: addLiquidity must revert on zero amounts and removeLiquidity must revert on zero/over-balance liquidity or when totalLiquidity == 0, delineating exactly which calls are expected to fail under which conditions.\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 9249,
+    "record": {
+     "purpose": "select",
+     "call": 1,
+     "seed": 0,
+     "model": "glm-5.3-flash",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "82c671ce17bba113f070f542f3415035e8d2abc8531a18f96fdadb7e68a50935",
+     "started_utc": "2026-12-04T15:24:05Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T15:24:05Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 27.015
+      }
+     ],
+     "wall_s": 27.015,
+     "server_model": "glm-5.3-flash",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 13876,
+      "output_tokens": 2738,
+      "total_duration_s": 14.1965,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 2376,
+     "thinking_chars": 9249,
+     "content_sha256": "00d64832048f7b4e25c021740b3b4d1a4598bf0d7d7e5a691a47438a29e9756a",
+     "outcome": "ok"
+    }
+   },
+   {
+    "purpose": "propose",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 21bd6c9ed326bb5f0fcb49c2f4dfec28ba31ba557c0e55ef14a9f1bf6eb2c537, 19304 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "{\"properties\": [\n  {\"title\": \"rebase is an authorized operation: a successful call from a non-deployer account must leave baseTokenTotalSupply unchanged.\", \"family\": \"authorization\", \"kind\": \"transition\", \"require\": \"true\", \"ensure\": \"post.baseTokenTotalSupply == pre.baseTokenTotalSupply\"},\n  {\"title\": \"rebase must never set baseTokenTotalSupply to zero, which is an invalid supply state.\", \"family\": \"state_transition\", \"kind\": \"invariant\", \"invariant\": \"post.baseTokenTotalSupply > 0\"},\n  {\"title\": \"The pool must never hold reserves that are not backed by outstanding liquidity shares.\", \"family\": \"asset_conservation\", \"kind\": \"invariant\", \"invariant\": \"(!(post.totalLiquidity == 0) || (post.baseTokenReserve == 0 && post.quoteTokenReserve == 0))\"},\n  {\"title\": \"The first liquidity mint must only succeed when both reserves are empty, so a first depositor cannot claim pre-seeded reserves.\", \"family\": \"accounting\", \"kind\": \"function\", \"function\": \"addLiquidity(uint256,uint256)\", \"require\": \"pre.totalLiquidity == 0\", \"ensure\": \"pre.baseTokenReserve == 0 && pre.quoteTokenReserve == 0\"},\n  {\"title\": \"No successful call may decrease the base-token reserve backing per liquidity share.\", \"family\": \"accounting\", \"kind\": \"transition\", \"require\": \"true\", \"ensure\": \"(pre.totalLiquidity == 0) || (post.baseTokenReserve * pre.totalLiquidity >= pre.baseTokenReserve * post.totalLiquidity)\"},\n  {\"title\": \"No successful call may decrease the quote-token reserve backing per liquidity share.\", \"family\": \"accounting\", \"kind\": \"transition\", \"require\": \"true\", \"ensure\": \"(pre.totalLiquidity == 0) || (post.quoteTokenReserve * pre.totalLiquidity >= pre.quoteTokenReserve * post.totalLiquidity)\"},\n  {\"title\": \"addLiquidity must not issue more liquidity shares than the caller's proportional contribution to each reserve.\", \"family\": \"accounting\", \"kind\": \"function\", \"function\": \"addLiquidity(uint256,uint256)\", \"require\": \"pre.totalLiquidity > 0\", \"ensure\": \"(post.liquidityBalance[caller] - pre.liquidityBalance[caller]) * pre.baseTokenReserve <= arg.baseAmount * pre.totalLiquidity && (post.liquidityBalance[caller] - pre.liquidityBalance[caller]) * pre.quoteTokenReserve <= arg.quoteAmount * pre.totalLiquidity\"},\n  {\"title\": \"A successful call by the attacker must never modify the liquidity record of another account.\", \"family\": \"account_isolation\", \"kind\": \"transition\", \"require\": \"true\", \"ensure\": \"post.liquidityBalance[deployer] == pre.liquidityBalance[deployer] && post.liquidityBalance[target] == pre.liquidityBalance[target]\"},\n  {\"title\": \"removeLiquidity must pay out exactly the caller's proportional share of both reserves and update all accounting exactly.\", \"family\": \"accounting\", \"kind\": \"function\", \"function\": \"removeLiquidity(uint256)\", \"require\": \"pre.totalLiquidity > 0 && arg.liquidity <= pre.liquidityBalance[caller]\", \"ensure\": \"post.baseTokenReserve == pre.baseTokenReserve - (arg.liquidity * pre.baseTokenReserve) / pre.totalLiquidity && post.quoteTokenReserve == pre.quoteTokenReserve - (arg.liquidity * pre.quoteTokenReserve) / pre.totalLiquidity && post.totalLiquidity == pre.totalLiquidity - arg.liquidity && post.liquidityBalance[caller] == pre.liquidityBalance[caller] - arg.liquidity\"},\n  {\"title\": \"addLiquidity must credit both reserves with the full deposited amounts and increase totalLiquidity exactly by the shares credited to the caller.\", \"family\": \"accounting\", \"kind\": \"function\", \"function\": \"addLiquidity(uint256,uint256)\", \"require\": \"true\", \"ensure\": \"post.baseTokenReserve == pre.baseTokenReserve + arg.baseAmount && post.quoteTokenReserve == pre.quoteTokenReserve + arg.quoteAmount && post.totalLiquidity - pre.totalLiquidity == post.liquidityBalance[caller] - pre.liquidityBalance[caller]\"},\n  {\"title\": \"Total liquidity outstanding must never exceed the reserves backing it.\", \"family\": \"asset_conservation\", \"kind\": \"invariant\", \"invariant\": \"post.totalLiquidity <= post.baseTokenReserve + post.quoteTokenReserve\"}\n]}",
+    "thinking_chars": 162329,
+    "record": {
+     "purpose": "propose",
+     "call": 2,
+     "seed": 1,
+     "model": "glm-5.3-flash",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 1
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "53a97fcff33c38379b3f9f049595688bb819b821af7fdeda7f634fc0cbf2db41",
+     "started_utc": "2026-12-04T15:24:32Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T15:24:32Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 278.03
+      }
+     ],
+     "wall_s": 278.03,
+     "server_model": "glm-5.3-flash",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 4572,
+      "output_tokens": 43430,
+      "total_duration_s": 277.7231,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 3974,
+     "thinking_chars": 162329,
+     "content_sha256": "bdfa6abaf4d59f7e5c730b2d6f0f03bd64ef885c0b878b849a6775a41d1e9d86",
+     "outcome": "ok"
+    },
+    "round": 0,
+    "accepted": 11,
+    "errors": []
+   }
+  ],
+  "accepted": [
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.0",
+    "title": "rebase is an authorized operation: a successful call from a non-deployer account must leave baseTokenTotalSupply unchanged.",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "ElasticTokenSwap",
+     "functions": [
+      "addLiquidity(uint256,uint256)",
+      "rebase(uint256)",
+      "removeLiquidity(uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.baseTokenTotalSupply == pre.baseTokenTotalSupply",
+     "observes": [
+      "baseTokenTotalSupply"
+     ],
+     "declared_family": "authorization"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "authorization",
+      "raw": {
+       "title": "rebase is an authorized operation: a successful call from a non-deployer account must leave baseTokenTotalSupply unchanged.",
+       "family": "authorization",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.baseTokenTotalSupply == pre.baseTokenTotalSupply"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.1",
+    "title": "rebase must never set baseTokenTotalSupply to zero, which is an invalid supply state.",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "ElasticTokenSwap",
+     "functions": [
+      "addLiquidity(uint256,uint256)",
+      "rebase(uint256)",
+      "removeLiquidity(uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "post.baseTokenTotalSupply > 0",
+     "observes": [
+      "baseTokenTotalSupply"
+     ],
+     "declared_family": "state_transition"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "state_transition",
+      "raw": {
+       "title": "rebase must never set baseTokenTotalSupply to zero, which is an invalid supply state.",
+       "family": "state_transition",
+       "kind": "invariant",
+       "invariant": "post.baseTokenTotalSupply > 0"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.2",
+    "title": "The pool must never hold reserves that are not backed by outstanding liquidity shares.",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "ElasticTokenSwap",
+     "functions": [
+      "addLiquidity(uint256,uint256)",
+      "rebase(uint256)",
+      "removeLiquidity(uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "(!(post.totalLiquidity == 0) || (post.baseTokenReserve == 0 && post.quoteTokenReserve == 0))",
+     "observes": [
+      "baseTokenReserve",
+      "quoteTokenReserve",
+      "totalLiquidity"
+     ],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "The pool must never hold reserves that are not backed by outstanding liquidity shares.",
+       "family": "asset_conservation",
+       "kind": "invariant",
+       "invariant": "(!(post.totalLiquidity == 0) || (post.baseTokenReserve == 0 && post.quoteTokenReserve == 0))"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.3",
+    "title": "The first liquidity mint must only succeed when both reserves are empty, so a first depositor cannot claim pre-seeded reserves.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "ElasticTokenSwap",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "addLiquidity(uint256,uint256)"
+     ]
+    },
+    "params": {
+     "function": "addLiquidity(uint256,uint256)",
+     "require": "pre.totalLiquidity == 0",
+     "ensure": "pre.baseTokenReserve == 0 && pre.quoteTokenReserve == 0",
+     "observes": [
+      "baseTokenReserve",
+      "quoteTokenReserve",
+      "totalLiquidity"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "The first liquidity mint must only succeed when both reserves are empty, so a first depositor cannot claim pre-seeded reserves.",
+       "family": "accounting",
+       "kind": "function",
+       "function": "addLiquidity(uint256,uint256)",
+       "require": "pre.totalLiquidity == 0",
+       "ensure": "pre.baseTokenReserve == 0 && pre.quoteTokenReserve == 0"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "addLiquidity(uint256,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.4",
+    "title": "No successful call may decrease the base-token reserve backing per liquidity share.",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "ElasticTokenSwap",
+     "functions": [
+      "addLiquidity(uint256,uint256)",
+      "rebase(uint256)",
+      "removeLiquidity(uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "(pre.totalLiquidity == 0) || (post.baseTokenReserve * pre.totalLiquidity >= pre.baseTokenReserve * post.totalLiquidity)",
+     "observes": [
+      "baseTokenReserve",
+      "totalLiquidity"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "No successful call may decrease the base-token reserve backing per liquidity share.",
+       "family": "accounting",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "(pre.totalLiquidity == 0) || (post.baseTokenReserve * pre.totalLiquidity >= pre.baseTokenReserve * post.totalLiquidity)"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.5",
+    "title": "No successful call may decrease the quote-token reserve backing per liquidity share.",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "ElasticTokenSwap",
+     "functions": [
+      "addLiquidity(uint256,uint256)",
+      "rebase(uint256)",
+      "removeLiquidity(uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "(pre.totalLiquidity == 0) || (post.quoteTokenReserve * pre.totalLiquidity >= pre.quoteTokenReserve * post.totalLiquidity)",
+     "observes": [
+      "quoteTokenReserve",
+      "totalLiquidity"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "No successful call may decrease the quote-token reserve backing per liquidity share.",
+       "family": "accounting",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "(pre.totalLiquidity == 0) || (post.quoteTokenReserve * pre.totalLiquidity >= pre.quoteTokenReserve * post.totalLiquidity)"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.6",
+    "title": "addLiquidity must not issue more liquidity shares than the caller's proportional contribution to each reserve.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "ElasticTokenSwap",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "addLiquidity(uint256,uint256)"
+     ]
+    },
+    "params": {
+     "function": "addLiquidity(uint256,uint256)",
+     "require": "pre.totalLiquidity > 0",
+     "ensure": "(post.liquidityBalance[caller] - pre.liquidityBalance[caller]) * pre.baseTokenReserve <= arg.baseAmount * pre.totalLiquidity && (post.liquidityBalance[caller] - pre.liquidityBalance[caller]) * pre.quoteTokenReserve <= arg.quoteAmount * pre.totalLiquidity",
+     "observes": [
+      "baseTokenReserve",
+      "liquidityBalance",
+      "quoteTokenReserve",
+      "totalLiquidity"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "addLiquidity must not issue more liquidity shares than the caller's proportional contribution to each reserve.",
+       "family": "accounting",
+       "kind": "function",
+       "function": "addLiquidity(uint256,uint256)",
+       "require": "pre.totalLiquidity > 0",
+       "ensure": "(post.liquidityBalance[caller] - pre.liquidityBalance[caller]) * pre.baseTokenReserve <= arg.baseAmount * pre.totalLiquidity && (post.liquidityBalance[caller] - pre.liquidityBalance[caller]) * pre.quoteTokenReserve <= arg.quoteAmount * pre.totalLiquidity"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "addLiquidity(uint256,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.7",
+    "title": "A successful call by the attacker must never modify the liquidity record of another account.",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "ElasticTokenSwap",
+     "functions": [
+      "addLiquidity(uint256,uint256)",
+      "rebase(uint256)",
+      "removeLiquidity(uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.liquidityBalance[deployer] == pre.liquidityBalance[deployer] && post.liquidityBalance[target] == pre.liquidityBalance[target]",
+     "observes": [
+      "liquidityBalance"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "account_isolation",
+      "raw": {
+       "title": "A successful call by the attacker must never modify the liquidity record of another account.",
+       "family": "account_isolation",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.liquidityBalance[deployer] == pre.liquidityBalance[deployer] && post.liquidityBalance[target] == pre.liquidityBalance[target]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.8",
+    "title": "removeLiquidity must pay out exactly the caller's proportional share of both reserves and update all accounting exactly.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "ElasticTokenSwap",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "removeLiquidity(uint256)"
+     ]
+    },
+    "params": {
+     "function": "removeLiquidity(uint256)",
+     "require": "pre.totalLiquidity > 0 && arg.liquidity <= pre.liquidityBalance[caller]",
+     "ensure": "post.baseTokenReserve == pre.baseTokenReserve - (arg.liquidity * pre.baseTokenReserve) / pre.totalLiquidity && post.quoteTokenReserve == pre.quoteTokenReserve - (arg.liquidity * pre.quoteTokenReserve) / pre.totalLiquidity && post.totalLiquidity == pre.totalLiquidity - arg.liquidity && post.liquidityBalance[caller] == pre.liquidityBalance[caller] - arg.liquidity",
+     "observes": [
+      "baseTokenReserve",
+      "liquidityBalance",
+      "quoteTokenReserve",
+      "totalLiquidity"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "removeLiquidity must pay out exactly the caller's proportional share of both reserves and update all accounting exactly.",
+       "family": "accounting",
+       "kind": "function",
+       "function": "removeLiquidity(uint256)",
+       "require": "pre.totalLiquidity > 0 && arg.liquidity <= pre.liquidityBalance[caller]",
+       "ensure": "post.baseTokenReserve == pre.baseTokenReserve - (arg.liquidity * pre.baseTokenReserve) / pre.totalLiquidity && post.quoteTokenReserve == pre.quoteTokenReserve - (arg.liquidity * pre.quoteTokenReserve) / pre.totalLiquidity && post.totalLiquidity == pre.totalLiquidity - arg.liquidity && post.liquidityBalance[caller] == pre.liquidityBalance[caller] - arg.liquidity"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "removeLiquidity(uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.9",
+    "title": "addLiquidity must credit both reserves with the full deposited amounts and increase totalLiquidity exactly by the shares credited to the caller.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "ElasticTokenSwap",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "addLiquidity(uint256,uint256)"
+     ]
+    },
+    "params": {
+     "function": "addLiquidity(uint256,uint256)",
+     "require": "true",
+     "ensure": "post.baseTokenReserve == pre.baseTokenReserve + arg.baseAmount && post.quoteTokenReserve == pre.quoteTokenReserve + arg.quoteAmount && post.totalLiquidity - pre.totalLiquidity == post.liquidityBalance[caller] - pre.liquidityBalance[caller]",
+     "observes": [
+      "baseTokenReserve",
+      "liquidityBalance",
+      "quoteTokenReserve",
+      "totalLiquidity"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "addLiquidity must credit both reserves with the full deposited amounts and increase totalLiquidity exactly by the shares credited to the caller.",
+       "family": "accounting",
+       "kind": "function",
+       "function": "addLiquidity(uint256,uint256)",
+       "require": "true",
+       "ensure": "post.baseTokenReserve == pre.baseTokenReserve + arg.baseAmount && post.quoteTokenReserve == pre.quoteTokenReserve + arg.quoteAmount && post.totalLiquidity - pre.totalLiquidity == post.liquidityBalance[caller] - pre.liquidityBalance[caller]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "addLiquidity(uint256,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.10",
+    "title": "Total liquidity outstanding must never exceed the reserves backing it.",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "ElasticTokenSwap",
+     "functions": [
+      "addLiquidity(uint256,uint256)",
+      "rebase(uint256)",
+      "removeLiquidity(uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "post.totalLiquidity <= post.baseTokenReserve + post.quoteTokenReserve",
+     "observes": [
+      "baseTokenReserve",
+      "quoteTokenReserve",
+      "totalLiquidity"
+     ],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "Total liquidity outstanding must never exceed the reserves backing it.",
+       "family": "asset_conservation",
+       "kind": "invariant",
+       "invariant": "post.totalLiquidity <= post.baseTokenReserve + post.quoteTokenReserve"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   }
+  ],
+  "rejected": [],
+  "duplicates": 0,
+  "limits": {
+   "max_calls": 11,
+   "max_repairs": 9,
+   "model_wall_s": 2400.0,
+   "max_properties": 16,
+   "max_source_chars": 120000,
+   "shortlist": 40,
+   "max_examples": 6,
+   "shortlist_rule_chars": 1200,
+   "example_rule_chars": 4000,
+   "invariant_depth": 3,
+   "transition_depth": 2
+  },
+  "retrieval": {
+   "query_words": [
+    "add",
+    "amount",
+    "balance",
+    "base",
+    "elastic",
+    "liquidity",
+    "quote",
+    "rebase",
+    "remove",
+    "reserve",
+    "supply",
+    "swap",
+    "token",
+    "total"
+   ],
+   "shortlist": [
+    {
+     "id": "kb007",
+     "name": "toElasticAndToBaseAreInverse2up",
+     "score": 23.5687
+    },
+    {
+     "id": "kb005",
+     "name": "toElasticAndToBaseAreInverse0BaseEdgeCase",
+     "score": 23.1426
+    },
+    {
+     "id": "kb009",
+     "name": "toElasticAndToBaseAreInverse0BaseEdgeCase",
+     "score": 22.9028
+    },
+    {
+     "id": "kb006",
+     "name": "toElasticAndToBaseAreInverse0ElasticEdgeCase",
+     "score": 22.4125
+    },
+    {
+     "id": "kb010",
+     "name": "toElasticAndToBaseAreInverse0ElasticEdgeCase",
+     "score": 22.3396
+    },
+    {
+     "id": "kb011",
+     "name": "toElasticAndToBaseAreInverse2up",
+     "score": 22.3383
+    },
+    {
+     "id": "kb008",
+     "name": "toElasticAndToBaseAreInverse2down",
+     "score": 22.2282
+    },
+    {
+     "id": "kb004",
+     "name": "toElasticAndToBaseAreInverse1up",
+     "score": 21.9708
+    },
+    {
+     "id": "kb105",
+     "name": "zeroBalancesAfterRebalance",
+     "score": 21.888
+    },
+    {
+     "id": "kb012",
+     "name": "toElasticAndToBaseAreInverse2down",
+     "score": 21.7927
+    },
+    {
+     "id": "kb002",
+     "name": "toBaseIsMonotone",
+     "score": 21.6692
+    },
+    {
+     "id": "kb003",
+     "name": "toElasticAndToBaseAreInverse1down",
+     "score": 21.6657
+    },
+    {
+     "id": "kb098",
+     "name": "withdraw_amount",
+     "score": 21.2455
+    },
+    {
+     "id": "kb103",
+     "name": "zeroBalancesAfterRebalance",
+     "score": 21.0992
+    },
+    {
+     "id": "kb100",
+     "name": "balance_vs_protocol_Liquidity",
+     "score": 20.6597
+    },
+    {
+     "id": "kb099",
+     "name": "balance_contract_GE_protocolFees",
+     "score": 20.1159
+    },
+    {
+     "id": "kb102",
+     "name": "protocolFees_state",
+     "score": 19.922
+    },
+    {
+     "id": "kb117",
+     "name": "reverseOptInThenOut",
+     "score": 16.7627
+    },
+    {
+     "id": "kb116",
+     "name": "changesRebaseState",
+     "score": 16.3208
+    },
+    {
+     "id": "kb129",
+     "name": "zeroMintDoesNotIncreaseBalance",
+     "score": 15.1457
+    },
+    {
+     "id": "kb126",
+     "name": "zeroMintDoesNotIncreaseBalance",
+     "score": 15.054
+    },
+    {
+     "id": "kb115",
+     "name": "mintDoesNotDecreaseBalance",
+     "score": 14.9584
+    },
+    {
+     "id": "kb044",
+     "name": "cl_token_bal_eq_res_token",
+     "score": 14.4705
+    },
+    {
+     "id": "kb032",
+     "name": "tr_pairOnlyChange",
+     "score": 14.2263
+    },
+    {
+     "id": "kb033",
+     "name": "tr_incentivesForUsersChanges",
+     "score": 14.1783
+    },
+    {
+     "id": "kb040",
+     "name": "hl_whatShouldRevert",
+     "score": 14.1674
+    },
+    {
+     "id": "kb510",
+     "name": "integirtyBalanceOfTotalSupplyOnBurn",
+     "score": 14.1355
+    },
+    {
+     "id": "kb050",
+     "name": "tr_incentivesForUsersChanges",
+     "score": 13.9466
+    },
+    {
+     "id": "kb038",
+     "name": "transition_balThisZero",
+     "score": 13.7667
+    },
+    {
+     "id": "kb282",
+     "name": "impliedRatesDoNotChangeOnRemoveLiquidity",
+     "score": 13.6819
+    },
+    {
+     "id": "kb019",
+     "name": "preserveTotalAssetsOfUser",
+     "score": 13.6399
+    },
+    {
+     "id": "kb034",
+     "name": "tr_incentiveIssuerRefundChanges",
+     "score": 13.6301
+    },
+    {
+     "id": "kb049",
+     "name": "cl_nonzero_user_pair_bal",
+     "score": 12.9176
+    },
+    {
+     "id": "kb046",
+     "name": "op_tokenIncentivesForUsersUnchange",
+     "score": 12.6809
+    },
+    {
+     "id": "kb048",
+     "name": "op_tokenIncentiveIssuerRefundUnchange",
+     "score": 12.6675
+    },
+    {
+     "id": "kb423",
+     "name": "previewWithdraw_amount_check",
+     "score": 12.5629
+    },
+    {
+     "id": "kb021",
+     "name": "preserveTotalAssetsOfUser",
+     "score": 12.5417
+    },
+    {
+     "id": "kb051",
+     "name": "cl_pairAndTokenBalancesNonIncreasing",
+     "score": 12.3612
+    },
+    {
+     "id": "kb426",
+     "name": "previewWithdraw_amount_check",
+     "score": 11.9051
+    },
+    {
+     "id": "kb270",
+     "name": "riskAdjustedLiquidityTokenValueMatchesClaims",
+     "score": 11.5433
+    }
+   ],
+   "selected": [
+    {
+     "id": "kb098",
+     "reason": "The 'empty pool state' idea (liquidity == 0 IFF totalSupply == 0) maps directly to this AMM: totalLiquidity == 0 should imply baseTokenReserve == 0 && quoteTokenReserve == 0. Here the constructor seeds reserves (1000/500) with totalLiquidity == 0, so the first depositor's shares ignore existing rese"
+    },
+    {
+     "id": "kb510",
+     "reason": "The balance-vs-total-supply integrity idea (user balance changes must track total supply changes on mint/burn) applies to LP share accounting: any change to a user's liquidityBalance from addLiquidity/removeLiquidity must equal the change in totalLiquidity, and the sum of all liquidityBalance entrie"
+    },
+    {
+     "id": "kb116",
+     "reason": "The 'state changed only by designated methods' idea is critical here: baseTokenTotalSupply should only be modified by rebase(), and reserves/totalLiquidity only by addLiquidity/removeLiquidity. Since rebase() is public with no access control, a rule of this shape documents the unauthorized-rebase ri"
+    },
+    {
+     "id": "kb282",
+     "reason": "The idea that removing liquidity must not alter pricing/rates transfers well: removeLiquidity withdraws both assets proportionally, so the exchange ratio baseTokenReserve/quoteTokenReserve (and thus the implied price) should be preserved by any removeLiquidity call, and totalLiquidity/reserves shoul"
+    },
+    {
+     "id": "kb270",
+     "reason": "The 'liquidity token value matches claims' idea fits exactly: the payout of removeLiquidity (liquidity * reserve / totalLiquidity) must match the caller's proportional claim on reserves, and redeeming the entire totalLiquidity must return exactly baseTokenReserve and quoteTokenReserve - catching sha"
+    },
+    {
+     "id": "kb040",
+     "reason": "The 'what should revert' idea applies to entry-point validation: addLiquidity must revert on zero amounts and removeLiquidity must revert on zero/over-balance liquidity or when totalLiquidity == 0, delineating exactly which calls are expected to fail under which conditions."
+    }
+   ],
+   "source": "model"
+  },
+  "properties": 11,
+  "budget": {
+   "max_calls": 11,
+   "calls": 2,
+   "budget_s": 2400.0,
+   "started_utc": "2026-12-04T15:24:05Z",
+   "elapsed_s": 305.056,
+   "remaining_s": 2094.944,
+   "expired": false,
+   "events": []
+  }
+ },
+ "status": "ok",
+ "child_wall_s": 305.94,
+ "child_peak_rss_kb": 77012,
+ "usage": {
+  "wall_s": 306.4,
+  "cpu_s": 0.85,
+  "max_rss_kb": 77012,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "infrastructure_error",
+   "error": "HTTP 502: upstream request failed",
+   "child_error": null
+  },
+  {
+   "status": "infrastructure_error",
+   "error": "HTTP 502: upstream request failed",
+   "child_error": null
+  },
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T15:29:10Z"
+}

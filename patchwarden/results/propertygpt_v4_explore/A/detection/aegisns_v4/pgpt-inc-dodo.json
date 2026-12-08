@@ -1,0 +1,695 @@
+{
+ "schema": "aegisns.propertygpt_v4_run/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-dodo",
+ "code_deviations": [
+  "V4-D2"
+ ],
+ "inputs_given": {
+  "blind_id": "in-167fe287b6f7",
+  "files": [
+   [
+    "Target.sol",
+    "c0c6bd4c6ad56daaabaa5e09f147640143b26513014b34ac0ecf5c4118608f63"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.6.9"
+  },
+  "contract_candidates": [
+   "FeeRateModel",
+   "DVM"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T23:37:42Z",
+ "exploratory": {
+  "setting": "A",
+  "name": "more time",
+  "budget_s": 960.0,
+  "pass1_cap_s": 20.0,
+  "full_cap_s": 60.0,
+  "reserve_share": null,
+  "plan": "results/propertygpt_v4_explore/plan.json",
+  "amendments": []
+ },
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-04T23:52:12Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 960.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "in-167fe287b6f7",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-167fe287b6f7",
+  "findings": [
+   {
+    "id": "asset_consistency.no_free_credit.c6c5ac5c",
+    "family": "accounting",
+    "template": "no_free_credit",
+    "requirement": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32) cannot increase recorded balances without payment",
+    "claim": "candidate",
+    "confirmed": false,
+    "applicability": "applicable",
+    "functions": [
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+    ],
+    "observed": [
+     "_ALLOWED_",
+     "nonces"
+    ],
+    "sites": [
+     {
+      "line": 1089,
+      "function": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+      "step_function": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "digest = keccak256(bytes)(abi.encodePacked(\u0019\u0001,DOMAIN_SEPARATOR,keccak256(bytes)(abi.encode(PERMIT_TYPEHASH,owner,spender,value,nonces[owner] ++,deadline))))",
+      "variable": "nonces"
+     },
+     {
+      "line": 1049,
+      "function": "_approve(address,address,uint256)",
+      "step_function": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "_ALLOWED_[owner][spender] = amount",
+      "variable": "_ALLOWED_"
+     }
+    ],
+    "evidence": {
+     "conclusion": "unconfirmed_counterexample",
+     "replay": "UNCONFIRMED",
+     "witness_steps": [
+      {
+       "function": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+       "caller": "0xb9aa7eba8b167879f44ea6b0dd9fb8f2b5cc0000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "authorization_integrity.config_integrity.adb5030d",
+    "family": "authorization",
+    "template": "config_integrity",
+    "requirement": "an unauthorized caller cannot change ['_BASE_TOKEN_', '_QUOTE_TOKEN_', '_I_', '_K_', '_IS_OPEN_TWAP_', '_BLOCK_TIMESTAMP_LAST_', 'DOMAIN_SEPARATOR'] through init(address,address,address,uint256,address,uint256,uint256,bool)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "init(address,address,address,uint256,address,uint256,uint256,bool)"
+    ],
+    "observed": [
+     "DOMAIN_SEPARATOR",
+     "_BASE_TOKEN_",
+     "_BLOCK_TIMESTAMP_LAST_",
+     "_IS_OPEN_TWAP_",
+     "_I_",
+     "_K_",
+     "_QUOTE_TOKEN_"
+    ],
+    "sites": [
+     {
+      "line": 1430,
+      "function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "step_function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "_BASE_TOKEN_ = IERC20(baseTokenAddress)",
+      "variable": "_BASE_TOKEN_"
+     },
+     {
+      "line": 1431,
+      "function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "step_function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "_QUOTE_TOKEN_ = IERC20(quoteTokenAddress)",
+      "variable": "_QUOTE_TOKEN_"
+     },
+     {
+      "line": 1434,
+      "function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "step_function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "_I_ = i",
+      "variable": "_I_"
+     },
+     {
+      "line": 1437,
+      "function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "step_function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "_K_ = k",
+      "variable": "_K_"
+     },
+     {
+      "line": 1443,
+      "function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "step_function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "_IS_OPEN_TWAP_ = isOpenTWAP",
+      "variable": "_IS_OPEN_TWAP_"
+     },
+     {
+      "line": 1444,
+      "function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "step_function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "_BLOCK_TIMESTAMP_LAST_ = uint32(block.timestamp % 2 ** 32)",
+      "variable": "_BLOCK_TIMESTAMP_LAST_"
+     },
+     {
+      "line": 1458,
+      "function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "step_function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "DOMAIN_SEPARATOR = keccak256(bytes)(abi.encode(0x8b73c3c69bb8fe3d512ecc4cf759cc79239f7b179b0ffacaa9a75d522b39400f,keccak256(bytes)(bytes(name)),keccak256(bytes)(bytes(1)),chainId,address(this)))",
+      "variable": "DOMAIN_SEPARATOR"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+       "caller": "0xc0ef824d72cf31551c5bc188727202000cf60000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "authorization",
+    "template": "config_integrity",
+    "candidate_id": "authorization_integrity.config_integrity.4ffcd515",
+    "functions": [
+     "buyShares(address)",
+     "flashLoan(uint256,uint256,address,bytes)",
+     "init(address,address,address,uint256,address,uint256,uint256,bool)",
+     "sellBase(address)",
+     "sellQuote(address)",
+     "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+     "sync()",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 61 sequence check(s) inconclusive: sync(), sync() -> sync(), buyShares(address) -> sync(), sellBase(address) -> sync(), sellShares(uint256,address,uint256,uint256,bytes,uint256) -> sync(), sellQuote(address) -> sync()"
+   },
+   {
+    "family": "authorization",
+    "template": "config_integrity",
+    "candidate_id": "authorization_integrity.config_integrity.bd1a67d3",
+    "functions": [
+     "buyShares(address)",
+     "flashLoan(uint256,uint256,address,bytes)",
+     "init(address,address,address,uint256,address,uint256,uint256,bool)",
+     "sellBase(address)",
+     "sellQuote(address)",
+     "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+     "sync()",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 61 sequence check(s) inconclusive: sellBase(address), sellShares(uint256,address,uint256,uint256,bytes,uint256) -> sellBase(address), sync() -> sellBase(address), buyShares(address) -> sellBase(address), sellBase(address) -> sellBase(address), sellQuote(address) -> sellBase(address)"
+   },
+   {
+    "family": "authorization",
+    "template": "config_integrity",
+    "candidate_id": "authorization_integrity.config_integrity.c350ef0e",
+    "functions": [
+     "approve(address,uint256)",
+     "buyShares(address)",
+     "flashLoan(uint256,uint256,address,bytes)",
+     "init(address,address,address,uint256,address,uint256,uint256,bool)",
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+     "sellBase(address)",
+     "sellQuote(address)",
+     "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+     "sync()",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 93 sequence check(s) inconclusive: buyShares(address), buyShares(address) -> buyShares(address), sellShares(uint256,address,uint256,uint256,bytes,uint256) -> buyShares(address), sync() -> buyShares(address), sellBase(address) -> buyShares(address), sellQuote(address) -> buyShares(addre"
+   },
+   {
+    "family": "authorization",
+    "template": "config_integrity",
+    "candidate_id": "authorization_integrity.config_integrity.c424b414",
+    "functions": [
+     "buyShares(address)",
+     "flashLoan(uint256,uint256,address,bytes)",
+     "init(address,address,address,uint256,address,uint256,uint256,bool)",
+     "sellBase(address)",
+     "sellQuote(address)",
+     "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+     "sync()",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 61 sequence check(s) inconclusive: sellQuote(address), buyShares(address) -> sellQuote(address), sellShares(uint256,address,uint256,uint256,bytes,uint256) -> sellQuote(address), sync() -> sellQuote(address), sellBase(address) -> sellQuote(address), sellQuote(address) -> sellQuote(addre"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.c6c5ac5c",
+    "functions": [
+     "init(address,address,address,uint256,address,uint256,uint256,bool)",
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+    ],
+    "status": "inconclusive",
+    "outcome": "violated_unconfirmed",
+    "budget_status": "completed",
+    "reason": "symbolic counterexample not confirmed by concrete replay"
+   },
+   {
+    "family": "authorization",
+    "template": "config_integrity",
+    "candidate_id": "authorization_integrity.config_integrity.adb5030d",
+    "functions": [
+     "init(address,address,address,uint256,address,uint256,uint256,bool)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 867.58,
+   "error": null
+  },
+  "contract": "DVM",
+  "applicability_rejections": [
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.b98e6b25",
+    "functions": [
+     "buyShares(address)"
+    ],
+    "reason": "marker_not_reset_by_same_function: the function writes the marker more than once"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.4d941885",
+    "functions": [
+     "sellShares(uint256,address,uint256,uint256,bytes,uint256)"
+    ],
+    "reason": "marker_not_reset_by_same_function: the function writes the marker more than once"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.26ff6123",
+    "functions": [
+     "sync()"
+    ],
+    "reason": "marker_not_reset_by_same_function: the function writes the marker more than once"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.b9742966",
+    "functions": [
+     "sellBase(address)"
+    ],
+    "reason": "marker_not_reset_by_same_function: the function writes the marker more than once"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.bf0b6f2e",
+    "functions": [
+     "sellQuote(address)"
+    ],
+    "reason": "marker_not_reset_by_same_function: the function writes the marker more than once"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.22750983",
+    "functions": [
+     "flashLoan(uint256,uint256,address,bytes)"
+    ],
+    "reason": "marker_not_reset_by_same_function: the function writes the marker more than once"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.83fa42df",
+    "functions": [
+     "init(address,address,address,uint256,address,uint256,uint256,bool)"
+    ],
+    "reason": "marker_set_to_true: assigned param:isOpenTWAP"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.c350ef0e",
+    "functions": [
+     "buyShares(address)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.48cfa6c3",
+    "functions": [
+     "sellShares(uint256,address,uint256,uint256,bytes,uint256)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out; fixed_size_arguments: dynamic-size argument"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.4ffcd515",
+    "functions": [
+     "sync()"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.3b88ef57",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; _SHARES_: assigned expr; _SHARES_: assigned expr"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.4b6685e7",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; _SHARES_: assigned expr; _SHARES_: assigned expr; _ALLOWED_: assigned expr"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.9f0bb8a9",
+    "functions": [
+     "approve(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; _ALLOWED_: assigned param:amount"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.c6c5ac5c",
+    "functions": [
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; nonces: read-modify-write (+ constant:1) accumulates on every call; _ALLOWED_: assigned param:value"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.bd1a67d3",
+    "functions": [
+     "sellBase(address)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.c424b414",
+    "functions": [
+     "sellQuote(address)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.ea8bd047",
+    "functions": [
+     "flashLoan(uint256,uint256,address,bytes)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out; fixed_size_arguments: dynamic-size argument"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.adb5030d",
+    "functions": [
+     "init(address,address,address,uint256,address,uint256,uint256,bool)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.3b88ef57",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "reason": "credits_a_single_entry_of_a_ledger: every credited ledger has several entries written (a transfer between accounts)"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.4b6685e7",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "reason": "credits_a_single_entry_of_a_ledger: every credited ledger has several entries written (a transfer between accounts)"
+   },
+   {
+    "family": "authorization",
+    "template": "config_integrity",
+    "candidate_id": "authorization_integrity.config_integrity.48cfa6c3",
+    "functions": [
+     "sellShares(uint256,address,uint256,uint256,bytes,uint256)"
+    ],
+    "reason": "initialisation_modelled: one-time initialiser whose arguments cannot be synthesized for the deployer's initialisation"
+   },
+   {
+    "family": "authorization",
+    "template": "config_integrity",
+    "candidate_id": "authorization_integrity.config_integrity.ea8bd047",
+    "functions": [
+     "flashLoan(uint256,uint256,address,bytes)"
+    ],
+    "reason": "initialisation_modelled: one-time initialiser whose arguments cannot be synthesized for the deployer's initialisation"
+   }
+  ],
+  "discovery_path": "results/propertygpt_v4_explore/A/detection/aegisns_v4/raw/pgpt-inc-dodo/discovery/discovery.json",
+  "process": {
+   "wall_s": 867.58,
+   "cpu_s": 1772.19,
+   "max_rss_kb_children": 693720
+  }
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "DVM",
+  "tier2_budget_s": 60.0,
+  "static": [
+   {
+    "tier": "static",
+    "template": "predictable_randomness",
+    "family": "randomness",
+    "function": "_twapUpdate()",
+    "name": "_twapUpdate",
+    "sources": [
+     "block.timestamp"
+    ],
+    "sinks": [
+     "to_condition"
+    ],
+    "lines": [
+     937,
+     938,
+     939,
+     940,
+     942
+    ],
+    "statement": "block data ['block.timestamp'] reaches condition in _twapUpdate: a miner or a contract calling in the same block can predict or steer the outcome"
+   }
+  ],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": "0xa77ac0de",
+   "stub_selectors": 55,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.config_integrity.4ffcd515",
+    "template": "config_integrity",
+    "family": "authorization_integrity",
+    "title": "an unauthorized caller cannot change ['_ENTERED_'] through sync()",
+    "functions": [
+     "sync()"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "sync()"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run error: halmos produced no test results; global unrecognized halmos warning treated as incomplete: ERROR    setUp() failed: HalmosException: No successful path found in setUp())",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.config_integrity.bd1a67d3",
+    "template": "config_integrity",
+    "family": "authorization_integrity",
+    "title": "an unauthorized caller cannot change ['_ENTERED_'] through sellBase(address)",
+    "functions": [
+     "sellBase(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "sellBase(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run error: halmos produced no test results; global unrecognized halmos warning treated as incomplete: ERROR    setUp() failed: HalmosException: No successful path found in setUp())",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.config_integrity.c350ef0e",
+    "template": "config_integrity",
+    "family": "authorization_integrity",
+    "title": "an unauthorized caller cannot change ['_ENTERED_'] through buyShares(address)",
+    "functions": [
+     "buyShares(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "buyShares(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run error: halmos produced no test results; global unrecognized halmos warning treated as incomplete: ERROR    setUp() failed: HalmosException: No successful path found in setUp())",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.config_integrity.c424b414",
+    "template": "config_integrity",
+    "family": "authorization_integrity",
+    "title": "an unauthorized caller cannot change ['_ENTERED_'] through sellQuote(address)",
+    "functions": [
+     "sellQuote(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "sellQuote(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run error: halmos produced no test results; global unrecognized halmos warning treated as incomplete: ERROR    setUp() failed: HalmosException: No successful path found in setUp())",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.no_free_credit.c6c5ac5c",
+    "template": "no_free_credit",
+    "family": "asset_consistency",
+    "title": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32) cannot increase recorded balances without payment",
+    "functions": [
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: Compiling 1 files with Solc 0.8.28\nSolc 0.8.28 finished in 702.03ms\nError: Compiler run failed:\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n  --> test/AegisHarness_asset_consistency_no_free_credit_c6c5ac5c__m0.t.sol:90:27:\n   |\n90 |         vm.assume(uint160(caller) > 65535);\n   |                           ^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 14.61
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/propertygpt_v4_explore/A/detection/aegisns_v4/raw/pgpt-inc-dodo/discovery"
+ ],
+ "usage": {
+  "wall_s": 870.05,
+  "cpu_s": 1778.81,
+  "max_rss_kb": 693720,
+  "returncode": 0
+ }
+}

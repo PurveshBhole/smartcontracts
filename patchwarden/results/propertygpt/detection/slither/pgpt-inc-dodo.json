@@ -1,0 +1,3189 @@
+{
+  "schema": "aegisns.propertygpt_tool_run/1",
+  "protocol_sha256": "ed212005738e6068928085e60a82d8496ec615da7d7d6f4d8d80605d1ba2a7f5",
+  "tool": "slither",
+  "tool_info": {
+    "name": "slither",
+    "kind": "detection",
+    "repository": "https://github.com/crytic/slither",
+    "pinned": "slither-analyzer 0.11.6 (PyPI)",
+    "license": "AGPL-3.0",
+    "documented_inputs": "a Solidity file and the solc binary of its version",
+    "documented_requirements": "Python 3.8+, solc",
+    "scope": [
+      "reentrancy",
+      "unchecked_low_level_calls",
+      "access_control",
+      "time_manipulation",
+      "bad_randomness",
+      "denial_of_service"
+    ],
+    "inspected": "installed package; detector list (slither --list-detectors)",
+    "notes": [
+      "High/Medium impact = claimed finding; arithmetic overflow has no Slither detector for 0.4.x"
+    ]
+  },
+  "unit_id": "pgpt-inc-dodo",
+  "inputs_given": {
+    "blind_id": "in-167fe287b6f7",
+    "files": [
+      [
+        "Target.sol",
+        "c0c6bd4c6ad56daaabaa5e09f147640143b26513014b34ac0ecf5c4118608f63"
+      ]
+    ],
+    "entry_file": "Target.sol",
+    "compiler": {
+      "evm_version": null,
+      "optimizer": false,
+      "optimizer_runs": 200,
+      "version": "0.6.9"
+    },
+    "contract_candidates": [
+      "FeeRateModel",
+      "DVM"
+    ]
+  },
+  "constraints": {
+    "sequential": true,
+    "cpus": "0,1",
+    "address_space_limit_bytes": 8589934592,
+    "budget_s": 240.0
+  },
+  "started_utc": "2026-12-03T14:58:19Z",
+  "status": "EXECUTED",
+  "finished_utc": "2026-12-03T14:58:21Z",
+  "findings_record": {
+    "schema": "aegisns.findings/1",
+    "tool": {
+      "name": "slither",
+      "version": "0.11.6",
+      "config": {}
+    },
+    "case_id": "in-167fe287b6f7",
+    "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-167fe287b6f7",
+    "findings": [
+      {
+        "id": "slither-0-weak-prng",
+        "claim": "finding",
+        "family": "randomness",
+        "requirement": "weak-prng",
+        "confirmed": false,
+        "functions": [
+          "_twapUpdate"
+        ],
+        "sites": [
+          {
+            "line": 936,
+            "function": "_twapUpdate",
+            "role": "function"
+          },
+          {
+            "line": 937,
+            "function": "_twapUpdate",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "High",
+          "confidence": "Medium",
+          "description": "DVMVault._twapUpdate() (Target.sol#936-943) uses a weak PRNG: \"blockTimestamp = uint32(block.timestamp % 2 ** 32) (Target.sol#937)\" \n"
+        }
+      },
+      {
+        "id": "slither-1-weak-prng",
+        "claim": "finding",
+        "family": "randomness",
+        "requirement": "weak-prng",
+        "confirmed": false,
+        "functions": [
+          "init"
+        ],
+        "sites": [
+          {
+            "line": 1419,
+            "function": "init",
+            "role": "function"
+          },
+          {
+            "line": 1444,
+            "function": "init",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "High",
+          "confidence": "Medium",
+          "description": "DVM.init(address,address,address,uint256,address,uint256,uint256,bool) (Target.sol#1419-1469) uses a weak PRNG: \"_BLOCK_TIMESTAMP_LAST_ = uint32(block.timestamp % 2 ** 32) (Target.sol#1444)\" \n"
+        }
+      },
+      {
+        "id": "slither-2-reentrancy-balance",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "reentrancy-balance",
+        "confirmed": false,
+        "functions": [
+          "flashLoan",
+          "_transferBaseOut",
+          "_callOptionalReturn"
+        ],
+        "sites": [
+          {
+            "line": 1221,
+            "function": "flashLoan",
+            "role": "function"
+          },
+          {
+            "line": 1248,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 978,
+            "function": "_transferBaseOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1233,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 1263,
+            "function": "flashLoan",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "High",
+          "confidence": "Medium",
+          "description": "Reentrancy in DVMTrader.flashLoan(uint256,uint256,address,bytes) (Target.sol#1221-1279):\n\tExternal call allowing reentrancy:\n\t- _transferBaseOut(_MAINTAINER_,mtFee) (Target.sol#1248)\n\t\t- _BASE_TOKEN_.safeTransfer(to,amount) (Target.sol#978)\n\t\t- (success,returndata) = address(token).call(data) (Targe"
+        }
+      },
+      {
+        "id": "slither-3-reentrancy-balance",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "reentrancy-balance",
+        "confirmed": false,
+        "functions": [
+          "flashLoan",
+          "_transferBaseOut",
+          "_callOptionalReturn"
+        ],
+        "sites": [
+          {
+            "line": 1221,
+            "function": "flashLoan",
+            "role": "function"
+          },
+          {
+            "line": 1248,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 978,
+            "function": "_transferBaseOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1234,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 1263,
+            "function": "flashLoan",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "High",
+          "confidence": "Medium",
+          "description": "Reentrancy in DVMTrader.flashLoan(uint256,uint256,address,bytes) (Target.sol#1221-1279):\n\tExternal call allowing reentrancy:\n\t- _transferBaseOut(_MAINTAINER_,mtFee) (Target.sol#1248)\n\t\t- _BASE_TOKEN_.safeTransfer(to,amount) (Target.sol#978)\n\t\t- (success,returndata) = address(token).call(data) (Targe"
+        }
+      },
+      {
+        "id": "slither-4-divide-before-multiply",
+        "claim": "finding",
+        "family": "arithmetic",
+        "requirement": "divide-before-multiply",
+        "confirmed": false,
+        "functions": [
+          "_SolveQuadraticFunctionForTrade"
+        ],
+        "sites": [
+          {
+            "line": 477,
+            "function": "_SolveQuadraticFunctionForTrade",
+            "role": "function"
+          },
+          {
+            "line": 530,
+            "function": "_SolveQuadraticFunctionForTrade",
+            "role": "node"
+          },
+          {
+            "line": 538,
+            "function": "_SolveQuadraticFunctionForTrade",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "DODOMath._SolveQuadraticFunctionForTrade(uint256,uint256,uint256,uint256,uint256) (Target.sol#477-555) performs a multiplication on the result of a division:\n\t- bAbs = bAbs.div(DecimalMath.ONE) (Target.sol#530)\n\t- squareRoot = bAbs.mul(bAbs).add(squareRoot).sqrt() (Target.sol#538)\n"
+        }
+      },
+      {
+        "id": "slither-5-divide-before-multiply",
+        "claim": "finding",
+        "family": "arithmetic",
+        "requirement": "divide-before-multiply",
+        "confirmed": false,
+        "functions": [
+          "_SolveQuadraticFunctionForTarget"
+        ],
+        "sites": [
+          {
+            "line": 421,
+            "function": "_SolveQuadraticFunctionForTarget",
+            "role": "function"
+          },
+          {
+            "line": 444,
+            "function": "_SolveQuadraticFunctionForTarget",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "DODOMath._SolveQuadraticFunctionForTarget(uint256,uint256,uint256,uint256) (Target.sol#421-450) performs a multiplication on the result of a division:\n\t- sqrt = ki.div(V1).mul(delta).add(DecimalMath.ONE2).sqrt() (Target.sol#444)\n"
+        }
+      },
+      {
+        "id": "slither-6-divide-before-multiply",
+        "claim": "finding",
+        "family": "arithmetic",
+        "requirement": "divide-before-multiply",
+        "confirmed": false,
+        "functions": [
+          "_SolveQuadraticFunctionForTrade"
+        ],
+        "sites": [
+          {
+            "line": 477,
+            "function": "_SolveQuadraticFunctionForTrade",
+            "role": "function"
+          },
+          {
+            "line": 519,
+            "function": "_SolveQuadraticFunctionForTrade",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "DODOMath._SolveQuadraticFunctionForTrade(uint256,uint256,uint256,uint256,uint256) (Target.sol#477-555) performs a multiplication on the result of a division:\n\t- part2 = k.mul(V0).div(V1).mul(V0).add(i.mul(delta)) (Target.sol#519)\n"
+        }
+      },
+      {
+        "id": "slither-7-divide-before-multiply",
+        "claim": "finding",
+        "family": "arithmetic",
+        "requirement": "divide-before-multiply",
+        "confirmed": false,
+        "functions": [
+          "_SolveQuadraticFunctionForTrade"
+        ],
+        "sites": [
+          {
+            "line": 477,
+            "function": "_SolveQuadraticFunctionForTrade",
+            "role": "function"
+          },
+          {
+            "line": 507,
+            "function": "_SolveQuadraticFunctionForTrade",
+            "role": "node"
+          },
+          {
+            "line": 509,
+            "function": "_SolveQuadraticFunctionForTrade",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "DODOMath._SolveQuadraticFunctionForTrade(uint256,uint256,uint256,uint256,uint256) (Target.sol#477-555) performs a multiplication on the result of a division:\n\t- temp = delta.mul(V1).div(V0).mul(i).div(V0) (Target.sol#507)\n\t- V1.mul(temp).div(temp.add(DecimalMath.ONE)) (Target.sol#509)\n"
+        }
+      },
+      {
+        "id": "slither-8-divide-before-multiply",
+        "claim": "finding",
+        "family": "arithmetic",
+        "requirement": "divide-before-multiply",
+        "confirmed": false,
+        "functions": [
+          "_SolveQuadraticFunctionForTrade"
+        ],
+        "sites": [
+          {
+            "line": 477,
+            "function": "_SolveQuadraticFunctionForTrade",
+            "role": "function"
+          },
+          {
+            "line": 507,
+            "function": "_SolveQuadraticFunctionForTrade",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "DODOMath._SolveQuadraticFunctionForTrade(uint256,uint256,uint256,uint256,uint256) (Target.sol#477-555) performs a multiplication on the result of a division:\n\t- temp = delta.mul(V1).div(V0).mul(i).div(V0) (Target.sol#507)\n"
+        }
+      },
+      {
+        "id": "slither-9-incorrect-equality",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "incorrect-equality",
+        "confirmed": false,
+        "functions": [
+          "buyShares"
+        ],
+        "sites": [
+          {
+            "line": 1327,
+            "function": "buyShares",
+            "role": "function"
+          },
+          {
+            "line": 1347,
+            "function": "buyShares",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "High",
+          "description": "DVMFunding.buyShares(address) (Target.sol#1327-1364) uses a dangerous strict equality:\n\t- totalSupply == 0 (Target.sol#1347)\n"
+        }
+      },
+      {
+        "id": "slither-10-incorrect-equality",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "incorrect-equality",
+        "confirmed": false,
+        "functions": [
+          "buyShares"
+        ],
+        "sites": [
+          {
+            "line": 1327,
+            "function": "buyShares",
+            "role": "function"
+          },
+          {
+            "line": 1351,
+            "function": "buyShares",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "High",
+          "description": "DVMFunding.buyShares(address) (Target.sol#1327-1364) uses a dangerous strict equality:\n\t- baseReserve > 0 && quoteReserve == 0 (Target.sol#1351)\n"
+        }
+      },
+      {
+        "id": "slither-11-reentrancy-no-eth",
+        "claim": "finding",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-no-eth",
+        "confirmed": false,
+        "functions": [
+          "sellQuote",
+          "_transferBaseOut",
+          "_callOptionalReturn",
+          "_setReserve"
+        ],
+        "sites": [
+          {
+            "line": 1197,
+            "function": "sellQuote",
+            "role": "function"
+          },
+          {
+            "line": 1207,
+            "function": "sellQuote",
+            "role": "node"
+          },
+          {
+            "line": 978,
+            "function": "_transferBaseOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1208,
+            "function": "sellQuote",
+            "role": "node"
+          },
+          {
+            "line": 978,
+            "function": "_transferBaseOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1209,
+            "function": "sellQuote",
+            "role": "node"
+          },
+          {
+            "line": 949,
+            "function": "_setReserve",
+            "role": "node"
+          },
+          {
+            "line": 1209,
+            "function": "sellQuote",
+            "role": "node"
+          },
+          {
+            "line": 950,
+            "function": "_setReserve",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "Reentrancy in DVMTrader.sellQuote(address) (Target.sol#1197-1219):\n\tExternal calls:\n\t- _transferBaseOut(to,receiveBaseAmount) (Target.sol#1207)\n\t\t- _BASE_TOKEN_.safeTransfer(to,amount) (Target.sol#978)\n\t\t- (success,returndata) = address(token).call(data) (Target.sol#333)\n\t- _transferBaseOut(_MAINTAI"
+        }
+      },
+      {
+        "id": "slither-12-reentrancy-no-eth",
+        "claim": "finding",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-no-eth",
+        "confirmed": false,
+        "functions": [
+          "sellBase",
+          "_transferQuoteOut",
+          "_callOptionalReturn",
+          "_setReserve"
+        ],
+        "sites": [
+          {
+            "line": 1173,
+            "function": "sellBase",
+            "role": "function"
+          },
+          {
+            "line": 1183,
+            "function": "sellBase",
+            "role": "node"
+          },
+          {
+            "line": 984,
+            "function": "_transferQuoteOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1184,
+            "function": "sellBase",
+            "role": "node"
+          },
+          {
+            "line": 984,
+            "function": "_transferQuoteOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1185,
+            "function": "sellBase",
+            "role": "node"
+          },
+          {
+            "line": 949,
+            "function": "_setReserve",
+            "role": "node"
+          },
+          {
+            "line": 1185,
+            "function": "sellBase",
+            "role": "node"
+          },
+          {
+            "line": 950,
+            "function": "_setReserve",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "Reentrancy in DVMTrader.sellBase(address) (Target.sol#1173-1195):\n\tExternal calls:\n\t- _transferQuoteOut(to,receiveQuoteAmount) (Target.sol#1183)\n\t\t- _QUOTE_TOKEN_.safeTransfer(to,amount) (Target.sol#984)\n\t\t- (success,returndata) = address(token).call(data) (Target.sol#333)\n\t- _transferQuoteOut(_MAIN"
+        }
+      },
+      {
+        "id": "slither-13-reentrancy-no-eth",
+        "claim": "finding",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-no-eth",
+        "confirmed": false,
+        "functions": [
+          "flashLoan",
+          "_transferBaseOut",
+          "_callOptionalReturn",
+          "_transferQuoteOut",
+          "_sync"
+        ],
+        "sites": [
+          {
+            "line": 1221,
+            "function": "flashLoan",
+            "role": "function"
+          },
+          {
+            "line": 1227,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 978,
+            "function": "_transferBaseOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1228,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 984,
+            "function": "_transferQuoteOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1231,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 1248,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 978,
+            "function": "_transferBaseOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1265,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 984,
+            "function": "_transferQuoteOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1276,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 960,
+            "function": "_sync",
+            "role": "node"
+          },
+          {
+            "line": 1276,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 963,
+            "function": "_sync",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "Reentrancy in DVMTrader.flashLoan(uint256,uint256,address,bytes) (Target.sol#1221-1279):\n\tExternal calls:\n\t- _transferBaseOut(assetTo,baseAmount) (Target.sol#1227)\n\t\t- _BASE_TOKEN_.safeTransfer(to,amount) (Target.sol#978)\n\t\t- (success,returndata) = address(token).call(data) (Target.sol#333)\n\t- _tran"
+        }
+      },
+      {
+        "id": "slither-14-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "querySellBase"
+        ],
+        "sites": [
+          {
+            "line": 1283,
+            "function": "querySellBase",
+            "role": "function"
+          },
+          {
+            "line": 1288,
+            "function": "querySellBase",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "DVMTrader.querySellBase(address,uint256) (Target.sol#1283-1296) ignores return value by (receiveQuoteAmount,None) = PMMPricing.sellBaseToken(getPMMState(),payBaseAmount) (Target.sol#1288)\n"
+        }
+      },
+      {
+        "id": "slither-15-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "querySellQuote"
+        ],
+        "sites": [
+          {
+            "line": 1298,
+            "function": "querySellQuote",
+            "role": "function"
+          },
+          {
+            "line": 1303,
+            "function": "querySellQuote",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "DVMTrader.querySellQuote(address,uint256) (Target.sol#1298-1311) ignores return value by (receiveBaseAmount,None) = PMMPricing.sellQuoteToken(getPMMState(),payQuoteAmount) (Target.sol#1303)\n"
+        }
+      },
+      {
+        "id": "slither-16-missing-zero-check",
+        "claim": "candidate",
+        "family": "authorization",
+        "requirement": "missing-zero-check",
+        "confirmed": false,
+        "functions": [
+          "initOwner"
+        ],
+        "sites": [
+          {
+            "line": 48,
+            "function": "initOwner",
+            "role": "variable"
+          },
+          {
+            "line": 50,
+            "function": "initOwner",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "InitializableOwnable.initOwner(address).newOwner (Target.sol#48) lacks a zero-check on :\n\t\t- _OWNER_ = newOwner (Target.sol#50)\n"
+        }
+      },
+      {
+        "id": "slither-17-missing-zero-check",
+        "claim": "candidate",
+        "family": "authorization",
+        "requirement": "missing-zero-check",
+        "confirmed": false,
+        "functions": [
+          "setFeeProxy"
+        ],
+        "sites": [
+          {
+            "line": 81,
+            "function": "setFeeProxy",
+            "role": "variable"
+          },
+          {
+            "line": 82,
+            "function": "setFeeProxy",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "FeeRateModel.setFeeProxy(address)._feeRateImpl (Target.sol#81) lacks a zero-check on :\n\t\t- feeRateImpl = _feeRateImpl (Target.sol#82)\n"
+        }
+      },
+      {
+        "id": "slither-18-missing-zero-check",
+        "claim": "candidate",
+        "family": "authorization",
+        "requirement": "missing-zero-check",
+        "confirmed": false,
+        "functions": [
+          "transferOwnership"
+        ],
+        "sites": [
+          {
+            "line": 53,
+            "function": "transferOwnership",
+            "role": "variable"
+          },
+          {
+            "line": 55,
+            "function": "transferOwnership",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "InitializableOwnable.transferOwnership(address).newOwner (Target.sol#53) lacks a zero-check on :\n\t\t- _NEW_OWNER_ = newOwner (Target.sol#55)\n"
+        }
+      },
+      {
+        "id": "slither-19-missing-zero-check",
+        "claim": "candidate",
+        "family": "authorization",
+        "requirement": "missing-zero-check",
+        "confirmed": false,
+        "functions": [
+          "init"
+        ],
+        "sites": [
+          {
+            "line": 1420,
+            "function": "init",
+            "role": "variable"
+          },
+          {
+            "line": 1441,
+            "function": "init",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "DVM.init(address,address,address,uint256,address,uint256,uint256,bool).maintainer (Target.sol#1420) lacks a zero-check on :\n\t\t- _MAINTAINER_ = maintainer (Target.sol#1441)\n"
+        }
+      },
+      {
+        "id": "slither-20-reentrancy-benign",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-benign",
+        "confirmed": false,
+        "functions": [
+          "flashLoan",
+          "_transferBaseOut",
+          "_callOptionalReturn",
+          "_transferQuoteOut",
+          "_twapUpdate"
+        ],
+        "sites": [
+          {
+            "line": 1221,
+            "function": "flashLoan",
+            "role": "function"
+          },
+          {
+            "line": 1227,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 978,
+            "function": "_transferBaseOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1228,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 984,
+            "function": "_transferQuoteOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1231,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 1248,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 978,
+            "function": "_transferBaseOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1265,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 984,
+            "function": "_transferQuoteOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1227,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 978,
+            "function": "_transferBaseOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1228,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 984,
+            "function": "_transferQuoteOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1231,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 1248,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 978,
+            "function": "_transferBaseOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1265,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 984,
+            "function": "_transferQuoteOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1276,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 940,
+            "function": "_twapUpdate",
+            "role": "node"
+          },
+          {
+            "line": 1276,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 942,
+            "function": "_twapUpdate",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in DVMTrader.flashLoan(uint256,uint256,address,bytes) (Target.sol#1221-1279):\n\tExternal calls:\n\t- _transferBaseOut(assetTo,baseAmount) (Target.sol#1227)\n\t\t- _BASE_TOKEN_.safeTransfer(to,amount) (Target.sol#978)\n\t\t- (success,returndata) = address(token).call(data) (Target.sol#333)\n\t- _tran"
+        }
+      },
+      {
+        "id": "slither-21-reentrancy-benign",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-benign",
+        "confirmed": false,
+        "functions": [
+          "sellShares",
+          "_transferBaseOut",
+          "_callOptionalReturn",
+          "_transferQuoteOut",
+          "_twapUpdate",
+          "_sync"
+        ],
+        "sites": [
+          {
+            "line": 1367,
+            "function": "sellShares",
+            "role": "function"
+          },
+          {
+            "line": 1390,
+            "function": "sellShares",
+            "role": "node"
+          },
+          {
+            "line": 978,
+            "function": "_transferBaseOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1391,
+            "function": "sellShares",
+            "role": "node"
+          },
+          {
+            "line": 984,
+            "function": "_transferQuoteOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1390,
+            "function": "sellShares",
+            "role": "node"
+          },
+          {
+            "line": 978,
+            "function": "_transferBaseOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1391,
+            "function": "sellShares",
+            "role": "node"
+          },
+          {
+            "line": 984,
+            "function": "_transferQuoteOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1392,
+            "function": "sellShares",
+            "role": "node"
+          },
+          {
+            "line": 940,
+            "function": "_twapUpdate",
+            "role": "node"
+          },
+          {
+            "line": 1392,
+            "function": "sellShares",
+            "role": "node"
+          },
+          {
+            "line": 960,
+            "function": "_sync",
+            "role": "node"
+          },
+          {
+            "line": 1392,
+            "function": "sellShares",
+            "role": "node"
+          },
+          {
+            "line": 942,
+            "function": "_twapUpdate",
+            "role": "node"
+          },
+          {
+            "line": 1392,
+            "function": "sellShares",
+            "role": "node"
+          },
+          {
+            "line": 963,
+            "function": "_sync",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in DVMFunding.sellShares(uint256,address,uint256,uint256,bytes,uint256) (Target.sol#1367-1405):\n\tExternal calls:\n\t- _transferBaseOut(to,baseAmount) (Target.sol#1390)\n\t\t- _BASE_TOKEN_.safeTransfer(to,amount) (Target.sol#978)\n\t\t- (success,returndata) = address(token).call(data) (Target.sol#"
+        }
+      },
+      {
+        "id": "slither-22-reentrancy-benign",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-benign",
+        "confirmed": false,
+        "functions": [
+          "sellBase",
+          "_transferQuoteOut",
+          "_callOptionalReturn",
+          "_twapUpdate"
+        ],
+        "sites": [
+          {
+            "line": 1173,
+            "function": "sellBase",
+            "role": "function"
+          },
+          {
+            "line": 1183,
+            "function": "sellBase",
+            "role": "node"
+          },
+          {
+            "line": 984,
+            "function": "_transferQuoteOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1184,
+            "function": "sellBase",
+            "role": "node"
+          },
+          {
+            "line": 984,
+            "function": "_transferQuoteOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1183,
+            "function": "sellBase",
+            "role": "node"
+          },
+          {
+            "line": 984,
+            "function": "_transferQuoteOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1184,
+            "function": "sellBase",
+            "role": "node"
+          },
+          {
+            "line": 984,
+            "function": "_transferQuoteOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1185,
+            "function": "sellBase",
+            "role": "node"
+          },
+          {
+            "line": 940,
+            "function": "_twapUpdate",
+            "role": "node"
+          },
+          {
+            "line": 1185,
+            "function": "sellBase",
+            "role": "node"
+          },
+          {
+            "line": 942,
+            "function": "_twapUpdate",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in DVMTrader.sellBase(address) (Target.sol#1173-1195):\n\tExternal calls:\n\t- _transferQuoteOut(to,receiveQuoteAmount) (Target.sol#1183)\n\t\t- _QUOTE_TOKEN_.safeTransfer(to,amount) (Target.sol#984)\n\t\t- (success,returndata) = address(token).call(data) (Target.sol#333)\n\t- _transferQuoteOut(_MAIN"
+        }
+      },
+      {
+        "id": "slither-23-reentrancy-benign",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-benign",
+        "confirmed": false,
+        "functions": [
+          "sellQuote",
+          "_transferBaseOut",
+          "_callOptionalReturn",
+          "_twapUpdate"
+        ],
+        "sites": [
+          {
+            "line": 1197,
+            "function": "sellQuote",
+            "role": "function"
+          },
+          {
+            "line": 1207,
+            "function": "sellQuote",
+            "role": "node"
+          },
+          {
+            "line": 978,
+            "function": "_transferBaseOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1208,
+            "function": "sellQuote",
+            "role": "node"
+          },
+          {
+            "line": 978,
+            "function": "_transferBaseOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1207,
+            "function": "sellQuote",
+            "role": "node"
+          },
+          {
+            "line": 978,
+            "function": "_transferBaseOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1208,
+            "function": "sellQuote",
+            "role": "node"
+          },
+          {
+            "line": 978,
+            "function": "_transferBaseOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1209,
+            "function": "sellQuote",
+            "role": "node"
+          },
+          {
+            "line": 940,
+            "function": "_twapUpdate",
+            "role": "node"
+          },
+          {
+            "line": 1209,
+            "function": "sellQuote",
+            "role": "node"
+          },
+          {
+            "line": 942,
+            "function": "_twapUpdate",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in DVMTrader.sellQuote(address) (Target.sol#1197-1219):\n\tExternal calls:\n\t- _transferBaseOut(to,receiveBaseAmount) (Target.sol#1207)\n\t\t- _BASE_TOKEN_.safeTransfer(to,amount) (Target.sol#978)\n\t\t- (success,returndata) = address(token).call(data) (Target.sol#333)\n\t- _transferBaseOut(_MAINTAI"
+        }
+      },
+      {
+        "id": "slither-24-reentrancy-events",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-events",
+        "confirmed": false,
+        "functions": [
+          "sellBase",
+          "_transferQuoteOut",
+          "_callOptionalReturn"
+        ],
+        "sites": [
+          {
+            "line": 1173,
+            "function": "sellBase",
+            "role": "function"
+          },
+          {
+            "line": 1183,
+            "function": "sellBase",
+            "role": "node"
+          },
+          {
+            "line": 984,
+            "function": "_transferQuoteOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1184,
+            "function": "sellBase",
+            "role": "node"
+          },
+          {
+            "line": 984,
+            "function": "_transferQuoteOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1187,
+            "function": "sellBase",
+            "role": "node"
+          },
+          {
+            "line": 1188,
+            "function": "sellBase",
+            "role": "node"
+          },
+          {
+            "line": 1189,
+            "function": "sellBase",
+            "role": "node"
+          },
+          {
+            "line": 1190,
+            "function": "sellBase",
+            "role": "node"
+          },
+          {
+            "line": 1191,
+            "function": "sellBase",
+            "role": "node"
+          },
+          {
+            "line": 1192,
+            "function": "sellBase",
+            "role": "node"
+          },
+          {
+            "line": 1193,
+            "function": "sellBase",
+            "role": "node"
+          },
+          {
+            "line": 1194,
+            "function": "sellBase",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in DVMTrader.sellBase(address) (Target.sol#1173-1195):\n\tExternal calls:\n\t- _transferQuoteOut(to,receiveQuoteAmount) (Target.sol#1183)\n\t\t- _QUOTE_TOKEN_.safeTransfer(to,amount) (Target.sol#984)\n\t\t- (success,returndata) = address(token).call(data) (Target.sol#333)\n\t- _transferQuoteOut(_MAIN"
+        }
+      },
+      {
+        "id": "slither-25-reentrancy-events",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-events",
+        "confirmed": false,
+        "functions": [
+          "sellQuote",
+          "_transferBaseOut",
+          "_callOptionalReturn"
+        ],
+        "sites": [
+          {
+            "line": 1197,
+            "function": "sellQuote",
+            "role": "function"
+          },
+          {
+            "line": 1207,
+            "function": "sellQuote",
+            "role": "node"
+          },
+          {
+            "line": 978,
+            "function": "_transferBaseOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1208,
+            "function": "sellQuote",
+            "role": "node"
+          },
+          {
+            "line": 978,
+            "function": "_transferBaseOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1211,
+            "function": "sellQuote",
+            "role": "node"
+          },
+          {
+            "line": 1212,
+            "function": "sellQuote",
+            "role": "node"
+          },
+          {
+            "line": 1213,
+            "function": "sellQuote",
+            "role": "node"
+          },
+          {
+            "line": 1214,
+            "function": "sellQuote",
+            "role": "node"
+          },
+          {
+            "line": 1215,
+            "function": "sellQuote",
+            "role": "node"
+          },
+          {
+            "line": 1216,
+            "function": "sellQuote",
+            "role": "node"
+          },
+          {
+            "line": 1217,
+            "function": "sellQuote",
+            "role": "node"
+          },
+          {
+            "line": 1218,
+            "function": "sellQuote",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in DVMTrader.sellQuote(address) (Target.sol#1197-1219):\n\tExternal calls:\n\t- _transferBaseOut(to,receiveBaseAmount) (Target.sol#1207)\n\t\t- _BASE_TOKEN_.safeTransfer(to,amount) (Target.sol#978)\n\t\t- (success,returndata) = address(token).call(data) (Target.sol#333)\n\t- _transferBaseOut(_MAINTAI"
+        }
+      },
+      {
+        "id": "slither-26-reentrancy-events",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-events",
+        "confirmed": false,
+        "functions": [
+          "flashLoan",
+          "_transferBaseOut",
+          "_callOptionalReturn",
+          "_transferQuoteOut"
+        ],
+        "sites": [
+          {
+            "line": 1221,
+            "function": "flashLoan",
+            "role": "function"
+          },
+          {
+            "line": 1227,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 978,
+            "function": "_transferBaseOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1228,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 984,
+            "function": "_transferQuoteOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1231,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 1248,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 978,
+            "function": "_transferBaseOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1265,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 984,
+            "function": "_transferQuoteOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1278,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 1266,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 1267,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 1268,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 1269,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 1270,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 1271,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 1272,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 1273,
+            "function": "flashLoan",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in DVMTrader.flashLoan(uint256,uint256,address,bytes) (Target.sol#1221-1279):\n\tExternal calls:\n\t- _transferBaseOut(assetTo,baseAmount) (Target.sol#1227)\n\t\t- _BASE_TOKEN_.safeTransfer(to,amount) (Target.sol#978)\n\t\t- (success,returndata) = address(token).call(data) (Target.sol#333)\n\t- _tran"
+        }
+      },
+      {
+        "id": "slither-27-reentrancy-events",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-events",
+        "confirmed": false,
+        "functions": [
+          "flashLoan",
+          "_transferBaseOut",
+          "_callOptionalReturn",
+          "_transferQuoteOut"
+        ],
+        "sites": [
+          {
+            "line": 1221,
+            "function": "flashLoan",
+            "role": "function"
+          },
+          {
+            "line": 1227,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 978,
+            "function": "_transferBaseOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1228,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 984,
+            "function": "_transferQuoteOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1231,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 1248,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 978,
+            "function": "_transferBaseOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1249,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 1250,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 1251,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 1252,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 1253,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 1254,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 1255,
+            "function": "flashLoan",
+            "role": "node"
+          },
+          {
+            "line": 1256,
+            "function": "flashLoan",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in DVMTrader.flashLoan(uint256,uint256,address,bytes) (Target.sol#1221-1279):\n\tExternal calls:\n\t- _transferBaseOut(assetTo,baseAmount) (Target.sol#1227)\n\t\t- _BASE_TOKEN_.safeTransfer(to,amount) (Target.sol#978)\n\t\t- (success,returndata) = address(token).call(data) (Target.sol#333)\n\t- _tran"
+        }
+      },
+      {
+        "id": "slither-28-reentrancy-events",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-events",
+        "confirmed": false,
+        "functions": [
+          "sellShares",
+          "_transferBaseOut",
+          "_callOptionalReturn",
+          "_transferQuoteOut"
+        ],
+        "sites": [
+          {
+            "line": 1367,
+            "function": "sellShares",
+            "role": "function"
+          },
+          {
+            "line": 1390,
+            "function": "sellShares",
+            "role": "node"
+          },
+          {
+            "line": 978,
+            "function": "_transferBaseOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1391,
+            "function": "sellShares",
+            "role": "node"
+          },
+          {
+            "line": 984,
+            "function": "_transferQuoteOut",
+            "role": "node"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          },
+          {
+            "line": 1395,
+            "function": "sellShares",
+            "role": "node"
+          },
+          {
+            "line": 1396,
+            "function": "sellShares",
+            "role": "node"
+          },
+          {
+            "line": 1397,
+            "function": "sellShares",
+            "role": "node"
+          },
+          {
+            "line": 1398,
+            "function": "sellShares",
+            "role": "node"
+          },
+          {
+            "line": 1399,
+            "function": "sellShares",
+            "role": "node"
+          },
+          {
+            "line": 1400,
+            "function": "sellShares",
+            "role": "node"
+          },
+          {
+            "line": 1401,
+            "function": "sellShares",
+            "role": "node"
+          },
+          {
+            "line": 1404,
+            "function": "sellShares",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in DVMFunding.sellShares(uint256,address,uint256,uint256,bytes,uint256) (Target.sol#1367-1405):\n\tExternal calls:\n\t- _transferBaseOut(to,baseAmount) (Target.sol#1390)\n\t\t- _BASE_TOKEN_.safeTransfer(to,amount) (Target.sol#978)\n\t\t- (success,returndata) = address(token).call(data) (Target.sol#"
+        }
+      },
+      {
+        "id": "slither-29-timestamp",
+        "claim": "candidate",
+        "family": "environment_dependence",
+        "requirement": "timestamp",
+        "confirmed": false,
+        "functions": [
+          "sellShares"
+        ],
+        "sites": [
+          {
+            "line": 1367,
+            "function": "sellShares",
+            "role": "function"
+          },
+          {
+            "line": 1375,
+            "function": "sellShares",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "DVMFunding.sellShares(uint256,address,uint256,uint256,bytes,uint256) (Target.sol#1367-1405) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool,string)(deadline >= block.timestamp,TIME_EXPIRED) (Target.sol#1375)\n"
+        }
+      },
+      {
+        "id": "slither-30-timestamp",
+        "claim": "candidate",
+        "family": "environment_dependence",
+        "requirement": "timestamp",
+        "confirmed": false,
+        "functions": [
+          "_twapUpdate"
+        ],
+        "sites": [
+          {
+            "line": 936,
+            "function": "_twapUpdate",
+            "role": "function"
+          },
+          {
+            "line": 939,
+            "function": "_twapUpdate",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "DVMVault._twapUpdate() (Target.sol#936-943) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- timeElapsed > 0 && _BASE_RESERVE_ != 0 && _QUOTE_RESERVE_ != 0 (Target.sol#939)\n"
+        }
+      },
+      {
+        "id": "slither-31-timestamp",
+        "claim": "candidate",
+        "family": "environment_dependence",
+        "requirement": "timestamp",
+        "confirmed": false,
+        "functions": [
+          "permit"
+        ],
+        "sites": [
+          {
+            "line": 1079,
+            "function": "permit",
+            "role": "function"
+          },
+          {
+            "line": 1088,
+            "function": "permit",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "DVMVault.permit(address,address,uint256,uint256,uint8,bytes32,bytes32) (Target.sol#1079-1104) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool,string)(deadline >= block.timestamp,DODO_DVM_LP: EXPIRED) (Target.sol#1088)\n"
+        }
+      },
+      {
+        "id": "slither-32-assembly",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "assembly",
+        "confirmed": false,
+        "functions": [
+          "init"
+        ],
+        "sites": [
+          {
+            "line": 1419,
+            "function": "init",
+            "role": "function"
+          },
+          {
+            "line": 1455,
+            "function": "init",
+            "role": "node"
+          },
+          {
+            "line": 1456,
+            "function": "init",
+            "role": "node"
+          },
+          {
+            "line": 1457,
+            "function": "init",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "DVM.init(address,address,address,uint256,address,uint256,uint256,bool) (Target.sol#1419-1469) uses assembly\n\t- INLINE ASM (Target.sol#1455-1457)\n"
+        }
+      },
+      {
+        "id": "slither-33-solc-version",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "solc-version",
+        "confirmed": false,
+        "functions": [],
+        "sites": [],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "solc-0.6.9 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+        }
+      },
+      {
+        "id": "slither-34-solc-version",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "solc-version",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 14,
+            "function": null,
+            "role": "pragma"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Version constraint 0.6.9 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess\n\t- AbiReencodingHeadOverflowWithStaticArrayCleanup\n\t- DirtyBytesArrayToStorage\n\t- DataLocationChan"
+        }
+      },
+      {
+        "id": "slither-35-low-level-calls",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "low-level-calls",
+        "confirmed": false,
+        "functions": [
+          "_callOptionalReturn"
+        ],
+        "sites": [
+          {
+            "line": 322,
+            "function": "_callOptionalReturn",
+            "role": "function"
+          },
+          {
+            "line": 333,
+            "function": "_callOptionalReturn",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Low level call in SafeERC20._callOptionalReturn(IERC20,bytes) (Target.sol#322-341):\n\t- (success,returndata) = address(token).call(data) (Target.sol#333)\n"
+        }
+      },
+      {
+        "id": "slither-36-missing-inheritance",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "missing-inheritance",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 78,
+            "function": null,
+            "role": "contract"
+          },
+          {
+            "line": 79,
+            "function": null,
+            "role": "contract"
+          },
+          {
+            "line": 80,
+            "function": null,
+            "role": "contract"
+          },
+          {
+            "line": 81,
+            "function": null,
+            "role": "contract"
+          },
+          {
+            "line": 82,
+            "function": null,
+            "role": "contract"
+          },
+          {
+            "line": 83,
+            "function": null,
+            "role": "contract"
+          },
+          {
+            "line": 84,
+            "function": null,
+            "role": "contract"
+          },
+          {
+            "line": 85,
+            "function": null,
+            "role": "contract"
+          },
+          {
+            "line": 86,
+            "function": null,
+            "role": "contract"
+          },
+          {
+            "line": 87,
+            "function": null,
+            "role": "contract"
+          },
+          {
+            "line": 88,
+            "function": null,
+            "role": "contract"
+          },
+          {
+            "line": 89,
+            "function": null,
+            "role": "contract"
+          },
+          {
+            "line": 90,
+            "function": null,
+            "role": "contract"
+          },
+          {
+            "line": 74,
+            "function": null,
+            "role": "contract"
+          },
+          {
+            "line": 75,
+            "function": null,
+            "role": "contract"
+          },
+          {
+            "line": 76,
+            "function": null,
+            "role": "contract"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "FeeRateModel (Target.sol#78-90) should inherit from IFeeRateModel (Target.sol#74-76)\n"
+        }
+      },
+      {
+        "id": "slither-37-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "DVMSellShareCall"
+        ],
+        "sites": [
+          {
+            "line": 1110,
+            "function": "DVMSellShareCall",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function IDODOCallee.DVMSellShareCall(address,uint256,uint256,uint256,bytes) (Target.sol#1110-1116) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-38-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 838,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable DVMStorage.DOMAIN_SEPARATOR (Target.sol#838) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-39-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "_SolveQuadraticFunctionForTrade"
+        ],
+        "sites": [
+          {
+            "line": 479,
+            "function": "_SolveQuadraticFunctionForTrade",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter DODOMath._SolveQuadraticFunctionForTrade(uint256,uint256,uint256,uint256,uint256).V1 (Target.sol#479) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-40-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 818,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable DVMStorage._QUOTE_TOKEN_ (Target.sol#818) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-41-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 24,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable InitializableOwnable._OWNER_ (Target.sol#24) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-42-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 845,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable DVMStorage._LP_FEE_RATE_ (Target.sol#845) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-43-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 25,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable InitializableOwnable._NEW_OWNER_ (Target.sol#25) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-44-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 811,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable DVMStorage._IS_OPEN_TWAP_ (Target.sol#811) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-45-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 820,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable DVMStorage._BASE_RESERVE_ (Target.sol#820) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-46-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "CPClaimBidCall"
+        ],
+        "sites": [
+          {
+            "line": 1138,
+            "function": "CPClaimBidCall",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function IDODOCallee.CPClaimBidCall(address,uint256,uint256,bytes) (Target.sol#1138-1143) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-47-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "setFeeProxy"
+        ],
+        "sites": [
+          {
+            "line": 81,
+            "function": "setFeeProxy",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter FeeRateModel.setFeeProxy(address)._feeRateImpl (Target.sol#81) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-48-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 847,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable DVMStorage._K_ (Target.sol#847) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-49-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 26,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable InitializableOwnable._INITIALIZED_ (Target.sol#26) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-50-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "_SolveQuadraticFunctionForTarget"
+        ],
+        "sites": [
+          {
+            "line": 421,
+            "function": "_SolveQuadraticFunctionForTarget",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function DODOMath._SolveQuadraticFunctionForTarget(uint256,uint256,uint256,uint256) (Target.sol#421-450) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-51-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "_RAboveSellBaseToken"
+        ],
+        "sites": [
+          {
+            "line": 738,
+            "function": "_RAboveSellBaseToken",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function PMMPricing._RAboveSellBaseToken(PMMPricing.PMMState,uint256) (Target.sol#738-753) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-52-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "DPPFlashLoanCall"
+        ],
+        "sites": [
+          {
+            "line": 1125,
+            "function": "DPPFlashLoanCall",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function IDODOCallee.DPPFlashLoanCall(address,uint256,uint256,bytes) (Target.sol#1125-1130) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-53-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "_GeneralIntegrate"
+        ],
+        "sites": [
+          {
+            "line": 393,
+            "function": "_GeneralIntegrate",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter DODOMath._GeneralIntegrate(uint256,uint256,uint256,uint256,uint256).V0 (Target.sol#393) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-54-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 817,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable DVMStorage._BASE_TOKEN_ (Target.sol#817) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-55-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "_SolveQuadraticFunctionForTrade"
+        ],
+        "sites": [
+          {
+            "line": 477,
+            "function": "_SolveQuadraticFunctionForTrade",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function DODOMath._SolveQuadraticFunctionForTrade(uint256,uint256,uint256,uint256,uint256) (Target.sol#477-555) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-56-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "_SolveQuadraticFunctionForTarget"
+        ],
+        "sites": [
+          {
+            "line": 422,
+            "function": "_SolveQuadraticFunctionForTarget",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter DODOMath._SolveQuadraticFunctionForTarget(uint256,uint256,uint256,uint256).V1 (Target.sol#422) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-57-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "_SolveQuadraticFunctionForTrade"
+        ],
+        "sites": [
+          {
+            "line": 478,
+            "function": "_SolveQuadraticFunctionForTrade",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter DODOMath._SolveQuadraticFunctionForTrade(uint256,uint256,uint256,uint256,uint256).V0 (Target.sol#478) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-58-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 833,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable DVMStorage._SHARES_ (Target.sol#833) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-59-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 822,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable DVMStorage._BLOCK_TIMESTAMP_LAST_ (Target.sol#822) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-60-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "CPCancelCall"
+        ],
+        "sites": [
+          {
+            "line": 1132,
+            "function": "CPCancelCall",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function IDODOCallee.CPCancelCall(address,uint256,bytes) (Target.sol#1132-1136) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-61-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 834,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable DVMStorage._ALLOWED_ (Target.sol#834) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-62-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "_RBelowSellQuoteToken"
+        ],
+        "sites": [
+          {
+            "line": 702,
+            "function": "_RBelowSellQuoteToken",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function PMMPricing._RBelowSellQuoteToken(PMMPricing.PMMState,uint256) (Target.sol#702-717) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-63-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "_ROneSellBaseToken"
+        ],
+        "sites": [
+          {
+            "line": 664,
+            "function": "_ROneSellBaseToken",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function PMMPricing._ROneSellBaseToken(PMMPricing.PMMState,uint256) (Target.sol#664-681) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-64-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 815,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable DVMStorage._MAINTAINER_ (Target.sol#815) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-65-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 356,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable ReentrancyGuard._ENTERED_ (Target.sol#356) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-66-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "DVMFlashLoanCall"
+        ],
+        "sites": [
+          {
+            "line": 1118,
+            "function": "DVMFlashLoanCall",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function IDODOCallee.DVMFlashLoanCall(address,uint256,uint256,bytes) (Target.sol#1118-1123) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-67-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 824,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable DVMStorage._BASE_PRICE_CUMULATIVE_LAST_ (Target.sol#824) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-68-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 846,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable DVMStorage._MT_FEE_RATE_MODEL_ (Target.sol#846) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-69-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 821,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable DVMStorage._QUOTE_RESERVE_ (Target.sol#821) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-70-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "_GeneralIntegrate"
+        ],
+        "sites": [
+          {
+            "line": 394,
+            "function": "_GeneralIntegrate",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter DODOMath._GeneralIntegrate(uint256,uint256,uint256,uint256,uint256).V1 (Target.sol#394) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-71-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "_RBelowSellBaseToken"
+        ],
+        "sites": [
+          {
+            "line": 719,
+            "function": "_RBelowSellBaseToken",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function PMMPricing._RBelowSellBaseToken(PMMPricing.PMMState,uint256) (Target.sol#719-734) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-72-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "_GeneralIntegrate"
+        ],
+        "sites": [
+          {
+            "line": 392,
+            "function": "_GeneralIntegrate",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function DODOMath._GeneralIntegrate(uint256,uint256,uint256,uint256,uint256) (Target.sol#392-407) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-73-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "_RAboveSellQuoteToken"
+        ],
+        "sites": [
+          {
+            "line": 755,
+            "function": "_RAboveSellQuoteToken",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function PMMPricing._RAboveSellQuoteToken(PMMPricing.PMMState,uint256) (Target.sol#755-770) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-74-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "_ROneSellQuoteToken"
+        ],
+        "sites": [
+          {
+            "line": 683,
+            "function": "_ROneSellQuoteToken",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function PMMPricing._ROneSellQuoteToken(PMMPricing.PMMState,uint256) (Target.sol#683-698) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-75-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "addressToShortString"
+        ],
+        "sites": [
+          {
+            "line": 1471,
+            "function": "addressToShortString",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter DVM.addressToShortString(address)._addr (Target.sol#1471) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-76-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "_GeneralIntegrate"
+        ],
+        "sites": [
+          {
+            "line": 395,
+            "function": "_GeneralIntegrate",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter DODOMath._GeneralIntegrate(uint256,uint256,uint256,uint256,uint256).V2 (Target.sol#395) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-77-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 848,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable DVMStorage._I_ (Target.sol#848) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-78-unindexed-event-address",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "unindexed-event-address",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 1164,
+            "function": null,
+            "role": "event"
+          },
+          {
+            "line": 1165,
+            "function": null,
+            "role": "event"
+          },
+          {
+            "line": 1166,
+            "function": null,
+            "role": "event"
+          },
+          {
+            "line": 1167,
+            "function": null,
+            "role": "event"
+          },
+          {
+            "line": 1168,
+            "function": null,
+            "role": "event"
+          },
+          {
+            "line": 1169,
+            "function": null,
+            "role": "event"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Event DVMTrader.DODOFlashLoan(address,address,uint256,uint256) (Target.sol#1164-1169) has address parameters but no indexed parameters\n"
+        }
+      },
+      {
+        "id": "slither-79-unindexed-event-address",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "unindexed-event-address",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 1155,
+            "function": null,
+            "role": "event"
+          },
+          {
+            "line": 1156,
+            "function": null,
+            "role": "event"
+          },
+          {
+            "line": 1157,
+            "function": null,
+            "role": "event"
+          },
+          {
+            "line": 1158,
+            "function": null,
+            "role": "event"
+          },
+          {
+            "line": 1159,
+            "function": null,
+            "role": "event"
+          },
+          {
+            "line": 1160,
+            "function": null,
+            "role": "event"
+          },
+          {
+            "line": 1161,
+            "function": null,
+            "role": "event"
+          },
+          {
+            "line": 1162,
+            "function": null,
+            "role": "event"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Event DVMTrader.DODOSwap(address,address,uint256,uint256,address,address) (Target.sol#1155-1162) has address parameters but no indexed parameters\n"
+        }
+      },
+      {
+        "id": "slither-80-unindexed-event-address",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "unindexed-event-address",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 1322,
+            "function": null,
+            "role": "event"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Event DVMFunding.SellShares(address,address,uint256,uint256) (Target.sol#1322) has address parameters but no indexed parameters\n"
+        }
+      },
+      {
+        "id": "slither-81-unindexed-event-address",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "unindexed-event-address",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 1320,
+            "function": null,
+            "role": "event"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Event DVMFunding.BuyShares(address,uint256,uint256) (Target.sol#1320) has address parameters but no indexed parameters\n"
+        }
+      }
+    ],
+    "checks": [],
+    "run": {
+      "status": "completed",
+      "wall_s": 1.59,
+      "error": null
+    },
+    "process": {
+      "returncode": 0,
+      "timed_out": false,
+      "wall_s": 1.59,
+      "cpu_s": 1.58,
+      "max_rss_kb_children": 89688
+    },
+    "contract": "DVMTrader"
+  },
+  "raw": [
+    "results/propertygpt/detection/slither/raw/pgpt-inc-dodo/slither.json"
+  ],
+  "usage": {
+    "wall_s": 1.81,
+    "cpu_s": 1.79,
+    "max_rss_kb": 89688,
+    "returncode": 0
+  }
+}

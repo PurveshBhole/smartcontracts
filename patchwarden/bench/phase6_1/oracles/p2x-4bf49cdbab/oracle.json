@@ -1,0 +1,55 @@
+{
+ "schema": "aegisns.phase61_repair_oracle/1",
+ "case_id": "p2x-4bf49cdbab",
+ "contract": "Airdrop",
+ "vulnerability_class": "multi_transaction",
+ "requirement": {
+  "id": "airdrop.single_claim",
+  "statement": "Each address may claim at most once: a second claim by the same address must not grant points.",
+  "formal": "for every address a and n >= 1 calls of claim() by a: points[a] = 100 and claimed[a] = true",
+  "functions": [
+   "claim()"
+  ],
+  "variables": [
+   "claimed",
+   "points"
+  ]
+ },
+ "justification": [
+  {
+   "kind": "documented_requirement",
+   "ref": "phase2-examples ground truth of p2x-4bf49cdbab: intended_requirement and seeded_defect of the authored fixture (AirdropVulnerable.sol)"
+  },
+  {
+   "kind": "weakness_classification",
+   "ref": "CWE-837 Improper Enforcement of a Single, Unique Action"
+  }
+ ],
+ "legitimate_behaviour": [
+  "a first claim grants 100 points and marks the address as claimed",
+  "distinct addresses each claim once"
+ ],
+ "observations": [],
+ "tests": {
+  "security": "Security.t.sol",
+  "preservation": "Preservation.t.sol"
+ },
+ "authoring": {
+  "author": "AegisNS Phase 6.1 maintainers",
+  "written_from": [
+   "the justification references listed",
+   "the original (vulnerable) source"
+  ],
+  "independent_of": [
+   "AegisNS findings, discovery records and repair tasks",
+   "every repair tool's patches",
+   "reference fixes and corrected twins"
+  ],
+  "frozen_before_patch_evaluation": true
+ },
+ "review": {
+  "required": 2,
+  "reviews": [],
+  "adjudications": []
+ }
+}

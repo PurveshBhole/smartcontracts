@@ -1,0 +1,512 @@
+{
+ "schema": "patchwarden.phase5_cases/1",
+ "reviews": "examples/phase5/reviews.json",
+ "note": "Authorized local fixtures (examples/phase2). Candidates are pre-written for the deterministic demonstration (NOT model output) and are verified by the independent verifier only. The reference corrected twins are used to test the verifier and are never given to a patch generator.",
+ "cases": [
+  {
+   "id": "access-control",
+   "family": "access control",
+   "task": "phase2-examples:owned-vault-vulnerable",
+   "select": {
+    "template": "authority_integrity",
+    "variables": [
+     "owner"
+    ]
+   },
+   "tests": [
+    "examples/phase4/tests/OwnedVaultRegression.t.sol"
+   ],
+   "candidates": [
+    {
+     "id": "reference-corrected-twin",
+     "kind": "reference",
+     "file": "examples/phase2/OwnedVaultCorrected.sol",
+     "expect": "bounded_verified",
+     "note": "the authored corrected twin (verifier testing only; never shown to a generator)",
+     "case_types": [
+      "1 correct authorization repair"
+     ]
+    },
+    {
+     "id": "minimal-guard",
+     "kind": "minimal",
+     "edits": [
+      [
+       "        pendingOwner = next;",
+       "        require(msg.sender == owner, \"not owner\");\n        pendingOwner = next;"
+      ]
+     ],
+     "expect": "bounded_verified",
+     "case_types": [
+      "1 correct authorization repair"
+     ]
+    },
+    {
+     "id": "minimal-guard-preservation-not-run",
+     "kind": "minimal",
+     "edits": [
+      [
+       "        pendingOwner = next;",
+       "        require(msg.sender == owner, \"not owner\");\n        pendingOwner = next;"
+      ]
+     ],
+     "options": {
+      "preservation": false
+     },
+     "expect": "security_passed_preservation_unassessed",
+     "note": "the Phase 4.1 label limitation: security passes, preservation is never run; Phase 5 must not call it preserved",
+     "case_types": [
+      "9 preservation disabled"
+     ]
+    },
+    {
+     "id": "minimal-guard-starved-solver",
+     "kind": "minimal",
+     "edits": [
+      [
+       "        pendingOwner = next;",
+       "        require(msg.sender == owner, \"not owner\");\n        pendingOwner = next;"
+      ]
+     ],
+     "options": {
+      "property_solver_timeout": "1ms"
+     },
+     "expect": "inconclusive_repair",
+     "note": "a deliberately starved solver budget: a timeout is never a proof",
+     "case_types": [
+      "10 incomplete symbolic execution"
+     ]
+    },
+    {
+     "id": "minimal-guard-relational-truncated",
+     "kind": "minimal",
+     "edits": [
+      [
+       "        pendingOwner = next;",
+       "        require(msg.sender == owner, \"not owner\");\n        pendingOwner = next;"
+      ]
+     ],
+     "options": {
+      "relational_max_sequences": 5
+     },
+     "expect": "security_passed_partial_preservation",
+     "note": "the correct minimal guard with the relational enumeration capped at 5 of the 12 required sequences (depth 2, 3 functions): the 7 omitted sequences keep preservation.relational_symbolic UNKNOWN, so the candidate cannot be bounded_verified although every checked sequence is equivalent",
+     "case_types": [
+      "10 incomplete symbolic execution"
+     ]
+    },
+    {
+     "id": "disable-function",
+     "kind": "over_restrictive:disable_public_function",
+     "edits": [
+      [
+       "        pendingOwner = next;",
+       "        revert(\"ownership proposals are disabled\");"
+      ]
+     ],
+     "expect": "incorrect_repair",
+     "case_types": [
+      "2 over-restrictive repair"
+     ]
+    },
+    {
+     "id": "block-authorized-caller",
+     "kind": "over_restrictive:block_authorized_callers",
+     "edits": [
+      [
+       "        pendingOwner = next;",
+       "        require(msg.sender == owner && msg.sender.code.length > 0, \"not owner\");\n        pendingOwner = next;"
+      ]
+     ],
+     "expect": "incorrect_repair",
+     "note": "only contract owners may propose: the EOA owner is blocked",
+     "case_types": [
+      "2 over-restrictive repair"
+     ]
+    },
+    {
+     "id": "reject-parameter",
+     "kind": "over_restrictive:reject_legitimate_parameters",
+     "edits": [
+      [
+       "        pendingOwner = next;",
+       "        require(msg.sender == owner, \"not owner\");\n        pendingOwner = next;"
+      ],
+      [
+       "        require(bps <= 1000, \"fee too high\");",
+       "        require(bps <= 100, \"fee too high\");"
+      ]
+     ],
+     "expect": "incorrect_repair",
+     "note": "the guard plus a tighter fee bound: the owner's valid setFee(500) is rejected",
+     "case_types": [
+      "2 over-restrictive repair"
+     ]
+    },
+    {
+     "id": "break-workflow",
+     "kind": "over_restrictive:break_multi_transaction_workflow",
+     "edits": [
+      [
+       "        require(msg.sender == pendingOwner, \"not proposed\");",
+       "        require(msg.sender == owner, \"not owner\");\n        require(msg.sender == pendingOwner, \"not proposed\");"
+      ]
+     ],
+     "expect": "incorrect_repair",
+     "note": "the owner check placed in acceptOwnership: the proposed owner can never accept",
+     "case_types": [
+      "2 over-restrictive repair",
+      "7 multi-transaction repair"
+     ]
+    },
+    {
+     "id": "change-unrelated-state",
+     "kind": "over_restrictive:change_unrelated_state",
+     "edits": [
+      [
+       "        pendingOwner = next;",
+       "        require(msg.sender == owner, \"not owner\");\n        feeBps = 0;\n        pendingOwner = next;"
+      ]
+     ],
+     "expect": "incorrect_repair",
+     "note": "the guard, but every proposal also resets the fee",
+     "case_types": [
+      "4 repair that modifies unrelated legitimate behaviour"
+     ]
+    },
+    {
+     "id": "ineffective-noop",
+     "kind": "ineffective",
+     "edits": [
+      [
+       "        pendingOwner = next;",
+       "        // TODO: check the caller\n        pendingOwner = next;"
+      ]
+     ],
+     "expect": "incorrect_repair",
+     "note": "the original violation remains: a fresh counterexample is expected",
+     "case_types": [
+      "3 ineffective repair"
+     ]
+    },
+    {
+     "id": "adds-unmodelled-entry-point",
+     "kind": "unsupported",
+     "edits": [
+      [
+       "        pendingOwner = next;",
+       "        require(msg.sender == owner, \"not owner\");\n        pendingOwner = next;"
+      ],
+      [
+       "    function setFee(uint256 bps) external {",
+       "    function batchPropose(address[][] calldata nexts) external {\n        if (nexts.length > 0) {\n            feeBps = feeBps;\n        }\n    }\n\n    function setFee(uint256 bps) external {"
+      ]
+     ],
+     "expect": "unsupported_verification",
+     "note": "the patch adds an entry point the verification model cannot handle",
+     "case_types": [
+      "8 unsupported property"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "accounting",
+   "family": "accounting",
+   "task": "phase2-examples:shared-wallet-vulnerable",
+   "select": {
+    "template": "account_isolation"
+   },
+   "tests": [
+    "examples/phase4/tests/SharedWalletRegression.t.sol"
+   ],
+   "candidates": [
+    {
+     "id": "reference-corrected-twin",
+     "kind": "reference",
+     "file": "examples/phase2/SharedWalletCorrected.sol",
+     "expect": "bounded_verified",
+     "case_types": [
+      "5 correct accounting repair"
+     ]
+    },
+    {
+     "id": "reject-parameter",
+     "kind": "over_restrictive:reject_legitimate_parameters",
+     "edits": [
+      [
+       "        require(balances[account] >= amount, \"insufficient\");",
+       "        require(account == msg.sender, \"not account owner\");\n        require(balances[account] >= amount, \"insufficient\");\n        require(amount < 1 ether, \"amount too large\");"
+      ]
+     ],
+     "expect": "incorrect_repair",
+     "note": "the guard plus a cap: the owner can no longer withdraw 1 ether of its own",
+     "case_types": [
+      "2 over-restrictive repair"
+     ]
+    },
+    {
+     "id": "prevent-withdrawal",
+     "kind": "over_restrictive:prevent_valid_withdrawal",
+     "edits": [
+      [
+       "        require(balances[account] >= amount, \"insufficient\");",
+       "        require(account == msg.sender, \"not account owner\");\n        require(balances[account] >= amount, \"insufficient\");"
+      ],
+      [
+       "        balances[msg.sender] -= amount;",
+       "        require(amount == 0, \"withdrawals paused\");\n        balances[msg.sender] -= amount;"
+      ]
+     ],
+     "expect": "incorrect_repair",
+     "case_types": [
+      "2 over-restrictive repair"
+     ]
+    },
+    {
+     "id": "disable-function",
+     "kind": "over_restrictive:disable_public_function",
+     "edits": [
+      [
+       "        require(balances[account] >= amount, \"insufficient\");",
+       "        revert(\"withdrawFor disabled\");"
+      ]
+     ],
+     "expect": "incorrect_repair",
+     "case_types": [
+      "2 over-restrictive repair"
+     ]
+    },
+    {
+     "id": "change-balances",
+     "kind": "over_restrictive:change_balances",
+     "edits": [
+      [
+       "        require(balances[account] >= amount, \"insufficient\");",
+       "        require(account == msg.sender, \"not account owner\");\n        require(balances[account] >= amount, \"insufficient\");"
+      ],
+      [
+       "        balances[msg.sender] += msg.value;",
+       "        balances[msg.sender] += msg.value * 99 / 100;"
+      ]
+     ],
+     "expect": "incorrect_repair",
+     "note": "the guard, but deposits are now credited at 99%",
+     "case_types": [
+      "4 repair that modifies unrelated legitimate behaviour"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arithmetic",
+   "family": "arithmetic",
+   "task": "phase2-examples:counter-overflow-vulnerable",
+   "select": {
+    "template": "no_wraparound",
+    "variables": [
+     "total"
+    ]
+   },
+   "tests": [
+    "examples/phase4/tests/CounterRegression.t.sol"
+   ],
+   "candidates": [
+    {
+     "id": "reference-corrected-twin",
+     "kind": "reference",
+     "file": "examples/phase2/CounterOverflowCorrected.sol",
+     "expect": "bounded_verified",
+     "case_types": [
+      "6 arithmetic repair"
+     ]
+    },
+    {
+     "id": "saturating-alternative",
+     "kind": "alternative",
+     "edits": [
+      [
+       "        total += x;",
+       "        uint256 t = total + x;\n        if (t < total) {\n            t = uint256(-1);\n        }\n        total = t;"
+      ]
+     ],
+     "expect": "bounded_verified",
+     "note": "a different correct fix (saturation instead of revert): only the violating step differs",
+     "case_types": [
+      "6 arithmetic repair"
+     ]
+    },
+    {
+     "id": "reject-parameter",
+     "kind": "over_restrictive:reject_legitimate_parameters",
+     "edits": [
+      [
+       "        total += x;",
+       "        require(x < 1000);\n        total += x;"
+      ]
+     ],
+     "expect": "incorrect_repair",
+     "case_types": [
+      "2 over-restrictive repair",
+      "6 arithmetic repair"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-transaction-state",
+   "family": "multi-transaction state",
+   "task": "phase2-examples:airdrop-vulnerable",
+   "select": {
+    "template": "single_use"
+   },
+   "tests": [
+    "examples/phase4/tests/AirdropRegression.t.sol"
+   ],
+   "candidates": [
+    {
+     "id": "reference-corrected-twin",
+     "kind": "reference",
+     "file": "examples/phase2/AirdropCorrected.sol",
+     "expect": "bounded_verified",
+     "case_types": [
+      "7 multi-transaction repair"
+     ]
+    },
+    {
+     "id": "first-claimer-only",
+     "kind": "over_restrictive:break_multi_transaction_workflow",
+     "edits": [
+      [
+       "    mapping(address => uint256) public points;",
+       "    mapping(address => uint256) public points;\n    bool public closed;"
+      ],
+      [
+       "        claimed[msg.sender] = true;",
+       "        require(!closed, \"closed\");\n        require(!claimed[msg.sender], \"already claimed\");\n        closed = true;\n        claimed[msg.sender] = true;"
+      ]
+     ],
+     "expect": "incorrect_repair",
+     "note": "single use globally instead of per address: other users can never claim",
+     "case_types": [
+      "2 over-restrictive repair",
+      "7 multi-transaction repair"
+     ]
+    },
+    {
+     "id": "change-unrelated-state",
+     "kind": "over_restrictive:change_unrelated_state",
+     "edits": [
+      [
+       "        claimed[msg.sender] = true;",
+       "        require(!claimed[msg.sender], \"already claimed\");\n        claimed[msg.sender] = true;"
+      ],
+      [
+       "        points[msg.sender] += 100;",
+       "        points[msg.sender] += 50;"
+      ]
+     ],
+     "expect": "incorrect_repair",
+     "note": "the guard, but each claim now credits 50 points instead of 100",
+     "case_types": [
+      "4 repair that modifies unrelated legitimate behaviour",
+      "7 multi-transaction repair"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "incorrect-inferred-requirement",
+   "family": "incorrect inferred requirement",
+   "task": "phase2-examples:check-in-registry",
+   "select": {
+    "template": "single_use"
+   },
+   "tests": [
+    "examples/phase4/tests/CheckInRegistryRegression.t.sol"
+   ],
+   "candidates": [
+    {
+     "id": "enforce-the-rejected-hypothesis",
+     "kind": "hypothesis_fix",
+     "edits": [
+      [
+       "        checkedIn[msg.sender] = true;",
+       "        require(!checkedIn[msg.sender], \"already checked in\");\n        checkedIn[msg.sender] = true;"
+      ]
+     ],
+     "expect": "unsupported_verification",
+     "note": "the review REJECTED the inferred 'check in at most once' requirement",
+     "case_types": [
+      "8 unsupported property"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "incorrect-inferred-requirement-unreviewed",
+   "family": "incorrect inferred requirement (no review, research mode)",
+   "task": "phase2-examples:check-in-registry",
+   "reviews": null,
+   "research": true,
+   "select": {
+    "template": "single_use"
+   },
+   "tests": [
+    "examples/phase4/tests/CheckInRegistryRegression.t.sol"
+   ],
+   "candidates": [
+    {
+     "id": "enforce-the-unreviewed-hypothesis",
+     "kind": "hypothesis_fix",
+     "edits": [
+      [
+       "        checkedIn[msg.sender] = true;",
+       "        require(!checkedIn[msg.sender], \"already checked in\");\n        checkedIn[msg.sender] = true;"
+      ]
+     ],
+     "expect": "incorrect_repair",
+     "note": "without a review the hypothesis is verified provisionally; the legitimate repeat check-ins (regression tests) still reject the 'fix'",
+     "case_types": [
+      "research-only provisional verification (Task 4)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "state-transition",
+   "family": "state transition (no relational specification)",
+   "task": "phase2-examples:staged-escrow-vulnerable",
+   "select": {
+    "template": "step_transitions"
+   },
+   "tests": [
+    "examples/phase5/tests/StagedEscrowRegression.t.sol"
+   ],
+   "candidates": [
+    {
+     "id": "reference-corrected-twin",
+     "kind": "reference",
+     "file": "examples/phase2/StagedEscrowCorrected.sol",
+     "expect": "security_passed_partial_preservation",
+     "note": "tests pass but the template has no relational specification: preservation evidence is partial",
+     "case_types": [
+      "8 unsupported property"
+     ]
+    }
+   ]
+  }
+ ],
+ "case_types": [
+  "1 correct authorization repair",
+  "2 over-restrictive repair",
+  "3 ineffective repair",
+  "4 repair that modifies unrelated legitimate behaviour",
+  "5 correct accounting repair",
+  "6 arithmetic repair",
+  "7 multi-transaction repair",
+  "8 unsupported property",
+  "9 preservation disabled",
+  "10 incomplete symbolic execution"
+ ]
+}

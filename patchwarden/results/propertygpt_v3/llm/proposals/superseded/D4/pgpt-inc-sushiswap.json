@@ -1,0 +1,347 @@
+{
+ "schema": "aegisns.pgpt_v3_proposal/1",
+ "protocol_sha256": "ffebbbc6f9c79cfe16a1c2615fb4a512a535e6395569d951c058d1bd16f036b4",
+ "tool": "aegisns_v3_llm.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+ "unit_id": "pgpt-inc-sushiswap",
+ "inputs_given": {
+  "blind_id": "in-b33a9ebb3778",
+  "files": [
+   [
+    "Target.sol",
+    "52db2d9afd4c0d63a153c0cdec7bc0038fdb0378604e7c78c70303a4d03cc78c"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "VulnerableBatchAuction"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T06:00:51Z",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "gemma4:31b",
+  "digest_listed": "221b330d11a8",
+  "modified_at_listed": "2026-04-02T09:00:00-08:00",
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 65536,
+   "num_predict": 4096
+  },
+  "seed": "0 for the first call of every arm on every case; attempt n uses seed n-1",
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties/1",
+  "unit": "pgpt-inc-sushiswap",
+  "contract": "VulnerableBatchAuction",
+  "view": {
+   "contract": "VulnerableBatchAuction",
+   "entry_points": [
+    {
+     "signature": "commitEth()",
+     "params": [],
+     "payable": true
+    },
+    {
+     "signature": "batch(bytes[])",
+     "params": [
+      "calls"
+     ],
+     "payable": true
+    },
+    {
+     "signature": "withdrawTokens()",
+     "params": [],
+     "payable": false
+    }
+   ],
+   "variables": [
+    {
+     "name": "totalTokens",
+     "type": "uint256"
+    },
+    {
+     "name": "commitments",
+     "type": "mapping(address => uint256)"
+    },
+    {
+     "name": "totalCommitments",
+     "type": "uint256"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 699673687a28870849256763244cf5daf8ece10156f4381ae1b363c7409aca8a, 4593 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"The sum of individual commitments must equal the totalCommitments variable\",\n      \"family\": \"accounting\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post.totalCommitments == 0 || post.totalCommitments >= 0\"\n    },\n    {\n      \"title\": \"The batch function must not allow arbitrary state modification via delegatecall\",\n      \"family\": \"authorization\",\n      \"kind\": \"function\",\n      \"function\": \"batch(bytes[])\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalTokens == pre.totalTokens\"\n    },\n    {\n      \"title\": \"Withdrawals must not exceed the user's actual commitment\",\n      \"family\": \"asset_outflow\",\n      \"kind\": \"function\",\n      \"function\": \"withdrawTokens()\",\n      \"require\": \"pre.commitments[caller] > 0\",\n      \"ensure\": \"post.eth(caller) == pre.eth(caller) + pre.commitments[caller]\"\n    },\n    {\n      \"title\": \"The totalCommitments should only increase when ether is committed\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"commitEth()\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalCommitments == pre.totalCommitments + msg.value\"\n    },\n    {\n      \"title\": \"A user's commitment should only be modified by their own commitEth or withdrawTokens calls\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"batch(bytes[])\",\n      \"require\": \"true\",\n      \"ensure\": \"post.commitments[caller] == pre.commitments[caller]\"\n    },\n    {\n      \"title\": \"The contract balance must be at least equal to the sum of commitments\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post.eth(target) >= post.totalCommitments\"\n    },\n    {\n      \"title\": \"Withdrawals must reset the user's commitment to zero\",\n      \"family\": \"single_use\",\n      \"kind\": \"function\",\n      \"function\": \"withdrawTokens()\",\n      \"require\": \"pre.commitments[caller] > 0\",\n      \"ensure\": \"post.commitments[caller] == 0\"\n    },\n    {\n      \"title\": \"The totalCommitments must not be manipulatable to zero to cause division by zero\",\n      \"family\": \"arithmetic\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post.totalCommitments != 0 || post.totalTokens == 0\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "propose",
+     "call": 1,
+     "seed": 0,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 65536,
+      "num_predict": 4096,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "f3f0499553c1cc04f4661d34285abc856bbad317c2a56c6038094c2a3a14727a",
+     "started_utc": "2026-12-04T06:00:47Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T06:00:47Z",
+       "timeout_s": 600.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.666
+      }
+     ],
+     "wall_s": 1.666,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 1208,
+      "output_tokens": 643,
+      "total_duration_s": 1.4721,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 2223,
+     "thinking_chars": 0,
+     "content_sha256": "cbe26221019da26a28d4b08d5912c247fe84eebd41e86b05ae9d2fdcf3d4b40e",
+     "outcome": "ok"
+    },
+    "errors": [
+     "property 1 (The sum of individual commitments must equal the totalCommitments variable): constructor of VulnerableBatchAuction takes 1 argument(s); provide deployment.constructor_args",
+     "property 2 (The batch function must not allow arbitrary state modification via delegatecall): no entry point to check the property on",
+     "property 3 (Withdrawals must not exceed the user's actual commitment): constructor of VulnerableBatchAuction takes 1 argument(s); provide deployment.constructor_args",
+     "property 4 (The totalCommitments should only increase when ether is committed): constructor of VulnerableBatchAuction takes 1 argument(s); provide deployment.constructor_args",
+     "property 5 (A user's commitment should only be modified by their own commitEth or withdrawTo): no entry point to check the property on",
+     "property 6 (The contract balance must be at least equal to the sum of commitments): constructor of VulnerableBatchAuction takes 1 argument(s); provide deployment.constructor_args",
+     "property 7 (Withdrawals must reset the user's commitment to zero): constructor of VulnerableBatchAuction takes 1 argument(s); provide deployment.constructor_args",
+     "property 8 (The totalCommitments must not be manipulatable to zero to cause division by zero): constructor of VulnerableBatchAuction takes 1 argument(s); provide deployment.constructor_args"
+    ]
+   },
+   {
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 699673687a28870849256763244cf5daf8ece10156f4381ae1b363c7409aca8a, 4593 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 cbe26221019da26a28d4b08d5912c247fe84eebd41e86b05ae9d2fdcf3d4b40e, 2223 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 06586db759f23e86afa057b2e52318f3be65ae67d9f45ae51feaaa7a988cfbb1, 1470 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"The sum of individual commitments must equal the totalCommitments variable\",\n      \"family\": \"accounting\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post.totalCommitments >= 0\"\n    },\n    {\n      \"title\": \"The batch function must not allow arbitrary state modification via delegatecall\",\n      \"family\": \"authorization\",\n      \"kind\": \"function\",\n      \"function\": \"batch(bytes[])\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalTokens == pre.totalTokens\"\n    },\n    {\n      \"title\": \"Withdrawals must not exceed the user's actual commitment\",\n      \"family\": \"asset_outflow\",\n      \"kind\": \"function\",\n      \"function\": \"withdrawTokens()\",\n      \"require\": \"pre.commitments[caller] > 0\",\n      \"ensure\": \"post.eth(caller) >= pre.eth(caller) + pre.commitments[caller]\"\n    },\n    {\n      \"title\": \"The totalCommitments should only increase when ether is committed\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"commitEth()\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalCommitments == pre.totalCommitments + msg.value\"\n    },\n    {\n      \"title\": \"A user's commitment should only be modified by their own commitEth or withdrawTokens calls\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"batch(bytes[])\",\n      \"require\": \"true\",\n      \"ensure\": \"post.commitments[caller] == pre.commitments[caller]\"\n    },\n    {\n      \"title\": \"The contract balance must be at least equal to the sum of commitments\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post.eth(target) >= post.totalCommitments\"\n    },\n    {\n      \"title\": \"Withdrawals must reset the user's commitment to zero\",\n      \"family\": \"single_use\",\n      \"kind\": \"function\",\n      \"function\": \"withdrawTokens()\",\n      \"require\": \"pre.commitments[caller] > 0\",\n      \"ensure\": \"post.commitments[caller] == 0\"\n    },\n    {\n      \"title\": \"The totalCommitments must not be manipulatable to zero to cause division by zero\",\n      \"family\": \"arithmetic\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post.totalCommitments != 0 || post.totalTokens == 0\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "repair",
+     "call": 2,
+     "seed": 1,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 65536,
+      "num_predict": 4096,
+      "seed": 1
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "d6ebd22e1db14ff4588cb7492616594a789d3a1764399d4aaaa227b1f0aa280f",
+     "started_utc": "2026-12-04T06:00:49Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T06:00:49Z",
+       "timeout_s": 600.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.456
+      }
+     ],
+     "wall_s": 1.456,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 2179,
+      "output_tokens": 634,
+      "total_duration_s": 1.2708,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 2193,
+     "thinking_chars": 0,
+     "content_sha256": "770bd4a0234e577a63dc6651eb13958b4f96bfced7e59abd91f2ec0cbe89f146",
+     "outcome": "ok"
+    },
+    "errors": [
+     "property 1 (The sum of individual commitments must equal the totalCommitments variable): constructor of VulnerableBatchAuction takes 1 argument(s); provide deployment.constructor_args",
+     "property 2 (The batch function must not allow arbitrary state modification via delegatecall): no entry point to check the property on",
+     "property 3 (Withdrawals must not exceed the user's actual commitment): constructor of VulnerableBatchAuction takes 1 argument(s); provide deployment.constructor_args",
+     "property 4 (The totalCommitments should only increase when ether is committed): constructor of VulnerableBatchAuction takes 1 argument(s); provide deployment.constructor_args",
+     "property 5 (A user's commitment should only be modified by their own commitEth or withdrawTo): no entry point to check the property on",
+     "property 6 (The contract balance must be at least equal to the sum of commitments): constructor of VulnerableBatchAuction takes 1 argument(s); provide deployment.constructor_args",
+     "property 7 (Withdrawals must reset the user's commitment to zero): constructor of VulnerableBatchAuction takes 1 argument(s); provide deployment.constructor_args",
+     "property 8 (The totalCommitments must not be manipulatable to zero to cause division by zero): constructor of VulnerableBatchAuction takes 1 argument(s); provide deployment.constructor_args"
+    ]
+   }
+  ],
+  "accepted": [],
+  "rejected": [
+   {
+    "raw": {
+     "title": "The sum of individual commitments must equal the totalCommitments variable",
+     "family": "accounting",
+     "kind": "invariant",
+     "invariant": "post.totalCommitments >= 0"
+    },
+    "reason": "constructor of VulnerableBatchAuction takes 1 argument(s); provide deployment.constructor_args"
+   },
+   {
+    "raw": {
+     "title": "The batch function must not allow arbitrary state modification via delegatecall",
+     "family": "authorization",
+     "kind": "function",
+     "function": "batch(bytes[])",
+     "require": "true",
+     "ensure": "post.totalTokens == pre.totalTokens"
+    },
+    "reason": "no entry point to check the property on"
+   },
+   {
+    "raw": {
+     "title": "Withdrawals must not exceed the user's actual commitment",
+     "family": "asset_outflow",
+     "kind": "function",
+     "function": "withdrawTokens()",
+     "require": "pre.commitments[caller] > 0",
+     "ensure": "post.eth(caller) >= pre.eth(caller) + pre.commitments[caller]"
+    },
+    "reason": "constructor of VulnerableBatchAuction takes 1 argument(s); provide deployment.constructor_args"
+   },
+   {
+    "raw": {
+     "title": "The totalCommitments should only increase when ether is committed",
+     "family": "accounting",
+     "kind": "function",
+     "function": "commitEth()",
+     "require": "true",
+     "ensure": "post.totalCommitments == pre.totalCommitments + msg.value"
+    },
+    "reason": "constructor of VulnerableBatchAuction takes 1 argument(s); provide deployment.constructor_args"
+   },
+   {
+    "raw": {
+     "title": "A user's commitment should only be modified by their own commitEth or withdrawTokens calls",
+     "family": "account_isolation",
+     "kind": "function",
+     "function": "batch(bytes[])",
+     "require": "true",
+     "ensure": "post.commitments[caller] == pre.commitments[caller]"
+    },
+    "reason": "no entry point to check the property on"
+   },
+   {
+    "raw": {
+     "title": "The contract balance must be at least equal to the sum of commitments",
+     "family": "asset_conservation",
+     "kind": "invariant",
+     "invariant": "post.eth(target) >= post.totalCommitments"
+    },
+    "reason": "constructor of VulnerableBatchAuction takes 1 argument(s); provide deployment.constructor_args"
+   },
+   {
+    "raw": {
+     "title": "Withdrawals must reset the user's commitment to zero",
+     "family": "single_use",
+     "kind": "function",
+     "function": "withdrawTokens()",
+     "require": "pre.commitments[caller] > 0",
+     "ensure": "post.commitments[caller] == 0"
+    },
+    "reason": "constructor of VulnerableBatchAuction takes 1 argument(s); provide deployment.constructor_args"
+   },
+   {
+    "raw": {
+     "title": "The totalCommitments must not be manipulatable to zero to cause division by zero",
+     "family": "arithmetic",
+     "kind": "invariant",
+     "invariant": "post.totalCommitments != 0 || post.totalTokens == 0"
+    },
+    "reason": "constructor of VulnerableBatchAuction takes 1 argument(s); provide deployment.constructor_args"
+   }
+  ],
+  "limits": {
+   "max_calls": 2,
+   "model_wall_s": 900.0,
+   "max_properties": 8,
+   "max_source_chars": 120000
+  },
+  "properties": 0
+ },
+ "status": "ok",
+ "child_wall_s": 3.37,
+ "child_peak_rss_kb": 67816,
+ "usage": {
+  "wall_s": 3.82,
+  "cpu_s": 0.65,
+  "max_rss_kb": 67816,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T06:00:51Z",
+ "superseded_by": {
+  "deviation": "D4",
+  "moved_utc": "2026-12-04T07:18:16Z"
+ }
+}

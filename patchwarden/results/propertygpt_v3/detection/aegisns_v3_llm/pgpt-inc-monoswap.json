@@ -1,0 +1,200 @@
+{
+ "schema": "aegisns.propertygpt_v3_run/1",
+ "protocol_sha256": "ffebbbc6f9c79cfe16a1c2615fb4a512a535e6395569d951c058d1bd16f036b4",
+ "tool": "aegisns_v3_llm",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+ "unit_id": "pgpt-inc-monoswap",
+ "code_deviations": [
+  "D4"
+ ],
+ "inputs_given": {
+  "blind_id": "in-8418dd89f6fa",
+  "files": [
+   [
+    "Target.sol",
+    "936fe310017a422c499ffb5a06f782a7654391a01b36778cc3efe245587d1a21"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "SimplifiedLiquidityPool"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T08:32:57Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-04T08:36:59Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "in-8418dd89f6fa",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-8418dd89f6fa",
+  "findings": [
+   {
+    "id": "llm.pgpt-inc-monoswap.b3a31cbf.0",
+    "family": "account_isolation",
+    "template": "llm_function",
+    "requirement": "Users can only remove their own liquidity",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "removeLiquidity(address,address,uint256)"
+    ],
+    "observed": [],
+    "sites": [],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "removeLiquidity(address,address,uint256)",
+       "caller": "0xfffffffffffffffffffffffffffffffffffff7ff"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm_function"
+   }
+  ],
+  "checks": [
+   {
+    "family": "accounting",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-monoswap.5dc414e1.3",
+    "functions": [
+     "addLiquidity(address,uint256)",
+     "removeLiquidity(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 6 of 7 sequences before the time limit; only 6 of 7 required sequence checks produced a result; 3 sequence check(s) inconclusive: addLiquidity(address,uint256) -> removeLiquidity(address,address,uint256) -> removeLiquidity(address,address,uint256), removeLiquidity(address,addr"
+   },
+   {
+    "family": "accounting",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-monoswap.cacd8feb.2",
+    "functions": [
+     "addLiquidity(address,uint256)",
+     "removeLiquidity(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 5 of 7 sequences before the time limit; only 5 of 7 required sequence checks produced a result; 1 sequence check(s) inconclusive: removeLiquidity(address,address,uint256) -> removeLiquidity(address,address,uint256) -> addLiquidity(address,uint256)"
+   },
+   {
+    "family": "account_isolation",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-monoswap.e22231dc.1",
+    "functions": [
+     "addLiquidity(address,uint256)",
+     "removeLiquidity(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 5 of 7 sequences before the time limit; only 5 of 7 required sequence checks produced a result; 2 sequence check(s) inconclusive: removeLiquidity(address,address,uint256) -> removeLiquidity(address,address,uint256) -> removeLiquidity(address,address,uint256), addLiquidity(addr"
+   },
+   {
+    "family": "account_isolation",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-monoswap.b3a31cbf.0",
+    "functions": [
+     "removeLiquidity(address,address,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "authorization",
+    "template": "llm_invariant",
+    "candidate_id": "llm.pgpt-inc-monoswap.252c58a3.5",
+    "functions": [
+     "addLiquidity(address,uint256)",
+     "removeLiquidity(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 2 sequence check(s) inconclusive: addLiquidity(address,uint256), removeLiquidity(address,address,uint256)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "llm_invariant",
+    "candidate_id": "llm.pgpt-inc-monoswap.feae95aa.4",
+    "functions": [
+     "addLiquidity(address,uint256)",
+     "removeLiquidity(address,address,uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 240.47,
+   "error": null
+  },
+  "contract": "SimplifiedLiquidityPool",
+  "applicability_rejections": [],
+  "discovery_path": "results/propertygpt_v3/detection/aegisns_v3_llm/raw/pgpt-inc-monoswap/discovery/discovery.json",
+  "process": {
+   "wall_s": 240.47,
+   "cpu_s": 597.09,
+   "max_rss_kb_children": 376572
+  }
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "SimplifiedLiquidityPool",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 3,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+ "raw": [
+  "results/propertygpt_v3/detection/aegisns_v3_llm/raw/pgpt-inc-monoswap/discovery"
+ ],
+ "usage": {
+  "wall_s": 242.01,
+  "cpu_s": 600.96,
+  "max_rss_kb": 376572,
+  "returncode": 0
+ }
+}

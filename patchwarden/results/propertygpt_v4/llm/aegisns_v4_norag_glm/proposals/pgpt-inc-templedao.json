@@ -1,0 +1,1077 @@
+{
+ "schema": "aegisns.pgpt_v4_proposal/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4_norag_glm.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-templedao",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "in-11c19f476b7a",
+  "files": [
+   [
+    "Target.sol",
+    "cf02ec9688f12b53ff907e38717aea1701abc54288fb3357448900575b56e34e"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "SimpleStakeMigration"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T18:21:02Z",
+ "arm": "aegisns_v4_norag_glm",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "glm-5.3-flash",
+  "digest_listed": "0c238824336d",
+  "modified_at_listed": "2026-08-26T07:00:00-07:00",
+  "parameters_listed": "321323031390 (FP8)",
+  "context_length_listed": 1048576,
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 131072,
+   "num_predict": 65536
+  },
+  "seed": "0 for the first call of every arm on every unit; call n uses seed n-1",
+  "request_timeout_s": 1200.0,
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "retrieval": false,
+ "served_listing": {
+  "digest": "0c238824336d",
+  "modified_at": "2026-08-26T07:00:00-07:00",
+  "matches_preregistered": true
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties_v4/1",
+  "unit": "pgpt-inc-templedao",
+  "contract": "SimpleStakeMigration",
+  "view": {
+   "contract": "SimpleStakeMigration",
+   "entry_points": [
+    {
+     "signature": "migrateStake(address,uint256)",
+     "params": [
+      "oldStaking",
+      "amount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "simulateOldStake(address,uint256)",
+     "params": [
+      "staker",
+      "amount"
+     ],
+     "payable": false
+    }
+   ],
+   "variables": [
+    {
+     "name": "balances",
+     "type": "mapping(address => uint256)"
+    },
+    {
+     "name": "oldBalances",
+     "type": "mapping(address => uint256)"
+    }
+   ],
+   "views": [
+    "balances(address key0) returns uint256 [public variable]",
+    "oldBalances(address key0) returns uint256 [public variable]"
+   ]
+  },
+  "calls": [
+   {
+    "purpose": "propose",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 a4f525b30bf021bf31cb2093154fb9fe06dd497c5daf6f5e6b668f9f404e55dd, 4820 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Recording an old-stake balance is a privileged action, so a successful simulateOldStake call by the attacker must leave every balance record unchanged\",\n      \"family\": \"authorization\",\n      \"kind\": \"function\",\n      \"function\": \"simulateOldStake(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.oldBalances[arg.staker] == pre.oldBalances[arg.staker] && post.balances[arg.staker] == pre.balances[arg.staker]\"\n    },\n    {\n      \"title\": \"Attacker transactions must never increase the attacker's own recorded old balance\",\n      \"family\": \"authorization\",\n      \"kind\": \"transition\",\n      \"require\": \"true\",\n      \"ensure\": \"post.oldBalances[caller] <= pre.oldBalances[caller]\"\n    },\n    {\n      \"title\": \"Attacker transactions must never increase another account's recorded old balance (checked for the deployer)\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"transition\",\n      \"require\": \"true\",\n      \"ensure\": \"post.oldBalances[deployer] <= pre.oldBalances[deployer]\"\n    },\n    {\n      \"title\": \"Migrating a stake recorded under a different account must not credit the caller's new balance\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"migrateStake(address,uint256)\",\n      \"require\": \"arg.oldStaking != caller\",\n      \"ensure\": \"post.balances[caller] == pre.balances[caller]\"\n    },\n    {\n      \"title\": \"The attacker's new balance may only grow by consuming an equal amount of the attacker's own recorded old balance\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"(!(post.balances[caller] > pre.balances[caller]) || (post.oldBalances[caller] < pre.oldBalances[caller] && post.balances[caller] - pre.balances[caller] == pre.oldBalances[caller] - post.oldBalances[caller]))\"\n    },\n    {\n      \"title\": \"The deployer's new balance may only grow by consuming an equal amount of the deployer's own recorded old balance\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"(!(post.balances[deployer] > pre.balances[deployer]) || (post.oldBalances[deployer] < pre.oldBalances[deployer] && post.balances[deployer] - pre.balances[deployer] == pre.oldBalances[deployer] - post.oldBalances[deployer]))\"\n    },\n    {\n      \"title\": \"A self-migration must move exactly the amount from the caller's old balance to the caller's new balance\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"migrateStake(address,uint256)\",\n      \"require\": \"arg.oldStaking == caller\",\n      \"ensure\": \"post.balances[caller] == pre.balances[caller] + arg.amount && post.oldBalances[caller] == pre.oldBalances[caller] - arg.amount\"\n    },\n    {\n      \"title\": \"A successful migration must debit exactly the amount from the specified old-stake record\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"migrateStake(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.oldBalances[arg.oldStaking] == pre.oldBalances[arg.oldStaking] - arg.amount\"\n    },\n    {\n      \"title\": \"Attacker transactions must never reduce the migrated (new) balance of any account\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"transition\",\n      \"require\": \"true\",\n      \"ensure\": \"post.balances[caller] >= pre.balances[caller] && post.balances[deployer] >= pre.balances[deployer]\"\n    },\n    {\n      \"title\": \"The contract's ether balance must never change through attacker transactions since the entry points are non-payable\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"transition\",\n      \"require\": \"true\",\n      \"ensure\": \"post.eth(target) == pre.eth(target)\"\n    },\n    {\n      \"title\": \"The attacker must never receive ether from the contract\",\n      \"family\": \"asset_outflow\",\n      \"kind\": \"transition\",\n      \"require\": \"true\",\n      \"ensure\": \"post.eth(caller) <= pre.eth(caller)\"\n    },\n    {\n      \"title\": \"A migration whose amount would overflow the caller's new balance must not succeed\",\n      \"family\": \"arithmetic\",\n      \"kind\": \"function\",\n      \"function\": \"migrateStake(address,uint256)\",\n      \"require\": \"arg.amount > 115792089237316195423570985008687907853269984665640564039457584007913129639935 - pre.balances[caller]\",\n      \"ensure\": \"post.balances[caller] >= pre.balances[caller]\"\n    },\n    {\n      \"title\": \"Recording an old stake whose amount would overflow the old-balance record must not succeed\",\n      \"family\": \"arithmetic\",\n      \"kind\": \"function\",\n      \"function\": \"simulateOldStake(address,uint256)\",\n      \"require\": \"arg.amount > 115792089237316195423570985008687907853269984665640564039457584007913129639935 - pre.oldBalances[arg.staker]\",\n      \"ensure\": \"post.oldBalances[arg.staker] >= pre.oldBalances[arg.staker]\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 157978,
+    "record": {
+     "purpose": "propose",
+     "call": 1,
+     "seed": 0,
+     "model": "glm-5.3-flash",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "8aeb0f1698f1fb95fd80467c2e8e168de0fdee08a063f7d9fa50847b2a3b3389",
+     "started_utc": "2026-12-04T18:14:48Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T18:14:48Z",
+       "timeout_s": 1200.0,
+       "http_status": 502,
+       "outcome": "http_error",
+       "error": "/api/chat: HTTP 502: \n<html><head>\n<meta http-equiv=\"content-type\" content=\"text/html;charset=utf-8\">\n<title>502 Server Error</title>\n</head>\n<body text=#000000 bgcolor=#ffffff>\n<h1>Error: Server Error</h1>\n<h2>The server encountered a temporary error and could not complete your request.<p>Please try again in 30 seconds.</h2>\n<h2></h2>\n</body></html>\n",
+       "wall_s": 165.92,
+       "backoff_s": 5.0
+      },
+      {
+       "attempt": 2,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T18:17:39Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 191.49
+      }
+     ],
+     "wall_s": 362.41,
+     "server_model": "glm-5.3-flash",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 1147,
+      "output_tokens": 39446,
+      "total_duration_s": 191.0712,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 4798,
+     "thinking_chars": 157978,
+     "content_sha256": "49e99cdf1b394b08b662d8fb33c8c133838bdacc9ab136bb70ead2b77d2e1dc7",
+     "outcome": "ok"
+    },
+    "round": 0,
+    "accepted": 11,
+    "errors": [
+     "The attacker's new balance may only grow by consuming an equal amount of the att: an invariant may only reference the state after the calls (post.*), caller, target, deployer and numbers",
+     "The deployer's new balance may only grow by consuming an equal amount of the dep: an invariant may only reference the state after the calls (post.*), caller, target, deployer and numbers"
+    ]
+   },
+   {
+    "purpose": "repair",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 a4f525b30bf021bf31cb2093154fb9fe06dd497c5daf6f5e6b668f9f404e55dd, 4820 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 49e99cdf1b394b08b662d8fb33c8c133838bdacc9ab136bb70ead2b77d2e1dc7, 4798 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 498396e9aaf37fc923b69500c36eb5596c08faddeca116053e22446e43956acd, 1553 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"The attacker's new balance may only grow by consuming an equal amount of the attacker's own recorded old balance\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"transition\",\n      \"require\": \"true\",\n      \"ensure\": \"(!(post.balances[caller] > pre.balances[caller]) || (pre.oldBalances[caller] >= post.oldBalances[caller] && post.balances[caller] - pre.balances[caller] == pre.oldBalances[caller] - post.oldBalances[caller]))\"\n    },\n    {\n      \"title\": \"The deployer's new balance may only grow by consuming an equal amount of the deployer's own recorded old balance\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"transition\",\n      \"require\": \"true\",\n      \"ensure\": \"(!(post.balances[deployer] > pre.balances[deployer]) || (pre.oldBalances[deployer] >= post.oldBalances[deployer] && post.balances[deployer] - pre.balances[deployer] == pre.oldBalances[deployer] - post.oldBalances[deployer]))\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 11533,
+    "record": {
+     "purpose": "repair",
+     "call": 2,
+     "seed": 1,
+     "model": "glm-5.3-flash",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 1
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "b7e565a233fb10fbaffc86e34d05ff5276974c78ff75a2f4a330c5f0dfbda4d3",
+     "started_utc": "2026-12-04T18:20:50Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T18:20:50Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 12.008
+      }
+     ],
+     "wall_s": 12.008,
+     "server_model": "glm-5.3-flash",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 2829,
+      "output_tokens": 2904,
+      "total_duration_s": 11.6391,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 976,
+     "thinking_chars": 11533,
+     "content_sha256": "af2154b904b5b743500f7b4cefdc6727baa7abd48e21810ab74c85f0af10fe90",
+     "outcome": "ok"
+    },
+    "round": 1,
+    "accepted": 13,
+    "errors": []
+   }
+  ],
+  "accepted": [
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.0",
+    "title": "Recording an old-stake balance is a privileged action, so a successful simulateOldStake call by the attacker must leave every balance record unchanged",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "simulateOldStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "simulateOldStake(address,uint256)",
+     "require": "true",
+     "ensure": "post.oldBalances[arg.staker] == pre.oldBalances[arg.staker] && post.balances[arg.staker] == pre.balances[arg.staker]",
+     "observes": [
+      "balances",
+      "oldBalances"
+     ],
+     "declared_family": "authorization"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "authorization",
+      "raw": {
+       "title": "Recording an old-stake balance is a privileged action, so a successful simulateOldStake call by the attacker must leave every balance record unchanged",
+       "family": "authorization",
+       "kind": "function",
+       "function": "simulateOldStake(address,uint256)",
+       "require": "true",
+       "ensure": "post.oldBalances[arg.staker] == pre.oldBalances[arg.staker] && post.balances[arg.staker] == pre.balances[arg.staker]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "simulateOldStake(address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.1",
+    "title": "Attacker transactions must never increase the attacker's own recorded old balance",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "migrateStake(address,uint256)",
+      "simulateOldStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.oldBalances[caller] <= pre.oldBalances[caller]",
+     "observes": [
+      "oldBalances"
+     ],
+     "declared_family": "authorization"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "authorization",
+      "raw": {
+       "title": "Attacker transactions must never increase the attacker's own recorded old balance",
+       "family": "authorization",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.oldBalances[caller] <= pre.oldBalances[caller]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.2",
+    "title": "Attacker transactions must never increase another account's recorded old balance (checked for the deployer)",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "migrateStake(address,uint256)",
+      "simulateOldStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.oldBalances[deployer] <= pre.oldBalances[deployer]",
+     "observes": [
+      "oldBalances"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "account_isolation",
+      "raw": {
+       "title": "Attacker transactions must never increase another account's recorded old balance (checked for the deployer)",
+       "family": "account_isolation",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.oldBalances[deployer] <= pre.oldBalances[deployer]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.3",
+    "title": "Migrating a stake recorded under a different account must not credit the caller's new balance",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "migrateStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "migrateStake(address,uint256)",
+     "require": "arg.oldStaking != caller",
+     "ensure": "post.balances[caller] == pre.balances[caller]",
+     "observes": [
+      "balances"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "account_isolation",
+      "raw": {
+       "title": "Migrating a stake recorded under a different account must not credit the caller's new balance",
+       "family": "account_isolation",
+       "kind": "function",
+       "function": "migrateStake(address,uint256)",
+       "require": "arg.oldStaking != caller",
+       "ensure": "post.balances[caller] == pre.balances[caller]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "migrateStake(address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.6",
+    "title": "A self-migration must move exactly the amount from the caller's old balance to the caller's new balance",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "migrateStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "migrateStake(address,uint256)",
+     "require": "arg.oldStaking == caller",
+     "ensure": "post.balances[caller] == pre.balances[caller] + arg.amount && post.oldBalances[caller] == pre.oldBalances[caller] - arg.amount",
+     "observes": [
+      "balances",
+      "oldBalances"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "A self-migration must move exactly the amount from the caller's old balance to the caller's new balance",
+       "family": "accounting",
+       "kind": "function",
+       "function": "migrateStake(address,uint256)",
+       "require": "arg.oldStaking == caller",
+       "ensure": "post.balances[caller] == pre.balances[caller] + arg.amount && post.oldBalances[caller] == pre.oldBalances[caller] - arg.amount"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "migrateStake(address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.7",
+    "title": "A successful migration must debit exactly the amount from the specified old-stake record",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "migrateStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "migrateStake(address,uint256)",
+     "require": "true",
+     "ensure": "post.oldBalances[arg.oldStaking] == pre.oldBalances[arg.oldStaking] - arg.amount",
+     "observes": [
+      "oldBalances"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "A successful migration must debit exactly the amount from the specified old-stake record",
+       "family": "accounting",
+       "kind": "function",
+       "function": "migrateStake(address,uint256)",
+       "require": "true",
+       "ensure": "post.oldBalances[arg.oldStaking] == pre.oldBalances[arg.oldStaking] - arg.amount"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "migrateStake(address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.8",
+    "title": "Attacker transactions must never reduce the migrated (new) balance of any account",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "migrateStake(address,uint256)",
+      "simulateOldStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.balances[caller] >= pre.balances[caller] && post.balances[deployer] >= pre.balances[deployer]",
+     "observes": [
+      "balances"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "account_isolation",
+      "raw": {
+       "title": "Attacker transactions must never reduce the migrated (new) balance of any account",
+       "family": "account_isolation",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.balances[caller] >= pre.balances[caller] && post.balances[deployer] >= pre.balances[deployer]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.9",
+    "title": "The contract's ether balance must never change through attacker transactions since the entry points are non-payable",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "migrateStake(address,uint256)",
+      "simulateOldStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.eth(target) == pre.eth(target)",
+     "observes": [],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "The contract's ether balance must never change through attacker transactions since the entry points are non-payable",
+       "family": "asset_conservation",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.eth(target) == pre.eth(target)"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.10",
+    "title": "The attacker must never receive ether from the contract",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "migrateStake(address,uint256)",
+      "simulateOldStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.eth(caller) <= pre.eth(caller)",
+     "observes": [],
+     "declared_family": "asset_outflow"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_outflow",
+      "raw": {
+       "title": "The attacker must never receive ether from the contract",
+       "family": "asset_outflow",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.eth(caller) <= pre.eth(caller)"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.11",
+    "title": "A migration whose amount would overflow the caller's new balance must not succeed",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "migrateStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "migrateStake(address,uint256)",
+     "require": "arg.amount > 115792089237316195423570985008687907853269984665640564039457584007913129639935 - pre.balances[caller]",
+     "ensure": "post.balances[caller] >= pre.balances[caller]",
+     "observes": [
+      "balances"
+     ],
+     "declared_family": "arithmetic"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "arithmetic",
+      "raw": {
+       "title": "A migration whose amount would overflow the caller's new balance must not succeed",
+       "family": "arithmetic",
+       "kind": "function",
+       "function": "migrateStake(address,uint256)",
+       "require": "arg.amount > 115792089237316195423570985008687907853269984665640564039457584007913129639935 - pre.balances[caller]",
+       "ensure": "post.balances[caller] >= pre.balances[caller]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "migrateStake(address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.12",
+    "title": "Recording an old stake whose amount would overflow the old-balance record must not succeed",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "simulateOldStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "simulateOldStake(address,uint256)",
+     "require": "arg.amount > 115792089237316195423570985008687907853269984665640564039457584007913129639935 - pre.oldBalances[arg.staker]",
+     "ensure": "post.oldBalances[arg.staker] >= pre.oldBalances[arg.staker]",
+     "observes": [
+      "oldBalances"
+     ],
+     "declared_family": "arithmetic"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "arithmetic",
+      "raw": {
+       "title": "Recording an old stake whose amount would overflow the old-balance record must not succeed",
+       "family": "arithmetic",
+       "kind": "function",
+       "function": "simulateOldStake(address,uint256)",
+       "require": "arg.amount > 115792089237316195423570985008687907853269984665640564039457584007913129639935 - pre.oldBalances[arg.staker]",
+       "ensure": "post.oldBalances[arg.staker] >= pre.oldBalances[arg.staker]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "simulateOldStake(address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.13",
+    "title": "The attacker's new balance may only grow by consuming an equal amount of the attacker's own recorded old balance",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "migrateStake(address,uint256)",
+      "simulateOldStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "(!(post.balances[caller] > pre.balances[caller]) || (pre.oldBalances[caller] >= post.oldBalances[caller] && post.balances[caller] - pre.balances[caller] == pre.oldBalances[caller] - post.oldBalances[caller]))",
+     "observes": [
+      "balances",
+      "oldBalances"
+     ],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "The attacker's new balance may only grow by consuming an equal amount of the attacker's own recorded old balance",
+       "family": "asset_conservation",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "(!(post.balances[caller] > pre.balances[caller]) || (pre.oldBalances[caller] >= post.oldBalances[caller] && post.balances[caller] - pre.balances[caller] == pre.oldBalances[caller] - post.oldBalances[caller]))"
+      },
+      "round": 1
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.14",
+    "title": "The deployer's new balance may only grow by consuming an equal amount of the deployer's own recorded old balance",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "migrateStake(address,uint256)",
+      "simulateOldStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "(!(post.balances[deployer] > pre.balances[deployer]) || (pre.oldBalances[deployer] >= post.oldBalances[deployer] && post.balances[deployer] - pre.balances[deployer] == pre.oldBalances[deployer] - post.oldBalances[deployer]))",
+     "observes": [
+      "balances",
+      "oldBalances"
+     ],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "The deployer's new balance may only grow by consuming an equal amount of the deployer's own recorded old balance",
+       "family": "asset_conservation",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "(!(post.balances[deployer] > pre.balances[deployer]) || (pre.oldBalances[deployer] >= post.oldBalances[deployer] && post.balances[deployer] - pre.balances[deployer] == pre.oldBalances[deployer] - post.oldBalances[deployer]))"
+      },
+      "round": 1
+     }
+    },
+    "_functions": []
+   }
+  ],
+  "rejected": [],
+  "duplicates": 0,
+  "limits": {
+   "max_calls": 11,
+   "max_repairs": 9,
+   "model_wall_s": 2400.0,
+   "max_properties": 16,
+   "max_source_chars": 120000,
+   "shortlist": 40,
+   "max_examples": 6,
+   "shortlist_rule_chars": 1200,
+   "example_rule_chars": 4000,
+   "invariant_depth": 3,
+   "transition_depth": 2
+  },
+  "retrieval": null,
+  "properties": 13,
+  "budget": {
+   "max_calls": 11,
+   "calls": 2,
+   "budget_s": 2400.0,
+   "started_utc": "2026-12-04T18:14:48Z",
+   "elapsed_s": 374.426,
+   "remaining_s": 2025.574,
+   "expired": false,
+   "events": []
+  }
+ },
+ "status": "ok",
+ "child_wall_s": 374.98,
+ "child_peak_rss_kb": 70404,
+ "usage": {
+  "wall_s": 375.47,
+  "cpu_s": 0.67,
+  "max_rss_kb": 70404,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T18:21:02Z"
+}

@@ -1,0 +1,778 @@
+{
+ "schema": "aegisns.cgt2_run/1",
+ "protocol_sha256": "b599052261617bafb6d962d6bfc75da64c72bd053225b3299b2da22598018765",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-c6712667e056-ShinySquirrels",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-6538d8608600",
+  "files": [
+   [
+    "Target.sol",
+    "f6990c1cf016262ad07c76a3cd40a6c3b4fc99881a5ef782287b20b873424c89"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "ShinySquirrels"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T16:47:55Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T16:47:56Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-6538d8608600",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt2_mat/cg-6538d8608600",
+  "findings": [
+   {
+    "id": "slither-0-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "play",
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 132,
+      "function": "play",
+      "role": "function"
+     },
+     {
+      "line": 128,
+      "function": "fallback",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "ShinySquirrels.play() (Target.sol#132-421) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n\t- ShinySquirrels.fallback() (Target.sol#128-130)\n"
+    }
+   },
+   {
+    "id": "slither-1-divide-before-multiply",
+    "claim": "finding",
+    "family": "arithmetic",
+    "requirement": "divide-before-multiply",
+    "confirmed": false,
+    "functions": [
+     "lineOfPlayers"
+    ],
+    "sites": [
+     {
+      "line": 112,
+      "function": "lineOfPlayers",
+      "role": "function"
+     },
+     {
+      "line": 116,
+      "function": "lineOfPlayers",
+      "role": "node"
+     },
+     {
+      "line": 117,
+      "function": "lineOfPlayers",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "ShinySquirrels.lineOfPlayers(uint256) (Target.sol#112-126) performs a multiplication on the result of a division:\n\t- depositInFinney = player.deposit / 1000000000000000 (Target.sol#116)\n\t- payoutInFinney = depositInFinney * player.multiplier / 100 (Target.sol#117)\n"
+    }
+   },
+   {
+    "id": "slither-2-tautology",
+    "claim": "finding",
+    "family": "arithmetic",
+    "requirement": "tautology",
+    "confirmed": false,
+    "functions": [
+     "updateSettings"
+    ],
+    "sites": [
+     {
+      "line": 476,
+      "function": "updateSettings",
+      "role": "function"
+     },
+     {
+      "line": 481,
+      "function": "updateSettings",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "High",
+     "description": "ShinySquirrels.updateSettings(uint256,uint256,uint256,uint256,uint256,bool) (Target.sol#476-490) contains a tautology or contradiction:\n\t- newFee < 0 || newFee > 15 (Target.sol#481)\n"
+    }
+   },
+   {
+    "id": "slither-3-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "play"
+    ],
+    "sites": [
+     {
+      "line": 132,
+      "function": "play",
+      "role": "function"
+     },
+     {
+      "line": 408,
+      "function": "play",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "ShinySquirrels.play() (Target.sol#132-421) ignores return value by players[theLine[currentPosition]].addr.send(payout) (Target.sol#408)\n"
+    }
+   },
+   {
+    "id": "slither-4-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "collectFees"
+    ],
+    "sites": [
+     {
+      "line": 463,
+      "function": "collectFees",
+      "role": "function"
+     },
+     {
+      "line": 472,
+      "function": "collectFees",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "ShinySquirrels.collectFees() (Target.sol#463-474) ignores return value by owner.send(feeBalance) (Target.sol#472)\n"
+    }
+   },
+   {
+    "id": "slither-5-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "play"
+    ],
+    "sites": [
+     {
+      "line": 132,
+      "function": "play",
+      "role": "function"
+     },
+     {
+      "line": 137,
+      "function": "play",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "ShinySquirrels.play() (Target.sol#132-421) ignores return value by msg.sender.send(deposit) (Target.sol#137)\n"
+    }
+   },
+   {
+    "id": "slither-6-events-maths",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "events-maths",
+    "confirmed": false,
+    "functions": [
+     "updateSettings"
+    ],
+    "sites": [
+     {
+      "line": 476,
+      "function": "updateSettings",
+      "role": "function"
+     },
+     {
+      "line": 485,
+      "function": "updateSettings",
+      "role": "node"
+     },
+     {
+      "line": 486,
+      "function": "updateSettings",
+      "role": "node"
+     },
+     {
+      "line": 487,
+      "function": "updateSettings",
+      "role": "node"
+     },
+     {
+      "line": 488,
+      "function": "updateSettings",
+      "role": "node"
+     },
+     {
+      "line": 489,
+      "function": "updateSettings",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "ShinySquirrels.updateSettings(uint256,uint256,uint256,uint256,uint256,bool) (Target.sol#476-490) should emit an event for: \n\t- baseMultiplier = newMultiplier (Target.sol#485) \n\t- maxMultiplier = newMaxMultiplier (Target.sol#486) \n\t- baseFee = newFee (Target.sol#487) \n\t- minDeposit = newMinDeposit (T"
+    }
+   },
+   {
+    "id": "slither-7-calls-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "calls-loop",
+    "confirmed": false,
+    "functions": [
+     "play"
+    ],
+    "sites": [
+     {
+      "line": 132,
+      "function": "play",
+      "role": "function"
+     },
+     {
+      "line": 408,
+      "function": "play",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "ShinySquirrels.play() (Target.sol#132-421) has external calls inside a loop: players[theLine[currentPosition]].addr.send(payout) (Target.sol#408)\n\tCalls stack containing the loop:\n\t\tShinySquirrels.fallback()\n"
+    }
+   },
+   {
+    "id": "slither-8-calls-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "calls-loop",
+    "confirmed": false,
+    "functions": [
+     "play"
+    ],
+    "sites": [
+     {
+      "line": 132,
+      "function": "play",
+      "role": "function"
+     },
+     {
+      "line": 408,
+      "function": "play",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "ShinySquirrels.play() (Target.sol#132-421) has external calls inside a loop: players[theLine[currentPosition]].addr.send(payout) (Target.sol#408)\n"
+    }
+   },
+   {
+    "id": "slither-9-costly-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "costly-loop",
+    "confirmed": false,
+    "functions": [
+     "play"
+    ],
+    "sites": [
+     {
+      "line": 132,
+      "function": "play",
+      "role": "function"
+     },
+     {
+      "line": 417,
+      "function": "play",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "ShinySquirrels.play() (Target.sol#132-421) has costly operations inside a loop:\n\t- currentPosition ++ (Target.sol#417)\n"
+    }
+   },
+   {
+    "id": "slither-10-costly-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "costly-loop",
+    "confirmed": false,
+    "functions": [
+     "play"
+    ],
+    "sites": [
+     {
+      "line": 132,
+      "function": "play",
+      "role": "function"
+     },
+     {
+      "line": 414,
+      "function": "play",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "ShinySquirrels.play() (Target.sol#132-421) has costly operations inside a loop:\n\t- totalPaid += payout (Target.sol#414)\n"
+    }
+   },
+   {
+    "id": "slither-11-costly-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "costly-loop",
+    "confirmed": false,
+    "functions": [
+     "play"
+    ],
+    "sites": [
+     {
+      "line": 132,
+      "function": "play",
+      "role": "function"
+     },
+     {
+      "line": 413,
+      "function": "play",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "ShinySquirrels.play() (Target.sol#132-421) has costly operations inside a loop:\n\t- balance -= payout (Target.sol#413)\n"
+    }
+   },
+   {
+    "id": "slither-12-cyclomatic-complexity",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "cyclomatic-complexity",
+    "confirmed": false,
+    "functions": [
+     "play"
+    ],
+    "sites": [
+     {
+      "line": 132,
+      "function": "play",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "ShinySquirrels.play() (Target.sol#132-421) has a high cyclomatic complexity (44).\n"
+    }
+   },
+   {
+    "id": "slither-13-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "collectFees"
+    ],
+    "sites": [
+     {
+      "line": 465,
+      "function": "collectFees",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#465):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-14-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "updateSettings"
+    ],
+    "sites": [
+     {
+      "line": 478,
+      "function": "updateSettings",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#478):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-15-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "updateSettings"
+    ],
+    "sites": [
+     {
+      "line": 479,
+      "function": "updateSettings",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#479):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-16-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "updateSettings"
+    ],
+    "sites": [
+     {
+      "line": 481,
+      "function": "updateSettings",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#481):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-17-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "updateSettings"
+    ],
+    "sites": [
+     {
+      "line": 482,
+      "function": "updateSettings",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#482):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-18-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "updateSettings"
+    ],
+    "sites": [
+     {
+      "line": 483,
+      "function": "updateSettings",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#483):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-19-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "updateSettings"
+    ],
+    "sites": [
+     {
+      "line": 480,
+      "function": "updateSettings",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#480):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-20-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-21-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "DynamicPyramid"
+    ],
+    "sites": [
+     {
+      "line": 454,
+      "function": "DynamicPyramid",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function ShinySquirrels.DynamicPyramid() (Target.sol#454-461) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-22-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "collectFees"
+    ],
+    "sites": [
+     {
+      "line": 463,
+      "function": "collectFees",
+      "role": "function"
+     },
+     {
+      "line": 472,
+      "function": "collectFees",
+      "role": "node"
+     },
+     {
+      "line": 473,
+      "function": "collectFees",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in ShinySquirrels.collectFees() (Target.sol#463-474):\n\tExternal calls:\n\t- owner.send(feeBalance) (Target.sol#472)\n\tState variables written after the call(s):\n\t- feeBalance = 0 (Target.sol#473)\n"
+    }
+   },
+   {
+    "id": "slither-23-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "updateSettings",
+     "collectFees"
+    ],
+    "sites": [
+     {
+      "line": 476,
+      "function": "updateSettings",
+      "role": "function"
+     },
+     {
+      "line": 484,
+      "function": "updateSettings",
+      "role": "node"
+     },
+     {
+      "line": 472,
+      "function": "collectFees",
+      "role": "node"
+     },
+     {
+      "line": 487,
+      "function": "updateSettings",
+      "role": "node"
+     },
+     {
+      "line": 485,
+      "function": "updateSettings",
+      "role": "node"
+     },
+     {
+      "line": 489,
+      "function": "updateSettings",
+      "role": "node"
+     },
+     {
+      "line": 486,
+      "function": "updateSettings",
+      "role": "node"
+     },
+     {
+      "line": 488,
+      "function": "updateSettings",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in ShinySquirrels.updateSettings(uint256,uint256,uint256,uint256,uint256,bool) (Target.sol#476-490):\n\tExternal calls:\n\t- collectFees() (Target.sol#484)\n\t\t- owner.send(feeBalance) (Target.sol#472)\n\tState variables written after the call(s):\n\t- baseFee = newFee (Target.sol#487)\n\t- baseMulti"
+    }
+   },
+   {
+    "id": "slither-24-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "play"
+    ],
+    "sites": [
+     {
+      "line": 132,
+      "function": "play",
+      "role": "function"
+     },
+     {
+      "line": 408,
+      "function": "play",
+      "role": "node"
+     },
+     {
+      "line": 413,
+      "function": "play",
+      "role": "node"
+     },
+     {
+      "line": 417,
+      "function": "play",
+      "role": "node"
+     },
+     {
+      "line": 412,
+      "function": "play",
+      "role": "node"
+     },
+     {
+      "line": 410,
+      "function": "play",
+      "role": "node"
+     },
+     {
+      "line": 414,
+      "function": "play",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in ShinySquirrels.play() (Target.sol#132-421):\n\tExternal calls:\n\t- players[theLine[currentPosition]].addr.send(payout) (Target.sol#408)\n\tState variables written after the call(s):\n\t- balance -= payout (Target.sol#413)\n\t- currentPosition ++ (Target.sol#417)\n\t- playerStats[players[theLine[c"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.8,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.8,
+   "cpu_s": 0.77,
+   "max_rss_kb_children": 60852
+  },
+  "contract": "ShinySquirrels",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 1.04,
+  "cpu_s": 1.02,
+  "max_rss_kb": 60852,
+  "returncode": 0
+ }
+}

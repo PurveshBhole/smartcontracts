@@ -1,0 +1,714 @@
+{
+ "schema": "aegisns.propertygpt_v4_run/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4_rag_glm",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-nimbus",
+ "code_deviations": [
+  "V4-D2"
+ ],
+ "inputs_given": {
+  "blind_id": "in-50e469b8e2c7",
+  "files": [
+   [
+    "Target.sol",
+    "2145395c9b24471d406861c4017979dd8049f23a7618fa579b896250188b8922"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "NimbusPair"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T02:27:39Z",
+ "exploratory": {
+  "setting": "A",
+  "name": "more time",
+  "budget_s": 960.0,
+  "pass1_cap_s": 20.0,
+  "full_cap_s": 60.0,
+  "reserve_share": null,
+  "plan": "results/propertygpt_v4_explore/plan.json",
+  "amendments": []
+ },
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T02:44:41Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 960.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "in-50e469b8e2c7",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-50e469b8e2c7",
+  "findings": [
+   {
+    "id": "llm4.pgpt-inc-nimbus.937235de.15",
+    "family": "account_isolation",
+    "template": "llm4_transition",
+    "requirement": "The attacker can never decrease the deployer's LP balance nor increase the deployer's allowance to the attacker",
+    "claim": "candidate",
+    "confirmed": false,
+    "applicability": "applicable",
+    "functions": [
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+    ],
+    "observed": [
+     "allowance",
+     "balanceOf"
+    ],
+    "sites": [
+     {
+      "line": 132,
+      "function": "_approve(address,address,uint256)",
+      "step_function": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "allowance[owner][spender] = value",
+      "variable": "allowance"
+     }
+    ],
+    "evidence": {
+     "conclusion": "unconfirmed_counterexample",
+     "replay": "UNCONFIRMED",
+     "witness_steps": [
+      {
+       "function": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+       "caller": "0x0000000000000400000000000000000000000000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_transition"
+   }
+  ],
+  "checks": [
+   {
+    "family": "asset_conservation",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-nimbus.23856ed0.13",
+    "functions": [
+     "burn(address)",
+     "initialize(address,address)",
+     "mint(address)",
+     "skim(address)",
+     "swap(uint256,uint256,address,bytes)",
+     "sync()"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 11 of 47 sequences before the time limit; only 11 of 47 required sequence checks produced a result; 11 sequence check(s) inconclusive: swap(uint256,uint256,address,bytes), mint(address) -> swap(uint256,uint256,address,bytes), burn(address) -> swap(uint256,uint256,address,bytes"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-nimbus.54ab1e4a.12",
+    "functions": [
+     "burn(address)",
+     "initialize(address,address)",
+     "mint(address)",
+     "skim(address)",
+     "swap(uint256,uint256,address,bytes)",
+     "sync()"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 11 of 47 sequences before the time limit; only 11 of 47 required sequence checks produced a result; 11 sequence check(s) inconclusive: skim(address), mint(address) -> skim(address), burn(address) -> skim(address), swap(uint256,uint256,address,bytes) -> skim(address), skim(addr"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-nimbus.8a58171d.11",
+    "functions": [
+     "burn(address)",
+     "initialize(address,address)",
+     "mint(address)",
+     "skim(address)",
+     "swap(uint256,uint256,address,bytes)",
+     "sync()",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 12 of 75 sequences before the time limit; only 12 of 75 required sequence checks produced a result; 12 sequence check(s) inconclusive: burn(address), mint(address) -> burn(address), burn(address) -> burn(address), swap(uint256,uint256,address,bytes) -> burn(address), skim(addr"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-nimbus.b6b0adc7.10",
+    "functions": [
+     "burn(address)",
+     "initialize(address,address)",
+     "mint(address)",
+     "skim(address)",
+     "swap(uint256,uint256,address,bytes)",
+     "sync()",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 12 of 75 sequences before the time limit; only 12 of 75 required sequence checks produced a result; 12 sequence check(s) inconclusive: mint(address), mint(address) -> mint(address), burn(address) -> mint(address), swap(uint256,uint256,address,bytes) -> mint(address), skim(addr"
+   },
+   {
+    "family": "account_isolation",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-nimbus.d081f9d3.8",
+    "functions": [
+     "approve(address,uint256)",
+     "burn(address)",
+     "mint(address)",
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 10 of 51 sequences before the time limit; only 10 of 51 required sequence checks produced a result; 7 sequence check(s) inconclusive: transferFrom(address,address,uint256) -> transferFrom(address,address,uint256), permit(address,address,uint256,uint256,uint8,bytes32,bytes32) -"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-nimbus.36fd9d75.6",
+    "functions": [
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 2 of 3 sequences before the time limit; only 2 of 3 required sequence checks produced a result; 1 sequence check(s) inconclusive: permit(address,address,uint256,uint256,uint8,bytes32,bytes32) -> permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-nimbus.781fef92.5",
+    "functions": [
+     "burn(address)",
+     "initialize(address,address)",
+     "mint(address)",
+     "skim(address)",
+     "swap(uint256,uint256,address,bytes)",
+     "sync()",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 32 sequence check(s) inconclusive: mint(address), burn(address), swap(uint256,uint256,address,bytes), sync(), mint(address) -> mint(address), mint(address) -> burn(address)"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-nimbus.7fb59720.7",
+    "functions": [
+     "approve(address,uint256)",
+     "burn(address)",
+     "mint(address)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 7 of 31 sequences before the time limit; only 7 of 31 required sequence checks produced a result; 5 sequence check(s) inconclusive: transferFrom(address,address,uint256) -> transfer(address,uint256), mint(address) -> transfer(address,uint256), burn(address) -> transfer(address"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "llm4_invariant",
+    "candidate_id": "llm4.pgpt-inc-nimbus.8d18eea7.2",
+    "functions": [
+     "approve(address,uint256)",
+     "burn(address)",
+     "initialize(address,address)",
+     "mint(address)",
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+     "skim(address)",
+     "swap(uint256,uint256,address,bytes)",
+     "sync()",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: pool truncated at 400 sequences; explored 55 of 126 sequences before the time limit; only 55 of 126 required sequence checks produced a result; 46 sequence check(s) inconclusive: burn(address), mint(address), swap(uint256,uint256,address,bytes), sync(), skim(address), transferFrom(addr"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-nimbus.adfac8be.9",
+    "functions": [
+     "approve(address,uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "state_transition",
+    "template": "llm4_invariant",
+    "candidate_id": "llm4.pgpt-inc-nimbus.b8edfb07.0",
+    "functions": [
+     "burn(address)",
+     "initialize(address,address)",
+     "mint(address)",
+     "skim(address)",
+     "swap(uint256,uint256,address,bytes)",
+     "sync()",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: pool truncated at 400 sequences; explored 39 of 83 sequences before the time limit; only 39 of 83 required sequence checks produced a result; 39 sequence check(s) inconclusive: mint(address), burn(address), swap(uint256,uint256,address,bytes), skim(address), sync(), mint(address) -> mi"
+   },
+   {
+    "family": "account_isolation",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-nimbus.937235de.15",
+    "functions": [
+     "approve(address,uint256)",
+     "burn(address)",
+     "initialize(address,address)",
+     "mint(address)",
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+     "skim(address)",
+     "swap(uint256,uint256,address,bytes)",
+     "sync()",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "violated_unconfirmed",
+    "budget_status": "completed",
+    "reason": "symbolic counterexample not confirmed by concrete replay"
+   },
+   {
+    "family": "asset_outflow",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-nimbus.35d8608f.14",
+    "functions": [
+     "burn(address)",
+     "initialize(address,address)",
+     "mint(address)",
+     "skim(address)",
+     "swap(uint256,uint256,address,bytes)",
+     "sync()"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 8 of 47 sequences before the time limit; only 8 of 47 required sequence checks produced a result; 8 sequence check(s) inconclusive: swap(uint256,uint256,address,bytes), mint(address) -> swap(uint256,uint256,address,bytes), burn(address) -> swap(uint256,uint256,address,bytes), "
+   },
+   {
+    "family": "single_use",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-nimbus.bb972f46.4",
+    "functions": [
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: permit(address,address,uint256,uint256,uint8,bytes32,bytes32) -> permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+   },
+   {
+    "family": "authorization",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-nimbus.0770f0b5.3",
+    "functions": [
+     "initialize(address,address)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "llm4_invariant",
+    "candidate_id": "llm4.pgpt-inc-nimbus.2dddc288.1",
+    "functions": [
+     "approve(address,uint256)",
+     "burn(address)",
+     "initialize(address,address)",
+     "mint(address)",
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+     "skim(address)",
+     "swap(uint256,uint256,address,bytes)",
+     "sync()",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: pool truncated at 400 sequences; explored 55 of 126 sequences before the time limit; only 55 of 126 required sequence checks produced a result; 46 sequence check(s) inconclusive: mint(address), burn(address), swap(uint256,uint256,address,bytes), skim(address), sync(), permit(address,ad"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 1020.11,
+   "error": null
+  },
+  "contract": "NimbusPair",
+  "applicability_rejections": [],
+  "discovery_path": "results/propertygpt_v4_explore/A/detection/aegisns_v4_rag_glm/raw/pgpt-inc-nimbus/discovery/discovery.json",
+  "process": {
+   "wall_s": 1020.11,
+   "cpu_s": 2385.4,
+   "max_rss_kb_children": 476436
+  }
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "NimbusPair",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": "0xa77ac0de",
+   "stub_selectors": 38,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-nimbus.23856ed0.13",
+    "template": "llm4_function",
+    "family": "model_proposed.asset_conservation",
+    "title": "A successful swap must never decrease the product of the reserves (the pool's k invariant after fees), which the K check with mismatched 1000**2 denominator would allow an attacker to violate to drain the pool",
+    "functions": [
+     "swap(uint256,uint256,address,bytes)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "swap(uint256,uint256,address,bytes)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-nimbus.54ab1e4a.12",
+    "template": "llm4_function",
+    "family": "model_proposed.asset_conservation",
+    "title": "skim never changes the reserves or the supply: it may only pay out tokens held in excess of the reserves",
+    "functions": [
+     "skim(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "skim(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: unmodeled behaviour: skim(address): external call TMP_290.balanceOf (callee contract code is not deployed in the harness); unmodeled behaviour: skim(address): external call TMP_295.balanceOf (callee contract code is not deployed in the harness); unmodeled behaviour: skim(address): gas-forwarding call to a parameter-derived address (adversary-controlled callee code / re-entrancy is outside the EOA model)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-nimbus.8a58171d.11",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "A successful burn (with kLast zero, so no fee mint occurs) burns exactly all LP tokens held by the pair and shrinks supply by that amount",
+    "functions": [
+     "burn(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "burn(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: unmodeled behaviour: burn(address): external call TMP_144.feeTo (callee contract code is not deployed in the harness); unmodeled behaviour: burn(address): external call TMP_190.balanceOf (callee contract code is not deployed in the harness); unmodeled behaviour: burn(address): external call TMP_193.balanceOf (callee contract code is not deployed in the harness); unmodeled behaviour: burn(address): external call TMP_210.balanceOf (callee contract code is not deployed in the harness); unmodeled behaviour: burn(address): external call TMP_213.balanceOf (callee contract code is not deployed in the harness); unmodeled behaviour: burn(address): gas-forwarding call to a parameter-derived address (adversary-controlled callee code / re-entrancy is outside the EOA model)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-nimbus.b6b0adc7.10",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "A successful mint strictly increases total supply and credits the recipient's LP balance",
+    "functions": [
+     "mint(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "mint(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: unmodeled behaviour: mint(address): external call TMP_144.feeTo (callee contract code is not deployed in the harness); unmodeled behaviour: mint(address): external call TMP_162.balanceOf (callee contract code is not deployed in the harness); unmodeled behaviour: mint(address): external call TMP_165.balanceOf (callee contract code is not deployed in the harness)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-nimbus.d081f9d3.8",
+    "template": "llm4_function",
+    "family": "model_proposed.account_isolation",
+    "title": "A successful transferFrom consumes the caller's allowance exactly and moves exactly value from holder to recipient",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transferFrom(address,address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: Compiling 1 files with Solc 0.8.28\nSolc 0.8.28 finished in 674.26ms\nError: Compiler run failed:\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_llm4_pgpt_inc_nimbus_d081f9d3_8__m0.t.sol:106:26:\n    |\n106 |         vm.prank(caller, caller);\n    |                          ^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-nimbus.36fd9d75.6",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "A successful permit sets the allowance exactly to the requested value and consumes exactly one nonce of the owner",
+    "functions": [
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: Compiling 1 files with Solc 0.8.28\nSolc 0.8.28 finished in 645.85ms\nError: Compiler run failed:\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n  --> test/AegisHarness_llm4_pgpt_inc_nimbus_36fd9d75_6__m0.t.sol:74:27:\n   |\n74 |         vm.assume(uint160(caller) > 65535);\n   |                           ^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-nimbus.781fef92.5",
+    "template": "llm4_transition",
+    "family": "model_proposed.accounting",
+    "title": "The TWAP cumulative price accumulators never decrease",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "mint(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: unmodeled behaviour: mint(address): external call TMP_144.feeTo (callee contract code is not deployed in the harness); unmodeled behaviour: mint(address): external call TMP_162.balanceOf (callee contract code is not deployed in the harness); unmodeled behaviour: mint(address): external call TMP_165.balanceOf (callee contract code is not deployed in the harness)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-nimbus.7fb59720.7",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "A successful transfer moves exactly value from the caller to the recipient and preserves total supply",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transfer(address,uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-nimbus.8d18eea7.2",
+    "template": "llm4_invariant",
+    "family": "model_proposed.asset_conservation",
+    "title": "No LP token balance ever exceeds the total supply",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "approve(address,uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-nimbus.adfac8be.9",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "A successful approve sets the caller's allowance exactly and does not mint or burn LP tokens",
+    "functions": [
+     "approve(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "approve(address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: stopped at the hard per-contract time limit)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-nimbus.b8edfb07.0",
+    "template": "llm4_invariant",
+    "family": "model_proposed.state_transition",
+    "title": "The reentrancy lock is always released: unlocked equals 1 after any successful call sequence",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-nimbus.937235de.15",
+    "template": "llm4_transition",
+    "family": "model_proposed.account_isolation",
+    "title": "The attacker can never decrease the deployer's LP balance nor increase the deployer's allowance to the attacker",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-nimbus.35d8608f.14",
+    "template": "llm4_function",
+    "family": "model_proposed.asset_outflow",
+    "title": "A successful swap cannot reduce a reserve by more than the requested output amount paid out to the recipient",
+    "functions": [
+     "swap(uint256,uint256,address,bytes)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-nimbus.bb972f46.4",
+    "template": "llm4_transition",
+    "family": "model_proposed.single_use",
+    "title": "EIP-2612 permit nonces never decrease, so a permit signature cannot be replayed",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-nimbus.0770f0b5.3",
+    "template": "llm4_transition",
+    "family": "model_proposed.authorization",
+    "title": "No call by the attacker can ever change the factory address or the pair's token addresses",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-nimbus.2dddc288.1",
+    "template": "llm4_invariant",
+    "family": "model_proposed.asset_conservation",
+    "title": "The LP total supply is either zero or at least the MINIMUM_LIQUIDITY that is permanently locked at address zero",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 60.02
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/propertygpt_v4_explore/A/detection/aegisns_v4_rag_glm/raw/pgpt-inc-nimbus/discovery"
+ ],
+ "usage": {
+  "wall_s": 1022.78,
+  "cpu_s": 2393.95,
+  "max_rss_kb": 476436,
+  "returncode": 0
+ }
+}

@@ -1,0 +1,334 @@
+{
+ "schema": "aegisns.propertygpt_v4_run/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-sushiswap",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "in-b33a9ebb3778",
+  "files": [
+   [
+    "Target.sol",
+    "52db2d9afd4c0d63a153c0cdec7bc0038fdb0378604e7c78c70303a4d03cc78c"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "VulnerableBatchAuction"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T12:53:50Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-04T12:55:03Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "in-b33a9ebb3778",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-b33a9ebb3778",
+  "findings": [
+   {
+    "id": "asset_consistency.value_counted_once.33852fbb",
+    "family": "accounting",
+    "template": "value_counted_once",
+    "requirement": "batch(bytes[]) with two commitEth() calls credits commitments[caller] by at most the ether sent",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "batch(bytes[])"
+    ],
+    "observed": [
+     "commitments"
+    ],
+    "sites": [],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "batch(bytes[])",
+       "caller": "0x00000000000000000000000000000000001e0000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "asset_consistency.supply_consistency.a887127b",
+    "family": "asset_conservation",
+    "template": "supply_consistency",
+    "requirement": "withdrawTokens() changes the total of commitments exactly as it changes nothing (no supply update)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "commitEth()",
+     "withdrawTokens()"
+    ],
+    "observed": [
+     "commitments"
+    ],
+    "sites": [
+     {
+      "line": 17,
+      "function": "commitEth()",
+      "step_function": "commitEth()",
+      "role": "direct",
+      "kind": "write",
+      "expression": "commitments[msg.sender] += msg.value",
+      "variable": "commitments"
+     },
+     {
+      "line": 33,
+      "function": "withdrawTokens()",
+      "step_function": "withdrawTokens()",
+      "role": "direct",
+      "kind": "write",
+      "expression": "commitments[msg.sender] = 0",
+      "variable": "commitments"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "commitEth()",
+       "caller": "0x0000000000000000000000000000000000010000"
+      },
+      {
+       "function": "withdrawTokens()",
+       "caller": "0x0000000000000000000000000000000000010000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.d535808e",
+    "functions": [
+     "withdrawTokens()"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: entry points not modeled: batch(bytes[])"
+   },
+   {
+    "family": "accounting",
+    "template": "value_counted_once",
+    "candidate_id": "asset_consistency.value_counted_once.33852fbb",
+    "functions": [
+     "batch(bytes[])"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "supply_consistency",
+    "candidate_id": "asset_consistency.supply_consistency.92a75c7c",
+    "functions": [
+     "commitEth()",
+     "withdrawTokens()"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: entry points not modeled: batch(bytes[]); 3 sequence check(s) inconclusive: withdrawTokens() -> commitEth(), withdrawTokens() -> commitEth() -> commitEth(), withdrawTokens() -> withdrawTokens() -> commitEth()"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "supply_consistency",
+    "candidate_id": "asset_consistency.supply_consistency.a887127b",
+    "functions": [
+     "commitEth()",
+     "withdrawTokens()"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "accounting",
+    "template": "ledger_credit",
+    "candidate_id": "asset_consistency.ledger_credit.d9e46262",
+    "functions": [
+     "commitEth()"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 72.27,
+   "error": null
+  },
+  "contract": "VulnerableBatchAuction",
+  "applicability_rejections": [
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.c82e5329",
+    "functions": [
+     "withdrawTokens()"
+    ],
+    "reason": "boolean_marker: value type uint256; marker_set_to_true: assigned constant:0"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.3863035a",
+    "functions": [
+     "commitEth()"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; commitments: read-modify-write (+ msg.value) accumulates on every call; totalCommitments: read-modify-write (+ msg.value) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.4a41be4b",
+    "functions": [
+     "withdrawTokens()"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   }
+  ],
+  "discovery_path": "results/propertygpt_v4/detection/aegisns_v4/raw/pgpt-inc-sushiswap/discovery/discovery.json",
+  "process": {
+   "wall_s": 72.27,
+   "cpu_s": 135.27,
+   "max_rss_kb_children": 444520
+  }
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "VulnerableBatchAuction",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 5,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.d535808e",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "withdrawTokens()"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "withdrawTokens()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.supply_consistency.92a75c7c",
+    "template": "supply_consistency",
+    "family": "asset_consistency",
+    "title": "commitEth() changes the total of commitments exactly as it changes totalCommitments",
+    "functions": [
+     "commitEth()"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "commitEth()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ledger_credit.d9e46262",
+    "template": "ledger_credit",
+    "family": "asset_consistency",
+    "title": "commitEth() credits exactly msg.value to commitments[msg.sender]",
+    "functions": [
+     "commitEth()"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "commitEth()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 19.54
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/propertygpt_v4/detection/aegisns_v4/raw/pgpt-inc-sushiswap/discovery"
+ ],
+ "usage": {
+  "wall_s": 73.11,
+  "cpu_s": 136.44,
+  "max_rss_kb": 444520,
+  "returncode": 0
+ }
+}

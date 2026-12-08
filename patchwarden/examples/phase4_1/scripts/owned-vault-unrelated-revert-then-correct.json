@@ -1,0 +1,44 @@
+{
+ "schema": "patchwarden.scripted_proposals/1",
+ "note": "Pre-written proposals for the deterministic Phase 4.1 demonstration (NOT produced by a language model).",
+ "proposals": [
+  {
+   "requirement_id": "authority_integrity:owner",
+   "summary": "Never record a proposed owner.",
+   "edits": [
+    {
+     "file": "Target.sol",
+     "location_id": "L1",
+     "anchor": {
+      "contract": "OwnedVault",
+      "function": "proposeOwner(address)",
+      "start_line": 21,
+      "end_line": 23
+     },
+     "original": "        pendingOwner = next;",
+     "replacement": "        pendingOwner = address(0);",
+     "explanation": "The attacker can no longer become the pending owner."
+    }
+   ]
+  },
+  {
+   "requirement_id": "authority_integrity:owner",
+   "summary": "Only the current owner may propose a new owner.",
+   "edits": [
+    {
+     "file": "Target.sol",
+     "location_id": "L1",
+     "anchor": {
+      "contract": "OwnedVault",
+      "function": "proposeOwner(address)",
+      "start_line": 21,
+      "end_line": 23
+     },
+     "original": "        pendingOwner = next;",
+     "replacement": "        require(msg.sender == owner, \"not owner\");\n        pendingOwner = next;",
+     "explanation": "proposeOwner wrote pendingOwner for any caller."
+    }
+   ]
+  }
+ ]
+}

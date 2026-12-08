@@ -1,0 +1,44 @@
+{
+ "schema": "aegisns.pilot_v2_protocol_addendum_rev3/1",
+ "created_utc": "2026-11-28T15:59:38Z",
+ "written_before_its_run": true,
+ "arm": "aegisns_v2_rev3",
+ "status": "EXPLORATORY",
+ "why_exploratory": "designed after seeing the pre-registered AegisNS v2 results on these same 20 cases, to address the failure modes found there; any gain needs confirmation on cases not used here. The pre-registered aegisns_v2 results stay as they are.",
+ "base": {
+  "addendum": "bench/pilot_v2/protocol_addendum.json",
+  "prompts_fingerprint": "19b17dbdb441022a0adda6e7e58036fe140a1f327d585de0c939f03d75282610"
+ },
+ "prompts": {
+  "module": "src/aegisns/pilot_v2/prompts_rev3.py",
+  "fingerprint": "15946ee3559cd8c25d1c0034d209574a69eceb65c5f8a74e9ed8eee5be96d844"
+ },
+ "changes": [
+  {
+   "id": "R1",
+   "what": "revert-tolerant attack tests: each kept test_attack_* is also run against the original with revert(); as the first statement of every function that contains a reported line (constructors excluded); one that fails there by a revert, not an assertion, is dropped, and the model is told why with the call trace",
+   "addresses": "21 of 31 candidates rejected by the gate although the grader repairs them (18 because the attack test aborted when the fix made the attack revert)"
+  },
+  {
+   "id": "R2",
+   "what": "call traces in feedback: a test that fails by a revert is reported with Foundry's decoded call trace and backtrace (forge test -vvvv, the end of the trace, at most 30 lines; 14 in gate feedback), for the property check and the gate",
+   "addresses": "uninformative 'EvmError: Revert' feedback (e.g. a precompile address used as a user)"
+  },
+  {
+   "id": "R3",
+   "what": "category templates: the property prompt gives a test skeleton per category (makeAddr accounts, an attackCall helper making every attack step a low-level call, an Attacker contract for reentrancy, a Rejecter recipient for unchecked calls) and the category's safety condition; the model fills it in",
+   "addresses": "12 of 20 cases without a valid property (compile errors, precompile addresses, non-existent getters, revert-intolerant attacks)"
+  }
+ ],
+ "unchanged": [
+  "model gemma4:31b and its options, seeds",
+  "budget: 12 calls, 1200 s per case",
+  "2 property attempts, k = 3, 2 rounds, 1 fresh attack per round",
+  "the gate's pass/fail rule, compile rule, candidate and fresh-attack prompts, fix-pattern hints",
+  "the hidden grader"
+ ],
+ "not_done": [
+  "the AegisNS template library (Halmos properties from Slither facts) is still not used",
+  "no new benchmark cases: the same 20, so the run is not a confirmation"
+ ]
+}

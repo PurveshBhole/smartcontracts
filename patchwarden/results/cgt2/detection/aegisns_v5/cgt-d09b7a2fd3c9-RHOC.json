@@ -1,0 +1,181 @@
+{
+ "schema": "aegisns.cgt2_run/1",
+ "protocol_sha256": "b599052261617bafb6d962d6bfc75da64c72bd053225b3299b2da22598018765",
+ "tool": "aegisns_v5",
+ "role": "sample",
+ "unit_id": "cgt-d09b7a2fd3c9-RHOC",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-4c1107655955",
+  "files": [
+   [
+    "Target.sol",
+    "68065829f75850c7e28fc700cad3c34703b7dbd13bd188b50e62c59075aa96c8"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "RHOC"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T19:38:26Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T19:38:55Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-4c1107655955",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt2_mat/cg-4c1107655955",
+  "findings": [],
+  "checks": [
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.4b6685e7",
+    "functions": [
+     "approve(address,uint256)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 13 sequence check(s) inconclusive: transferFrom(address,address,uint256), transfer(address,uint256) -> transferFrom(address,address,uint256), transferFrom(address,address,uint256) -> transferFrom(address,address,uint256), approve(address,uint256) -> transferFrom(address,address,uint256"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 27.81,
+   "error": null
+  },
+  "contract": "RHOC",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.3b88ef57",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balances: assigned expr; balances: assigned expr"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.4b6685e7",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balances: assigned expr; balances: assigned expr; allowed: assigned expr"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.9f0bb8a9",
+    "functions": [
+     "approve(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; allowed: assigned param:_value"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.3b88ef57",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "reason": "credits_a_single_entry_of_a_ledger: every credited ledger has several entries written (a transfer between accounts)"
+   }
+  ],
+  "discovery_path": "results/cgt2/detection/aegisns_v5/raw/cgt-d09b7a2fd3c9-RHOC/discovery/discovery.json",
+  "process": {
+   "wall_s": 27.81,
+   "cpu_s": 49.13,
+   "max_rss_kb_children": 468764
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "RHOC",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 9,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.no_free_credit.4b6685e7",
+    "template": "no_free_credit",
+    "family": "asset_consistency",
+    "title": "transferFrom(address,address,uint256) cannot increase recorded balances without payment",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transferFrom(address,address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed:  starts here and spans across multiple lines).\nWarning: Function state mutability can be restricted to pure\nsrc/Target.sol:21:3: Warning: Function state mutability can be restricted to pure\n  function assert(bool assertion) internal {\n  ^ (Relevant source part starts here and spans across multiple lines).\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_asset_consistency_no_free_credit_4b6685e7__m0.t.sol:103:59:\n    |\n103 |             bytes32 o5_s1 = keccak256(abi.encode(address((caller)), uint256(o5_s0)));\n    |                                                           ^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 2.84,
+  "rules_v5": {
+   "new_candidates": [],
+   "dropped_as_v4_duplicates": 0,
+   "rule_errors": [],
+   "tail": null,
+   "modular_tier": "v4's candidates only"
+  }
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd",
+ "raw": [
+  "results/cgt2/detection/aegisns_v5/raw/cgt-d09b7a2fd3c9-RHOC/discovery"
+ ],
+ "usage": {
+  "wall_s": 28.49,
+  "cpu_s": 50.08,
+  "max_rss_kb": 468764,
+  "returncode": 0
+ }
+}

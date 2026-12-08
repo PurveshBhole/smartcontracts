@@ -1,0 +1,263 @@
+{
+ "schema": "aegisns.cgt2_run/1",
+ "protocol_sha256": "b599052261617bafb6d962d6bfc75da64c72bd053225b3299b2da22598018765",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-2ded699ba83f-VIUREFoundersTokenSale",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-022994443779",
+  "files": [
+   [
+    "Target.sol",
+    "f541fdc97271459be6588a852a30ef357f32bb70d0df6051dacb5c70d12adfc3"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "VIUREFoundersTokenSale"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T16:49:03Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T16:49:57Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-022994443779",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt2_mat/cg-022994443779",
+  "findings": [],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.ca75286f",
+    "functions": [
+     "fallback",
+     "refund()",
+     "transfer_funds_to_project()",
+     "transfer_remaining_funds_to_project()"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 20 sequence check(s) inconclusive: transfer_funds_to_project(), refund(), refund() -> refund(), transfer_funds_to_project() -> transfer_funds_to_project(), transfer_remaining_funds_to_project(), transfer_remaining_funds_to_project() -> transfer_remaining_funds_to_project()"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "supply_consistency",
+    "candidate_id": "asset_consistency.supply_consistency.b441076c",
+    "functions": [
+     "fallback",
+     "refund()"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 7 sequence check(s) inconclusive: refund() -> refund(), refund(), <fallback> -> refund(), refund() -> <fallback> -> refund(), refund() -> refund() -> refund(), <fallback> -> refund() -> refund()"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_overflow_expr",
+    "candidate_id": "arithmetic.no_overflow_expr.d41503ea",
+    "functions": [
+     "fallback",
+     "refund()"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 7 sequence check(s) inconclusive: <fallback> -> <fallback>, <fallback>, refund() -> <fallback>, refund() -> refund() -> <fallback>, refund() -> <fallback> -> <fallback>, <fallback> -> refund() -> <fallback>"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 53.46,
+   "error": null
+  },
+  "contract": "VIUREFoundersTokenSale",
+  "applicability_rejections": [
+   {
+    "family": "accounting",
+    "template": "ledger_credit",
+    "candidate_id": "asset_consistency.ledger_credit.073f2235",
+    "functions": [
+     "fallback"
+    ],
+    "reason": "credit_operand_is_msg_value: operand is 'other'; no_ether_sent: function also sends ether"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.d3038489",
+    "functions": [
+     "refund()"
+    ],
+    "reason": "boolean_marker: value type uint256; marker_set_to_true: assigned constant:0"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.bd7b557e",
+    "functions": [
+     "refund()"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   }
+  ],
+  "discovery_path": "results/cgt2/detection/aegisns_v4/raw/cgt-2ded699ba83f-VIUREFoundersTokenSale/discovery/discovery.json",
+  "process": {
+   "wall_s": 53.46,
+   "cpu_s": 91.66,
+   "max_rss_kb_children": 371104
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "VIUREFoundersTokenSale",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 10,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.ca75286f",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "fallback",
+     "transfer_funds_to_project()",
+     "refund()",
+     "transfer_remaining_funds_to_project()"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transfer_funds_to_project()"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run error: halmos produced no test results; global unrecognized halmos warning treated as incomplete: ERROR    setUp() failed: HalmosException: No successful path found in setUp())",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "refund()"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run error: halmos produced no test results; global unrecognized halmos warning treated as incomplete: ERROR    setUp() failed: HalmosException: No successful path found in setUp())",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "transfer_remaining_funds_to_project()"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run error: halmos produced no test results; global unrecognized halmos warning treated as incomplete: ERROR    setUp() failed: HalmosException: No successful path found in setUp())",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "<fallback>"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run error: halmos produced no test results; global unrecognized halmos warning treated as incomplete: ERROR    setUp() failed: HalmosException: No successful path found in setUp())",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.supply_consistency.b441076c",
+    "template": "supply_consistency",
+    "family": "asset_consistency",
+    "title": "refund() changes the total of balances exactly as it changes nothing (no supply update)",
+    "functions": [
+     "refund()"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "refund()"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run error: halmos produced no test results; global unrecognized halmos warning treated as incomplete: ERROR    setUp() failed: HalmosException: No successful path found in setUp())",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_overflow_expr.d41503ea",
+    "template": "no_overflow_expr",
+    "family": "arithmetic",
+    "title": "fallback: storage:transferred_total + msg.value does not overflow uint256",
+    "functions": [
+     "fallback"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "<fallback>"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run error: halmos produced no test results; global unrecognized halmos warning treated as incomplete: ERROR    setUp() failed: HalmosException: No successful path found in setUp())",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 16.55
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt2/detection/aegisns_v4/raw/cgt-2ded699ba83f-VIUREFoundersTokenSale/discovery"
+ ],
+ "usage": {
+  "wall_s": 54.15,
+  "cpu_s": 92.63,
+  "max_rss_kb": 371104,
+  "returncode": 0
+ }
+}

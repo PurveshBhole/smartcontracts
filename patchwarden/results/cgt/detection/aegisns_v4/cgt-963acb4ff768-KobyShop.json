@@ -1,0 +1,274 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-963acb4ff768-KobyShop",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-d303926ece2c",
+  "files": [
+   [
+    "Target.sol",
+    "4f53e0e95814f57fcddfcf2bb80424a3e67236e9ccfc5c25f46da72bdd1c9f69"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "KobyShop"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T13:58:09Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T13:58:52Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-d303926ece2c",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-d303926ece2c",
+  "findings": [
+   {
+    "id": "authorization_integrity.authority_integrity.4c102969",
+    "family": "authorization",
+    "template": "authority_integrity",
+    "requirement": "owner cannot be changed by an unauthorized caller",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "mortal()"
+    ],
+    "observed": [
+     "owner"
+    ],
+    "sites": [
+     {
+      "line": 6,
+      "function": "mortal()",
+      "step_function": "mortal()",
+      "role": "direct",
+      "kind": "write",
+      "expression": "owner = msg.sender",
+      "variable": "owner"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "mortal()",
+       "caller": "0x0046850000040001118001000090000000000002"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "buy(bytes32)",
+     "kill()",
+     "mortal()",
+     "sell(string,uint256)",
+     "withdraw()"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 10 sequence check(s) inconclusive: buy(bytes32), mortal() -> kill(), kill(), kill() -> buy(bytes32), kill() -> withdraw(), buy(bytes32) -> buy(bytes32)"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "functions": [
+     "mortal()"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.9dd758a3",
+    "functions": [
+     "mortal()"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 41.82,
+   "error": null
+  },
+  "contract": "KobyShop",
+  "applicability_rejections": [
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.be8d3537",
+    "functions": [
+     "withdraw()"
+    ],
+    "reason": "boolean_marker: value type uint256; marker_set_to_true: assigned constant:0; marker_not_reset_by_same_function: the function writes the marker more than once"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.fe6771cc",
+    "functions": [
+     "sell(string,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; items: assigned param:_price; items: assigned constant:true; items: assigned expr; fixed_size_arguments: dynamic-size argument"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.778744f3",
+    "functions": [
+     "buy(bytes32)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; pendingWithdrawals: read-modify-write (+ other) accumulates on every call; no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.dfea82f3",
+    "functions": [
+     "withdraw()"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   }
+  ],
+  "discovery_path": "results/cgt/detection/aegisns_v4/raw/cgt-963acb4ff768-KobyShop/discovery/discovery.json",
+  "process": {
+   "wall_s": 41.82,
+   "cpu_s": 77.42,
+   "max_rss_kb_children": 376272
+  },
+  "raw_sources_removed": [
+   {
+    "path": "discovery/replays/x0/replay_1/src/Target.sol",
+    "sha256": "4f53e0e95814f57fcddfcf2bb80424a3e67236e9ccfc5c25f46da72bdd1c9f69",
+    "is_the_input": true
+   }
+  ]
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "KobyShop",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 6,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "buy(bytes32)",
+     "withdraw()"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "buy(bytes32)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "withdraw()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "kill()"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:internal-error: WARNING  Encountered HalmosException: Unsupported opcode SELFDESTRUCT (see https://github.com/a16z/halmos/wiki/warnings#internal-error); global warning:internal-error: WARNING  Encountered HalmosException: Unsupported opcode SELFDESTRUCT (see https://github.com/a16z/halmos/wiki/warnings#internal-error); unmodeled behaviour: kill(): selfdestruct (only partially modeled by halmos)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.9dd758a3",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating mortal() with the same inputs changes nothing",
+    "functions": [
+     "mortal()"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 10.97
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt/detection/aegisns_v4/raw/cgt-963acb4ff768-KobyShop/discovery"
+ ],
+ "usage": {
+  "wall_s": 42.59,
+  "cpu_s": 78.36,
+  "max_rss_kb": 376272,
+  "returncode": 0
+ }
+}

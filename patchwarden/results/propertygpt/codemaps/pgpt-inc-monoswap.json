@@ -1,0 +1,97 @@
+{
+  "schema": "aegisns.codemap/1",
+  "task_id": "pgpt-inc-monoswap",
+  "status": "OK",
+  "error": null,
+  "contracts": {
+    "SimplifiedLiquidityPool": {
+      "kind": "contract",
+      "deployable": true,
+      "lines": [
+        4,
+        21
+      ],
+      "inheritance": [],
+      "functions": {
+        "addLiquidity(address,uint256)": {
+          "name": "addLiquidity",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            10,
+            12
+          ],
+          "header": 10,
+          "lines": [
+            10,
+            11,
+            12
+          ],
+          "writes": [
+            {
+              "variable": "liquidityBalance",
+              "line": 11,
+              "op": "rmw",
+              "operator": "+",
+              "expression": "liquidityBalance[token][msg.sender] += amount",
+              "via": "function"
+            }
+          ],
+          "transfers": [],
+          "calls": [],
+          "guards": [],
+          "reads": [
+            "liquidityBalance"
+          ],
+          "condition_reads": [],
+          "auth_vars": []
+        },
+        "removeLiquidity(address,address,uint256)": {
+          "name": "removeLiquidity",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            14,
+            20
+          ],
+          "header": 14,
+          "lines": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "writes": [
+            {
+              "variable": "liquidityBalance",
+              "line": 17,
+              "op": "rmw",
+              "operator": "-",
+              "expression": "liquidityBalance[token][to] -= amount",
+              "via": "function"
+            }
+          ],
+          "transfers": [],
+          "calls": [],
+          "guards": [
+            {
+              "variable": "liquidityBalance",
+              "line": 15,
+              "expression": "require(bool,string)(liquidityBalance[token][to] >= amount,Insufficient liquidity)"
+            }
+          ],
+          "reads": [
+            "liquidityBalance"
+          ],
+          "condition_reads": [
+            "liquidityBalance"
+          ],
+          "auth_vars": []
+        }
+      }
+    }
+  }
+}

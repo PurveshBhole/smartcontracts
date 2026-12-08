@@ -1,0 +1,1148 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-ce6675da411e-TokenTraderFactory",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-ce2cf635c038",
+  "files": [
+   [
+    "Target.sol",
+    "8c4123642787cbd9eff4dbc7500b0909079652f80a22ae886092a165a616f67f"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "TokenTraderFactory"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T10:07:46Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T10:07:47Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-ce2cf635c038",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-ce2cf635c038",
+  "findings": [
+   {
+    "id": "slither-0-divide-before-multiply",
+    "claim": "finding",
+    "family": "arithmetic",
+    "requirement": "divide-before-multiply",
+    "confirmed": false,
+    "functions": [
+     "buy"
+    ],
+    "sites": [
+     {
+      "line": 117,
+      "function": "buy",
+      "role": "function"
+     },
+     {
+      "line": 120,
+      "function": "buy",
+      "role": "node"
+     },
+     {
+      "line": 131,
+      "function": "buy",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "TokenTrader.buy() (Target.sol#117-136) performs a multiplication on the result of a division:\n\t- order = msg.value / sellPrice (Target.sol#120)\n\t- ! ERC20(asset).transfer(msg.sender,order * units) (Target.sol#131)\n"
+    }
+   },
+   {
+    "id": "slither-1-divide-before-multiply",
+    "claim": "finding",
+    "family": "arithmetic",
+    "requirement": "divide-before-multiply",
+    "confirmed": false,
+    "functions": [
+     "sell"
+    ],
+    "sites": [
+     {
+      "line": 140,
+      "function": "sell",
+      "role": "function"
+     },
+     {
+      "line": 143,
+      "function": "sell",
+      "role": "node"
+     },
+     {
+      "line": 153,
+      "function": "sell",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "TokenTrader.sell(uint256) (Target.sol#140-157) performs a multiplication on the result of a division:\n\t- order = amount / units (Target.sol#143)\n\t- ! msg.sender.send(order * buyPrice) (Target.sol#153)\n"
+    }
+   },
+   {
+    "id": "slither-2-divide-before-multiply",
+    "claim": "finding",
+    "family": "arithmetic",
+    "requirement": "divide-before-multiply",
+    "confirmed": false,
+    "functions": [
+     "buy"
+    ],
+    "sites": [
+     {
+      "line": 117,
+      "function": "buy",
+      "role": "function"
+     },
+     {
+      "line": 121,
+      "function": "buy",
+      "role": "node"
+     },
+     {
+      "line": 125,
+      "function": "buy",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "TokenTrader.buy() (Target.sol#117-136) performs a multiplication on the result of a division:\n\t- can_sell = ERC20(asset).balanceOf(address(this)) / units (Target.sol#121)\n\t- change = msg.value - (can_sell * sellPrice) (Target.sol#125)\n"
+    }
+   },
+   {
+    "id": "slither-3-events-access",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "events-access",
+    "confirmed": false,
+    "functions": [
+     "transferOwnership"
+    ],
+    "sites": [
+     {
+      "line": 33,
+      "function": "transferOwnership",
+      "role": "function"
+     },
+     {
+      "line": 34,
+      "function": "transferOwnership",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "owned.transferOwnership(address) (Target.sol#33-35) should emit an event for: \n\t- owner = newOwner (Target.sol#34) \n"
+    }
+   },
+   {
+    "id": "slither-4-missing-zero-check",
+    "claim": "candidate",
+    "family": "authorization",
+    "requirement": "missing-zero-check",
+    "confirmed": false,
+    "functions": [
+     "transferOwnership"
+    ],
+    "sites": [
+     {
+      "line": 33,
+      "function": "transferOwnership",
+      "role": "variable"
+     },
+     {
+      "line": 34,
+      "function": "transferOwnership",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "owned.transferOwnership(address).newOwner (Target.sol#33) lacks a zero-check on :\n\t\t- owner = newOwner (Target.sol#34)\n"
+    }
+   },
+   {
+    "id": "slither-5-missing-zero-check",
+    "claim": "candidate",
+    "family": "authorization",
+    "requirement": "missing-zero-check",
+    "confirmed": false,
+    "functions": [
+     "TokenTrader"
+    ],
+    "sites": [
+     {
+      "line": 55,
+      "function": "TokenTrader",
+      "role": "variable"
+     },
+     {
+      "line": 63,
+      "function": "TokenTrader",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "TokenTrader.TokenTrader(address,uint256,uint256,uint256,bool,bool)._asset (Target.sol#55) lacks a zero-check on :\n\t\t- asset = _asset (Target.sol#63)\n"
+    }
+   },
+   {
+    "id": "slither-6-reentrancy-benign",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-benign",
+    "confirmed": false,
+    "functions": [
+     "createTradeContract"
+    ],
+    "sites": [
+     {
+      "line": 201,
+      "function": "createTradeContract",
+      "role": "function"
+     },
+     {
+      "line": 225,
+      "function": "createTradeContract",
+      "role": "node"
+     },
+     {
+      "line": 225,
+      "function": "createTradeContract",
+      "role": "node"
+     },
+     {
+      "line": 228,
+      "function": "createTradeContract",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Reentrancy in TokenTraderFactory.createTradeContract(address,uint256,uint256,uint256,bool,bool) (Target.sol#201-233):\n\tExternal calls:\n\t- TokenTrader(trader).transferOwnership(msg.sender) (Target.sol#225)\n\tState variables written after the call(s):\n\t- pairExits[bookid] = true (Target.sol#228)\n"
+    }
+   },
+   {
+    "id": "slither-7-reentrancy-events",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-events",
+    "confirmed": false,
+    "functions": [
+     "buy"
+    ],
+    "sites": [
+     {
+      "line": 117,
+      "function": "buy",
+      "role": "function"
+     },
+     {
+      "line": 121,
+      "function": "buy",
+      "role": "node"
+     },
+     {
+      "line": 131,
+      "function": "buy",
+      "role": "node"
+     },
+     {
+      "line": 127,
+      "function": "buy",
+      "role": "node"
+     },
+     {
+      "line": 133,
+      "function": "buy",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Reentrancy in TokenTrader.buy() (Target.sol#117-136):\n\tExternal calls:\n\t- can_sell = ERC20(asset).balanceOf(address(this)) / units (Target.sol#121)\n\t- ! ERC20(asset).transfer(msg.sender,order * units) (Target.sol#131)\n\tExternal calls sending eth:\n\t- ! msg.sender.send(change) (Target.sol#127)\n\tEvent "
+    }
+   },
+   {
+    "id": "slither-8-reentrancy-events",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-events",
+    "confirmed": false,
+    "functions": [
+     "sell"
+    ],
+    "sites": [
+     {
+      "line": 140,
+      "function": "sell",
+      "role": "function"
+     },
+     {
+      "line": 150,
+      "function": "sell",
+      "role": "node"
+     },
+     {
+      "line": 153,
+      "function": "sell",
+      "role": "node"
+     },
+     {
+      "line": 155,
+      "function": "sell",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Reentrancy in TokenTrader.sell(uint256) (Target.sol#140-157):\n\tExternal calls:\n\t- ! ERC20(asset).transferFrom(msg.sender,address(this),amount) (Target.sol#150)\n\tExternal calls sending eth:\n\t- ! msg.sender.send(order * buyPrice) (Target.sol#153)\n\tEvent emitted after the call(s):\n\t- UpdateEvent() (Tar"
+    }
+   },
+   {
+    "id": "slither-9-reentrancy-events",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-events",
+    "confirmed": false,
+    "functions": [
+     "createTradeContract"
+    ],
+    "sites": [
+     {
+      "line": 201,
+      "function": "createTradeContract",
+      "role": "function"
+     },
+     {
+      "line": 225,
+      "function": "createTradeContract",
+      "role": "node"
+     },
+     {
+      "line": 229,
+      "function": "createTradeContract",
+      "role": "node"
+     },
+     {
+      "line": 232,
+      "function": "createTradeContract",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Reentrancy in TokenTraderFactory.createTradeContract(address,uint256,uint256,uint256,bool,bool) (Target.sol#201-233):\n\tExternal calls:\n\t- TokenTrader(trader).transferOwnership(msg.sender) (Target.sol#225)\n\tEvent emitted after the call(s):\n\t- NewBook(bookid,_asset,_units) (Target.sol#229)\n\t- TradeLis"
+    }
+   },
+   {
+    "id": "slither-10-boolean-equal",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "boolean-equal",
+    "confirmed": false,
+    "functions": [
+     "createTradeContract"
+    ],
+    "sites": [
+     {
+      "line": 201,
+      "function": "createTradeContract",
+      "role": "function"
+     },
+     {
+      "line": 227,
+      "function": "createTradeContract",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "TokenTraderFactory.createTradeContract(address,uint256,uint256,uint256,bool,bool) (Target.sol#201-233) compares to a boolean constant:\n\t-pairExits[bookid] == false (Target.sol#227)\n"
+    }
+   },
+   {
+    "id": "slither-11-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "buy"
+    ],
+    "sites": [
+     {
+      "line": 135,
+      "function": "buy",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#135):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-12-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "createTradeContract"
+    ],
+    "sites": [
+     {
+      "line": 221,
+      "function": "createTradeContract",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected bookid = sha3()(_asset,_units) (Target.sol#221):\n\t- Usage of \"sha3()\" should be replaced with \"keccak256()\"\n"
+    }
+   },
+   {
+    "id": "slither-13-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "buy"
+    ],
+    "sites": [
+     {
+      "line": 127,
+      "function": "buy",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#127):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-14-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "sell"
+    ],
+    "sites": [
+     {
+      "line": 153,
+      "function": "sell",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#153):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-15-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "sell"
+    ],
+    "sites": [
+     {
+      "line": 150,
+      "function": "sell",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#150):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-16-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "onlyOwner"
+    ],
+    "sites": [
+     {
+      "line": 29,
+      "function": "onlyOwner",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#29):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-17-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "createTradeContract"
+    ],
+    "sites": [
+     {
+      "line": 210,
+      "function": "createTradeContract",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#210):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-18-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "createTradeContract"
+    ],
+    "sites": [
+     {
+      "line": 211,
+      "function": "createTradeContract",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#211):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-19-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "buy"
+    ],
+    "sites": [
+     {
+      "line": 131,
+      "function": "buy",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#131):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-20-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 236,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#236):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-21-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 1,
+      "function": null,
+      "role": "pragma"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Version constraint ^0.4.0 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow\n\t- privateCanBeOverridden\n\t"
+    }
+   },
+   {
+    "id": "slither-22-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.26 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-23-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 21,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 22,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 23,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 24,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 25,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 26,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 27,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 28,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 29,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 30,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 31,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 32,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 33,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 34,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 35,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 36,
+      "function": null,
+      "role": "contract"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Contract owned (Target.sol#21-36) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-24-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "withdrawAsset"
+    ],
+    "sites": [
+     {
+      "line": 93,
+      "function": "withdrawAsset",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter TokenTrader.withdrawAsset(uint256)._value (Target.sol#93) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-25-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "withdrawToken"
+    ],
+    "sites": [
+     {
+      "line": 101,
+      "function": "withdrawToken",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter TokenTrader.withdrawToken(address,uint256)._token (Target.sol#101) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-26-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 108,
+      "function": "withdraw",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter TokenTrader.withdraw(uint256)._value (Target.sol#108) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-27-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "createTradeContract"
+    ],
+    "sites": [
+     {
+      "line": 203,
+      "function": "createTradeContract",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter TokenTraderFactory.createTradeContract(address,uint256,uint256,uint256,bool,bool)._buyPrice (Target.sol#203) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-28-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "createTradeContract"
+    ],
+    "sites": [
+     {
+      "line": 205,
+      "function": "createTradeContract",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter TokenTraderFactory.createTradeContract(address,uint256,uint256,uint256,bool,bool)._units (Target.sol#205) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-29-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "activate"
+    ],
+    "sites": [
+     {
+      "line": 75,
+      "function": "activate",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter TokenTrader.activate(bool,bool)._sellsTokens (Target.sol#75) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-30-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "createTradeContract"
+    ],
+    "sites": [
+     {
+      "line": 204,
+      "function": "createTradeContract",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter TokenTraderFactory.createTradeContract(address,uint256,uint256,uint256,bool,bool)._sellPrice (Target.sol#204) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-31-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "createTradeContract"
+    ],
+    "sites": [
+     {
+      "line": 206,
+      "function": "createTradeContract",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter TokenTraderFactory.createTradeContract(address,uint256,uint256,uint256,bool,bool)._sellsTokens (Target.sol#206) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-32-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "activate"
+    ],
+    "sites": [
+     {
+      "line": 76,
+      "function": "activate",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter TokenTrader.activate(bool,bool)._buysTokens (Target.sol#76) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-33-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "withdrawToken"
+    ],
+    "sites": [
+     {
+      "line": 101,
+      "function": "withdrawToken",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter TokenTrader.withdrawToken(address,uint256)._value (Target.sol#101) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-34-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "createTradeContract"
+    ],
+    "sites": [
+     {
+      "line": 207,
+      "function": "createTradeContract",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter TokenTraderFactory.createTradeContract(address,uint256,uint256,uint256,bool,bool)._buysTokens (Target.sol#207) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-35-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "createTradeContract"
+    ],
+    "sites": [
+     {
+      "line": 202,
+      "function": "createTradeContract",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter TokenTraderFactory.createTradeContract(address,uint256,uint256,uint256,bool,bool)._asset (Target.sol#202) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-36-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "buy"
+    ],
+    "sites": [
+     {
+      "line": 117,
+      "function": "buy",
+      "role": "function"
+     },
+     {
+      "line": 127,
+      "function": "buy",
+      "role": "node"
+     },
+     {
+      "line": 133,
+      "function": "buy",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in TokenTrader.buy() (Target.sol#117-136):\n\tExternal calls:\n\t- ! msg.sender.send(change) (Target.sol#127)\n\tEvent emitted after the call(s):\n\t- UpdateEvent() (Target.sol#133)\n"
+    }
+   },
+   {
+    "id": "slither-37-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "sell"
+    ],
+    "sites": [
+     {
+      "line": 140,
+      "function": "sell",
+      "role": "function"
+     },
+     {
+      "line": 153,
+      "function": "sell",
+      "role": "node"
+     },
+     {
+      "line": 155,
+      "function": "sell",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in TokenTrader.sell(uint256) (Target.sol#140-157):\n\tExternal calls:\n\t- ! msg.sender.send(order * buyPrice) (Target.sol#153)\n\tEvent emitted after the call(s):\n\t- UpdateEvent() (Target.sol#155)\n"
+    }
+   },
+   {
+    "id": "slither-38-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 170,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event TokenTraderFactory.TradeListing(bytes32,address,address) (Target.sol#170) has address parameters but no indexed parameters\n"
+    }
+   },
+   {
+    "id": "slither-39-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 171,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event TokenTraderFactory.NewBook(bytes32,address,uint256) (Target.sol#171) has address parameters but no indexed parameters\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.46,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.46,
+   "cpu_s": 0.46,
+   "max_rss_kb_children": 47660
+  },
+  "contract": "TokenTrader",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.7,
+  "cpu_s": 0.7,
+  "max_rss_kb": 47660,
+  "returncode": 0
+ }
+}

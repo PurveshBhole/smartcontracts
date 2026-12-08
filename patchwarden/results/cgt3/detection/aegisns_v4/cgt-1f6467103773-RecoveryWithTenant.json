@@ -1,0 +1,334 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-1f6467103773-RecoveryWithTenant",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-57c906797908",
+  "files": [
+   [
+    "Target.sol",
+    "7502492ad313863faf9a3e5ab247f3b7562710b8968f33b6b01ee45f03e69257"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "RecoveryWithTenant"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T18:25:15Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T18:26:36Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-57c906797908",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-57c906797908",
+  "findings": [
+   {
+    "id": "idempotency.idempotent.24eecb94",
+    "family": "idempotency",
+    "template": "idempotent",
+    "requirement": "repeating configure(address,address,uint256,uint8,bytes32,bytes32) with the same inputs changes nothing",
+    "claim": "candidate",
+    "confirmed": false,
+    "applicability": "applicable",
+    "functions": [
+     "configure(address,address,uint256,uint8,bytes32,bytes32)",
+     "configure(address,address,uint256,uint8,bytes32,bytes32)"
+    ],
+    "observed": [
+     "callDestination",
+     "nonceUsed",
+     "tenant"
+    ],
+    "sites": [
+     {
+      "line": 64,
+      "function": "_checkSigned(bytes32,uint256,uint8,bytes32,bytes32)",
+      "step_function": "configure(address,address,uint256,uint8,bytes32,bytes32)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "nonceUsed[_nonce] = true",
+      "variable": "nonceUsed"
+     },
+     {
+      "line": 78,
+      "function": "configure(address,address,uint256,uint8,bytes32,bytes32)",
+      "step_function": "configure(address,address,uint256,uint8,bytes32,bytes32)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "tenant = _tenant",
+      "variable": "tenant"
+     },
+     {
+      "line": 79,
+      "function": "configure(address,address,uint256,uint8,bytes32,bytes32)",
+      "step_function": "configure(address,address,uint256,uint8,bytes32,bytes32)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "callDestination = _callDestination",
+      "variable": "callDestination"
+     }
+    ],
+    "evidence": {
+     "conclusion": "unconfirmed_counterexample",
+     "replay": "UNCONFIRMED",
+     "witness_steps": [
+      {
+       "function": "configure(address,address,uint256,uint8,bytes32,bytes32)",
+       "caller": "0x00000000000000000000000000000000000de910"
+      },
+      {
+       "function": "configure(address,address,uint256,uint8,bytes32,bytes32)",
+       "caller": "0x00000000000000000000000000000000000de910"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.9202af6c",
+    "functions": [
+     "setOracle(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: setOracle(address)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.0b1b5986",
+    "functions": [
+     "addUser(address,uint256,uint8,bytes32,bytes32)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: addUser(address,uint256,uint8,bytes32,bytes32) -> addUser(address,uint256,uint8,bytes32,bytes32)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.24eecb94",
+    "functions": [
+     "configure(address,address,uint256,uint8,bytes32,bytes32)"
+    ],
+    "status": "inconclusive",
+    "outcome": "violated_unconfirmed",
+    "budget_status": "completed",
+    "reason": "symbolic counterexample not confirmed by concrete replay"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.149e718c",
+    "functions": [
+     "setOracle(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: setOracle(address) -> setOracle(address)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 80.14,
+   "error": null
+  },
+  "contract": "RecoveryWithTenant",
+  "applicability_rejections": [
+   {
+    "family": "account_isolation",
+    "template": "account_isolation",
+    "candidate_id": "asset_consistency.account_isolation.bac3ea92",
+    "functions": [
+     "recoverUser(address,address,uint256,uint8,bytes32,bytes32)"
+    ],
+    "reason": "victim_can_be_funded: no parameter-less payable credit function to fund a second account in the initial state"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.40ba8a02",
+    "functions": [
+     "configure(address,address,uint256,uint8,bytes32,bytes32)"
+    ],
+    "reason": "function_not_privileged: configure(address,address,uint256,uint8,bytes32,bytes32) is guarded by authorization predicate(s) ['msg.sender == oracle']: a privileged caller may legitimately repeat it (rules v2)"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.24208a62",
+    "functions": [
+     "addUser(address,uint256,uint8,bytes32,bytes32)"
+    ],
+    "reason": "function_not_privileged: addUser(address,uint256,uint8,bytes32,bytes32) is guarded by authorization predicate(s) ['msg.sender == oracle']: a privileged caller may legitimately repeat it (rules v2)"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.3f861f45",
+    "functions": [
+     "recoverUser(address,address,uint256,uint8,bytes32,bytes32)"
+    ],
+    "reason": "function_not_privileged: recoverUser(address,address,uint256,uint8,bytes32,bytes32) is guarded by authorization predicate(s) ['msg.sender == oracle']: a privileged caller may legitimately repeat it (rules v2)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.7894e95f",
+    "functions": [
+     "recoverUser(address,address,uint256,uint8,bytes32,bytes32)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.0b1b5986",
+    "functions": [
+     "addUser(address,uint256,uint8,bytes32,bytes32)"
+    ],
+    "reason": "unguarded_entry: guarded by an authorization predicate (privileged issuance)"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v4/raw/cgt-1f6467103773-RecoveryWithTenant/discovery/discovery.json",
+  "process": {
+   "wall_s": 80.14,
+   "cpu_s": 96.83,
+   "max_rss_kb_children": 378424
+  },
+  "raw_sources_removed": [
+   {
+    "path": "discovery/replays/x0/replay_1/src/Target.sol",
+    "sha256": "7502492ad313863faf9a3e5ab247f3b7562710b8968f33b6b01ee45f03e69257",
+    "is_the_input": true
+   }
+  ]
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "RecoveryWithTenant",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 9,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.9202af6c",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "oracle cannot be changed by an unauthorized caller",
+    "functions": [
+     "setOracle(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "setOracle(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:parsing-error: WARNING  Skipped Destination.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.0b1b5986",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating addUser(address,uint256,uint8,bytes32,bytes32) with the same inputs changes nothing",
+    "functions": [
+     "addUser(address,uint256,uint8,bytes32,bytes32)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.24eecb94",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating configure(address,address,uint256,uint8,bytes32,bytes32) with the same inputs changes nothing",
+    "functions": [
+     "configure(address,address,uint256,uint8,bytes32,bytes32)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.149e718c",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setOracle(address) with the same inputs changes nothing",
+    "functions": [
+     "setOracle(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 5.39
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt3/detection/aegisns_v4/raw/cgt-1f6467103773-RecoveryWithTenant/discovery"
+ ],
+ "usage": {
+  "wall_s": 80.88,
+  "cpu_s": 98.22,
+  "max_rss_kb": 378424,
+  "returncode": 0
+ }
+}

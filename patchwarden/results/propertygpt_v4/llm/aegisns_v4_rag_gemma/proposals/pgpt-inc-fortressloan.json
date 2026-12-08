@@ -1,0 +1,719 @@
+{
+ "schema": "aegisns.pgpt_v4_proposal/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4_rag_gemma.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-fortressloan",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "in-7b539883b02e",
+  "files": [
+   [
+    "Target.sol",
+    "ebb6266c59403334312b13e57a1f7f4fdc8d16a76790bf2be892d373fa203a3f"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "VulnerableSubmit"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T11:34:23Z",
+ "arm": "aegisns_v4_rag_gemma",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "gemma4:31b",
+  "digest_listed": "221b330d11a8",
+  "modified_at_listed": "2026-04-02T09:00:00-08:00",
+  "parameters_listed": "32682372656 (BF16)",
+  "context_length_listed": 262144,
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 131072,
+   "num_predict": 65536
+  },
+  "seed": "0 for the first call of every arm on every unit; call n uses seed n-1",
+  "request_timeout_s": 1200.0,
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "retrieval": true,
+ "knowledge_base": {
+  "commit": "24a80982a6d3d69ad70a114490847d4cccc0609e",
+  "files": {
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality.csv": "ca068d2c90203400788b5a6fe54923acbfab5dc11b60b78a79df96045775beae",
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality_responses.csv": "ca09bd3764eb7607d685f430c197633df27be55082f1f16f8962e21318b6bce8"
+  }
+ },
+ "served_listing": {
+  "digest": "221b330d11a8",
+  "modified_at": "2026-04-02T09:00:00-08:00",
+  "matches_preregistered": true
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties_v4/1",
+  "unit": "pgpt-inc-fortressloan",
+  "contract": "VulnerableSubmit",
+  "view": {
+   "contract": "VulnerableSubmit",
+   "entry_points": [
+    {
+     "signature": "submit(uint256,string)",
+     "params": [
+      "_dataTimestamp",
+      "_data"
+     ],
+     "payable": false
+    }
+   ],
+   "variables": [
+    {
+     "name": "lastDataTimestamp",
+     "type": "uint256"
+    }
+   ],
+   "views": [
+    "lastDataTimestamp() returns uint256 [public variable]"
+   ]
+  },
+  "calls": [
+   {
+    "purpose": "select",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 25456954f72c2e8fda582d6a1815883fa95588729331076189c51e10f3879237, 53035 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\"selected\": [\n  {\"id\": \"kb291\", \"reason\": \"This property verifies that a 'set' function correctly updates a state variable and that the 'get' function returns that exact value. This is directly applicable to verifying that `submit` correctly updates `lastDataTimestamp`.\"},\n  {\"id\": \"kb028\", \"reason\": \"This property checks that a specific state variable (a timestamp/accumulator) always increases after a function call. This is the core logic of the `submit` function, which requires `_dataTimestamp > lastDataTimestamp`.\"},\n  {\"id\": \"kb081\", \"reason\": \"This property uses a 'whoChanged' pattern to ensure that calling an arbitrary function does not unexpectedly modify a specific state variable. This is useful for ensuring that only the `submit` function (and not other potential future functions) can modify `lastDataTimestamp`.\"}\n]}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "select",
+     "call": 1,
+     "seed": 0,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "e43cb8f14654bc681b34943da662bc29258cdda2a9c1d91ade6c2af486ef519d",
+     "started_utc": "2026-12-04T11:34:20Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T11:34:20Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.284
+      }
+     ],
+     "wall_s": 1.284,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 13752,
+      "output_tokens": 200,
+      "total_duration_s": 1.0552,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 850,
+     "thinking_chars": 0,
+     "content_sha256": "9c663253bed33b673e2510f17e633427895eb2d3fcf5c5d042ddf654721ee726",
+     "outcome": "ok"
+    }
+   },
+   {
+    "purpose": "propose",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 6e7842d1a379ac41428c8102ca874265ae583b8aff61024038fb6026c833ec5f, 8612 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"lastDataTimestamp should only increase\",\n      \"family\": \"state_transition\",\n      \"kind\": \"transition\",\n      \"require\": \"true\",\n      \"ensure\": \"post.lastDataTimestamp() >= pre.lastDataTimestamp()\"\n    },\n    {\n      \"title\": \"submit updates lastDataTimestamp to the provided value\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"submit(uint256,string)\",\n      \"require\": \"arg._dataTimestamp > pre.lastDataTimestamp()\",\n      \"ensure\": \"post.lastDataTimestamp() == arg._dataTimestamp\"\n    },\n    {\n      \"title\": \"submit fails if timestamp is not strictly increasing\",\n      \"family\": \"state_transition\",\n      \"kind\": \"function\",\n      \"function\": \"submit(uint256,string)\",\n      \"require\": \"arg._dataTimestamp <= pre.lastDataTimestamp()\",\n      \"ensure\": \"post.lastDataTimestamp() == pre.lastDataTimestamp()\"\n    },\n    {\n      \"title\": \"lastDataTimestamp cannot be reset to zero after first submission\",\n      \"family\": \"state_transition\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post.lastDataTimestamp() >= 0\"\n    },\n    {\n      \"title\": \"lastDataTimestamp cannot be decreased by any caller\",\n      \"family\": \"state_transition\",\n      \"kind\": \"transition\",\n      \"require\": \"true\",\n      \"ensure\": \"post.lastDataTimestamp() >= pre.lastDataTimestamp()\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "propose",
+     "call": 2,
+     "seed": 1,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 1
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "8b6d8b01aa05be7886347c7b151ca0f733c36684359a46bb0be1f6d59693467a",
+     "started_utc": "2026-12-04T11:34:22Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T11:34:22Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.163
+      }
+     ],
+     "wall_s": 1.163,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 2189,
+      "output_tokens": 387,
+      "total_duration_s": 0.9516,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 1359,
+     "thinking_chars": 0,
+     "content_sha256": "ea37b2f85b9b5adda9cf8d03fca91cb038d722ee98f1ec1029fea5f709c0d955",
+     "outcome": "ok"
+    },
+    "round": 0,
+    "accepted": 4,
+    "errors": []
+   }
+  ],
+  "accepted": [
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.0",
+    "title": "lastDataTimestamp should only increase",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "VulnerableSubmit",
+     "functions": [
+      "submit(uint256,string)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.lastDataTimestamp() >= pre.lastDataTimestamp()",
+     "observes": [],
+     "declared_family": "state_transition"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "state_transition",
+      "raw": {
+       "title": "lastDataTimestamp should only increase",
+       "family": "state_transition",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.lastDataTimestamp() >= pre.lastDataTimestamp()"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.1",
+    "title": "submit updates lastDataTimestamp to the provided value",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableSubmit",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "submit(uint256,string)"
+     ]
+    },
+    "params": {
+     "function": "submit(uint256,string)",
+     "require": "arg._dataTimestamp > pre.lastDataTimestamp()",
+     "ensure": "post.lastDataTimestamp() == arg._dataTimestamp",
+     "observes": [],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "submit updates lastDataTimestamp to the provided value",
+       "family": "accounting",
+       "kind": "function",
+       "function": "submit(uint256,string)",
+       "require": "arg._dataTimestamp > pre.lastDataTimestamp()",
+       "ensure": "post.lastDataTimestamp() == arg._dataTimestamp"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "submit(uint256,string)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.2",
+    "title": "submit fails if timestamp is not strictly increasing",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableSubmit",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "submit(uint256,string)"
+     ]
+    },
+    "params": {
+     "function": "submit(uint256,string)",
+     "require": "arg._dataTimestamp <= pre.lastDataTimestamp()",
+     "ensure": "post.lastDataTimestamp() == pre.lastDataTimestamp()",
+     "observes": [],
+     "declared_family": "state_transition"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "state_transition",
+      "raw": {
+       "title": "submit fails if timestamp is not strictly increasing",
+       "family": "state_transition",
+       "kind": "function",
+       "function": "submit(uint256,string)",
+       "require": "arg._dataTimestamp <= pre.lastDataTimestamp()",
+       "ensure": "post.lastDataTimestamp() == pre.lastDataTimestamp()"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "submit(uint256,string)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.3",
+    "title": "lastDataTimestamp cannot be reset to zero after first submission",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "VulnerableSubmit",
+     "functions": [
+      "submit(uint256,string)"
+     ]
+    },
+    "params": {
+     "invariant": "post.lastDataTimestamp() >= 0",
+     "observes": [],
+     "declared_family": "state_transition"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "state_transition",
+      "raw": {
+       "title": "lastDataTimestamp cannot be reset to zero after first submission",
+       "family": "state_transition",
+       "kind": "invariant",
+       "invariant": "post.lastDataTimestamp() >= 0"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   }
+  ],
+  "rejected": [],
+  "duplicates": 1,
+  "limits": {
+   "max_calls": 11,
+   "max_repairs": 9,
+   "model_wall_s": 2400.0,
+   "max_properties": 16,
+   "max_source_chars": 120000,
+   "shortlist": 40,
+   "max_examples": 6,
+   "shortlist_rule_chars": 1200,
+   "example_rule_chars": 4000,
+   "invariant_depth": 3,
+   "transition_depth": 2
+  },
+  "retrieval": {
+   "query_words": [
+    "constructor",
+    "data",
+    "last",
+    "slither",
+    "submit",
+    "variables",
+    "vulnerable"
+   ],
+   "shortlist": [
+    {
+     "id": "kb598",
+     "name": "queueDoesntModifyStateVariables",
+     "score": 8.5919
+    },
+    {
+     "id": "kb596",
+     "name": "queueDoesntModifyStateVariables",
+     "score": 8.5565
+    },
+    {
+     "id": "kb099",
+     "name": "balance_contract_GE_protocolFees",
+     "score": 7.3408
+    },
+    {
+     "id": "kb100",
+     "name": "balance_vs_protocol_Liquidity",
+     "score": 7.3235
+    },
+    {
+     "id": "kb102",
+     "name": "protocolFees_state",
+     "score": 7.2926
+    },
+    {
+     "id": "kb098",
+     "name": "withdraw_amount",
+     "score": 7.0435
+    },
+    {
+     "id": "kb583",
+     "name": "minDelayLtMaxDelay",
+     "score": 6.0301
+    },
+    {
+     "id": "kb291",
+     "name": "getAndSetAccountContext",
+     "score": 6.0263
+    },
+    {
+     "id": "kb605",
+     "name": "minDelayLtMaxDelay",
+     "score": 5.9997
+    },
+    {
+     "id": "kb290",
+     "name": "noChangeToOther",
+     "score": 5.9512
+    },
+    {
+     "id": "kb410",
+     "name": "legacyRolesAreNotUsedInNewRoles",
+     "score": 5.9449
+    },
+    {
+     "id": "kb414",
+     "name": "viewFunctionsDoNotRevert",
+     "score": 5.8421
+    },
+    {
+     "id": "kb105",
+     "name": "zeroBalancesAfterRebalance",
+     "score": 5.8109
+    },
+    {
+     "id": "kb416",
+     "name": "viewFunctionsDoNotRevert",
+     "score": 5.7977
+    },
+    {
+     "id": "kb103",
+     "name": "zeroBalancesAfterRebalance",
+     "score": 5.7772
+    },
+    {
+     "id": "kb189",
+     "name": "initalizeEffects",
+     "score": 5.7515
+    },
+    {
+     "id": "kb111",
+     "name": "integrityOfMulDiv",
+     "score": 5.2437
+    },
+    {
+     "id": "kb469",
+     "name": "additiveBurn",
+     "score": 4.6091
+    },
+    {
+     "id": "kb081",
+     "name": "whoChangedBalanceOfUserId",
+     "score": 4.5908
+    },
+    {
+     "id": "kb028",
+     "name": "updatePool_increases_accRJoePerShare",
+     "score": 4.4007
+    },
+    {
+     "id": "kb471",
+     "name": "canBurnAtZero",
+     "score": 4.3403
+    },
+    {
+     "id": "kb468",
+     "name": "burnZeroDoesntChangeBalance",
+     "score": 4.3062
+    },
+    {
+     "id": "kb466",
+     "name": "burnNoChangeToOther",
+     "score": 4.2952
+    },
+    {
+     "id": "kb404",
+     "name": "no_promoting_without_upvotes",
+     "score": 4.2936
+    },
+    {
+     "id": "kb486",
+     "name": "burnNoChangeToOther",
+     "score": 4.2787
+    },
+    {
+     "id": "kb420",
+     "name": "getCLMFees_LEQ_ATokenBAL_RW",
+     "score": 4.2441
+    },
+    {
+     "id": "kb434",
+     "name": "burnNoChangeToOther",
+     "score": 4.1033
+    },
+    {
+     "id": "kb465",
+     "name": "integrityBurn",
+     "score": 4.0977
+    },
+    {
+     "id": "kb437",
+     "name": "burnZeroDoesntChangeBalance",
+     "score": 4.0864
+    },
+    {
+     "id": "kb440",
+     "name": "additiveBurn",
+     "score": 4.0864
+    },
+    {
+     "id": "kb439",
+     "name": "integrityOfBurn",
+     "score": 4.0641
+    },
+    {
+     "id": "kb491",
+     "name": "additiveBurn",
+     "score": 4.0585
+    },
+    {
+     "id": "kb490",
+     "name": "integrityBurn",
+     "score": 4.0475
+    },
+    {
+     "id": "kb472",
+     "name": "canBurnAtZero",
+     "score": 3.8351
+    },
+    {
+     "id": "kb510",
+     "name": "integirtyBalanceOfTotalSupplyOnBurn",
+     "score": 3.7564
+    },
+    {
+     "id": "kb422",
+     "name": "getCLMFees_LEQ_ATokenBAL_DM_other",
+     "score": 3.6596
+    },
+    {
+     "id": "kb438",
+     "name": "inverseMintBurn",
+     "score": 3.5973
+    },
+    {
+     "id": "kb470",
+     "name": "inverseMintBurn",
+     "score": 3.5973
+    },
+    {
+     "id": "kb286",
+     "name": "oracleRatesBlandedIntoRateWindow",
+     "score": 3.5231
+    },
+    {
+     "id": "kb284",
+     "name": "oracleRatesBlandedIntoRateWindow",
+     "score": 3.5178
+    }
+   ],
+   "selected": [
+    {
+     "id": "kb291",
+     "reason": "This property verifies that a 'set' function correctly updates a state variable and that the 'get' function returns that exact value. This is directly applicable to verifying that `submit` correctly updates `lastDataTimestamp`."
+    },
+    {
+     "id": "kb028",
+     "reason": "This property checks that a specific state variable (a timestamp/accumulator) always increases after a function call. This is the core logic of the `submit` function, which requires `_dataTimestamp > lastDataTimestamp`."
+    },
+    {
+     "id": "kb081",
+     "reason": "This property uses a 'whoChanged' pattern to ensure that calling an arbitrary function does not unexpectedly modify a specific state variable. This is useful for ensuring that only the `submit` function (and not other potential future functions) can modify `lastDataTimestamp`."
+    }
+   ],
+   "source": "model"
+  },
+  "properties": 4,
+  "budget": {
+   "max_calls": 11,
+   "calls": 2,
+   "budget_s": 2400.0,
+   "started_utc": "2026-12-04T11:34:20Z",
+   "elapsed_s": 2.453,
+   "remaining_s": 2397.547,
+   "expired": false,
+   "events": []
+  }
+ },
+ "status": "ok",
+ "child_wall_s": 3.07,
+ "child_peak_rss_kb": 74152,
+ "usage": {
+  "wall_s": 3.51,
+  "cpu_s": 0.74,
+  "max_rss_kb": 74152,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T11:34:23Z"
+}

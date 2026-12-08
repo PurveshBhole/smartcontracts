@@ -1,0 +1,187 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-fed5fc34185c-DocumentRegistry",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-c4abdff5bde2",
+  "files": [
+   [
+    "Target.sol",
+    "eb6d9ffaadceb6e31bba71b2bc4470aa9de979ee602afe973db973dc6bb7a8d5"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "DocumentRegistry"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-07T03:13:01Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-07T03:13:33Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-c4abdff5bde2",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-c4abdff5bde2",
+  "findings": [],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "clearData(bytes32,string)",
+     "donate(bytes32)",
+     "fallback",
+     "register(bytes32)",
+     "registerTo(address,bytes32)",
+     "setData(bytes32,string,string)",
+     "transfer(bytes32,address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 6 sequence check(s) inconclusive: donate(bytes32) -> donate(bytes32), donate(bytes32), <fallback> -> donate(bytes32), setData(bytes32,string,string) -> donate(bytes32), clearData(bytes32,string) -> donate(bytes32), transfer(bytes32,address) -> donate(bytes32)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 31.2,
+   "error": null
+  },
+  "contract": "DocumentRegistry",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.1aa13091",
+    "functions": [
+     "register(bytes32)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; documents: assigned msg.sender; documents: assigned other; owned: assigned param:_hash; documents: assigned expr"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.42230ab1",
+    "functions": [
+     "registerTo(address,bytes32)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; documents: assigned param:_owner; documents: assigned other; owned: assigned param:_hash; documents: assigned expr"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.4af4d908",
+    "functions": [
+     "setData(bytes32,string,string)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; documents: assigned other; documents: assigned param:_name; documents: assigned param:_data; documents: assigned other; fixed_size_arguments: dynamic-size argument"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.6c02803d",
+    "functions": [
+     "clearData(bytes32,string)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; documents: assigned storage:documents; documents: delete; documents: delete; fixed_size_arguments: dynamic-size argument"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.7038eae7",
+    "functions": [
+     "transfer(bytes32,address)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; owned: assigned storage:owned; owned: delete; owned: assigned param:_hash; documents: assigned expr; documents: assigned param:_newOwner"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v4/raw/cgt-fed5fc34185c-DocumentRegistry/discovery/discovery.json",
+  "process": {
+   "wall_s": 31.2,
+   "cpu_s": 44.78,
+   "max_rss_kb_children": 368780
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "DocumentRegistry",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 10,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "donate(bytes32)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "donate(bytes32)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 6.08
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt3/detection/aegisns_v4/raw/cgt-fed5fc34185c-DocumentRegistry/discovery"
+ ],
+ "usage": {
+  "wall_s": 31.92,
+  "cpu_s": 45.77,
+  "max_rss_kb": 368780,
+  "returncode": 0
+ }
+}

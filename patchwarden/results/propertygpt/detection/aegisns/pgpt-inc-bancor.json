@@ -1,0 +1,163 @@
+{
+  "schema": "aegisns.propertygpt_tool_run/1",
+  "protocol_sha256": "ed212005738e6068928085e60a82d8496ec615da7d7d6f4d8d80605d1ba2a7f5",
+  "tool": "aegisns",
+  "tool_info": {
+    "name": "aegisns",
+    "kind": "detection",
+    "repository": "this repository",
+    "pinned": "rules hash f0acc0e40298cddf (frozen at Phase 3.1)",
+    "license": "-",
+    "documented_inputs": "the blind task view (sanitized sources, compiler)",
+    "documented_requirements": "Slither, Halmos/Z3, Foundry",
+    "scope": [
+      "access_control",
+      "arithmetic",
+      "state_transition",
+      "accounting",
+      "multi_transaction"
+    ],
+    "inspected": "frozen detector; Phase 3.1 protocol (hard per-contract limit)",
+    "notes": []
+  },
+  "unit_id": "pgpt-inc-bancor",
+  "inputs_given": {
+    "blind_id": "in-c2d54a220274",
+    "files": [
+      [
+        "Target.sol",
+        "6c92527747aec28b8fab29680bfb9322a12058f58296c20fb758f60a9eebb599"
+      ]
+    ],
+    "entry_file": "Target.sol",
+    "compiler": {
+      "evm_version": null,
+      "optimizer": false,
+      "optimizer_runs": 200,
+      "version": "0.8.0"
+    },
+    "contract_candidates": [
+      "VulnerableBancor"
+    ]
+  },
+  "constraints": {
+    "sequential": true,
+    "cpus": "0,1",
+    "address_space_limit_bytes": 8589934592,
+    "budget_s": 240.0
+  },
+  "started_utc": "2026-12-03T14:42:54Z",
+  "status": "EXECUTED",
+  "finished_utc": "2026-12-03T14:42:55Z",
+  "findings_record": {
+    "schema": "aegisns.findings/1",
+    "tool": {
+      "name": "aegisns",
+      "version": "rules f0acc0e40298cddf",
+      "config": {
+        "time_limit_s": 240.0,
+        "mode": "blind"
+      }
+    },
+    "case_id": "in-c2d54a220274",
+    "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-c2d54a220274",
+    "findings": [],
+    "checks": [],
+    "run": {
+      "status": "completed",
+      "wall_s": 0.66,
+      "error": null
+    },
+    "contract": "VulnerableBancor",
+    "applicability_rejections": [
+      {
+        "family": "account_isolation",
+        "template": "account_isolation",
+        "candidate_id": "asset_consistency.account_isolation.82d62f3d",
+        "functions": [
+          "safeTransferFrom(address,address,address,uint256)",
+          "transferFrom(address,address,uint256)"
+        ],
+        "reason": "victim_can_be_funded: no parameter-less payable credit function to fund a second account in the initial state"
+      },
+      {
+        "family": "arithmetic",
+        "template": "no_wraparound",
+        "candidate_id": "arithmetic.no_wraparound.353517d6",
+        "functions": [
+          "transferFrom(address,address,uint256)"
+        ],
+        "reason": "wrapping_arithmetic_possible: solc 0.8 >= 0.8 and the update is checked: an overflow/underflow reverts instead of wrapping"
+      },
+      {
+        "family": "arithmetic",
+        "template": "no_wraparound",
+        "candidate_id": "arithmetic.no_wraparound.4bdb20ab",
+        "functions": [
+          "transferFrom(address,address,uint256)"
+        ],
+        "reason": "wrapping_arithmetic_possible: solc 0.8 >= 0.8 and the update is checked: an overflow/underflow reverts instead of wrapping"
+      },
+      {
+        "family": "arithmetic",
+        "template": "no_wraparound",
+        "candidate_id": "arithmetic.no_wraparound.359ce0e3",
+        "functions": [
+          "safeTransferFrom(address,address,address,uint256)"
+        ],
+        "reason": "wrapping_arithmetic_possible: solc 0.8 >= 0.8 and the update is checked: an overflow/underflow reverts instead of wrapping"
+      },
+      {
+        "family": "arithmetic",
+        "template": "no_wraparound",
+        "candidate_id": "arithmetic.no_wraparound.8e68d1f1",
+        "functions": [
+          "safeTransferFrom(address,address,address,uint256)"
+        ],
+        "reason": "wrapping_arithmetic_possible: solc 0.8 >= 0.8 and the update is checked: an overflow/underflow reverts instead of wrapping"
+      },
+      {
+        "family": "idempotency",
+        "template": "idempotent",
+        "candidate_id": "idempotency.idempotent.9f0bb8a9",
+        "functions": [
+          "approve(address,uint256)"
+        ],
+        "reason": "assigns_from_inputs: no observable assignment from inputs/constants; allowance: assigned param:amount"
+      },
+      {
+        "family": "idempotency",
+        "template": "idempotent",
+        "candidate_id": "idempotency.idempotent.4b6685e7",
+        "functions": [
+          "transferFrom(address,address,uint256)"
+        ],
+        "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balanceOf: read-modify-write (- param:value) accumulates on every call; balanceOf: read-modify-write (+ param:value) accumulates on every call; allowance: read-modify-write (- param:value) accumulates on every call"
+      },
+      {
+        "family": "idempotency",
+        "template": "idempotent",
+        "candidate_id": "idempotency.idempotent.6a00c340",
+        "functions": [
+          "safeTransferFrom(address,address,address,uint256)"
+        ],
+        "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balanceOf: read-modify-write (- param:_value) accumulates on every call; balanceOf: read-modify-write (+ param:_value) accumulates on every call; allowance: read-modify-write (- param:_value) accumulates on every call"
+      }
+    ],
+    "discovery_path": "results/propertygpt/detection/aegisns/raw/pgpt-inc-bancor/discovery/discovery.json",
+    "process": {
+      "wall_s": 0.66,
+      "cpu_s": 0.44,
+      "max_rss_kb_children": 67520
+    }
+  },
+  "raw": [
+    "results/propertygpt/detection/aegisns/raw/pgpt-inc-bancor/discovery"
+  ],
+  "usage": {
+    "wall_s": 1.15,
+    "cpu_s": 1.15,
+    "max_rss_kb": 67520,
+    "returncode": 0
+  }
+}

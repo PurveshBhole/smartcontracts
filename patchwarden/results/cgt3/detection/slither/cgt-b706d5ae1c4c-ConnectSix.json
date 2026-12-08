@@ -1,0 +1,1025 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-b706d5ae1c4c-ConnectSix",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-add5aa4708e8",
+  "files": [
+   [
+    "Target.sol",
+    "13ebde394e20019642d37034287b2cdfd8d021a0e01f0f57a1c7c12d79ce3a15"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "ConnectSix"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T10:06:57Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T10:06:58Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-add5aa4708e8",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-add5aa4708e8",
+  "findings": [
+   {
+    "id": "slither-0-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "new_game"
+    ],
+    "sites": [
+     {
+      "line": 30,
+      "function": "new_game",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "ConnectSix.new_game(uint256,uint256) (Target.sol#30-40) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n"
+    }
+   },
+   {
+    "id": "slither-1-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "join_game"
+    ],
+    "sites": [
+     {
+      "line": 42,
+      "function": "join_game",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "ConnectSix.join_game(uint256) (Target.sol#42-52) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n"
+    }
+   },
+   {
+    "id": "slither-2-variable-scope",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "variable-scope",
+    "confirmed": false,
+    "functions": [
+     "claim_victory"
+    ],
+    "sites": [
+     {
+      "line": 144,
+      "function": "claim_victory",
+      "role": "variable"
+     },
+     {
+      "line": 124,
+      "function": "claim_victory",
+      "role": "function"
+     },
+     {
+      "line": 138,
+      "function": "claim_victory",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "High",
+     "description": "Variable 'ConnectSix.claim_victory(uint256,uint8,uint8,uint8).dy (Target.sol#144)' in ConnectSix.claim_victory(uint256,uint8,uint8,uint8) (Target.sol#124-165) potentially used before declaration: g.board[x - j * dx][y + j * dy] != g.board[x][y] (Target.sol#138)\n"
+    }
+   },
+   {
+    "id": "slither-3-variable-scope",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "variable-scope",
+    "confirmed": false,
+    "functions": [
+     "claim_victory"
+    ],
+    "sites": [
+     {
+      "line": 143,
+      "function": "claim_victory",
+      "role": "variable"
+     },
+     {
+      "line": 124,
+      "function": "claim_victory",
+      "role": "function"
+     },
+     {
+      "line": 138,
+      "function": "claim_victory",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "High",
+     "description": "Variable 'ConnectSix.claim_victory(uint256,uint8,uint8,uint8).dx (Target.sol#143)' in ConnectSix.claim_victory(uint256,uint8,uint8,uint8) (Target.sol#124-165) potentially used before declaration: g.board[x - j * dx][y + j * dy] != g.board[x][y] (Target.sol#138)\n"
+    }
+   },
+   {
+    "id": "slither-4-timestamp",
+    "claim": "candidate",
+    "family": "environment_dependence",
+    "requirement": "timestamp",
+    "confirmed": false,
+    "functions": [
+     "claim_time_victory"
+    ],
+    "sites": [
+     {
+      "line": 114,
+      "function": "claim_time_victory",
+      "role": "function"
+     },
+     {
+      "line": 116,
+      "function": "claim_time_victory",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "ConnectSix.claim_time_victory(uint256) (Target.sol#114-122) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- g.winner != 0 || g.deadline == 0 || now <= g.deadline (Target.sol#116)\n"
+    }
+   },
+   {
+    "id": "slither-5-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "make_move"
+    ],
+    "sites": [
+     {
+      "line": 84,
+      "function": "make_move",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#84):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-6-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "pay_winner"
+    ],
+    "sites": [
+     {
+      "line": 110,
+      "function": "pay_winner",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#110):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-7-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "single_move"
+    ],
+    "sites": [
+     {
+      "line": 76,
+      "function": "single_move",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#76):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-8-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "single_move"
+    ],
+    "sites": [
+     {
+      "line": 72,
+      "function": "single_move",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#72):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-9-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "claim_time_victory"
+    ],
+    "sites": [
+     {
+      "line": 117,
+      "function": "claim_time_victory",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#117):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-10-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "claim_victory"
+    ],
+    "sites": [
+     {
+      "line": 131,
+      "function": "claim_victory",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#131):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-11-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "claim_victory"
+    ],
+    "sites": [
+     {
+      "line": 139,
+      "function": "claim_victory",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#139):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-12-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "claim_victory"
+    ],
+    "sites": [
+     {
+      "line": 158,
+      "function": "claim_victory",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#158):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-13-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "join_game"
+    ],
+    "sites": [
+     {
+      "line": 45,
+      "function": "join_game",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#45):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-14-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-15-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "move_history"
+    ],
+    "sites": [
+     {
+      "line": 66,
+      "function": "move_history",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter ConnectSix.move_history(uint256).game_num (Target.sol#66) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-16-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "player_1"
+    ],
+    "sites": [
+     {
+      "line": 54,
+      "function": "player_1",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function ConnectSix.player_1(uint256) (Target.sol#54-56) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-17-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "new_game"
+    ],
+    "sites": [
+     {
+      "line": 30,
+      "function": "new_game",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter ConnectSix.new_game(uint256,uint256)._time_per_move (Target.sol#30) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-18-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "claim_time_victory"
+    ],
+    "sites": [
+     {
+      "line": 114,
+      "function": "claim_time_victory",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function ConnectSix.claim_time_victory(uint256) (Target.sol#114-122) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-19-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "new_game"
+    ],
+    "sites": [
+     {
+      "line": 30,
+      "function": "new_game",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function ConnectSix.new_game(uint256,uint256) (Target.sol#30-40) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-20-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "pay_winner"
+    ],
+    "sites": [
+     {
+      "line": 106,
+      "function": "pay_winner",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter ConnectSix.pay_winner(uint256).game_num (Target.sol#106) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-21-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "make_move"
+    ],
+    "sites": [
+     {
+      "line": 81,
+      "function": "make_move",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter ConnectSix.make_move(uint256,uint8,uint8,uint8,uint8).game_num (Target.sol#81) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-22-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "make_move_and_claim_victory"
+    ],
+    "sites": [
+     {
+      "line": 101,
+      "function": "make_move_and_claim_victory",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter ConnectSix.make_move_and_claim_victory(uint256,uint8,uint8,uint8,uint8,uint8,uint8,uint8).game_num (Target.sol#101) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-23-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "join_game"
+    ],
+    "sites": [
+     {
+      "line": 42,
+      "function": "join_game",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function ConnectSix.join_game(uint256) (Target.sol#42-52) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-24-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "pay_winner"
+    ],
+    "sites": [
+     {
+      "line": 106,
+      "function": "pay_winner",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function ConnectSix.pay_winner(uint256) (Target.sol#106-112) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-25-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "join_game"
+    ],
+    "sites": [
+     {
+      "line": 42,
+      "function": "join_game",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter ConnectSix.join_game(uint256).game_num (Target.sol#42) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-26-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "player_1"
+    ],
+    "sites": [
+     {
+      "line": 54,
+      "function": "player_1",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter ConnectSix.player_1(uint256).game_num (Target.sol#54) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-27-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "player_2"
+    ],
+    "sites": [
+     {
+      "line": 58,
+      "function": "player_2",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function ConnectSix.player_2(uint256) (Target.sol#58-60) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-28-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "single_move"
+    ],
+    "sites": [
+     {
+      "line": 70,
+      "function": "single_move",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function ConnectSix.single_move(uint256,uint8,uint8) (Target.sol#70-79) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-29-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "move_history"
+    ],
+    "sites": [
+     {
+      "line": 66,
+      "function": "move_history",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function ConnectSix.move_history(uint256) (Target.sol#66-68) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-30-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "player_2"
+    ],
+    "sites": [
+     {
+      "line": 58,
+      "function": "player_2",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter ConnectSix.player_2(uint256).game_num (Target.sol#58) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-31-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "single_move"
+    ],
+    "sites": [
+     {
+      "line": 70,
+      "function": "single_move",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter ConnectSix.single_move(uint256,uint8,uint8).game_num (Target.sol#70) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-32-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "board"
+    ],
+    "sites": [
+     {
+      "line": 62,
+      "function": "board",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter ConnectSix.board(uint256,uint8,uint8).game_num (Target.sol#62) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-33-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "make_move"
+    ],
+    "sites": [
+     {
+      "line": 81,
+      "function": "make_move",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function ConnectSix.make_move(uint256,uint8,uint8,uint8,uint8) (Target.sol#81-99) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-34-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "new_game"
+    ],
+    "sites": [
+     {
+      "line": 30,
+      "function": "new_game",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter ConnectSix.new_game(uint256,uint256).opponent_stake (Target.sol#30) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-35-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "make_move_and_claim_victory"
+    ],
+    "sites": [
+     {
+      "line": 101,
+      "function": "make_move_and_claim_victory",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function ConnectSix.make_move_and_claim_victory(uint256,uint8,uint8,uint8,uint8,uint8,uint8,uint8) (Target.sol#101-104) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-36-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "claim_victory"
+    ],
+    "sites": [
+     {
+      "line": 124,
+      "function": "claim_victory",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function ConnectSix.claim_victory(uint256,uint8,uint8,uint8) (Target.sol#124-165) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-37-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "claim_victory"
+    ],
+    "sites": [
+     {
+      "line": 124,
+      "function": "claim_victory",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter ConnectSix.claim_victory(uint256,uint8,uint8,uint8).game_num (Target.sol#124) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-38-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "claim_time_victory"
+    ],
+    "sites": [
+     {
+      "line": 114,
+      "function": "claim_time_victory",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter ConnectSix.claim_time_victory(uint256).game_num (Target.sol#114) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-39-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "claim_time_victory",
+     "pay_winner"
+    ],
+    "sites": [
+     {
+      "line": 114,
+      "function": "claim_time_victory",
+      "role": "function"
+     },
+     {
+      "line": 120,
+      "function": "claim_time_victory",
+      "role": "node"
+     },
+     {
+      "line": 109,
+      "function": "pay_winner",
+      "role": "node"
+     },
+     {
+      "line": 121,
+      "function": "claim_time_victory",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in ConnectSix.claim_time_victory(uint256) (Target.sol#114-122):\n\tExternal calls:\n\t- pay_winner(game_num) (Target.sol#120)\n\t\t- amount > 0 && ! g.players[g.winner].send(amount) (Target.sol#109)\n\tEvent emitted after the call(s):\n\t- LogVictory(game_num,g.winner) (Target.sol#121)\n"
+    }
+   },
+   {
+    "id": "slither-40-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "claim_victory",
+     "pay_winner"
+    ],
+    "sites": [
+     {
+      "line": 124,
+      "function": "claim_victory",
+      "role": "function"
+     },
+     {
+      "line": 163,
+      "function": "claim_victory",
+      "role": "node"
+     },
+     {
+      "line": 109,
+      "function": "pay_winner",
+      "role": "node"
+     },
+     {
+      "line": 164,
+      "function": "claim_victory",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in ConnectSix.claim_victory(uint256,uint8,uint8,uint8) (Target.sol#124-165):\n\tExternal calls:\n\t- pay_winner(game_num) (Target.sol#163)\n\t\t- amount > 0 && ! g.players[g.winner].send(amount) (Target.sol#109)\n\tEvent emitted after the call(s):\n\t- LogVictory(game_num,g.winner) (Target.sol#164)\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.5,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.5,
+   "cpu_s": 0.5,
+   "max_rss_kb_children": 48048
+  },
+  "contract": "ConnectSix",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.79,
+  "cpu_s": 0.79,
+  "max_rss_kb": 48048,
+  "returncode": 0
+ }
+}

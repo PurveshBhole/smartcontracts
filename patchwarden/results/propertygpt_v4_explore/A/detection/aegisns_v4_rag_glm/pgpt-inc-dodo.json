@@ -1,0 +1,712 @@
+{
+ "schema": "aegisns.propertygpt_v4_run/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4_rag_glm",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-dodo",
+ "code_deviations": [
+  "V4-D2"
+ ],
+ "inputs_given": {
+  "blind_id": "in-167fe287b6f7",
+  "files": [
+   [
+    "Target.sol",
+    "c0c6bd4c6ad56daaabaa5e09f147640143b26513014b34ac0ecf5c4118608f63"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.6.9"
+  },
+  "contract_candidates": [
+   "FeeRateModel",
+   "DVM"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T01:53:46Z",
+ "exploratory": {
+  "setting": "A",
+  "name": "more time",
+  "budget_s": 960.0,
+  "pass1_cap_s": 20.0,
+  "full_cap_s": 60.0,
+  "reserve_share": null,
+  "plan": "results/propertygpt_v4_explore/plan.json",
+  "amendments": []
+ },
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T02:10:50Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 960.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "in-167fe287b6f7",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-167fe287b6f7",
+  "findings": [
+   {
+    "id": "llm4.pgpt-inc-dodo.9616a279.4",
+    "family": "account_isolation",
+    "template": "llm4_transition",
+    "requirement": "Attacker actions never increase the deployer's allowance to the attacker (permit cannot be forged)",
+    "claim": "candidate",
+    "confirmed": false,
+    "applicability": "applicable",
+    "functions": [
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+    ],
+    "observed": [
+     "_ALLOWED_"
+    ],
+    "sites": [
+     {
+      "line": 1049,
+      "function": "_approve(address,address,uint256)",
+      "step_function": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "_ALLOWED_[owner][spender] = amount",
+      "variable": "_ALLOWED_"
+     }
+    ],
+    "evidence": {
+     "conclusion": "unconfirmed_counterexample",
+     "replay": "UNCONFIRMED",
+     "witness_steps": [
+      {
+       "function": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+       "caller": "0x0000000000000000000000000001000000000000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_transition"
+   }
+  ],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-dodo.32b91ce9.12",
+    "functions": [
+     "buyShares(address)",
+     "flashLoan(uint256,uint256,address,bytes)",
+     "init(address,address,address,uint256,address,uint256,uint256,bool)",
+     "sellBase(address)",
+     "sellQuote(address)",
+     "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+     "sync()"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 9 of 61 sequences before the time limit; only 9 of 61 required sequence checks produced a result; 9 sequence check(s) inconclusive: sellBase(address), buyShares(address) -> sellBase(address), sellShares(uint256,address,uint256,uint256,bytes,uint256) -> sellBase(address), sync("
+   },
+   {
+    "family": "asset_outflow",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-dodo.37863c47.13",
+    "functions": [
+     "buyShares(address)",
+     "flashLoan(uint256,uint256,address,bytes)",
+     "init(address,address,address,uint256,address,uint256,uint256,bool)",
+     "sellBase(address)",
+     "sellQuote(address)",
+     "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+     "sync()"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 9 of 61 sequences before the time limit; only 9 of 61 required sequence checks produced a result; 9 sequence check(s) inconclusive: sellQuote(address), buyShares(address) -> sellQuote(address), sellShares(uint256,address,uint256,uint256,bytes,uint256) -> sellQuote(address), sy"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-dodo.5a0ea01c.9",
+    "functions": [
+     "buyShares(address)",
+     "flashLoan(uint256,uint256,address,bytes)",
+     "init(address,address,address,uint256,address,uint256,uint256,bool)",
+     "sellBase(address)",
+     "sellQuote(address)",
+     "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+     "sync()",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 11 of 93 sequences before the time limit; only 11 of 93 required sequence checks produced a result; 11 sequence check(s) inconclusive: buyShares(address), buyShares(address) -> buyShares(address), sellShares(uint256,address,uint256,uint256,bytes,uint256) -> buyShares(address),"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-dodo.87424113.11",
+    "functions": [
+     "buyShares(address)",
+     "flashLoan(uint256,uint256,address,bytes)",
+     "init(address,address,address,uint256,address,uint256,uint256,bool)",
+     "sellBase(address)",
+     "sellQuote(address)",
+     "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+     "sync()",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 11 of 93 sequences before the time limit; only 11 of 93 required sequence checks produced a result; 11 sequence check(s) inconclusive: sellShares(uint256,address,uint256,uint256,bytes,uint256), transfer(address,uint256) -> sellShares(uint256,address,uint256,uint256,bytes,uint2"
+   },
+   {
+    "family": "account_isolation",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-dodo.8edf8e1e.6",
+    "functions": [
+     "approve(address,uint256)",
+     "buyShares(address)",
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+     "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 7 of 54 sequences before the time limit; only 7 of 54 required sequence checks produced a result; 4 sequence check(s) inconclusive: buyShares(address) -> transferFrom(address,address,uint256), sellShares(uint256,address,uint256,uint256,bytes,uint256) -> transferFrom(address,ad"
+   },
+   {
+    "family": "asset_outflow",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-dodo.9b2e4a62.14",
+    "functions": [
+     "buyShares(address)",
+     "flashLoan(uint256,uint256,address,bytes)",
+     "init(address,address,address,uint256,address,uint256,uint256,bool)",
+     "sellBase(address)",
+     "sellQuote(address)",
+     "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+     "sync()"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 8 of 61 sequences before the time limit; only 8 of 61 required sequence checks produced a result; 8 sequence check(s) inconclusive: flashLoan(uint256,uint256,address,bytes), buyShares(address) -> flashLoan(uint256,uint256,address,bytes), sellShares(uint256,address,uint256,uint"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-dodo.a151792d.7",
+    "functions": [
+     "buyShares(address)",
+     "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 5 of 33 sequences before the time limit; only 5 of 33 required sequence checks produced a result; 2 sequence check(s) inconclusive: buyShares(address) -> transfer(address,uint256), sellShares(uint256,address,uint256,uint256,bytes,uint256) -> transfer(address,uint256)"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "llm4_invariant",
+    "candidate_id": "llm4.pgpt-inc-dodo.679badd8.1",
+    "functions": [
+     "approve(address,uint256)",
+     "buyShares(address)",
+     "flashLoan(uint256,uint256,address,bytes)",
+     "init(address,address,address,uint256,address,uint256,uint256,bool)",
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+     "sellBase(address)",
+     "sellQuote(address)",
+     "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+     "sync()",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: pool truncated at 400 sequences; explored 32 of 98 sequences before the time limit; only 32 of 98 required sequence checks produced a result; 26 sequence check(s) inconclusive: buyShares(address), sellShares(uint256,address,uint256,uint256,bytes,uint256), buyShares(address) -> sellShar"
+   },
+   {
+    "family": "account_isolation",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-dodo.9616a279.4",
+    "functions": [
+     "approve(address,uint256)",
+     "buyShares(address)",
+     "init(address,address,address,uint256,address,uint256,uint256,bool)",
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+     "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "violated_unconfirmed",
+    "budget_status": "completed",
+    "reason": "symbolic counterexample not confirmed by concrete replay"
+   },
+   {
+    "family": "authorization",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-dodo.ddc571ee.8",
+    "functions": [
+     "init(address,address,address,uint256,address,uint256,uint256,bool)",
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 3 of 7 sequences before the time limit; only 3 of 7 required sequence checks produced a result; 2 sequence check(s) inconclusive: permit(address,address,uint256,uint256,uint8,bytes32,bytes32) -> permit(address,address,uint256,uint256,uint8,bytes32,bytes32), init(address,addres"
+   },
+   {
+    "family": "arithmetic",
+    "template": "llm4_invariant",
+    "candidate_id": "llm4.pgpt-inc-dodo.ff26a55b.2",
+    "functions": [
+     "buyShares(address)",
+     "flashLoan(uint256,uint256,address,bytes)",
+     "init(address,address,address,uint256,address,uint256,uint256,bool)",
+     "sellBase(address)",
+     "sellQuote(address)",
+     "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+     "sync()",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: pool truncated at 400 sequences; explored 52 of 159 sequences before the time limit; only 52 of 159 required sequence checks produced a result; 52 sequence check(s) inconclusive: sellShares(uint256,address,uint256,uint256,bytes,uint256), sync(), sellBase(address), sellQuote(address), f"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-dodo.c81c3545.10",
+    "functions": [
+     "buyShares(address)",
+     "flashLoan(uint256,uint256,address,bytes)",
+     "init(address,address,address,uint256,address,uint256,uint256,bool)",
+     "sellBase(address)",
+     "sellQuote(address)",
+     "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+     "sync()",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 10 of 93 sequences before the time limit; only 10 of 93 required sequence checks produced a result; 10 sequence check(s) inconclusive: buyShares(address), buyShares(address) -> buyShares(address), sellShares(uint256,address,uint256,uint256,bytes,uint256) -> buyShares(address),"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-dodo.ca21ff06.15",
+    "functions": [
+     "buyShares(address)",
+     "flashLoan(uint256,uint256,address,bytes)",
+     "init(address,address,address,uint256,address,uint256,uint256,bool)",
+     "sellBase(address)",
+     "sellQuote(address)",
+     "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+     "sync()"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 8 of 61 sequences before the time limit; only 8 of 61 required sequence checks produced a result; 8 sequence check(s) inconclusive: flashLoan(uint256,uint256,address,bytes), buyShares(address) -> flashLoan(uint256,uint256,address,bytes), sync() -> flashLoan(uint256,uint256,add"
+   },
+   {
+    "family": "authorization",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-dodo.9b6cbedd.0",
+    "functions": [
+     "init(address,address,address,uint256,address,uint256,uint256,bool)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 2 sequence check(s) inconclusive: init(address,address,address,uint256,address,uint256,uint256,bool), init(address,address,address,uint256,address,uint256,uint256,bool) -> init(address,address,address,uint256,address,uint256,uint256,bool)"
+   },
+   {
+    "family": "single_use",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-dodo.9fb38607.5",
+    "functions": [
+     "init(address,address,address,uint256,address,uint256,uint256,bool)",
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 2 sequence check(s) inconclusive: permit(address,address,uint256,uint256,uint8,bytes32,bytes32) -> permit(address,address,uint256,uint256,uint8,bytes32,bytes32), init(address,address,address,uint256,address,uint256,uint256,bool) -> permit(address,address,uint256,uint256,uint8,bytes32,b"
+   },
+   {
+    "family": "account_isolation",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-dodo.9b755019.3",
+    "functions": [
+     "approve(address,uint256)",
+     "buyShares(address)",
+     "flashLoan(uint256,uint256,address,bytes)",
+     "init(address,address,address,uint256,address,uint256,uint256,bool)",
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+     "sellBase(address)",
+     "sellQuote(address)",
+     "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+     "sync()",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 26 sequence check(s) inconclusive: buyShares(address), sellShares(uint256,address,uint256,uint256,bytes,uint256), buyShares(address) -> buyShares(address), buyShares(address) -> transfer(address,uint256), buyShares(address) -> sellShares(uint256,address,uint256,uint256,bytes,uint256), "
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 1020.06,
+   "error": null
+  },
+  "contract": "DVM",
+  "applicability_rejections": [],
+  "discovery_path": "results/propertygpt_v4_explore/A/detection/aegisns_v4_rag_glm/raw/pgpt-inc-dodo/discovery/discovery.json",
+  "process": {
+   "wall_s": 1020.06,
+   "cpu_s": 2283.63,
+   "max_rss_kb_children": 2982008
+  }
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "DVM",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": "0xa77ac0de",
+   "stub_selectors": 55,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-dodo.32b91ce9.12",
+    "template": "llm4_function",
+    "family": "model_proposed.asset_outflow",
+    "title": "sellBase with zero base input extracts no tokens from the pool (no quote output, no fee, reserves and balances unchanged)",
+    "functions": [
+     "sellBase(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "sellBase(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-dodo.37863c47.13",
+    "template": "llm4_function",
+    "family": "model_proposed.asset_outflow",
+    "title": "sellQuote with zero quote input extracts no tokens from the pool (no base output, no fee, reserves and balances unchanged)",
+    "functions": [
+     "sellQuote(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "sellQuote(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-dodo.5a0ea01c.9",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "buyShares when total supply is zero mints exactly the pool's full base balance as shares (at least 1000) and reserves match balances afterwards",
+    "functions": [
+     "buyShares(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "buyShares(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-dodo.87424113.11",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "sellShares burns exactly the sold shares from the caller, pays at least the requested minimum amounts, and never pays out more than the pro-rata share of the pool balances",
+    "functions": [
+     "sellShares(uint256,address,uint256,uint256,bytes,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "sellShares(uint256,address,uint256,uint256,bytes,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: Compiling 1 files with Solc 0.8.28\nSolc 0.8.28 finished in 692.28ms\nError: Compiler run failed:\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n  --> test/AegisHarness_llm4_pgpt_inc_dodo_87424113_11__m0.t.sol:74:27:\n   |\n74 |         vm.assume(uint160(caller) > 65535);\n   |                           ^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-dodo.8edf8e1e.6",
+    "template": "llm4_function",
+    "family": "model_proposed.account_isolation",
+    "title": "transferFrom only moves shares up to the recorded allowance, moves exactly amount, and decrements the allowance exactly",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transferFrom(address,address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: Compiling 1 files with Solc 0.8.28\nSolc 0.8.28 finished in 695.47ms\nError: Compiler run failed:\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_llm4_pgpt_inc_dodo_8edf8e1e_6__m0.t.sol:118:59:\n    |\n118 |             bytes32 o5_s1 = keccak256(abi.encode(address((caller)), uint256(o5_s0)));\n    |                                                           ^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-dodo.9b2e4a62.14",
+    "template": "llm4_function",
+    "family": "model_proposed.asset_outflow",
+    "title": "A flashLoan of zero base and zero quote never removes tokens from the pool and leaves reserves fully synced",
+    "functions": [
+     "flashLoan(uint256,uint256,address,bytes)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "flashLoan(uint256,uint256,address,bytes)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: Compiling 1 files with Solc 0.8.28\nSolc 0.8.28 finished in 706.86ms\nError: Compiler run failed:\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_llm4_pgpt_inc_dodo_9b2e4a62_14__m0.t.sol:102:26:\n    |\n102 |         assert(!ok0 || !(s0arg0 == 0 && s0arg1 == 0) || (o4 + o0 >= o5 + o1 && o6 + o2 >= o7 + o3 && o0 == 0 && o2 == 0));\n    |                          ^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-dodo.a151792d.7",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "transfer moves exactly amount from the attacker's balance to the recipient without changing total supply",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transfer(address,uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-dodo.679badd8.1",
+    "template": "llm4_invariant",
+    "family": "model_proposed.asset_conservation",
+    "title": "The sum of the LP share balances of the attacker and the deployer never exceeds the total supply",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "buyShares(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "not run: hard per-contract time limit reached",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-dodo.9616a279.4",
+    "template": "llm4_transition",
+    "family": "model_proposed.account_isolation",
+    "title": "Attacker actions never increase the deployer's allowance to the attacker (permit cannot be forged)",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-dodo.ddc571ee.8",
+    "template": "llm4_function",
+    "family": "model_proposed.authorization",
+    "title": "A successful permit sets the allowance exactly to value and consumes exactly one nonce of the owner",
+    "functions": [
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-dodo.ff26a55b.2",
+    "template": "llm4_invariant",
+    "family": "model_proposed.arithmetic",
+    "title": "Base and quote reserves always fit into the uint112 storage slots (the OVERFLOW guard is respected on every reserve-setting path)",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-dodo.c81c3545.10",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "buyShares with existing liquidity mints no more than totalSupply times the smaller of the base and quote input ratios, and the mint matches the supply increase",
+    "functions": [
+     "buyShares(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-dodo.ca21ff06.15",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "After any successful flashLoan (including deficit-repayment swaps) the reserves equal the actual token balances, i.e. no pending untracked input remains",
+    "functions": [
+     "flashLoan(uint256,uint256,address,bytes)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-dodo.9b6cbedd.0",
+    "template": "llm4_transition",
+    "family": "model_proposed.authorization",
+    "title": "No attacker-callable entry point (including init) may change the pool configuration: maintainer, base/quote tokens, i, k, LP fee rate, fee model, TWAP flag, domain separator or decimals stay unchanged",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-dodo.9fb38607.5",
+    "template": "llm4_transition",
+    "family": "model_proposed.single_use",
+    "title": "Permit nonces of the attacker and of the deployer never decrease (signature replay protection)",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-dodo.9b755019.3",
+    "template": "llm4_transition",
+    "family": "model_proposed.account_isolation",
+    "title": "Attacker actions never decrease the deployer's LP share balance",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 60.0
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/propertygpt_v4_explore/A/detection/aegisns_v4_rag_glm/raw/pgpt-inc-dodo/discovery"
+ ],
+ "usage": {
+  "wall_s": 1023.64,
+  "cpu_s": 2295.22,
+  "max_rss_kb": 2982008,
+  "returncode": 0
+ }
+}

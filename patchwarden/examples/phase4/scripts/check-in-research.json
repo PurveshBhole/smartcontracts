@@ -1,0 +1,23 @@
+{
+ "schema": "patchwarden.scripted_proposals/1",
+ "note": "Pre-written patch proposals for the deterministic demonstration (NOT produced by a language model). Research mode only: it enforces an UNREVIEWED single-use hypothesis that the design explicitly rejects, so validation must reject it through the legitimate-functionality tests.",
+ "proposals": [
+  {
+   "requirement_id": "single_use:checkIn",
+   "summary": "Allow one check-in per member.",
+   "edits": [
+    {
+     "file": "Target.sol",
+     "location_id": "L1",
+     "anchor": {
+      "contract": "CheckInRegistry",
+      "function": "checkIn()"
+     },
+     "original": "        checkedIn[msg.sender] = true;",
+     "replacement": "        require(!checkedIn[msg.sender], \"already checked in\");\n        checkedIn[msg.sender] = true;",
+     "explanation": "Enforces the inferred 'succeeds at most once' hypothesis."
+    }
+   ]
+  }
+ ]
+}

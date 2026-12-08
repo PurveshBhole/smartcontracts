@@ -1,0 +1,393 @@
+{
+ "schema": "aegisns.pgpt_v3_proposal/1",
+ "protocol_sha256": "ffebbbc6f9c79cfe16a1c2615fb4a512a535e6395569d951c058d1bd16f036b4",
+ "tool": "aegisns_v3_llm.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+ "unit_id": "pgpt-inc-fortressloan",
+ "inputs_given": {
+  "blind_id": "in-7b539883b02e",
+  "files": [
+   [
+    "Target.sol",
+    "ebb6266c59403334312b13e57a1f7f4fdc8d16a76790bf2be892d373fa203a3f"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "VulnerableSubmit"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T06:00:32Z",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "gemma4:31b",
+  "digest_listed": "221b330d11a8",
+  "modified_at_listed": "2026-04-02T09:00:00-08:00",
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 65536,
+   "num_predict": 4096
+  },
+  "seed": "0 for the first call of every arm on every case; attempt n uses seed n-1",
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties/1",
+  "unit": "pgpt-inc-fortressloan",
+  "contract": "VulnerableSubmit",
+  "view": {
+   "contract": "VulnerableSubmit",
+   "entry_points": [
+    {
+     "signature": "submit(uint256,string)",
+     "params": [
+      "_dataTimestamp",
+      "_data"
+     ],
+     "payable": false
+    }
+   ],
+   "variables": [
+    {
+     "name": "lastDataTimestamp",
+     "type": "uint256"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 c984f54af91ae89f5e3023fbf8b197c965b45f2bf4c00bc28352e60579bd8adf, 3726 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"The lastDataTimestamp should only increase or stay the same\",\n      \"family\": \"state_transition\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post.lastDataTimestamp >= 0\"\n    },\n    {\n      \"title\": \"A successful submit call must update lastDataTimestamp to the provided value\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"submit(uint256,string)\",\n      \"require\": \"arg._dataTimestamp > pre.lastDataTimestamp\",\n      \"ensure\": \"post.lastDataTimestamp == arg._dataTimestamp\"\n    },\n    {\n      \"title\": \"The lastDataTimestamp cannot be set to a value less than or equal to the previous value\",\n      \"family\": \"state_transition\",\n      \"kind\": \"function\",\n      \"function\": \"submit(uint256,string)\",\n      \"require\": \"arg._dataTimestamp <= pre.lastDataTimestamp\",\n      \"ensure\": \"post.lastDataTimestamp == pre.lastDataTimestamp\"\n    },\n    {\n      \"title\": \"The lastDataTimestamp should not be manipulatable to a value that allows old timestamps to be submitted again\",\n      \"family\": \"state_transition\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post.lastDataTimestamp >= 0\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "propose",
+     "call": 1,
+     "seed": 0,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 65536,
+      "num_predict": 4096,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "d1e268305eafa89be4f7489a393f11c7a7ce351201545baed146260446b9e76d",
+     "started_utc": "2026-12-04T06:00:31Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T06:00:31Z",
+       "timeout_s": 600.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.079
+      }
+     ],
+     "wall_s": 1.079,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 948,
+      "output_tokens": 331,
+      "total_duration_s": 0.8629,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 1181,
+     "thinking_chars": 0,
+     "content_sha256": "555c22591e3c97ce827f1144c081d4bb1fe7c041ca8774fe862076dca00727c8",
+     "outcome": "ok"
+    },
+    "errors": []
+   }
+  ],
+  "accepted": [
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.0",
+    "title": "The lastDataTimestamp should only increase or stay the same",
+    "kind": "state_invariant",
+    "template": "llm_invariant",
+    "target": {
+     "contract": "VulnerableSubmit",
+     "functions": [
+      "submit(uint256,string)"
+     ]
+    },
+    "params": {
+     "invariant": "post.lastDataTimestamp >= 0",
+     "observes": [
+      "lastDataTimestamp"
+     ],
+     "declared_family": "state_transition"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "state_transition",
+      "raw": {
+       "title": "The lastDataTimestamp should only increase or stay the same",
+       "family": "state_transition",
+       "kind": "invariant",
+       "invariant": "post.lastDataTimestamp >= 0"
+      }
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.1",
+    "title": "A successful submit call must update lastDataTimestamp to the provided value",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "VulnerableSubmit",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "submit(uint256,string)"
+     ]
+    },
+    "params": {
+     "function": "submit(uint256,string)",
+     "require": "arg._dataTimestamp > pre.lastDataTimestamp",
+     "ensure": "post.lastDataTimestamp == arg._dataTimestamp",
+     "observes": [
+      "lastDataTimestamp"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "A successful submit call must update lastDataTimestamp to the provided value",
+       "family": "accounting",
+       "kind": "function",
+       "function": "submit(uint256,string)",
+       "require": "arg._dataTimestamp > pre.lastDataTimestamp",
+       "ensure": "post.lastDataTimestamp == arg._dataTimestamp"
+      }
+     }
+    },
+    "_functions": [
+     "submit(uint256,string)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.2",
+    "title": "The lastDataTimestamp cannot be set to a value less than or equal to the previous value",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "VulnerableSubmit",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "submit(uint256,string)"
+     ]
+    },
+    "params": {
+     "function": "submit(uint256,string)",
+     "require": "arg._dataTimestamp <= pre.lastDataTimestamp",
+     "ensure": "post.lastDataTimestamp == pre.lastDataTimestamp",
+     "observes": [
+      "lastDataTimestamp"
+     ],
+     "declared_family": "state_transition"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "state_transition",
+      "raw": {
+       "title": "The lastDataTimestamp cannot be set to a value less than or equal to the previous value",
+       "family": "state_transition",
+       "kind": "function",
+       "function": "submit(uint256,string)",
+       "require": "arg._dataTimestamp <= pre.lastDataTimestamp",
+       "ensure": "post.lastDataTimestamp == pre.lastDataTimestamp"
+      }
+     }
+    },
+    "_functions": [
+     "submit(uint256,string)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.3",
+    "title": "The lastDataTimestamp should not be manipulatable to a value that allows old timestamps to be submitted again",
+    "kind": "state_invariant",
+    "template": "llm_invariant",
+    "target": {
+     "contract": "VulnerableSubmit",
+     "functions": [
+      "submit(uint256,string)"
+     ]
+    },
+    "params": {
+     "invariant": "post.lastDataTimestamp >= 0",
+     "observes": [
+      "lastDataTimestamp"
+     ],
+     "declared_family": "state_transition"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "state_transition",
+      "raw": {
+       "title": "The lastDataTimestamp should not be manipulatable to a value that allows old timestamps to be submitted again",
+       "family": "state_transition",
+       "kind": "invariant",
+       "invariant": "post.lastDataTimestamp >= 0"
+      }
+     }
+    },
+    "_functions": []
+   }
+  ],
+  "rejected": [],
+  "limits": {
+   "max_calls": 2,
+   "model_wall_s": 900.0,
+   "max_properties": 8,
+   "max_source_chars": 120000
+  },
+  "properties": 4
+ },
+ "status": "ok",
+ "child_wall_s": 1.33,
+ "child_peak_rss_kb": 66944,
+ "usage": {
+  "wall_s": 1.8,
+  "cpu_s": 0.71,
+  "max_rss_kb": 66944,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T06:00:32Z"
+}

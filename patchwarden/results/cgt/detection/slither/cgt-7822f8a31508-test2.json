@@ -1,0 +1,304 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-7822f8a31508-test2",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-ec3b06414392",
+  "files": [
+   [
+    "Target.sol",
+    "f855bb1962b1d993effde177d66a94adaa28c3ebc021ca9c3de08e428280a8fe"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "test2"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T08:15:58Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T08:15:59Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-ec3b06414392",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-ec3b06414392",
+  "findings": [
+   {
+    "id": "slither-0-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "returnValue",
+     "transfer",
+     "register"
+    ],
+    "sites": [
+     {
+      "line": 115,
+      "function": "returnValue",
+      "role": "function"
+     },
+     {
+      "line": 66,
+      "function": "transfer",
+      "role": "function"
+     },
+     {
+      "line": 34,
+      "function": "register",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "BaseRegistry.returnValue() (Target.sol#115-119) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n\t- BaseRegistry.transfer(address,address) (Target.sol#66-72)\n\t- BaseRegistry.register(address) (Target.sol#34-45)\n"
+    }
+   },
+   {
+    "id": "slither-1-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "returnValue"
+    ],
+    "sites": [
+     {
+      "line": 115,
+      "function": "returnValue",
+      "role": "function"
+     },
+     {
+      "line": 117,
+      "function": "returnValue",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "BaseRegistry.returnValue() (Target.sol#115-119) ignores return value by msg.sender.send(msg.value) (Target.sol#117)\n"
+    }
+   },
+   {
+    "id": "slither-2-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 123,
+      "function": "withdraw",
+      "role": "function"
+     },
+     {
+      "line": 125,
+      "function": "withdraw",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "BaseRegistry.withdraw(address,uint256) (Target.sol#123-127) ignores return value by to.send(value) (Target.sol#125)\n"
+    }
+   },
+   {
+    "id": "slither-3-shadowing-local",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "shadowing-local",
+    "confirmed": false,
+    "functions": [
+     "getRecord"
+    ],
+    "sites": [
+     {
+      "line": 87,
+      "function": "getRecord",
+      "role": "variable"
+     },
+     {
+      "line": 5,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "High",
+     "description": "BaseRegistry.getRecord(address).owner (Target.sol#87) shadows:\n\t- BaseRegistry.owner (Target.sol#5) (state variable)\n"
+    }
+   },
+   {
+    "id": "slither-4-shadowing-local",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "shadowing-local",
+    "confirmed": false,
+    "functions": [
+     "getRecordAtIndex"
+    ],
+    "sites": [
+     {
+      "line": 79,
+      "function": "getRecordAtIndex",
+      "role": "variable"
+     },
+     {
+      "line": 5,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "High",
+     "description": "BaseRegistry.getRecordAtIndex(uint256).owner (Target.sol#79) shadows:\n\t- BaseRegistry.owner (Target.sol#5) (state variable)\n"
+    }
+   },
+   {
+    "id": "slither-5-missing-zero-check",
+    "claim": "candidate",
+    "family": "authorization",
+    "requirement": "missing-zero-check",
+    "confirmed": false,
+    "functions": [
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 123,
+      "function": "withdraw",
+      "role": "variable"
+     },
+     {
+      "line": 125,
+      "function": "withdraw",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "BaseRegistry.withdraw(address,uint256).to (Target.sol#123) lacks a zero-check on :\n\t\t- to.send(value) (Target.sol#125)\n"
+    }
+   },
+   {
+    "id": "slither-6-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "kill"
+    ],
+    "sites": [
+     {
+      "line": 131,
+      "function": "kill",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected suicide(address)(owner) (Target.sol#131):\n\t- Usage of \"suicide()\" should be replaced with \"selfdestruct()\"\n"
+    }
+   },
+   {
+    "id": "slither-7-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-8-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 136,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 137,
+      "function": null,
+      "role": "contract"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Contract test2 (Target.sol#136-137) is not in CapWords\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.47,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.47,
+   "cpu_s": 0.46,
+   "max_rss_kb_children": 46728
+  },
+  "contract": "BaseRegistry",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.72,
+  "cpu_s": 0.71,
+  "max_rss_kb": 46728,
+  "returncode": 0
+ }
+}

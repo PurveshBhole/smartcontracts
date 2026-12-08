@@ -1,0 +1,371 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-4c8c53c8c930-BadgeReg",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-ee99cf1f7729",
+  "files": [
+   [
+    "Target.sol",
+    "77fa8144977249c84df3277357742bcbccedb92517685b0b2c20703b23fe70ba"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "BadgeReg"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-07T08:13:46Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-07T08:14:39Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-ee99cf1f7729",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-ee99cf1f7729",
+  "findings": [],
+  "checks": [
+   {
+    "family": "account_isolation",
+    "template": "account_isolation",
+    "candidate_id": "asset_consistency.account_isolation.f3979573",
+    "functions": [
+     "drain()",
+     "register(address,bytes32)",
+     "registerAs(address,bytes32,address)",
+     "setAddress(uint256,address)",
+     "setFee(uint256)",
+     "setMeta(uint256,bytes32,bytes32)",
+     "setOwner(address)",
+     "unregister(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 36 sequence check(s) inconclusive: register(address,bytes32) -> setAddress(uint256,address), registerAs(address,bytes32,address) -> setAddress(uint256,address), setAddress(uint256,address), register(address,bytes32), registerAs(address,bytes32,address), unregister(uint256)"
+   },
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "drain()",
+     "register(address,bytes32)",
+     "registerAs(address,bytes32,address)",
+     "setAddress(uint256,address)",
+     "setFee(uint256)",
+     "setMeta(uint256,bytes32,bytes32)",
+     "setOwner(address)",
+     "unregister(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: registerAs(address,bytes32,address) -> drain()"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "functions": [
+     "setOwner(address)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.3fde7bc6",
+    "functions": [
+     "setAddress(uint256,address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: setAddress(uint256,address) -> setAddress(uint256,address)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.a09cc667",
+    "functions": [
+     "setFee(uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.1d4765ca",
+    "functions": [
+     "setOwner(address)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 52.45,
+   "error": null
+  },
+  "contract": "BadgeReg",
+  "applicability_rejections": [
+   {
+    "family": "account_isolation",
+    "template": "account_isolation",
+    "candidate_id": "asset_consistency.account_isolation.05e2c46d",
+    "functions": [
+     "unregister(uint256)"
+    ],
+    "reason": "victim_can_be_funded: no parameter-less payable credit function to fund a second account in the initial state"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.1bed6cb6",
+    "functions": [
+     "register(address,bytes32)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; badges: assigned expr; mapFromAddress: assigned other; mapFromName: assigned other"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.e290b32f",
+    "functions": [
+     "registerAs(address,bytes32,address)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; badges: assigned expr; mapFromAddress: assigned other; mapFromName: assigned other"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.4989f679",
+    "functions": [
+     "unregister(uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; mapFromAddress: delete; mapFromName: delete; badges: delete"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.dd3e587c",
+    "functions": [
+     "setMeta(uint256,bytes32,bytes32)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; badges: assigned param:_value"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.3fde7bc6",
+    "functions": [
+     "setAddress(uint256,address)"
+    ],
+    "reason": "ledger_keys_resolved: entries keyed by computed values: ['mapFromAddress[storage:badges]']"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v4/raw/cgt-4c8c53c8c930-BadgeReg/discovery/discovery.json",
+  "process": {
+   "wall_s": 52.45,
+   "cpu_s": 102.76,
+   "max_rss_kb_children": 328924
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "BadgeReg",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 15,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.account_isolation.f3979573",
+    "template": "account_isolation",
+    "family": "asset_consistency",
+    "title": "transactions by other accounts never decrease mapFromAddress[@user1]",
+    "functions": [
+     "setAddress(uint256,address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "setAddress(uint256,address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: uint _id, bytes32 _key, bytes32 _value) only_badge_owner(_id) {\n ^ (Relevant source part starts here and spans across multiple lines).\nWarning: No visibility specified. Defaulting to \"public\".\nsrc/Target.sol:100:2: Warning: No visibility specified. Defaulting to \"public\". \n\tfunction drain() only_owner {\n ^ (Relevant source part starts here and spans across multiple lines).\nError (9640): Explicit type conversion not allowed from \"int_const 1\" to \"bytes32\".\n  --> test/AegisHarness_asset_consistency_account_isolation_f3979573__m0.t.sol:40:105:\n   |\n40 |             bytes memory scd = abi.encodeWithSelector(bytes4(0x1e7a505f), address(uint160(2799783937)), bytes32(0x01));\n   |                                                                                                         ^^^^^^^^^^^^^\n",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "register(address,bytes32)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: Compiling 1 files with Solc 0.8.28\nSolc 0.8.28 finished in 497.38ms\nError: Compiler run failed:\nError (9640): Explicit type conversion not allowed from \"int_const 1\" to \"bytes32\".\n  --> test/AegisHarness_asset_consistency_account_isolation_f3979573__m1.t.sol:40:105:\n   |\n40 |             bytes memory scd = abi.encodeWithSelector(bytes4(0x1e7a505f), address(uint160(2799783937)), bytes32(0x01));\n   |                                                                                                         ^^^^^^^^^^^^^\n",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "registerAs(address,bytes32,address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: Compiling 1 files with Solc 0.8.28\nSolc 0.8.28 finished in 479.56ms\nError: Compiler run failed:\nError (9640): Explicit type conversion not allowed from \"int_const 1\" to \"bytes32\".\n  --> test/AegisHarness_asset_consistency_account_isolation_f3979573__m2.t.sol:40:105:\n   |\n40 |             bytes memory scd = abi.encodeWithSelector(bytes4(0x1e7a505f), address(uint160(2799783937)), bytes32(0x01));\n   |                                                                                                         ^^^^^^^^^^^^^\n",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "unregister(uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: Compiling 1 files with Solc 0.8.28\nSolc 0.8.28 finished in 487.94ms\nError: Compiler run failed:\nError (9640): Explicit type conversion not allowed from \"int_const 1\" to \"bytes32\".\n  --> test/AegisHarness_asset_consistency_account_isolation_f3979573__m3.t.sol:40:105:\n   |\n40 |             bytes memory scd = abi.encodeWithSelector(bytes4(0x1e7a505f), address(uint160(2799783937)), bytes32(0x01));\n   |                                                                                                         ^^^^^^^^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "drain()"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "drain()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "owner cannot be changed by an unauthorized caller",
+    "functions": [
+     "setOwner(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "setOwner(address)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.3fde7bc6",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setAddress(uint256,address) with the same inputs changes nothing",
+    "functions": [
+     "setAddress(uint256,address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.a09cc667",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setFee(uint256) with the same inputs changes nothing",
+    "functions": [
+     "setFee(uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.1d4765ca",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setOwner(address) with the same inputs changes nothing",
+    "functions": [
+     "setOwner(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 10.44
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt3/detection/aegisns_v4/raw/cgt-4c8c53c8c930-BadgeReg/discovery"
+ ],
+ "usage": {
+  "wall_s": 53.06,
+  "cpu_s": 103.86,
+  "max_rss_kb": 328924,
+  "returncode": 0
+ }
+}

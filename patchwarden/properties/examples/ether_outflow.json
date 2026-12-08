@@ -1,0 +1,20 @@
+{
+  "schema": "patchwarden.property/1",
+  "id": "acct-ether-outflow",
+  "title": "no unearned ether outflow to unauthorized callers",
+  "kind": "accounting",
+  "template": "ether_outflow_bounded",
+  "target": { "contract": "*", "functions": ["*"] },
+  "params": {},
+  "assumptions": {
+    "attacker_model": "eoa",
+    "caller_unauthorized": true,
+    "authorization_from_analysis": true,
+    "callers": "single"
+  },
+  "bounds": { "sequence_depth": 1, "loop": 3 },
+  "evidence": {
+    "source": "user",
+    "justification": "An unauthorized caller must not withdraw more ether than their recorded ledger entitlement (0 if none). A single-transaction violation indicates a broken withdrawal/accounting guard."
+  }
+}

@@ -1,0 +1,419 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-10e497422f3c-SwicoCoin3",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-b1e2068386b7",
+  "files": [
+   [
+    "Target.sol",
+    "7f5a3ef195c103df1c7c0debf725a46d0a4be0c0572592ee82c8d8ed36795ee7"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "SwicoCoin3"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-07T01:03:45Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-07T01:07:54Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-b1e2068386b7",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-b1e2068386b7",
+  "findings": [
+   {
+    "id": "arithmetic.no_wraparound.7ae86d0b",
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "requirement": "mint(address,uint256) does not wrap balances[receiver] around (addition)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "mint(address,uint256)",
+     "mint(address,uint256)"
+    ],
+    "observed": [
+     "balances"
+    ],
+    "sites": [
+     {
+      "line": 21,
+      "function": "mint(address,uint256)",
+      "step_function": "mint(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[receiver] += amount",
+      "variable": "balances"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "mint(address,uint256)",
+       "caller": "0x00000000000000000000000000000000000de910"
+      },
+      {
+       "function": "mint(address,uint256)",
+       "caller": "0x00000000000000000000000000000000000de910"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "arithmetic.no_wraparound_deep.0700d714",
+    "family": "arithmetic",
+    "template": "no_wraparound_deep",
+    "requirement": "send(address,uint256) does not wrap balances[receiver] around (addition), after two calls to mint(address,uint256)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "mint(address,uint256)",
+     "mint(address,uint256)",
+     "send(address,uint256)"
+    ],
+    "observed": [
+     "balances"
+    ],
+    "sites": [
+     {
+      "line": 21,
+      "function": "mint(address,uint256)",
+      "step_function": "mint(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[receiver] += amount",
+      "variable": "balances"
+     },
+     {
+      "line": 26,
+      "function": "send(address,uint256)",
+      "step_function": "send(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[msg.sender] -= amount",
+      "variable": "balances"
+     },
+     {
+      "line": 27,
+      "function": "send(address,uint256)",
+      "step_function": "send(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[receiver] += amount",
+      "variable": "balances"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "mint(address,uint256)",
+       "caller": "0x00000000000000000000000000000000000de910"
+      },
+      {
+       "function": "mint(address,uint256)",
+       "caller": "0x00000000000000000000000000000000000de910"
+      },
+      {
+       "function": "send(address,uint256)",
+       "caller": "0x00000000000000000000000000000000000de910"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "asset_conservation",
+    "template": "transfer_conservation",
+    "candidate_id": "asset_consistency.transfer_conservation.02b5131d",
+    "functions": [
+     "send(address,uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.5a7e7a8f",
+    "functions": [
+     "mint(address,uint256)",
+     "send(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 3 sequence check(s) inconclusive: mint(address,uint256) -> mint(address,uint256) -> send(address,uint256), send(address,uint256) -> mint(address,uint256) -> send(address,uint256), send(address,uint256) -> send(address,uint256) -> send(address,uint256)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.7ae86d0b",
+    "functions": [
+     "mint(address,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.be9677d2",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.4d2733f1",
+    "functions": [
+     "mint(address,uint256)",
+     "send(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 3 sequence check(s) inconclusive: mint(address,uint256) -> mint(address,uint256) -> send(address,uint256), mint(address,uint256) -> send(address,uint256) -> send(address,uint256), send(address,uint256) -> mint(address,uint256) -> send(address,uint256)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound_deep",
+    "candidate_id": "arithmetic.no_wraparound_deep.0700d714",
+    "functions": [
+     "mint(address,uint256)",
+     "send(address,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 247.2,
+   "error": null
+  },
+  "contract": "SwicoCoin3",
+  "applicability_rejections": [
+   {
+    "family": "account_isolation",
+    "template": "account_isolation",
+    "candidate_id": "asset_consistency.account_isolation.ca75286f",
+    "functions": [
+     "send(address,uint256)"
+    ],
+    "reason": "victim_can_be_funded: no parameter-less payable credit function to fund a second account in the initial state"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.3950e061",
+    "functions": [
+     "mint(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balances: read-modify-write (+ param:amount) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.cd09f37b",
+    "functions": [
+     "send(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balances: read-modify-write (- param:amount) accumulates on every call; balances: read-modify-write (+ param:amount) accumulates on every call"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.3950e061",
+    "functions": [
+     "mint(address,uint256)"
+    ],
+    "reason": "unguarded_entry: guarded by an authorization predicate (privileged issuance)"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.cd09f37b",
+    "functions": [
+     "send(address,uint256)"
+    ],
+    "reason": "credits_a_single_entry_of_a_ledger: every credited ledger has several entries written (a transfer between accounts)"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v4/raw/cgt-10e497422f3c-SwicoCoin3/discovery/discovery.json",
+  "process": {
+   "wall_s": 247.2,
+   "cpu_s": 597.31,
+   "max_rss_kb_children": 390616
+  },
+  "raw_sources_removed": [
+   {
+    "path": "discovery/replays/x0/replay_1/src/Target.sol",
+    "sha256": "7f5a3ef195c103df1c7c0debf725a46d0a4be0c0572592ee82c8d8ed36795ee7",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x1/replay_1/src/Target.sol",
+    "sha256": "7f5a3ef195c103df1c7c0debf725a46d0a4be0c0572592ee82c8d8ed36795ee7",
+    "is_the_input": true
+   }
+  ]
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "SwicoCoin3",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 3,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.transfer_conservation.02b5131d",
+    "template": "transfer_conservation",
+    "family": "asset_consistency",
+    "title": "send(address,uint256) conserves the total of balances across sender and recipient",
+    "functions": [
+     "send(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "send(address,uint256)"
+      ],
+      "status": "VIOLATED",
+      "reason": "a validated violating execution was found for the property",
+      "witness_steps": [
+       {
+        "function": "send(address,uint256)",
+        "args": [
+         {
+          "name": "receiver",
+          "local": "s0arg0",
+          "abi_type": "address",
+          "value": {
+           "ref": "target"
+          }
+         },
+         {
+          "name": "amount",
+          "local": "s0arg1",
+          "abi_type": "uint256",
+          "value": 58009557640823762126951635504531867571192575287124644854161602434592466272285
+         }
+        ],
+        "caller": "0x0004000000000000000000000000000000000000"
+       }
+      ]
+     }
+    ],
+    "status": "VIOLATED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_wraparound.5a7e7a8f",
+    "template": "no_wraparound",
+    "family": "arithmetic",
+    "title": "send(address,uint256) does not wrap balances[receiver] around (addition)",
+    "functions": [
+     "send(address,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.be9677d2",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "minter cannot be changed by an unauthorized caller",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_wraparound.4d2733f1",
+    "template": "no_wraparound",
+    "family": "arithmetic",
+    "title": "send(address,uint256) does not wrap balances[msg.sender] around (subtraction)",
+    "functions": [
+     "send(address,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 6.91
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt3/detection/aegisns_v4/raw/cgt-10e497422f3c-SwicoCoin3/discovery"
+ ],
+ "usage": {
+  "wall_s": 248.52,
+  "cpu_s": 602.11,
+  "max_rss_kb": 390616,
+  "returncode": 0
+ }
+}

@@ -1,0 +1,251 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-0c667b09db9b-TestNetworkToken",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-d46051c46b7b",
+  "files": [
+   [
+    "Target.sol",
+    "0419f2b3f1a633f811eead694bfa623b39dcc80a59404fc657d39506055dfff0"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "TestNetworkToken"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-07T05:30:22Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-07T05:32:09Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-d46051c46b7b",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-d46051c46b7b",
+  "findings": [],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.ca75286f",
+    "functions": [
+     "kill()",
+     "refund()"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 2 sequence check(s) inconclusive: refund(), kill()"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "supply_consistency",
+    "candidate_id": "asset_consistency.supply_consistency.a55b6c0c",
+    "functions": [
+     "create()",
+     "refund()"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 3 sequence check(s) inconclusive: refund() -> create(), refund() -> create() -> create(), refund() -> refund() -> create()"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "supply_consistency",
+    "candidate_id": "asset_consistency.supply_consistency.1e7adf2f",
+    "functions": [
+     "create()",
+     "refund()"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 5 sequence check(s) inconclusive: refund() -> refund(), refund(), refund() -> refund() -> refund(), create() -> refund() -> refund(), refund() -> create() -> refund()"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 106.75,
+   "error": null
+  },
+  "contract": "TestNetworkToken",
+  "applicability_rejections": [
+   {
+    "family": "accounting",
+    "template": "ledger_credit",
+    "candidate_id": "asset_consistency.ledger_credit.9363c92b",
+    "functions": [
+     "create()"
+    ],
+    "reason": "credit_operand_is_msg_value: operand is 'other'"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.d3038489",
+    "functions": [
+     "refund()"
+    ],
+    "reason": "boolean_marker: value type uint256; marker_set_to_true: assigned constant:0"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.da73b280",
+    "functions": [
+     "create()"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; totalTokens: read-modify-write (+ other) accumulates on every call; balances: read-modify-write (+ other) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.bd7b557e",
+    "functions": [
+     "refund()"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v4/raw/cgt-0c667b09db9b-TestNetworkToken/discovery/discovery.json",
+  "process": {
+   "wall_s": 106.75,
+   "cpu_s": 146.42,
+   "max_rss_kb_children": 853280
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "TestNetworkToken",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 10,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.ca75286f",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "refund()"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "refund()"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s)",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "kill()"
+      ],
+      "status": "UNKNOWN",
+      "reason": "halmos reported STUCK; result inconclusive",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.supply_consistency.a55b6c0c",
+    "template": "supply_consistency",
+    "family": "asset_consistency",
+    "title": "create() changes the total of balances exactly as it changes totalTokens",
+    "functions": [
+     "create()"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "create()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.supply_consistency.1e7adf2f",
+    "template": "supply_consistency",
+    "family": "asset_consistency",
+    "title": "refund() changes the total of balances exactly as it changes totalTokens",
+    "functions": [
+     "refund()"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "refund()"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 40.16
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt3/detection/aegisns_v4/raw/cgt-0c667b09db9b-TestNetworkToken/discovery"
+ ],
+ "usage": {
+  "wall_s": 107.43,
+  "cpu_s": 147.38,
+  "max_rss_kb": 853280,
+  "returncode": 0
+ }
+}

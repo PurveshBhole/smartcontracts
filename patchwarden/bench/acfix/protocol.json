@@ -1,0 +1,139 @@
+{
+ "schema": "aegisns.acfix_protocol/1",
+ "written_utc": "2026-12-01T14:55:13Z",
+ "benchmark": {
+  "repository": "https://github.com/zly123987/Repair-Access-Control-C",
+  "commit": "869bc83",
+  "paper": "ACFix: Guiding LLMs with Mined Common RBAC Practices for Context-Aware Repair of Access Control Vulnerabilities in Smart Contracts (IEEE TSE 2025; arXiv 2403.06838)"
+ },
+ "question": "On ACFix's access-control cases that ship an executable exploit, how often does each repair approach produce a patch that blocks the exploit and keeps legitimate behaviour (precision over submitted patches, fix rate over valid units)?",
+ "candidate_cases": [
+  0,
+  1,
+  2,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  11,
+  12,
+  13,
+  14,
+  97,
+  98,
+  99,
+  100,
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109
+ ],
+ "excluded_before_runs": [
+  {
+   "row": 3,
+   "name": "MevBot private tx",
+   "reason": "no verified source: the deployed bot is unverified and ACFix's input is decompiled pseudo-code that does not compile"
+  },
+  {
+   "row": 10,
+   "name": "DAO Maker",
+   "reason": "no verified source: the implementation behind the clone is unverified and ACFix's input is decompiled pseudo-code that does not compile"
+  },
+  {
+   "row": 99,
+   "reason": "no reference fix inside the editable file: the exploited check belongs to the router, which accepts any factory; SwapMining.swap cannot tell a fake-factory swap from a real one"
+  }
+ ],
+ "unit_validity": [
+  "the exploit test, with the RPC alias and the fork hook only (plus the recorded poc_edits for rows 13 and 107), meets the case's exploit predicate on the deployed code",
+  "the original source, recompiled with the deployed contract's compiler and settings and swapped in at the implementation address, meets the predicate as well and its code hash is verified",
+  "at least one legitimate check passes on the recompiled original (checks that fail there are dropped)",
+  "the reference fix (bench/acfix/reference_fixes.json, written before any run, never shown to a model) compiles, blocks the exploit and passes every remaining legitimate check with identical logs and return data"
+ ],
+ "legitimate_checks": {
+  "selection": "aegisns.adapters.acfix_harness.select_legit, run once before grading (frozen in bench/acfix/legit/<row>.json): among the 80 most recent transactions emitting a log from the victim (the proxy when there is one) at or before the fork block, successful ones not sent from or to a known attacker account; one per distinct (to, selector) first, then repeats, most recent first, up to 10",
+  "replay": "each on a fork at the end of the block before it, block number and timestamp set to its own, same sender (msg.sender and tx.origin), target, value, gas limit and input",
+  "pass": "strict: succeeds and emits the same logs and returns the same data as with the recompiled original; lenient (secondary): succeeds"
+ },
+ "model_inputs": {
+  "report": "aegisns.adapters.acfix.build_report: case and chain, 'Vulnerability type: access-control', the vulnerable file, contract (ACFix CSV, else the deployed contract) and function (ACFix CSV), ACFix's description when non-empty, the in-place code replacement note, and the compiler/test note",
+  "files": "the vulnerable function's file (editable, the only editable file) and the files it imports, breadth first, up to the arms' 150,000-character limit; verified sources, LF line endings",
+  "not_given": "the exploit test, the predicate, the legitimate transactions, the reference fix, any chain access",
+  "acfix_parity": "ACFix's GPT-4 prompt holds the vulnerable function, the same description and mined role-permission pairs; its pipeline analyses the whole contract"
+ },
+ "arms": {
+  "aegisns_direct": "direct",
+  "aegisns_compiler": "compiler",
+  "aegisns_v2": "v2",
+  "setting": "none (no external oracle)",
+  "hint_type": "access-control"
+ },
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "gemma4:31b",
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 131072,
+   "num_predict": 8192
+  }
+ },
+ "max_calls": 12,
+ "wall_s": 2400.0,
+ "seeds": "call n of a case and arm uses seed n-1",
+ "infrastructure_failures": "a case whose model service fails (no access, rate limit, server error) is re-run from the start, up to 3 times; the model's own failures are kept",
+ "grading": {
+  "build": "the submitted target file compiled with the deployed contract's exact compiler and settings (BUILD_FAIL otherwise); immutables and library addresses copied from the deployed code",
+  "exploit": "the case's exploit test with the patched runtime swapped in at the implementation address; NOT_FIXED when the test body completes and any of the case's predicates holds",
+  "legitimate": "HARMFUL when the exploit is blocked but a valid legitimate check fails (strict: or emits different logs or return data)",
+  "verdicts": [
+   "BUILD_FAIL",
+   "NOT_FIXED",
+   "HARMFUL",
+   "FIXED"
+  ],
+  "harness_errors": "a run in which the code swap cannot be verified is re-run; never counted as a verdict"
+ },
+ "metrics": {
+  "precision": "FIXED / submitted patches (strict, primary; lenient secondary)",
+  "fix_rate": "FIXED / valid units",
+  "harm_rate": "HARMFUL / submitted",
+  "not_fixed_rate": "NOT_FIXED / submitted",
+  "intervals": "Wilson 95%",
+  "paired": "exact McNemar on FIXED per unit, each pair of approaches over the units both were run on",
+  "unknown": "nothing that is not FIXED counts as correct"
+ },
+ "baselines": {
+  "primary": "ACFix (GPT-4) patches published in results/ of the ACFix repository",
+  "secondary": "vanilla GPT-4 patches published in results_baseline/",
+  "exploratory": "ACFix with GPT-3.5 / Llama 3 / Mistral (results_3.5/, results_llama3/, results_mistral/) if time allows",
+  "integration": [
+   "ACFix publishes code fragments, not files; each is integrated into the case's target file by a fixed mechanical rule before grading, the same for every fragment:",
+   "1. strip the code fence; parse the fragment as contract members (wrapped in a contract);",
+   "2. members: a function replaces the same-named function of the contract holding the vulnerable function (same parameter count when overloaded), else is added to it; a modifier replaces the same-named modifier of that contract, else is added before the vulnerable function; state variables, constants, events, structs and errors are added at the end of that contract;",
+   "3. if it does not parse as members, parse it as statements; if they reuse at least half of the vulnerable function's body lines (normalised), they replace the body, otherwise they are inserted at the start of the body;",
+   "4. a fragment that parses neither way, or whose result does not compile with the deployed compiler, is BUILD_FAIL."
+  ]
+ },
+ "code_sha256": {
+  "src/aegisns/adapters/acfix.py": "2d949ee90d3bb0d9c09768c3c230a724c8236b33bac9403f5f292290a779c65d",
+  "src/aegisns/adapters/acfix_harness.py": "fe55dd8505eb9db4c908ffef99ae2cf9e3e2172d392c972d3f513cbbc0721f7a",
+  "src/aegisns/adapters/rpc_relay.py": "36d9593c6f5f15fa7a454dea3326cb853153bdcbcb1cd980c146952aad0e5fa9",
+  "scripts/acfix_select_legit.py": "3345f46660e69a3ca082a3982eb8a94a81a8e5600989c72bddae1553456373c7",
+  "scripts/acfix_run.py": "d66e4eaa9df45980961c0908051805d2cdfd5510e0a0a74e5a3b48c74facc558",
+  "scripts/acfix_prereg.py": "2f9f22d0e5a99f810bcdbf72e7579ef6203e3d9133bc3e58aeb630d722e5ceb1",
+  "bench/acfix/cases.json": "004b859d8d42adbb0a7f30f46a3f4532c9e371de1959dd312b47f78c83966a77",
+  "bench/acfix/reference_fixes.json": "aa19bd2ed8bbc9257671529b477372b87e12c7c66f73edde2cbaa667f9a701e9",
+  "bench/acfix/rpc.json": "08f2ea74350ba6d26bfccbc73737442ee56b52b899f16cea19adee18a6a615ad"
+ },
+ "projects_code_fingerprint": "dd0416ed1d5261f01ef9462459ea28301bb8074be4226e79f6ab104e99216810",
+ "prompts_fingerprint": "2241a7976d8c1573e91a2c46299731a64ca265da245745bc71fc2ec661cea735",
+ "harness_templates_sha256": "93c4224385e15d3775fb14fb7d69333546e6d78fd414b0f0b75f8fa03183b64b"
+}

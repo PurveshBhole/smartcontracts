@@ -1,0 +1,239 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-4baae957e144-DXContracts",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-e556accfd2f6",
+  "files": [
+   [
+    "Target.sol",
+    "c7e0bf7d68f1e1a13180554f7b86a2c026246d9f2bfbe126138dcd1327bd1889"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "DXContracts"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T14:30:06Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T14:31:41Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-e556accfd2f6",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-e556accfd2f6",
+  "findings": [],
+  "checks": [
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.d9861cdb",
+    "functions": [
+     "addAdmin(address)",
+     "removeAdmin(address)",
+     "signContract(bytes32,string,bool)",
+     "submitNewContract(string,address[],string,bytes32)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 3 sequence check(s) inconclusive: addAdmin(address) -> addAdmin(address), addAdmin(address) -> removeAdmin(address), removeAdmin(address) -> addAdmin(address)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.0764db2d",
+    "functions": [
+     "addAdmin(address)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.2c8e5f66",
+    "functions": [
+     "removeAdmin(address)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 94.33,
+   "error": null
+  },
+  "contract": "DXContracts",
+  "applicability_rejections": [
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.affa050b",
+    "functions": [
+     "addAdmin(address)"
+    ],
+    "reason": "function_not_privileged: addAdmin(address) is guarded by authorization predicate(s) ['! isAdmin[msg.sender]']: a privileged caller may legitimately repeat it (rules v2)"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.d4217aa6",
+    "functions": [
+     "removeAdmin(address)"
+    ],
+    "reason": "marker_set_to_true: assigned constant:false"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.1c37d1c6",
+    "functions": [
+     "submitNewContract(string,address[],string,bytes32)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; contractIndex: assigned other; contracts: assigned expr; fixed_size_arguments: dynamic-size argument"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.2f276369",
+    "functions": [
+     "signContract(bytes32,string,bool)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; contracts: read-modify-write (+ constant:1) accumulates on every call; contracts: assigned constant:true; contracts: assigned param:_my_name; contracts: assigned constant:true; fixed_size_arguments: dynamic-size argument"
+   }
+  ],
+  "discovery_path": "results/cgt/detection/aegisns_v4/raw/cgt-4baae957e144-DXContracts/discovery/discovery.json",
+  "process": {
+   "wall_s": 94.33,
+   "cpu_s": 165.26,
+   "max_rss_kb_children": 416844
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "DXContracts",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 6,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.d9861cdb",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "isAdmin cannot be changed by an unauthorized caller",
+    "functions": [
+     "addAdmin(address)",
+     "removeAdmin(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "addAdmin(address)"
+      ],
+      "status": "VIOLATED",
+      "reason": "a validated violating execution was found for the property",
+      "witness_steps": [
+       {
+        "function": "addAdmin(address)",
+        "args": [
+         {
+          "name": "_new_admin",
+          "local": "s0arg0",
+          "abi_type": "address",
+          "value": "0x0000000000000000000000000000000000000000"
+         }
+        ],
+        "caller": "0x0000000000000000000000000000000000010000"
+       }
+      ]
+     }
+    ],
+    "status": "VIOLATED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.0764db2d",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating addAdmin(address) with the same inputs changes nothing",
+    "functions": [
+     "addAdmin(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.2c8e5f66",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating removeAdmin(address) with the same inputs changes nothing",
+    "functions": [
+     "removeAdmin(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 6.59
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt/detection/aegisns_v4/raw/cgt-4baae957e144-DXContracts/discovery"
+ ],
+ "usage": {
+  "wall_s": 94.96,
+  "cpu_s": 166.5,
+  "max_rss_kb": 416844,
+  "returncode": 0
+ }
+}

@@ -1,0 +1,438 @@
+{
+ "schema": "aegisns.cgt2_run/1",
+ "protocol_sha256": "b599052261617bafb6d962d6bfc75da64c72bd053225b3299b2da22598018765",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-f1912431eb33-ChainSensitive",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-8d3d70f30483",
+  "files": [
+   [
+    "Target.sol",
+    "65f268cbcca8369f55ffcbbbbacf22a68fb39232460f0a26d4e804390d22a38d"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "ChainSensitive"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T16:48:12Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T16:48:12Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-8d3d70f30483",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt2_mat/cg-8d3d70f30483",
+  "findings": [
+   {
+    "id": "slither-0-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "secureSend",
+     "transferIfHardForked",
+     "isThisPreforkVersion",
+     "isThisPuritanicalVersion",
+     "transferIfPuritanical",
+     "isThisHardforkedVersion",
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 30,
+      "function": "secureSend",
+      "role": "function"
+     },
+     {
+      "line": 58,
+      "function": "transferIfHardForked",
+      "role": "function"
+     },
+     {
+      "line": 35,
+      "function": "isThisPreforkVersion",
+      "role": "function"
+     },
+     {
+      "line": 40,
+      "function": "isThisPuritanicalVersion",
+      "role": "function"
+     },
+     {
+      "line": 50,
+      "function": "transferIfPuritanical",
+      "role": "function"
+     },
+     {
+      "line": 45,
+      "function": "isThisHardforkedVersion",
+      "role": "function"
+     },
+     {
+      "line": 25,
+      "function": "fallback",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "ChainSensitive.secureSend(address) (Target.sol#30-33) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n\t- ChainSensitive.transferIfHardForked(address) (Target.sol#58-64)\n\t- ChainSensitive.isThisPreforkVersion() (Target.sol#35-38)\n\t"
+    }
+   },
+   {
+    "id": "slither-1-incorrect-equality",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "incorrect-equality",
+    "confirmed": false,
+    "functions": [
+     "whichChainIsThis"
+    ],
+    "sites": [
+     {
+      "line": 9,
+      "function": "whichChainIsThis",
+      "role": "function"
+     },
+     {
+      "line": 11,
+      "function": "whichChainIsThis",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "High",
+     "description": "ChainSensitive.whichChainIsThis() (Target.sol#9-23) uses a dangerous strict equality:\n\t- afterForkBlockNumber == 0 (Target.sol#11)\n"
+    }
+   },
+   {
+    "id": "slither-2-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "secureSend"
+    ],
+    "sites": [
+     {
+      "line": 32,
+      "function": "secureSend",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#32):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-3-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-4-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "isThisPreforkVersion",
+     "secureSend",
+     "whichChainIsThis"
+    ],
+    "sites": [
+     {
+      "line": 35,
+      "function": "isThisPreforkVersion",
+      "role": "function"
+     },
+     {
+      "line": 36,
+      "function": "isThisPreforkVersion",
+      "role": "node"
+     },
+     {
+      "line": 31,
+      "function": "secureSend",
+      "role": "node"
+     },
+     {
+      "line": 37,
+      "function": "isThisPreforkVersion",
+      "role": "node"
+     },
+     {
+      "line": 12,
+      "function": "whichChainIsThis",
+      "role": "node"
+     },
+     {
+      "line": 37,
+      "function": "isThisPreforkVersion",
+      "role": "node"
+     },
+     {
+      "line": 13,
+      "function": "whichChainIsThis",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in ChainSensitive.isThisPreforkVersion() (Target.sol#35-38):\n\tExternal calls:\n\t- secureSend(msg.sender) (Target.sol#36)\n\t\t- ! to.send(msg.value) (Target.sol#31)\n\tState variables written after the call(s):\n\t- whichChainIsThis() == 0 (Target.sol#37)\n\t\t- afterForkBlockNumber = block.number ("
+    }
+   },
+   {
+    "id": "slither-5-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "isThisHardforkedVersion",
+     "secureSend",
+     "whichChainIsThis"
+    ],
+    "sites": [
+     {
+      "line": 45,
+      "function": "isThisHardforkedVersion",
+      "role": "function"
+     },
+     {
+      "line": 46,
+      "function": "isThisHardforkedVersion",
+      "role": "node"
+     },
+     {
+      "line": 31,
+      "function": "secureSend",
+      "role": "node"
+     },
+     {
+      "line": 47,
+      "function": "isThisHardforkedVersion",
+      "role": "node"
+     },
+     {
+      "line": 12,
+      "function": "whichChainIsThis",
+      "role": "node"
+     },
+     {
+      "line": 47,
+      "function": "isThisHardforkedVersion",
+      "role": "node"
+     },
+     {
+      "line": 13,
+      "function": "whichChainIsThis",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in ChainSensitive.isThisHardforkedVersion() (Target.sol#45-48):\n\tExternal calls:\n\t- secureSend(msg.sender) (Target.sol#46)\n\t\t- ! to.send(msg.value) (Target.sol#31)\n\tState variables written after the call(s):\n\t- whichChainIsThis() == 2 (Target.sol#47)\n\t\t- afterForkBlockNumber = block.numbe"
+    }
+   },
+   {
+    "id": "slither-6-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "isThisPuritanicalVersion",
+     "secureSend",
+     "whichChainIsThis"
+    ],
+    "sites": [
+     {
+      "line": 40,
+      "function": "isThisPuritanicalVersion",
+      "role": "function"
+     },
+     {
+      "line": 41,
+      "function": "isThisPuritanicalVersion",
+      "role": "node"
+     },
+     {
+      "line": 31,
+      "function": "secureSend",
+      "role": "node"
+     },
+     {
+      "line": 42,
+      "function": "isThisPuritanicalVersion",
+      "role": "node"
+     },
+     {
+      "line": 12,
+      "function": "whichChainIsThis",
+      "role": "node"
+     },
+     {
+      "line": 42,
+      "function": "isThisPuritanicalVersion",
+      "role": "node"
+     },
+     {
+      "line": 13,
+      "function": "whichChainIsThis",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in ChainSensitive.isThisPuritanicalVersion() (Target.sol#40-43):\n\tExternal calls:\n\t- secureSend(msg.sender) (Target.sol#41)\n\t\t- ! to.send(msg.value) (Target.sol#31)\n\tState variables written after the call(s):\n\t- whichChainIsThis() == 1 (Target.sol#42)\n\t\t- afterForkBlockNumber = block.numb"
+    }
+   },
+   {
+    "id": "slither-7-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "fallback",
+     "secureSend",
+     "whichChainIsThis"
+    ],
+    "sites": [
+     {
+      "line": 25,
+      "function": "fallback",
+      "role": "function"
+     },
+     {
+      "line": 26,
+      "function": "fallback",
+      "role": "node"
+     },
+     {
+      "line": 31,
+      "function": "secureSend",
+      "role": "node"
+     },
+     {
+      "line": 27,
+      "function": "fallback",
+      "role": "node"
+     },
+     {
+      "line": 12,
+      "function": "whichChainIsThis",
+      "role": "node"
+     },
+     {
+      "line": 27,
+      "function": "fallback",
+      "role": "node"
+     },
+     {
+      "line": 13,
+      "function": "whichChainIsThis",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in ChainSensitive.fallback() (Target.sol#25-28):\n\tExternal calls:\n\t- secureSend(msg.sender) (Target.sol#26)\n\t\t- ! to.send(msg.value) (Target.sol#31)\n\tState variables written after the call(s):\n\t- whichChainIsThis() (Target.sol#27)\n\t\t- afterForkBlockNumber = block.number (Target.sol#12)\n\t-"
+    }
+   },
+   {
+    "id": "slither-8-too-many-digits",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "too-many-digits",
+    "confirmed": false,
+    "functions": [
+     "whichChainIsThis"
+    ],
+    "sites": [
+     {
+      "line": 9,
+      "function": "whichChainIsThis",
+      "role": "function"
+     },
+     {
+      "line": 15,
+      "function": "whichChainIsThis",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "ChainSensitive.whichChainIsThis() (Target.sol#9-23) uses literals with too many digits:\n\t- afterForkRescueContractBalance < 1000000000000000000000000 (Target.sol#15)\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.35,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.35,
+   "cpu_s": 0.34,
+   "max_rss_kb_children": 44160
+  },
+  "contract": "ChainSensitive",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.57,
+  "cpu_s": 0.57,
+  "max_rss_kb": 44160,
+  "returncode": 0
+ }
+}

@@ -1,0 +1,432 @@
+{
+ "schema": "aegisns.propertygpt_v3_run/1",
+ "protocol_sha256": "ffebbbc6f9c79cfe16a1c2615fb4a512a535e6395569d951c058d1bd16f036b4",
+ "tool": "aegisns_v3_llm",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+ "unit_id": "pgpt-inc-ragnarok",
+ "code_deviations": [
+  "D4"
+ ],
+ "inputs_given": {
+  "blind_id": "in-4614fa5031d2",
+  "files": [
+   [
+    "Target.sol",
+    "052957c848ae22eacf0e3b31ec0e416e41632b674313df079e2d8a4c571f1d22"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.4"
+  },
+  "contract_candidates": [
+   "ROIToken"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T08:57:12Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-04T09:01:14Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "in-4614fa5031d2",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-4614fa5031d2",
+  "findings": [
+   {
+    "id": "llm.pgpt-inc-ragnarok.80cb84c0.7",
+    "family": "authorization",
+    "template": "llm_function",
+    "requirement": "Non-owners cannot change tax fees",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "transferOwnership(address)",
+     "setTaxFeePercent(uint256)"
+    ],
+    "observed": [
+     "_taxFee"
+    ],
+    "sites": [
+     {
+      "line": 188,
+      "function": "transferOwnership(address)",
+      "step_function": "transferOwnership(address)",
+      "role": "enabling",
+      "kind": "write",
+      "expression": "_owner = newOwner",
+      "variable": "_owner"
+     },
+     {
+      "line": 1083,
+      "function": "setTaxFeePercent(uint256)",
+      "step_function": "setTaxFeePercent(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "_taxFee = taxFee",
+      "variable": "_taxFee"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "transferOwnership(address)",
+       "caller": "0x0046850000040001118001000090000000000003"
+      },
+      {
+       "function": "setTaxFeePercent(uint256)",
+       "caller": "0x0046850000040001118001000090000000000003"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm_function"
+   },
+   {
+    "id": "llm.pgpt-inc-ragnarok.947a6699.2",
+    "family": "authorization",
+    "template": "llm_function",
+    "requirement": "Non-owners cannot withdraw specific ether amounts from the contract",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "transferOwnership(address)",
+     "Sweep(uint256)"
+    ],
+    "observed": [],
+    "sites": [
+     {
+      "line": 188,
+      "function": "transferOwnership(address)",
+      "step_function": "transferOwnership(address)",
+      "role": "enabling",
+      "kind": "write",
+      "expression": "_owner = newOwner",
+      "variable": "_owner"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "transferOwnership(address)",
+       "caller": "0x00000000000000000000000000000000aaaa0002"
+      },
+      {
+       "function": "Sweep(uint256)",
+       "caller": "0x00000000000000000000000000000000aaaa0002"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm_function"
+   },
+   {
+    "id": "llm.pgpt-inc-ragnarok.a22fd461.1",
+    "family": "authorization",
+    "template": "llm_function",
+    "requirement": "Non-owners cannot withdraw ether from the contract",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "transferOwnership(address)",
+     "Sweep()"
+    ],
+    "observed": [],
+    "sites": [
+     {
+      "line": 188,
+      "function": "transferOwnership(address)",
+      "step_function": "transferOwnership(address)",
+      "role": "enabling",
+      "kind": "write",
+      "expression": "_owner = newOwner",
+      "variable": "_owner"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "transferOwnership(address)",
+       "caller": "0x00000000000000000000000000000000aaaa0002"
+      },
+      {
+       "function": "Sweep()",
+       "caller": "0x00000000000000000000000000000000aaaa0002"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm_function"
+   },
+   {
+    "id": "llm.pgpt-inc-ragnarok.bd2d8041.0",
+    "family": "authorization",
+    "template": "llm_function",
+    "requirement": "Non-owners cannot change the marketing address",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "transferOwnership(address)",
+     "setMarketingAddress(address)"
+    ],
+    "observed": [
+     "marketingAddress"
+    ],
+    "sites": [
+     {
+      "line": 188,
+      "function": "transferOwnership(address)",
+      "step_function": "transferOwnership(address)",
+      "role": "enabling",
+      "kind": "write",
+      "expression": "_owner = newOwner",
+      "variable": "_owner"
+     },
+     {
+      "line": 1117,
+      "function": "setMarketingAddress(address)",
+      "step_function": "setMarketingAddress(address)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "marketingAddress = address(_marketingAddress)",
+      "variable": "marketingAddress"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "transferOwnership(address)",
+       "caller": "0x0046850000040001118000000090000000000003"
+      },
+      {
+       "function": "setMarketingAddress(address)",
+       "caller": "0x0046850000040001118000000090000000000003"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm_function"
+   }
+  ],
+  "checks": [
+   {
+    "family": "accounting",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-ragnarok.6d9d7a76.5",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: pool truncated at 400 sequences; explored 1 of 373 sequences before the time limit; only 1 of 373 required sequence checks produced a result; 1 sequence check(s) inconclusive: transferFrom(address,address,uint256)"
+   },
+   {
+    "family": "accounting",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-ragnarok.bfb69aa0.4",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: pool truncated at 400 sequences; explored 1 of 249 sequences before the time limit; only 1 of 249 required sequence checks produced a result; 1 sequence check(s) inconclusive: transfer(address,uint256)"
+   },
+   {
+    "family": "authorization",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-ragnarok.80cb84c0.7",
+    "functions": [
+     "renounceOwnership()",
+     "setTaxFeePercent(uint256)",
+     "transferOwnership(address)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "authorization",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-ragnarok.947a6699.2",
+    "functions": [
+     "Sweep(uint256)",
+     "renounceOwnership()",
+     "transferOwnership(address)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "authorization",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-ragnarok.a22fd461.1",
+    "functions": [
+     "Sweep()",
+     "renounceOwnership()",
+     "transferOwnership(address)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "authorization",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-ragnarok.bd2d8041.0",
+    "functions": [
+     "renounceOwnership()",
+     "setMarketingAddress(address)",
+     "transferOwnership(address)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "authorization",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-ragnarok.fa1fe54a.3",
+    "functions": [
+     "renounceOwnership()",
+     "transferForeignToken(address,address)",
+     "transferOwnership(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: pool truncated at 400 sequences; explored 3 of 21 sequences before the time limit; only 3 of 21 required sequence checks produced a result; 3 sequence check(s) inconclusive: transferForeignToken(address,address), renounceOwnership() -> transferForeignToken(address,address), transferOwn"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "llm_invariant",
+    "candidate_id": "llm.pgpt-inc-ragnarok.ff3d077e.6",
+    "functions": [
+     "SetBuyBackDivisor(uint256)",
+     "SetBuyBackMaxTimeForHistories(uint256)",
+     "SetBuyBackRangeRate(uint256)",
+     "SetBuyBackTimeInterval(uint256)",
+     "SetSwapMinutes(uint256)",
+     "Sweep()",
+     "Sweep(uint256)",
+     "afterPreSale()",
+     "approve(address,uint256)",
+     "changeRouterVersion(address)",
+     "decreaseAllowance(address,uint256)",
+     "deliver(uint256)",
+     "excludeFromFee(address)",
+     "excludeFromReward(address)",
+     "includeInFee(address)",
+     "includeInReward(address)",
+     "increaseAllowance(address,uint256)",
+     "lock(uint256)",
+     "prepareForPreSale()",
+     "receive",
+     "renounceOwnership()",
+     "setAddressFee(address,bool,uint256,uint256)",
+     "setAutoBuyBackEnabled(bool)",
+     "setBuyAddressFee(address,bool,uint256,uint256)",
+     "setBuyBackEnabled(bool)",
+     "setBuyBackSellLimit(uint256)",
+     "setBuyFee(uint256,uint256)",
+     "setLiquidityFeePercent(uint256)",
+     "setMarketingAddress(address)",
+     "setMarketingDivisor(uint256)",
+     "setMaxTxAmount(uint256)",
+     "setNumTokensSellToAddToBuyBack(uint256)",
+     "setSellAddressFee(address,bool,uint256,uint256)",
+     "setSellFee(uint256,uint256)",
+     "setSwapAndLiquifyEnabled(bool)",
+     "setTaxFeePercent(uint256)",
+     "transfer(address,uint256)",
+     "transferForeignToken(address,address)",
+     "transferFrom(address,address,uint256)",
+     "transferOwnership(address)",
+     "unlock()"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: pool truncated at 400 sequences; 41 sequence check(s) inconclusive: renounceOwnership(), transferOwnership(address), lock(uint256), transferFrom(address,address,uint256), unlock(), increaseAllowance(address,uint256)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 240.19,
+   "error": null
+  },
+  "contract": "ROIToken",
+  "applicability_rejections": [],
+  "discovery_path": "results/propertygpt_v3/detection/aegisns_v3_llm/raw/pgpt-inc-ragnarok/discovery/discovery.json",
+  "process": {
+   "wall_s": 240.19,
+   "cpu_s": 545.69,
+   "max_rss_kb_children": 6505520
+  }
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "ROIToken",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [
+    "0x10ed43c718714eb63d5aa57b78b54704e256024e",
+    "0x823d23a3fd3b35bacbbf3c71000be261602ed4b6"
+   ],
+   "attacker_stub_address": "0xa77ac0de",
+   "stub_selectors": 129,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+ "raw": [
+  "results/propertygpt_v3/detection/aegisns_v3_llm/raw/pgpt-inc-ragnarok/discovery"
+ ],
+ "usage": {
+  "wall_s": 242.04,
+  "cpu_s": 549.0,
+  "max_rss_kb": 6505520,
+  "returncode": 0
+ }
+}

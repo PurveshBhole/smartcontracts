@@ -1,0 +1,200 @@
+{
+  "schema": "aegisns.codemap/1",
+  "task_id": "pgpt-inc-umbrella",
+  "status": "OK",
+  "error": null,
+  "contracts": {
+    "VulnerableStaking": {
+      "kind": "contract",
+      "deployable": true,
+      "lines": [
+        4,
+        43
+      ],
+      "inheritance": [],
+      "functions": {
+        "constructor": {
+          "name": "constructor",
+          "entry_point": true,
+          "constructor": true,
+          "span": [
+            10,
+            12
+          ],
+          "header": 10,
+          "lines": [
+            10,
+            11,
+            12
+          ],
+          "writes": [
+            {
+              "variable": "totalSupply",
+              "line": 11,
+              "op": "assign",
+              "operator": null,
+              "expression": "totalSupply = 1000",
+              "via": "function"
+            }
+          ],
+          "transfers": [],
+          "calls": [],
+          "guards": [],
+          "reads": [],
+          "condition_reads": [],
+          "auth_vars": []
+        },
+        "deposit(uint256)": {
+          "name": "deposit",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            15,
+            18
+          ],
+          "header": 15,
+          "lines": [
+            15,
+            16,
+            17,
+            18
+          ],
+          "writes": [
+            {
+              "variable": "balances",
+              "line": 16,
+              "op": "rmw",
+              "operator": "+",
+              "expression": "balances[msg.sender] += amount",
+              "via": "function"
+            },
+            {
+              "variable": "totalSupply",
+              "line": 17,
+              "op": "rmw",
+              "operator": "+",
+              "expression": "totalSupply += amount",
+              "via": "function"
+            }
+          ],
+          "transfers": [],
+          "calls": [],
+          "guards": [],
+          "reads": [
+            "balances",
+            "totalSupply"
+          ],
+          "condition_reads": [],
+          "auth_vars": []
+        },
+        "withdraw(uint256)": {
+          "name": "withdraw",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            21,
+            32
+          ],
+          "header": 21,
+          "lines": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ],
+          "writes": [
+            {
+              "variable": "balances",
+              "line": 27,
+              "op": "rmw",
+              "operator": "-",
+              "expression": "balances[msg.sender] -= amount",
+              "via": "function"
+            },
+            {
+              "variable": "totalSupply",
+              "line": 28,
+              "op": "rmw",
+              "operator": "-",
+              "expression": "totalSupply -= amount",
+              "via": "function"
+            }
+          ],
+          "transfers": [],
+          "calls": [],
+          "guards": [
+            {
+              "variable": "balances",
+              "line": 23,
+              "expression": "require(bool,string)(balances[msg.sender] >= amount,Insufficient balance)"
+            }
+          ],
+          "reads": [
+            "balances",
+            "totalSupply"
+          ],
+          "condition_reads": [
+            "balances"
+          ],
+          "auth_vars": []
+        },
+        "balanceOf(address)": {
+          "name": "balanceOf",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            35,
+            37
+          ],
+          "header": 35,
+          "lines": [
+            35,
+            36,
+            37
+          ],
+          "writes": [],
+          "transfers": [],
+          "calls": [],
+          "guards": [],
+          "reads": [
+            "balances"
+          ],
+          "condition_reads": [],
+          "auth_vars": []
+        },
+        "totalSupplyOf()": {
+          "name": "totalSupplyOf",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            40,
+            42
+          ],
+          "header": 40,
+          "lines": [
+            40,
+            41,
+            42
+          ],
+          "writes": [],
+          "transfers": [],
+          "calls": [],
+          "guards": [],
+          "reads": [
+            "totalSupply"
+          ],
+          "condition_reads": [],
+          "auth_vars": []
+        }
+      }
+    }
+  }
+}

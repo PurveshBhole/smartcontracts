@@ -1,0 +1,271 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-4fffadca66a6-Thing",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-56a830ed511a",
+  "files": [
+   [
+    "Target.sol",
+    "7386788fe7d2c5979f753b79422392574a9030e30768723605e4b19221d2711c"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "Thing"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T18:21:30Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T18:21:57Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-56a830ed511a",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-56a830ed511a",
+  "findings": [
+   {
+    "id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "requirement": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "mortal()",
+     "withdraw()"
+    ],
+    "observed": [],
+    "sites": [
+     {
+      "line": 3,
+      "function": "mortal()",
+      "step_function": "mortal()",
+      "role": "enabling",
+      "kind": "write",
+      "expression": "owner = msg.sender",
+      "variable": "owner"
+     },
+     {
+      "line": 38,
+      "function": "withdraw()",
+      "step_function": "withdraw()",
+      "role": "direct",
+      "kind": "transfer",
+      "expression": "owner.send(this.balance)",
+      "variable": null
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "mortal()",
+       "caller": "0x00000000000000000000000000000000a77ac0de"
+      },
+      {
+       "function": "withdraw()",
+       "caller": "0x00000000000000000000000000000000a77ac0de"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "authorization_integrity.authority_integrity.4c102969",
+    "family": "authorization",
+    "template": "authority_integrity",
+    "requirement": "owner cannot be changed by an unauthorized caller",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "mortal()"
+    ],
+    "observed": [
+     "owner"
+    ],
+    "sites": [
+     {
+      "line": 3,
+      "function": "mortal()",
+      "step_function": "mortal()",
+      "role": "direct",
+      "kind": "write",
+      "expression": "owner = msg.sender",
+      "variable": "owner"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "mortal()",
+       "caller": "0x0046850000040001118001000090000000000002"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "kill()",
+     "mortal()",
+     "react(address)",
+     "thing(string,string,uint8,string)",
+     "withdraw()"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "functions": [
+     "mortal()"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.9dd758a3",
+    "functions": [
+     "mortal()"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 26.29,
+   "error": null
+  },
+  "contract": "Thing",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.5795f141",
+    "functions": [
+     "thing(string,string,uint8,string)"
+    ],
+    "reason": "fixed_size_arguments: dynamic-size argument"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.c264770e",
+    "functions": [
+     "react(address)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; reactions: assigned param:reaction; no_external_effects: sends ether / calls out"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v4/raw/cgt-4fffadca66a6-Thing/discovery/discovery.json",
+  "process": {
+   "wall_s": 26.29,
+   "cpu_s": 53.9,
+   "max_rss_kb_children": 401556
+  },
+  "raw_sources_removed": [
+   {
+    "path": "discovery/replays/x0/replay_1/src/Target.sol",
+    "sha256": "7386788fe7d2c5979f753b79422392574a9030e30768723605e4b19221d2711c",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x1/replay_1/src/Target.sol",
+    "sha256": "7386788fe7d2c5979f753b79422392574a9030e30768723605e4b19221d2711c",
+    "is_the_input": true
+   }
+  ]
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "Thing",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": "0xa77ac0de",
+   "stub_selectors": 11,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.9dd758a3",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating mortal() with the same inputs changes nothing",
+    "functions": [
+     "mortal()"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 0.0
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt3/detection/aegisns_v4/raw/cgt-4fffadca66a6-Thing/discovery"
+ ],
+ "usage": {
+  "wall_s": 26.86,
+  "cpu_s": 54.76,
+  "max_rss_kb": 401556,
+  "returncode": 0
+ }
+}

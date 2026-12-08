@@ -1,0 +1,333 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-ddc115d4b7c2-TheEthereumLottery",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-b568ef3eda39",
+  "files": [
+   [
+    "Target.sol",
+    "8ed045336b432c3e08daba6135d2e052f2cdfdafc3646412ac863a491af030ba"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "TheEthereumLottery"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-07T01:22:48Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-07T01:24:09Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-b568ef3eda39",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-b568ef3eda39",
+  "findings": [],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.5499a0ea",
+    "functions": [
+     "Deposit_referral()",
+     "Play(uint8,uint8,uint8,uint8)",
+     "PlayReferred(uint8,uint8,uint8,uint8,address)",
+     "Refund(uint32)",
+     "Withdraw(uint32)",
+     "Withdraw_referral()",
+     "announce(string)",
+     "announce_therand(uint32,bytes32)",
+     "next_draw(bytes32,uint256,uint256,uint256,uint256,uint256)",
+     "set_referral_fee(uint8)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 15 sequence check(s) inconclusive: announce_therand(uint32,bytes32) -> Withdraw(uint32), announce_therand(uint32,bytes32) -> Refund(uint32), Withdraw(uint32), PlayReferred(uint8,uint8,uint8,uint8,address) -> Withdraw(uint32), Refund(uint32), next_draw(bytes32,uint256,uint256,uint256,ui"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "accounting",
+    "template": "ledger_credit",
+    "candidate_id": "asset_consistency.ledger_credit.1cdec90b",
+    "functions": [
+     "Deposit_referral()"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.64871150",
+    "functions": [
+     "set_referral_fee(uint8)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 80.51,
+   "error": null
+  },
+  "contract": "TheEthereumLottery",
+  "applicability_rejections": [
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.5882b9f9",
+    "functions": [
+     "Withdraw_referral()"
+    ],
+    "reason": "boolean_marker: value type uint256; marker_set_to_true: assigned constant:0"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.ed9c1b01",
+    "functions": [
+     "next_draw(bytes32,uint256,uint256,uint256,uint256,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; ledger: assigned expr; IndexOfCurrentDraw: assigned expr; ledger: assigned param:new_hash; ledger: assigned param:guess4outof4; ledger: assigned param:guess3outof4; ledger: assigned param:guess2outof4; ledger: assigned param:guess1"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.ddfb33a0",
+    "functions": [
+     "announce_therand(uint32,bytes32)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; ledger: assigned other; ledger: assigned other; ledger: assigned other; ledger: assigned other; ledger: assigned other"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.908e7cce",
+    "functions": [
+     "PlayReferred(uint8,uint8,uint8,uint8,address)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; ledger: assigned param:ref; ledger: assigned param:MyNum1; ledger: assigned param:MyNum2; ledger: assigned param:MyNum3; ledger: assigned param:MyNum4; ledger: assigned constant:true"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.5307424c",
+    "functions": [
+     "Play(uint8,uint8,uint8,uint8)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; ledger: assigned constant:0; ledger: assigned param:MyNum1; ledger: assigned param:MyNum2; ledger: assigned param:MyNum3; ledger: assigned param:MyNum4; ledger: assigned constant:true"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.fef7ec93",
+    "functions": [
+     "Deposit_referral()"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; referral_ledger: read-modify-write (+ msg.value) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.6e388e0f",
+    "functions": [
+     "Withdraw_referral()"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.6b89ac55",
+    "functions": [
+     "Withdraw(uint32)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; ledger: assigned constant:false; referral_ledger: read-modify-write (+ expr) accumulates on every call; referral_ledger: read-modify-write (+ expr) accumulates on every call; referral_ledger: read-modify-write (+ expr) accumulates "
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.0e937280",
+    "functions": [
+     "Refund(uint32)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; ledger: assigned constant:false; no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.ff31a7f3",
+    "functions": [
+     "announce(string)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; Announcements: assigned param:MSG; fixed_size_arguments: dynamic-size argument"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v4/raw/cgt-ddc115d4b7c2-TheEthereumLottery/discovery/discovery.json",
+  "process": {
+   "wall_s": 80.51,
+   "cpu_s": 154.8,
+   "max_rss_kb_children": 395752
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "TheEthereumLottery",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 14,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.5499a0ea",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "Withdraw_referral()",
+     "Withdraw(uint32)",
+     "Refund(uint32)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "Withdraw_referral()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "Withdraw(uint32)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held but required non-vacuity cover(s) not satisfied (function_reachable=UNREACHABLE); the proof may be vacuous",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "Refund(uint32)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held but required non-vacuity cover(s) not satisfied (function_reachable=UNREACHABLE); the proof may be vacuous",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "owner cannot be changed by an unauthorized caller",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ledger_credit.1cdec90b",
+    "template": "ledger_credit",
+    "family": "asset_consistency",
+    "title": "Deposit_referral() credits exactly msg.value to referral_ledger[msg.sender]",
+    "functions": [
+     "Deposit_referral()"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "Deposit_referral()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.64871150",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating set_referral_fee(uint8) with the same inputs changes nothing",
+    "functions": [
+     "set_referral_fee(uint8)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 14.92
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt3/detection/aegisns_v4/raw/cgt-ddc115d4b7c2-TheEthereumLottery/discovery"
+ ],
+ "usage": {
+  "wall_s": 81.62,
+  "cpu_s": 156.39,
+  "max_rss_kb": 395752,
+  "returncode": 0
+ }
+}

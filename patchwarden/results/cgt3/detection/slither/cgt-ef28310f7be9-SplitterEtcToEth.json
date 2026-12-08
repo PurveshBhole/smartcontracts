@@ -1,0 +1,480 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-ef28310f7be9-SplitterEtcToEth",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-bf297ac22e3e",
+  "files": [
+   [
+    "Target.sol",
+    "0a01c540100dcb5d18b11bca56a87c4f2e3178421ebc02f391f16811610e2c13"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "SplitterEtcToEth"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T10:07:23Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T10:07:24Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-bf297ac22e3e",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-bf297ac22e3e",
+  "findings": [
+   {
+    "id": "slither-0-arbitrary-send-eth",
+    "claim": "finding",
+    "family": "asset_outflow",
+    "requirement": "arbitrary-send-eth",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 21,
+      "function": "fallback",
+      "role": "function"
+     },
+     {
+      "line": 38,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "Medium",
+     "description": "SplitterEtcToEth.fallback() (Target.sol#21-44) sends eth to arbitrary user\n\tDangerous calls:\n\t- ! intermediate.send(upLimit) (Target.sol#38)\n"
+    }
+   },
+   {
+    "id": "slither-1-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 21,
+      "function": "fallback",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "SplitterEtcToEth.fallback() (Target.sol#21-44) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n"
+    }
+   },
+   {
+    "id": "slither-2-events-maths",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "events-maths",
+    "confirmed": false,
+    "functions": [
+     "setLowLimit"
+    ],
+    "sites": [
+     {
+      "line": 54,
+      "function": "setLowLimit",
+      "role": "function"
+     },
+     {
+      "line": 56,
+      "function": "setLowLimit",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "SplitterEtcToEth.setLowLimit(uint256) (Target.sol#54-57) should emit an event for: \n\t- lowLimit = _limit (Target.sol#56) \n"
+    }
+   },
+   {
+    "id": "slither-3-events-maths",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "events-maths",
+    "confirmed": false,
+    "functions": [
+     "setUpLimit"
+    ],
+    "sites": [
+     {
+      "line": 50,
+      "function": "setUpLimit",
+      "role": "function"
+     },
+     {
+      "line": 52,
+      "function": "setUpLimit",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "SplitterEtcToEth.setUpLimit(uint256) (Target.sol#50-53) should emit an event for: \n\t- upLimit = _limit (Target.sol#52) \n"
+    }
+   },
+   {
+    "id": "slither-4-missing-zero-check",
+    "claim": "candidate",
+    "family": "authorization",
+    "requirement": "missing-zero-check",
+    "confirmed": false,
+    "functions": [
+     "setIntermediate"
+    ],
+    "sites": [
+     {
+      "line": 46,
+      "function": "setIntermediate",
+      "role": "variable"
+     },
+     {
+      "line": 48,
+      "function": "setIntermediate",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "SplitterEtcToEth.setIntermediate(address)._intermediate (Target.sol#46) lacks a zero-check on :\n\t\t- intermediate = _intermediate (Target.sol#48)\n"
+    }
+   },
+   {
+    "id": "slither-5-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "setUpLimit"
+    ],
+    "sites": [
+     {
+      "line": 51,
+      "function": "setUpLimit",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#51):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-6-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 24,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#24):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-7-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 35,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#35):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-8-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "setLowLimit"
+    ],
+    "sites": [
+     {
+      "line": 55,
+      "function": "setLowLimit",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#55):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-9-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 41,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#41):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-10-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 29,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#29):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-11-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 39,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#39):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-12-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "setIntermediate"
+    ],
+    "sites": [
+     {
+      "line": 47,
+      "function": "setIntermediate",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#47):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-13-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-14-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setUpLimit"
+    ],
+    "sites": [
+     {
+      "line": 50,
+      "function": "setUpLimit",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter SplitterEtcToEth.setUpLimit(uint256)._limit (Target.sol#50) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-15-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setIntermediate"
+    ],
+    "sites": [
+     {
+      "line": 46,
+      "function": "setIntermediate",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter SplitterEtcToEth.setIntermediate(address)._intermediate (Target.sol#46) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-16-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setLowLimit"
+    ],
+    "sites": [
+     {
+      "line": 54,
+      "function": "setLowLimit",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter SplitterEtcToEth.setLowLimit(uint256)._limit (Target.sol#54) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-17-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 15,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "SplitterEtcToEth.amIOnTheFork (Target.sol#15) should be constant \n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.41,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.41,
+   "cpu_s": 0.41,
+   "max_rss_kb_children": 44184
+  },
+  "contract": "SplitterEtcToEth",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.65,
+  "cpu_s": 0.66,
+  "max_rss_kb": 44184,
+  "returncode": 0
+ }
+}

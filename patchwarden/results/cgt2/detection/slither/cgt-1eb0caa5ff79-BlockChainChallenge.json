@@ -1,0 +1,564 @@
+{
+ "schema": "aegisns.cgt2_run/1",
+ "protocol_sha256": "b599052261617bafb6d962d6bfc75da64c72bd053225b3299b2da22598018765",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-1eb0caa5ff79-BlockChainChallenge",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-57dee871aa08",
+  "files": [
+   [
+    "Target.sol",
+    "d7e29783f009b4423b39cedbcab8f1ce2d7d0e00b37efadafe05e8cc888ac2a1"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "BlockChainChallenge"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T16:47:48Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T16:47:49Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-57dee871aa08",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt2_mat/cg-57dee871aa08",
+  "findings": [
+   {
+    "id": "slither-0-arbitrary-send-eth",
+    "claim": "finding",
+    "family": "asset_outflow",
+    "requirement": "arbitrary-send-eth",
+    "confirmed": false,
+    "functions": [
+     "checkDate"
+    ],
+    "sites": [
+     {
+      "line": 68,
+      "function": "checkDate",
+      "role": "function"
+     },
+     {
+      "line": 76,
+      "function": "checkDate",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "Medium",
+     "description": "BlockChainChallenge.checkDate() (Target.sol#68-86) sends eth to arbitrary user\n\tDangerous calls:\n\t- leader.send(this.balance) (Target.sol#76)\n"
+    }
+   },
+   {
+    "id": "slither-1-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "checkDate"
+    ],
+    "sites": [
+     {
+      "line": 68,
+      "function": "checkDate",
+      "role": "function"
+     },
+     {
+      "line": 76,
+      "function": "checkDate",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "BlockChainChallenge.checkDate() (Target.sol#68-86) ignores return value by leader.send(this.balance) (Target.sol#76)\n"
+    }
+   },
+   {
+    "id": "slither-2-timestamp",
+    "claim": "candidate",
+    "family": "environment_dependence",
+    "requirement": "timestamp",
+    "confirmed": false,
+    "functions": [
+     "checkDate"
+    ],
+    "sites": [
+     {
+      "line": 68,
+      "function": "checkDate",
+      "role": "function"
+     },
+     {
+      "line": 71,
+      "function": "checkDate",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "BlockChainChallenge.checkDate() (Target.sol#68-86) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- block.timestamp > (startingTime + gameLength) (Target.sol#71)\n"
+    }
+   },
+   {
+    "id": "slither-3-timestamp",
+    "claim": "candidate",
+    "family": "environment_dependence",
+    "requirement": "timestamp",
+    "confirmed": false,
+    "functions": [
+     "overthrow"
+    ],
+    "sites": [
+     {
+      "line": 88,
+      "function": "overthrow",
+      "role": "function"
+     },
+     {
+      "line": 98,
+      "function": "overthrow",
+      "role": "node"
+     },
+     {
+      "line": 102,
+      "function": "overthrow",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "BlockChainChallenge.overthrow(string) (Target.sol#88-128) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- challengeHash == leaderHash (Target.sol#98)\n\t- (challengeHash ^ leaderHash) > difficulty (Target.sol#102)\n"
+    }
+   },
+   {
+    "id": "slither-4-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "BlockChainChallenge"
+    ],
+    "sites": [
+     {
+      "line": 34,
+      "function": "BlockChainChallenge",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected leaderHash = sha3()(09F911029D74E35BD84156C5635688C0) (Target.sol#34):\n\t- Usage of \"sha3()\" should be replaced with \"keccak256()\"\n"
+    }
+   },
+   {
+    "id": "slither-5-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "overthrow"
+    ],
+    "sites": [
+     {
+      "line": 91,
+      "function": "overthrow",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected challengeHash = sha3()(challengeData) (Target.sol#91):\n\t- Usage of \"sha3()\" should be replaced with \"keccak256()\"\n"
+    }
+   },
+   {
+    "id": "slither-6-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "reset"
+    ],
+    "sites": [
+     {
+      "line": 59,
+      "function": "reset",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected leaderHash = sha3()(block.timestamp) (Target.sol#59):\n\t- Usage of \"sha3()\" should be replaced with \"keccak256()\"\n"
+    }
+   },
+   {
+    "id": "slither-7-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-8-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "TargetHash"
+    ],
+    "sites": [
+     {
+      "line": 150,
+      "function": "TargetHash",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function BlockChainChallenge.TargetHash() (Target.sol#150-152) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-9-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "GameEnds"
+    ],
+    "sites": [
+     {
+      "line": 159,
+      "function": "GameEnds",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function BlockChainChallenge.GameEnds() (Target.sol#159-161) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-10-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "LeaderMessage"
+    ],
+    "sites": [
+     {
+      "line": 153,
+      "function": "LeaderMessage",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function BlockChainChallenge.LeaderMessage() (Target.sol#153-155) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-11-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "Difficulty"
+    ],
+    "sites": [
+     {
+      "line": 147,
+      "function": "Difficulty",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function BlockChainChallenge.Difficulty() (Target.sol#147-149) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-12-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "FallenLeaders"
+    ],
+    "sites": [
+     {
+      "line": 156,
+      "function": "FallenLeaders",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function BlockChainChallenge.FallenLeaders() (Target.sol#156-158) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-13-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "checkDate",
+     "reset"
+    ],
+    "sites": [
+     {
+      "line": 68,
+      "function": "checkDate",
+      "role": "function"
+     },
+     {
+      "line": 76,
+      "function": "checkDate",
+      "role": "node"
+     },
+     {
+      "line": 82,
+      "function": "checkDate",
+      "role": "node"
+     },
+     {
+      "line": 63,
+      "function": "reset",
+      "role": "node"
+     },
+     {
+      "line": 82,
+      "function": "checkDate",
+      "role": "node"
+     },
+     {
+      "line": 65,
+      "function": "reset",
+      "role": "node"
+     },
+     {
+      "line": 82,
+      "function": "checkDate",
+      "role": "node"
+     },
+     {
+      "line": 64,
+      "function": "reset",
+      "role": "node"
+     },
+     {
+      "line": 82,
+      "function": "checkDate",
+      "role": "node"
+     },
+     {
+      "line": 59,
+      "function": "reset",
+      "role": "node"
+     },
+     {
+      "line": 82,
+      "function": "checkDate",
+      "role": "node"
+     },
+     {
+      "line": 62,
+      "function": "reset",
+      "role": "node"
+     },
+     {
+      "line": 79,
+      "function": "checkDate",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in BlockChainChallenge.checkDate() (Target.sol#68-86):\n\tExternal calls:\n\t- leader.send(this.balance) (Target.sol#76)\n\tState variables written after the call(s):\n\t- reset() (Target.sol#82)\n\t\t- difficulty = leaderHash (Target.sol#63)\n\t- reset() (Target.sol#82)\n\t\t- fallenLeaders = 0 (Target."
+    }
+   },
+   {
+    "id": "slither-14-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 20,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event BlockChainChallenge.WorldRecord(string,bytes32,address) (Target.sol#20) has address parameters but no indexed parameters\n"
+    }
+   },
+   {
+    "id": "slither-15-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 18,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event BlockChainChallenge.Winner(string,address) (Target.sol#18) has address parameters but no indexed parameters\n"
+    }
+   },
+   {
+    "id": "slither-16-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 16,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event BlockChainChallenge.Leader(string,address,bytes32) (Target.sol#16) has address parameters but no indexed parameters\n"
+    }
+   },
+   {
+    "id": "slither-17-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "changeLeaderMessage"
+    ],
+    "sites": [
+     {
+      "line": 137,
+      "function": "changeLeaderMessage",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "changeLeaderMessage(string) should be declared external:\n\t- BlockChainChallenge.changeLeaderMessage(string) (Target.sol#137-141)\n"
+    }
+   },
+   {
+    "id": "slither-18-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "overthrow"
+    ],
+    "sites": [
+     {
+      "line": 88,
+      "function": "overthrow",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "overthrow(string) should be declared external:\n\t- BlockChainChallenge.overthrow(string) (Target.sol#88-128)\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.41,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.41,
+   "cpu_s": 0.4,
+   "max_rss_kb_children": 45668
+  },
+  "contract": "BlockChainChallenge",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.62,
+  "cpu_s": 0.62,
+  "max_rss_kb": 45668,
+  "returncode": 0
+ }
+}

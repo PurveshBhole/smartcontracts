@@ -1,0 +1,665 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-feaa8e721d32-DiceRoll",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-d185ca143e28",
+  "files": [
+   [
+    "Target.sol",
+    "ecfe516ce57063fd1365e4b546b0a2cac16e20b2b7f27cf082c0ddc1f56f2820"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.11"
+  },
+  "contract_candidates": [
+   "DiceRoll"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T08:15:35Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T08:15:35Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-d185ca143e28",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-d185ca143e28",
+  "findings": [
+   {
+    "id": "slither-0-weak-prng",
+    "claim": "finding",
+    "family": "randomness",
+    "requirement": "weak-prng",
+    "confirmed": false,
+    "functions": [
+     "randomGen"
+    ],
+    "sites": [
+     {
+      "line": 133,
+      "function": "randomGen",
+      "role": "function"
+     },
+     {
+      "line": 136,
+      "function": "randomGen",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "Medium",
+     "description": "DiceRoll.randomGen(address,uint8) (Target.sol#133-137) uses a weak PRNG: \"uint8(uint256(keccak256()(block.blockhash(b),player,timestamp)) % 10000) (Target.sol#136)\" \n"
+    }
+   },
+   {
+    "id": "slither-1-events-access",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "events-access",
+    "confirmed": false,
+    "functions": [
+     "transferOwnership"
+    ],
+    "sites": [
+     {
+      "line": 15,
+      "function": "transferOwnership",
+      "role": "function"
+     },
+     {
+      "line": 16,
+      "function": "transferOwnership",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "owned.transferOwnership(address) (Target.sol#15-17) should emit an event for: \n\t- owner = newOwner (Target.sol#16) \n"
+    }
+   },
+   {
+    "id": "slither-2-missing-zero-check",
+    "claim": "candidate",
+    "family": "authorization",
+    "requirement": "missing-zero-check",
+    "confirmed": false,
+    "functions": [
+     "transferOwnership"
+    ],
+    "sites": [
+     {
+      "line": 15,
+      "function": "transferOwnership",
+      "role": "variable"
+     },
+     {
+      "line": 16,
+      "function": "transferOwnership",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "owned.transferOwnership(address).newOwner (Target.sol#15) lacks a zero-check on :\n\t\t- owner = newOwner (Target.sol#16)\n"
+    }
+   },
+   {
+    "id": "slither-3-timestamp",
+    "claim": "candidate",
+    "family": "environment_dependence",
+    "requirement": "timestamp",
+    "confirmed": false,
+    "functions": [
+     "roll"
+    ],
+    "sites": [
+     {
+      "line": 88,
+      "function": "roll",
+      "role": "function"
+     },
+     {
+      "line": 119,
+      "function": "roll",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "DiceRoll.roll(uint8) (Target.sol#88-131) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- rnd > valueMax (Target.sol#119)\n"
+    }
+   },
+   {
+    "id": "slither-4-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "roll"
+    ],
+    "sites": [
+     {
+      "line": 95,
+      "function": "roll",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#95):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-5-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "onlyOwner"
+    ],
+    "sites": [
+     {
+      "line": 11,
+      "function": "onlyOwner",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#11):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-6-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "betValueIsOk"
+    ],
+    "sites": [
+     {
+      "line": 67,
+      "function": "betValueIsOk",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#67):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-7-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "gameIsNotInProgress"
+    ],
+    "sites": [
+     {
+      "line": 60,
+      "function": "gameIsNotInProgress",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#60):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-8-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "randomGen"
+    ],
+    "sites": [
+     {
+      "line": 136,
+      "function": "randomGen",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected uint8(uint256(keccak256()(block.blockhash(b),player,timestamp)) % 10000) (Target.sol#136):\n\t- Usage of \"block.blockhash()\" should be replaced with \"blockhash()\"\n"
+    }
+   },
+   {
+    "id": "slither-9-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "getGameChance"
+    ],
+    "sites": [
+     {
+      "line": 155,
+      "function": "getGameChance",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#155):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-10-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "getGameState"
+    ],
+    "sites": [
+     {
+      "line": 144,
+      "function": "getGameState",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#144):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-11-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 1,
+      "function": null,
+      "role": "pragma"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Version constraint ^0.4.9 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreatio"
+    }
+   },
+   {
+    "id": "slither-12-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.11 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-13-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 3,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 4,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 5,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 6,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 7,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 8,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 9,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 10,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 11,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 12,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 13,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 14,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 15,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 16,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 17,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 18,
+      "function": null,
+      "role": "contract"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Contract owned (Target.sol#3-18) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-14-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 39,
+      "function": null,
+      "role": "event"
+     },
+     {
+      "line": 40,
+      "function": null,
+      "role": "event"
+     },
+     {
+      "line": 41,
+      "function": null,
+      "role": "event"
+     },
+     {
+      "line": 42,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event DiceRoll.logClassic(string,uint8) (Target.sol#39-42) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-15-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 43,
+      "function": null,
+      "role": "event"
+     },
+     {
+      "line": 44,
+      "function": null,
+      "role": "event"
+     },
+     {
+      "line": 45,
+      "function": null,
+      "role": "event"
+     },
+     {
+      "line": 46,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event DiceRoll.logState(string,DiceRoll.GameState) (Target.sol#43-46) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-16-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 36,
+      "function": null,
+      "role": "event"
+     },
+     {
+      "line": 37,
+      "function": null,
+      "role": "event"
+     },
+     {
+      "line": 38,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event DiceRoll.log256(uint256) (Target.sol#36-38) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-17-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 30,
+      "function": null,
+      "role": "event"
+     },
+     {
+      "line": 31,
+      "function": null,
+      "role": "event"
+     },
+     {
+      "line": 32,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event DiceRoll.logStr(string) (Target.sol#30-32) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-18-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 33,
+      "function": null,
+      "role": "event"
+     },
+     {
+      "line": 34,
+      "function": null,
+      "role": "event"
+     },
+     {
+      "line": 35,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event DiceRoll.log8(uint8) (Target.sol#33-35) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-19-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 22,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "DiceRoll.maxBet (Target.sol#22) should be constant \n"
+    }
+   },
+   {
+    "id": "slither-20-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 21,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "DiceRoll.minBet (Target.sol#21) should be constant \n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.39,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.39,
+   "cpu_s": 0.39,
+   "max_rss_kb_children": 45756
+  },
+  "contract": "DiceRoll",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.7,
+  "cpu_s": 0.7,
+  "max_rss_kb": 45756,
+  "returncode": 0
+ }
+}

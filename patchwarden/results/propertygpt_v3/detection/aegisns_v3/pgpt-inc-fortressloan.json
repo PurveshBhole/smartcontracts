@@ -1,0 +1,153 @@
+{
+ "schema": "aegisns.propertygpt_v3_run/1",
+ "protocol_sha256": "ffebbbc6f9c79cfe16a1c2615fb4a512a535e6395569d951c058d1bd16f036b4",
+ "tool": "aegisns_v3",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+ "unit_id": "pgpt-inc-fortressloan",
+ "inputs_given": {
+  "blind_id": "in-7b539883b02e",
+  "files": [
+   [
+    "Target.sol",
+    "ebb6266c59403334312b13e57a1f7f4fdc8d16a76790bf2be892d373fa203a3f"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "VulnerableSubmit"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T07:00:36Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-04T07:00:47Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "in-7b539883b02e",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-7b539883b02e",
+  "findings": [
+   {
+    "id": "authorization_integrity.config_integrity.46907082",
+    "family": "authorization",
+    "template": "config_integrity",
+    "requirement": "an unauthorized caller cannot change ['lastDataTimestamp'] through submit(uint256,string)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "submit(uint256,string)"
+    ],
+    "observed": [
+     "lastDataTimestamp"
+    ],
+    "sites": [
+     {
+      "line": 14,
+      "function": "submit(uint256,string)",
+      "step_function": "submit(uint256,string)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "lastDataTimestamp = _dataTimestamp",
+      "variable": "lastDataTimestamp"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "submit(uint256,string)",
+       "caller": "0x00000000000000000000000000000000000d0000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "authorization",
+    "template": "config_integrity",
+    "candidate_id": "authorization_integrity.config_integrity.46907082",
+    "functions": [
+     "submit(uint256,string)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 10.21,
+   "error": null
+  },
+  "contract": "VulnerableSubmit",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.46907082",
+    "functions": [
+     "submit(uint256,string)"
+    ],
+    "reason": "fixed_size_arguments: dynamic-size argument"
+   }
+  ],
+  "discovery_path": "results/propertygpt_v3/detection/aegisns_v3/raw/pgpt-inc-fortressloan/discovery/discovery.json",
+  "process": {
+   "wall_s": 10.21,
+   "cpu_s": 10.17,
+   "max_rss_kb_children": 337460
+  }
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "VulnerableSubmit",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 2,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+ "raw": [
+  "results/propertygpt_v3/detection/aegisns_v3/raw/pgpt-inc-fortressloan/discovery"
+ ],
+ "usage": {
+  "wall_s": 10.72,
+  "cpu_s": 10.9,
+  "max_rss_kb": 337460,
+  "returncode": 0
+ }
+}

@@ -1,0 +1,179 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-bef2abc69278-Consulting",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-18b3361c0c64",
+  "files": [
+   [
+    "Target.sol",
+    "8445acfc1fffc2bbc95ab038cc7bcf9d95d1acc539088664c6913b501ca24eb0"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "Consulting"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T10:03:24Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T10:03:25Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-18b3361c0c64",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-18b3361c0c64",
+  "findings": [
+   {
+    "id": "slither-0-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "payout"
+    ],
+    "sites": [
+     {
+      "line": 18,
+      "function": "payout",
+      "role": "function"
+     },
+     {
+      "line": 20,
+      "function": "payout",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "Consulting.payout() (Target.sol#18-27) ignores return value by engineer.send(this.balance / 2) (Target.sol#20)\n"
+    }
+   },
+   {
+    "id": "slither-1-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "payout"
+    ],
+    "sites": [
+     {
+      "line": 18,
+      "function": "payout",
+      "role": "function"
+     },
+     {
+      "line": 21,
+      "function": "payout",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "Consulting.payout() (Target.sol#18-27) ignores return value by manager.send(this.balance) (Target.sol#21)\n"
+    }
+   },
+   {
+    "id": "slither-2-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-3-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "payout"
+    ],
+    "sites": [
+     {
+      "line": 18,
+      "function": "payout",
+      "role": "function"
+     },
+     {
+      "line": 20,
+      "function": "payout",
+      "role": "node"
+     },
+     {
+      "line": 21,
+      "function": "payout",
+      "role": "node"
+     },
+     {
+      "line": 22,
+      "function": "payout",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in Consulting.payout() (Target.sol#18-27):\n\tExternal calls:\n\t- engineer.send(this.balance / 2) (Target.sol#20)\n\t- manager.send(this.balance) (Target.sol#21)\n\tState variables written after the call(s):\n\t- updatedTime = block.timestamp (Target.sol#22)\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.35,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.35,
+   "cpu_s": 0.35,
+   "max_rss_kb_children": 43780
+  },
+  "contract": "Consulting",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.63,
+  "cpu_s": 0.62,
+  "max_rss_kb": 43780,
+  "returncode": 0
+ }
+}

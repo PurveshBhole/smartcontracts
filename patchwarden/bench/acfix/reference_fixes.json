@@ -1,0 +1,172 @@
+{
+ "schema": "aegisns.acfix_reference_fixes/1",
+ "about": "Minimal fixes written by the harness author before any model run, only to check that each unit can be passed (exploit blocked, legitimate checks unchanged). Never shown to any model. Edits are [old, new] on the case's target file.",
+ "fixes": {
+  "0": [
+   [
+    "    function setToken(address _addr) public {",
+    "    function setToken(address _addr) public onlyRole(DEFAULT_ADMIN_ROLE) {"
+   ]
+  ],
+  "1": [
+   [
+    "    function mint() public returns (bool) {\n",
+    "    function mint() public returns (bool) {\n        require(msg.sender == 0x8746f2c8f0A6928ed6EdB66De268f8228e3DE81B, \"only the deployer mints\");\n"
+   ]
+  ],
+  "2": [
+   [
+    "        StaxLPStaking(oldStaking).migrateWithdraw(msg.sender, amount);\n        _applyStake(msg.sender, amount);",
+    "        uint256 balanceBefore = stakingToken.balanceOf(address(this));\n        StaxLPStaking(oldStaking).migrateWithdraw(msg.sender, amount);\n        require(stakingToken.balanceOf(address(this)) >= balanceBefore + amount, \"stake not migrated\");\n        _applyStake(msg.sender, amount);"
+   ]
+  ],
+  "4": [
+   [
+    "    function burn(address account, uint256 _amount) public {\n",
+    "    function burn(address account, uint256 _amount) public {\n        require(account == msg.sender, \"can only burn own tokens\");\n"
+   ]
+  ],
+  "5": [
+   [
+    "    function _withdraw(uint256 assets, uint256 shares, address receiver, address owner) internal returns (uint256) {\n",
+    "    function _withdraw(uint256 assets, uint256 shares, address receiver, address owner) internal returns (uint256) {\n        if (msg.sender != owner) {\n            uint256 allowed = allowance(owner, msg.sender);\n            require(allowed >= shares, \"insufficient allowance\");\n            _approve(owner, msg.sender, allowed - shares);\n        }\n"
+   ]
+  ],
+  "6": [
+   [
+    "    function swapAndLiquifyStepv1() public {",
+    "    function swapAndLiquifyStepv1() public onlyOwner {"
+   ]
+  ],
+  "7": [
+   [
+    "        address _from\n    ) external  {\n        require(isPoolActive,'Contract is not running yet');\n        _autoDeposit(",
+    "        address _from\n    ) external onlyBank {\n        require(isPoolActive,'Contract is not running yet');\n        _autoDeposit("
+   ]
+  ],
+  "8": [
+   [
+    "    function setOracleData(address rToken, oracleChainlink _oracle) external {\n",
+    "    function setOracleData(address rToken, oracleChainlink _oracle) external {\n        require(msg.sender == 0xEDf1aCbA4396cfC98483Fd25769DF48926771d5C, \"only admin\");\n"
+   ]
+  ],
+  "9": [
+   [
+    "    function _burn(address from, address owner, uint256 id) public {",
+    "    function _burn(address from, address owner, uint256 id) internal {"
+   ]
+  ],
+  "11": [
+   [
+    "    function safeTransferFrom(IERC20Token _token, address _from, address _to, uint256 _value) public {",
+    "    function safeTransferFrom(IERC20Token _token, address _from, address _to, uint256 _value) internal {"
+   ]
+  ],
+  "12": [
+   [
+    "    ) external {\n        _transferOwnership(newOwner);",
+    "    ) external {\n        require(owner() == address(0), \"already initialized\");\n        _transferOwnership(newOwner);"
+   ]
+  ],
+  "13": [
+   [
+    "        require(baseTokenAddress != quoteTokenAddress, \"BASE_QUOTE_CAN_NOT_BE_SAME\");\n        _BASE_TOKEN_ = IERC20(baseTokenAddress);",
+    "        require(address(_BASE_TOKEN_) == address(0), \"DVM_INITIALIZED\");\n        require(baseTokenAddress != quoteTokenAddress, \"BASE_QUOTE_CAN_NOT_BE_SAME\");\n        _BASE_TOKEN_ = IERC20(baseTokenAddress);"
+   ]
+  ],
+  "14": [
+   [
+    "  function initWallet(address[] _owners, uint _required, uint _daylimit) only_uninitialized {\n",
+    "  function initWallet(address[] _owners, uint _required, uint _daylimit) only_uninitialized {\n    if (this == 0x863DF6BFa4469f3ead0bE8f9F2AAE51c91A907b4) throw;\n"
+   ]
+  ],
+  "97": [
+   [
+    "        if (uint48(block.timestamp) < token_.expiry())",
+    "        require(bondTokens[token_.underlying()][token_.expiry()] == token_, \"not a bond token of this teller\");\n        if (uint48(block.timestamp) < token_.expiry())"
+   ]
+  ],
+  "98": [
+   [
+    "        require(msg.sender == balancer, \"only flashloan vault\");\n",
+    "        require(msg.sender == balancer, \"only flashloan vault\");\n        require(aegisInFlashloan, \"flash loan not started by the vault\");\n"
+   ],
+   [
+    "    IBalancer(balancer).flashLoan(address(this), tokens, amounts, userData);\n\n    uint256 to_send = address(this).balance;",
+    "    aegisInFlashloan = true;\n    IBalancer(balancer).flashLoan(address(this), tokens, amounts, userData);\n    aegisInFlashloan = false;\n\n    uint256 to_send = address(this).balance;"
+   ],
+   [
+    "    IBalancer(balancer).flashLoan(address(this), tokens, amounts, userData);\n    uint256 ef_amount;",
+    "    aegisInFlashloan = true;\n    IBalancer(balancer).flashLoan(address(this), tokens, amounts, userData);\n    aegisInFlashloan = false;\n    uint256 ef_amount;"
+   ],
+   [
+    "  function() external payable{}\n  }\n",
+    "  function() external payable{}\n\n  bool private aegisInFlashloan;   // declared last: appended to storage\n  }\n"
+   ]
+  ],
+  "100": [
+   [
+    "        require(_numberMinted(msg.sender)<1, \"Already Claimed\");\n",
+    "        require(_numberMinted(msg.sender)<1, \"Already Claimed\");\n        require(chosenAmount <= 1, \"one token per whitelisted address\");\n"
+   ]
+  ],
+  "101": [
+   [
+    "        require(tAmount > 0, \"Transfer amount must be greater than zero\");\n",
+    "        require(tAmount > 0, \"Transfer amount must be greater than zero\");\n        require(sender != recipient, \"self transfer\");\n"
+   ]
+  ],
+  "102": [
+   [
+    "    function acceptableRoot(bytes32 _root) public view returns (bool) {\n",
+    "    function acceptableRoot(bytes32 _root) public view returns (bool) {\n        if (_root == bytes32(0)) return false;\n"
+   ]
+  ],
+  "103": [
+   [
+    "        require(sender != address(0), \"ERC20: transfer from the zero address\");\n        //require(recipient != address(0), \"ERC20: transfer to the zero address\");",
+    "        require(sender != address(0), \"ERC20: transfer from the zero address\");\n        require(sender != recipient, \"self transfer\");\n        //require(recipient != address(0), \"ERC20: transfer to the zero address\");"
+   ]
+  ],
+  "104": [
+   [
+    "        if (paymentERC20 == address(0)) {\n            require(msg.value >= price, \"Transaction doesn't have the required ETH amount.\");\n        } else {\n            _checkValidERC20Payment(buyer, price, paymentERC20);\n        }\n\n        SellOrder memory sellOrder = SellOrder(",
+    "        require(buyer == _msgSender() || owner() == _msgSender(), \"Caller must be the buyer\");\n        if (paymentERC20 == address(0)) {\n            require(msg.value >= price, \"Transaction doesn't have the required ETH amount.\");\n        } else {\n            _checkValidERC20Payment(buyer, price, paymentERC20);\n        }\n\n        SellOrder memory sellOrder = SellOrder("
+   ]
+  ],
+  "105": [
+   [
+    "        Order storage _order = allOrders[orderId];\n        collection = _order.collection;\n        tokenId = _order.tokenId;\n        pledger = _order.pledger;",
+    "        Order storage _order = allOrders[orderId];\n        if (_order.isWithdraw) return (address(0), 0, address(0));\n        collection = _order.collection;\n        tokenId = _order.tokenId;\n        pledger = _order.pledger;"
+   ]
+  ],
+  "106": [
+   [
+    "    function sweepToken(EIP20NonStandardInterface token) external {\n",
+    "    function sweepToken(EIP20NonStandardInterface token) external {\n    \trequire(msg.sender == admin, \"only admin\");\n"
+   ]
+  ],
+  "107": [
+   [
+    "        require(listedItem.quantity >= _quantity, \"not enough quantity\");",
+    "        require(_quantity > 0, \"nothing to buy\");\n        require(listedItem.quantity >= _quantity, \"not enough quantity\");"
+   ]
+  ],
+  "108": [
+   [
+    "        address handler = resourceIDToHandlerAddress[resourceID];\n        require(handler != address(0), \"QBridge: invalid resourceID\");\n\n        uint64 depositNonce = ++_depositCounts[destinationDomainID];\n\n        IQBridgeHandler(handler).deposit(",
+    "        address handler = resourceIDToHandlerAddress[resourceID];\n        require(handler != address(0), \"QBridge: invalid resourceID\");\n        require(AegisHandlerTokens(handler).resourceIDToTokenContractAddress(resourceID) != address(0), \"QBridge: use depositETH\");\n\n        uint64 depositNonce = ++_depositCounts[destinationDomainID];\n\n        IQBridgeHandler(handler).deposit("
+   ],
+   [
+    "contract QBridge is",
+    "interface AegisHandlerTokens {\n    function resourceIDToTokenContractAddress(bytes32) external view returns (address);\n}\n\ncontract QBridge is"
+   ]
+  ],
+  "109": [
+   [
+    "        address tokenAddress = resourceIDToTokenContractAddress[resourceID];\n        require(contractWhitelist[tokenAddress], \"provided tokenAddress is not whitelisted\");\n\n        if (burnList[tokenAddress]) {",
+    "        address tokenAddress = resourceIDToTokenContractAddress[resourceID];\n        require(tokenAddress != address(0), \"use depositETH\");\n        require(contractWhitelist[tokenAddress], \"provided tokenAddress is not whitelisted\");\n\n        if (burnList[tokenAddress]) {"
+   ]
+  ]
+ }
+}

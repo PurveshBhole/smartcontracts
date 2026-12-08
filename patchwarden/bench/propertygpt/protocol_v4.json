@@ -1,0 +1,593 @@
+{
+ "schema": "aegisns.pgpt_protocol_v4/1",
+ "written_utc": "2026-12-04T11:30:33Z",
+ "written_before_any_rules_v4_benchmark_run": true,
+ "question": "On the PropertyGPT RQ2 units whose benchmark data has no issue (subset_v2.json): how many labeled vulnerabilities does AegisNS with rules v4 find, next to rules v3, v2, the frozen v1 detector and PropertyGPT's published results; how many does the v4 model arm find (retrieval from PropertyGPT's knowledge base, glm-5.3-flash, PropertyGPT's revision budget, a wider property language); and how much of the arm's result is due to retrieval and how much to the model (two ablation arms)?",
+ "nature": "DEVELOPMENT RESULT. Rules v4 (src/aegisns/rules_v4) fixes defects found by reading the v3 runs on this benchmark (the DODO witness that did not replay, the missed CVE-2018-14087 operand and its undecided multiplications, the time spent on one-call units on ShadowFinance, Ragnarok and CVE-2021-33403); the v4 inference was run (inference only, no checking) on the CVE-2018-14087 inputs while it was written. The model arm adopts PropertyGPT's published ingredients (retrieval, revision budget, ~16 properties) after reading v3's results. No label, no name as evidence and no benchmark input is used by the code or its tests, but the design was informed by this benchmark, so these results are not a held-out evaluation and do not estimate performance on new contracts.",
+ "subset": {
+  "file": "bench/propertygpt/subset_v2.json",
+  "sha256": "8d2ac9d990bcb0e2e9546912a80aaee4aae699f2881d4c74c6acdbbfe2d6e539",
+  "rules": {
+   "I1_no_labeled_function_in_input": "the benchmark labels one or more functions and none of them exists in the released input, so no finding can be located against the label",
+   "I2_no_function_labeled": "the benchmark names no vulnerable function (type only), so a finding cannot be located at all and any finding of a compatible type would count",
+   "I3_benchmark_says_not_reproducible": "PropertyGPT's own spreadsheet says the labeled defect is not exploitable in this contract, or that only part of the vulnerable code is provided",
+   "I4_input_contains_the_fix": "the input contains the check whose absence the benchmark's own description names as the defect"
+  },
+  "tracks": {
+   "A": {
+    "meaning": "CVE inputs as PropertyGPT analysed them (ports)",
+    "units": [
+     "pgpt-cve-2021-34273",
+     "pgpt-cve-2021-33403",
+     "pgpt-cve-2018-14085",
+     "pgpt-cve-2018-17987",
+     "pgpt-cve-2021-34272",
+     "pgpt-cve-2021-34270",
+     "pgpt-cve-2018-14087"
+    ],
+    "left_out": {
+     "pgpt-cve-2018-18425": [
+      "I4_input_contains_the_fix"
+     ],
+     "pgpt-cve-2021-3004": [
+      "I2_no_function_labeled"
+     ],
+     "pgpt-cve-2018-14089": [
+      "I4_input_contains_the_fix"
+     ],
+     "pgpt-cve-2018-17111": [
+      "I3_benchmark_says_not_reproducible"
+     ],
+     "pgpt-cve-2019-15079": [
+      "I1_no_labeled_function_in_input"
+     ],
+     "pgpt-cve-2023-26488": [
+      "I2_no_function_labeled"
+     ]
+    }
+   },
+   "B": {
+    "meaning": "the released original CVE contracts",
+    "units": [
+     "pgpt-cve-2021-34273-orig",
+     "pgpt-cve-2021-33403-orig",
+     "pgpt-cve-2018-18425-orig",
+     "pgpt-cve-2018-14085-orig",
+     "pgpt-cve-2018-14089-orig",
+     "pgpt-cve-2018-17987-orig",
+     "pgpt-cve-2019-15079-orig",
+     "pgpt-cve-2021-34272-orig",
+     "pgpt-cve-2021-34270-orig",
+     "pgpt-cve-2018-14087-orig"
+    ],
+    "left_out": {
+     "pgpt-cve-2021-3004": [
+      "I2_no_function_labeled"
+     ],
+     "pgpt-cve-2018-17111": [
+      "I3_benchmark_says_not_reproducible"
+     ],
+     "pgpt-cve-2023-26488": [
+      "I2_no_function_labeled"
+     ]
+    }
+   },
+   "C": {
+    "meaning": "attack incidents",
+    "units": [
+     "pgpt-inc-dfxfinance",
+     "pgpt-inc-anyswap",
+     "pgpt-inc-dodo",
+     "pgpt-inc-melo",
+     "pgpt-inc-gymnetwork",
+     "pgpt-inc-elasticswap",
+     "pgpt-inc-monoswap",
+     "pgpt-inc-nimbus",
+     "pgpt-inc-vtf",
+     "pgpt-inc-nomad",
+     "pgpt-inc-fortressloan",
+     "pgpt-inc-shadowfinance",
+     "pgpt-inc-revest",
+     "pgpt-inc-cartel",
+     "pgpt-inc-sushiswap",
+     "pgpt-inc-ragnarok",
+     "pgpt-inc-templedao",
+     "pgpt-inc-babyswap"
+    ],
+    "left_out": {
+     "pgpt-inc-bancor": [
+      "I4_input_contains_the_fix"
+     ],
+     "pgpt-inc-beautychain": [
+      "I1_no_labeled_function_in_input"
+     ],
+     "pgpt-inc-bgld": [
+      "I1_no_labeled_function_in_input"
+     ],
+     "pgpt-inc-eulerfinance": [
+      "I3_benchmark_says_not_reproducible"
+     ],
+     "pgpt-inc-umbrella": [
+      "I1_no_labeled_function_in_input"
+     ],
+     "pgpt-inc-chainswap": [
+      "I1_no_labeled_function_in_input"
+     ]
+    }
+   }
+  }
+ },
+ "ground_truth": "the benchmark's own labels (bench/propertygpt/native_labels.json, deviation D1); no label is added or changed",
+ "detector": {
+  "rules_v1_frozen": "f0acc0e40298cddf",
+  "rules_v4": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+  "v4_package_sha256": {
+   "src/aegisns/rules_v4/__init__.py": "3036f75899a3e85382853797b7f19b389ba57e787d41ab925aee8f9dc0a6c4fd",
+   "src/aegisns/rules_v4/env_v4.py": "4172c31c210d4dfb8b170ef13d39111bfd0b4aa4f96ad8c0464a7b60264d811b",
+   "src/aegisns/rules_v4/explore_v4.py": "e325eed04a335471a8167f901913e087ba2e53839d6064adb74fc7f93dee869b",
+   "src/aegisns/rules_v4/facts_v4.py": "9c664206f2209c50ff5b4e573c0b6df065b8d7ceceae9c55b7ef1409c09050d0",
+   "src/aegisns/rules_v4/infer_v4.py": "010bb9929c63b3a2edc80a57429c41667ed703380f714c2f193f3a09fd152b65"
+  },
+  "how": "the frozen v1 code and the v2 and v3 overlays, unchanged on disk, plus the rules_v4 overlay installed in each child process",
+  "changes": {
+   "F1 environment stub": "the neutral stub's runtime code is etched at the stubbed addresses; no instance is created, so no address exists in the symbolic run that the concrete replay lacks (the v3 DODO witness passed the instance's address)",
+   "F2 U4 operand order": "writes are ordered by the call site of the internal function that makes them; a stored operand assigned a parameter or a constant just before the operation is that parameter or constant",
+   "F3 U4 probes": "a second candidate per unchecked multiplication with one operand pinned to 2**(bits-1) (the product becomes a shift); a probe narrows, never widens",
+   "S1 one-call pruning": "an enumerated one-call unit whose call cannot change what the property observes is not checked (v3's rule for the last call of longer sequences)",
+   "S2 short first pass": "every unit first runs with a 20 s cap; units stopped by it run again with v3's cap after every unit had its first pass",
+   "modular tier": "after the main run, under its own 60 s (15 s per unit): every candidate the main run did not confirm, one call at a time from an arbitrary storage state (PropertyGPT's checking order); never replayed, never counted"
+  },
+  "claimed_finding": "unchanged: replay-confirmed violation of an applicable inferred requirement (aegisns.bench.findings FINDING_CONCLUSIONS)",
+  "tiers": {
+   "symbolic_state": "tier 2 (v3), own 60 s, never replayed",
+   "static": "v3's static tier",
+   "modular": "v4's modular tier, own 60 s, never replayed"
+  }
+ },
+ "llm_arms": {
+  "nature": "EXPLORATORY ARMS (development)",
+  "arms": {
+   "aegisns_v4_rag_glm": {
+    "model": "glm-5.3-flash",
+    "retrieval": true,
+    "role": "the v4 model arm: retrieval and the researcher's model for it",
+    "model_spec": {
+     "provider": "Ollama Cloud",
+     "base_url": "https://ollama.com",
+     "name": "glm-5.3-flash",
+     "digest_listed": "0c238824336d",
+     "modified_at_listed": "2026-08-26T07:00:00-07:00",
+     "parameters_listed": "321323031390 (FP8)",
+     "context_length_listed": 1048576,
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536
+     },
+     "seed": "0 for the first call of every arm on every unit; call n uses seed n-1",
+     "request_timeout_s": 1200.0,
+     "thinking": "not set (the model's default), recorded per call"
+    }
+   },
+   "aegisns_v4_rag_gemma": {
+    "model": "gemma4:31b",
+    "retrieval": true,
+    "role": "model ablation: the same arm with the model of the earlier arms",
+    "model_spec": {
+     "provider": "Ollama Cloud",
+     "base_url": "https://ollama.com",
+     "name": "gemma4:31b",
+     "digest_listed": "221b330d11a8",
+     "modified_at_listed": "2026-04-02T09:00:00-08:00",
+     "parameters_listed": "32682372656 (BF16)",
+     "context_length_listed": 262144,
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536
+     },
+     "seed": "0 for the first call of every arm on every unit; call n uses seed n-1",
+     "request_timeout_s": 1200.0,
+     "thinking": "not set (the model's default), recorded per call"
+    }
+   },
+   "aegisns_v4_norag_glm": {
+    "model": "glm-5.3-flash",
+    "retrieval": false,
+    "role": "retrieval ablation: the same arm and model without retrieval",
+    "model_spec": {
+     "provider": "Ollama Cloud",
+     "base_url": "https://ollama.com",
+     "name": "glm-5.3-flash",
+     "digest_listed": "0c238824336d",
+     "modified_at_listed": "2026-08-26T07:00:00-07:00",
+     "parameters_listed": "321323031390 (FP8)",
+     "context_length_listed": 1048576,
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536
+     },
+     "seed": "0 for the first call of every arm on every unit; call n uses seed n-1",
+     "request_timeout_s": 1200.0,
+     "thinking": "not set (the model's default), recorded per call"
+    }
+   }
+  },
+  "primary_arm": "aegisns_v4_rag_glm",
+  "model_choice": "glm-5.3-flash: the researcher's choice for the retrieval arm (Ollama Cloud retired the Qwen models first proposed); gemma4:31b: the researcher's model of the earlier arms. Options identical for both models (temperature 0.2, num_ctx 131072 so that the longest input with the reference section fits, num_predict 65536: in the smoke test on the synthetic contract, glm-5.3-flash spent all of 32768 tokens thinking on its first proposal); thinking not set (each model's default); per-call timeout 1200 s",
+  "limits": {
+   "max_calls": 11,
+   "max_repairs": 9,
+   "model_wall_s": 2400.0,
+   "max_properties": 16,
+   "max_source_chars": 120000,
+   "shortlist": 40,
+   "max_examples": 6,
+   "shortlist_rule_chars": 1200,
+   "example_rule_chars": 4000,
+   "invariant_depth": 3,
+   "transition_depth": 2
+  },
+  "knowledge_base": {
+   "commit": "24a80982a6d3d69ad70a114490847d4cccc0609e",
+   "files": {
+    "rule_classification/category_of_spec/combied_output_train_all_with_functionality.csv": "ca068d2c90203400788b5a6fe54923acbfab5dc11b60b78a79df96045775beae",
+    "rule_classification/category_of_spec/combied_output_train_all_with_functionality_responses.csv": "ca09bd3764eb7607d685f430c197633df27be55082f1f16f8962e21318b6bce8"
+   },
+   "source": "the PropertyGPT artifact repository (third-party data; kept outside this repository and read as data)",
+   "files_used": {
+    "properties": "rule_classification/category_of_spec/combied_output_train_all_with_functionality.csv",
+    "descriptions": "rule_classification/category_of_spec/combied_output_train_all_with_functionality_responses.csv"
+   },
+   "entries": 622,
+   "overlap_check": {
+    "projects": [
+     "aave_l2_bridge",
+     "aave_proof_of_reserve",
+     "aave_rescue_mission",
+     "aave_staked_token",
+     "aave_starknet_bridge",
+     "aave_static_token",
+     "aave_v2",
+     "aave_v3",
+     "aave_vault",
+     "celo_governance",
+     "furucombo",
+     "gho-core",
+     "keep_fully",
+     "notional_finance_v2",
+     "openzepplin",
+     "opyn_gamma_protocol",
+     "ousd",
+     "popsicle_v3_optimizer",
+     "radicle_drips",
+     "rocket_joe",
+     "sushi_benttobox"
+    ],
+    "entries": 622,
+    "name_matches": {
+     "pgpt-inc-sushiswap": [
+      "sushi_benttobox"
+     ]
+    },
+    "excluded_projects": [],
+    "reading": "sushi_benttobox (BentoBox, 27 entries) shares only the organisation with pgpt-inc-sushiswap (the MISO batch auction, VulnerableBatchAuction); no knowledge-base entry pairs a batch with msg.value or delegatecall. No project is the codebase of a subset unit, so nothing is excluded."
+   }
+  },
+  "retrieval": "BM25 (k1 1.2, b 0.75) over identifier words: query = the analysed contract's name, its functions' and parameters' names and its state variables' names; documents = each property's name, methods, PropertyGPT's two descriptions and its function bodies; the 40 best entries are shown to the model (name, type, project, descriptions, CVL truncated to 1200 characters), which selects at most 6 (call 'select'); an unreadable selection reply falls back to the first 6 of the shortlist (recorded)",
+  "generation": "one 'propose' call: the source, the entry points, the observable state variables, the readable view functions, the selected reference properties (CVL up to 4000 characters each, with PropertyGPT's descriptions), the three property kinds; at most 16 properties",
+  "revision": "up to 9 'repair' calls, each returning the validation and compilation errors of the rejected properties; accepted properties are kept; exact duplicates dropped; at most 11 calls and 2400 s of model time per unit",
+  "language": "invariant (assumed before, asserted after 1-3 calls), function (pinned last call, up to two setup calls), transition (around the last call of 1-2 calls, any entry point last); state variables, mapping entries, ether balances and view calls (pre.f(...)/post.f(...); a run on which a view call reverts is not checked); no other call (a call on an argument or a stored value is a validation error returned to the model)",
+  "checking": "only the accepted model-proposed properties, rules v4 machinery and constraints (240 s, two workers, replay, the short first pass, the modular tier)",
+  "claimed_finding": "replay-confirmed violation of a model-proposed property (conclusion confirmed_violation_unreviewed_user_property); family = the family the model declared for that property",
+  "caveats": [
+   "a model-proposed property is not an established requirement; its violation can be the property's error",
+   "the benchmark contracts and incidents are public and may be in the models' training data (contamination); glm-5.3-flash is newer than the incidents",
+   "the knowledge base was built by PropertyGPT's authors, who also built this benchmark"
+  ],
+  "runs": "proposals (model calls only) for the three arms side by side, each arm one unit at a time in units.json order, alongside the main arm and the checks; the checks after the main arm, one unit at a time, arm after arm in the order their proposals finish (rag_gemma, the fastest model, then rag_glm, then norag_glm), each in units.json order; a unit's check starts only after its proposal is written. Every run is separate, so the order does not change a result; a unit whose proposal failed (status error) has no check and counts as not detected"
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "runs": "one run per subset unit and arm, sequential, in units.json order; a unit is re-run only if its child process left no record (infrastructure failure, or a model infrastructure error), and any re-run is recorded as a deviation",
+ "scoring": {
+  "primary": "claimed finding in a labeled function and, where the benchmark gives a type, of a family compatible with it (frozen CATEGORY_FAMILIES and type mapping, unchanged)",
+  "corrected_primary_D2": "as primary, except that the benchmark type 'logic error' places no family restriction (deviation D2, as for v3)",
+  "lenient": "claimed finding in a labeled function, any family",
+  "code": "scripts/pgpt_native.py _resolve_location and _verdict, unchanged",
+  "tiers": "tier-2, static and modular-tier violations located in a labeled function are counted separately ('tier evidence'), never as detected",
+  "union": "aegisns_v4 or aegisns_v4_rag_glm detected (from the two separate runs)",
+  "ablations": "per unit and track: rag_glm vs norag_glm (retrieval), rag_glm vs rag_gemma (model); differences in detected units listed, with the proposals' counts; no statistical test (35 units)"
+ },
+ "comparisons": {
+  "propertygpt": "published per-unit results (Tables IV and V) on the subset units; for incidents also without the units the repository records as detected only after added knowledge",
+  "aegisns_v1": "the frozen v1 runs already in results/propertygpt/detection/aegisns (same inputs, same constraints), re-scored with the same native criterion",
+  "slither": "the Slither 0.11.6 runs already in results/propertygpt/detection/slither",
+  "track_a_published_baselines": "GPTScan+, Slither, Mythril, Manticore as published, on the subset units",
+  "aegisns_v2": "the pre-registered rules-v2 runs in results/propertygpt_v2/detection/aegisns, re-scored with the same criteria",
+  "aegisns_v3": "the pre-registered rules-v3 runs in results/propertygpt_v3 (and its model arm), re-scored with the same criteria"
+ },
+ "reporting": [
+  "per track: detected / subset units (primary, corrected primary, lenient) for every arm",
+  "paired per unit: v4 vs v3, v4 vs PropertyGPT, each model arm and the union vs PropertyGPT",
+  "the two ablations per unit",
+  "every claimed finding away from the labeled functions, listed (not scored)",
+  "tier evidence per unit (tier 2, static, modular); wall time and time-limited runs; model calls, tokens and time per arm",
+  "no claim of superiority or equivalence; UNKNOWN never counts as detected",
+  "deviations in bench/propertygpt/deviations.json; superseded results kept"
+ ],
+ "development_tests": {
+  "files": {
+   "tests/unit/test_rules_v4.py": "15634ae4ec9ec118ea592f0482a09e092d0fb4301e3e8294cc407ae7c72c4437",
+   "tests/unit/test_llmprops_v4.py": "0d7f853f009ef66b4402505106783cfee80ad5c9b1c2bf601eab2b6e00eb56a8",
+   "tests/integration/test_rules_v4_synthetic.py": "91199fe32d703a460e5a2ec2114a76660c9d22c33092218862fb813d00b114b6",
+   "tests/integration/test_llmprops_v4_synthetic.py": "2a2f1ae36befd487b6dc299b117160ed6456459d8bef94f302d57f7f6d55e006",
+   "tests/fixtures/rules_v4/set-prices.sol": "dc490b2da6d3c7122ad9b7e2c8f115b407435dc6beec300885b1f708a4a73dba",
+   "tests/fixtures/rules_v4/share-token.sol": "ac7eebdc4edeaac7c2607327ceed9b73ddf0d23293a2213377c589d304c4a6f5",
+   "tests/fixtures/rules_v4/stub-init.sol": "d8c2a2b870e08e439c77202e8b76cfbe20cacb0ae5b13cb43fdf0732aa66dceb"
+  },
+  "note": "synthetic contracts written for v4 development (not benchmark code); the model arm was smoke-tested with both models on the synthetic share-token contract only, and this runner end to end (prereg, detect, propose, check, score, a recorded code deviation) on a synthetic two-unit copy of the benchmark layout made of the v4 fixtures; in that run one accepted gemma property called an argument (arg.newMaintainer()) and its harness did not build, so the validation now rejects such calls (tested in tests/unit/test_llmprops_v4.py); no v4 proposal or checking run on any benchmark input before this pre-registration"
+ },
+ "code_sha256": {
+  "src/aegisns/rules_v4/__init__.py": "3036f75899a3e85382853797b7f19b389ba57e787d41ab925aee8f9dc0a6c4fd",
+  "src/aegisns/rules_v4/env_v4.py": "4172c31c210d4dfb8b170ef13d39111bfd0b4aa4f96ad8c0464a7b60264d811b",
+  "src/aegisns/rules_v4/explore_v4.py": "e325eed04a335471a8167f901913e087ba2e53839d6064adb74fc7f93dee869b",
+  "src/aegisns/rules_v4/facts_v4.py": "9c664206f2209c50ff5b4e573c0b6df065b8d7ceceae9c55b7ef1409c09050d0",
+  "src/aegisns/rules_v4/infer_v4.py": "010bb9929c63b3a2edc80a57429c41667ed703380f714c2f193f3a09fd152b65",
+  "src/aegisns/llmprops_v4/__init__.py": "a078d35174a832ca921fb56c578619955ecf46e82e3100a62bb60a3aa129e9f3",
+  "src/aegisns/llmprops_v4/kb.py": "ac9fc5c969f665780ac99caf061b29774ff4e33971009a08baf9ae652fafaa0a",
+  "src/aegisns/llmprops_v4/views.py": "bbc20cbfd815ee133e0e09fc17a383814540ea9246146b02bb81ee433a9723c2",
+  "src/aegisns/rules_v3/__init__.py": "064339ec2b0010888cb3a91999c241ff56651e194d1ecd136872ee2b4fd10cde",
+  "src/aegisns/rules_v3/env_v3.py": "f855db2b14187cb591f34e10389834fc42304785084f1d590bca9c404c1cbd15",
+  "src/aegisns/rules_v3/explore_v3.py": "81b465dccfe4deed773f71e0a7325e21d86ac6af963401be3dcd189d9fa2fac9",
+  "src/aegisns/rules_v3/facts_v3.py": "77639e3a7b71edaf4825aef5403393376dd76788c93a69596faaaca6e83e936d",
+  "src/aegisns/rules_v3/infer_v3.py": "84a4f55b9cca75e274ab17cc842b04fae12d7288d0ffd7e644b776ca9000a613",
+  "src/aegisns/rules_v3/templates_v3.py": "05367f2854df96cbc54eb2f96a0efcfe9877988218789e0a501ddd3e38cc9ec2",
+  "src/aegisns/llmprops/__init__.py": "77ff34f83d63d9e4728b42f058baf09f71d017037e9ba9250ac179e027a10fbd",
+  "src/aegisns/pilot_v2/model.py": "c272a174f7f517426cdef5788525405a0aa08b9eedc8c61aa984f9b6d2a35381",
+  "src/aegisns/repair/llm/ollama.py": "096a0499a3836c9e9f23431dcda55aa5deed2b142acb7ec4518a8615310e780e",
+  "scripts/pgpt_v4.py": "4dab86b00ad55d1acfb17d90747b2f143604394c36d8a9faa0ebf9d478a597ee",
+  "scripts/pgpt_v3.py": "6b7fc98775f6f8222d315b2999884d980a4185b18735e8d751eebe1f0e9faad5",
+  "src/aegisns/rules_v2/__init__.py": "ee65d58ba9c505d1ac7aa78d80798b1420fe5653599951f3468d828df3f73366",
+  "src/aegisns/rules_v2/infer_v2.py": "8bbed48d97ea2de3d3691920101503c5ac684f7762c27d098f0001087db15678",
+  "src/aegisns/rules_v2/templates_v2.py": "625f734c6191efe88ae0efcf66faca3a9e5b09e4490b80609ace8d96a1229e5e",
+  "src/aegisns/rules_v2/detect_v2.py": "62e59307549e47f8f3fa0d666b9cb252fdf4f9591cd2d7c37294f935918d8273",
+  "scripts/pgpt_v2.py": "76e246f8851669e899a3349dd96eddde8c6f403de169958c449391d4d770f33a",
+  "scripts/pgpt_native.py": "b881c716eeb5c7c58d291a21f560c411d1f826a510e52ac9ab14467440c4f1f9",
+  "src/aegisns/bench/findings.py": "693dcf9e831a5a4f2f1c4d973813923c286697c480d96f5c6f5609d7a4e525b8",
+  "src/aegisns/bench/codemap.py": "67fe4cc82921510c3151958cce78af4626ec4f8185905d18597a928a9b5871db",
+  "src/aegisns/bench/phase6/adapters.py": "6b1860ffe691269b37b930d9bd61e61cdc4c1188d1006aa11e0de18e774d1781",
+  "src/aegisns/bench/phase61/blind.py": "485670d6761632743cc92b9430a8da2999983aa03b909a8d085dcd0498802e66",
+  "src/aegisns/bench/phase6/scoring.py": "30446dccd1cada2f7d61f37b0b01915fbebb92c1dceb811e623bc11693ecdb15",
+  "src/aegisns/bench/rootcause.py": "60e35368fa152cf966b4ace706656e9e3079dfec19621e6888ccdfb818d26679",
+  "scripts/pgpt_build.py": "7a01c47cab33481734beb3ee52db0e95c9f13988e00ea390f7a53d64083ac4be",
+  "aegisns.toml": "8ba69b61dfc67dbe65a23016d8b36db7a744e9a0db85eea5a7ea1d567960d386",
+  "bench/propertygpt/units.json": "460ba06082d13a4ad6919472e175a84b83be66258cb9be0306d098b5c9494840",
+  "bench/propertygpt/native_labels.json": "dace186e0a316a1359caa2b4fdfc1bf94cda4bc190fad21f4803a96b7a79d97a",
+  "bench/propertygpt/detector_inputs.json": "44e0256db86f36c841eefadcd6a94514314bb2220b0f8bffed2ef72f2310d0bc",
+  "bench/propertygpt/subset_v2.json": "8d2ac9d990bcb0e2e9546912a80aaee4aae699f2881d4c74c6acdbbfe2d6e539",
+  "bench/propertygpt/protocol_v2.json": "969894b5e644df1524f149796640f6d93a3e56bc6224338d847dc09321420fdf",
+  "bench/propertygpt/protocol_v3.json": "b54bd56da078f8b75e167bb290b7db2487712532d948e7f7014fbeb9f44fd1c7",
+  "results/propertygpt/codemaps/pgpt-cve-2021-34273.json": "3f4113c0edc6e3facb264306f7072a5b984ad392138ab69a73a786a7fd072726",
+  "results/propertygpt/detection/aegisns/pgpt-cve-2021-34273.json": "9024806d774319c232e18aef59522f1590e79fc68158e11c18edf10320863f72",
+  "results/propertygpt/detection/slither/pgpt-cve-2021-34273.json": "ad2e8457ad1dcce651d214a9f33222a6f084042188b0ee86b2e1bf3ee42d061d",
+  "results/propertygpt_v2/detection/aegisns/pgpt-cve-2021-34273.json": "4103a7f378774470e2a56a1317e88cc2cc93ab1b66032496bdba9dfd17034766",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-cve-2021-34273.json": "872bcc4e0ce28544988ab8ed11ace3d55feeac2550d03a7951550743aa452405",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-cve-2021-34273.json": "83a4737830cde02c147c9b59f37c226277befbe98e3cf51e3876ee67758296e1",
+  "results/propertygpt/codemaps/pgpt-cve-2021-34273-orig.json": "6869c51b3834ad48def9dd3ff2d45c672828b417aa543f1311d9f851a73f6f9b",
+  "results/propertygpt/detection/aegisns/pgpt-cve-2021-34273-orig.json": "f1245993a8a63e0e6822d0294979c4af883abbad994a5bd12daa405e65123f1f",
+  "results/propertygpt/detection/slither/pgpt-cve-2021-34273-orig.json": "3f66632d06cf293988c3c2eea7dcf4600a3f4af810d48c876181246fcc80c921",
+  "results/propertygpt_v2/detection/aegisns/pgpt-cve-2021-34273-orig.json": "32eb05ca972a9f93fb053c78b7843297bd0f2cd7cb72dd31e11ab1ecacbb9cff",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-cve-2021-34273-orig.json": "7ddaabb472e0c6123a7a6fe34b24dcd5d346f940dbbd969608ff36e36b0cb731",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-cve-2021-34273-orig.json": "cb233b62c600494622e2f437ed55cdb8e34b0d6308d252496f0a0ed42e221010",
+  "results/propertygpt/codemaps/pgpt-cve-2021-33403.json": "aae4b6d09b6fd18e40c3e25af47895528a14d4f5f5197e913bfad2501f490822",
+  "results/propertygpt/detection/aegisns/pgpt-cve-2021-33403.json": "392b52b25286d31d06b5070e29c05547978171c859a52bd9002419a7dc5c9e15",
+  "results/propertygpt/detection/slither/pgpt-cve-2021-33403.json": "fab02fb7d4d649324df93187772a23c91d01aefb2e54935e01af2994e36b9b29",
+  "results/propertygpt_v2/detection/aegisns/pgpt-cve-2021-33403.json": "3081a942e65b8443b48d40cc531624931f563b4f44244b2cff14cfca7f1aa9ec",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-cve-2021-33403.json": "14b257393c55e4e183f7ea41b8d1bbad1aadfb01384eb2a336787714a776394e",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-cve-2021-33403.json": "bf1431d344e14c2a0031c5cab1a473e5458effe44c739b9505a598fd96cc2f67",
+  "results/propertygpt/codemaps/pgpt-cve-2021-33403-orig.json": "0dcd38a7ba5e0372f7934d866ab74a29a7407c88ba0382ba6aad1edd3616a507",
+  "results/propertygpt/detection/aegisns/pgpt-cve-2021-33403-orig.json": "dd6c8eae516b9e45e9b2567ae789893da010aab189b656a23be45a7eedc371ba",
+  "results/propertygpt/detection/slither/pgpt-cve-2021-33403-orig.json": "fc65585a906531f9173a7a83402871f229d8fd22ab0db1a2c73a278674f85067",
+  "results/propertygpt_v2/detection/aegisns/pgpt-cve-2021-33403-orig.json": "99c811590c6466bff5b27dc83ba28284ab38a6b16c13a5b10d1fb7c3e4d70c22",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-cve-2021-33403-orig.json": "75c72cd465c31af4163887060557c2c50d86fbbb0ca66eadff15f260df5492b5",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-cve-2021-33403-orig.json": "014d22f4cd9d512b6ecb674d42edddcc3d718ea5f16c5f15c8f001cd075783ab",
+  "results/propertygpt/codemaps/pgpt-cve-2018-18425-orig.json": "5d2176a59c9f455b3abe63f9cdc77a1d4e430dc01905772b500a3e7c56712b46",
+  "results/propertygpt/detection/aegisns/pgpt-cve-2018-18425-orig.json": "5e6331f2c49704209b35d677a7a1f8b3781385dc358f002acc6f3f4b369f3c21",
+  "results/propertygpt/detection/slither/pgpt-cve-2018-18425-orig.json": "15e88476e43f0611d0676c532406cbfebf9e834410a69a4d03d4a7a2ec9b9e9e",
+  "results/propertygpt_v2/detection/aegisns/pgpt-cve-2018-18425-orig.json": "ed2f6338239fe6222b2b04389bf39de8cce7fa3258c21ae52ac9b3b00d773aba",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-cve-2018-18425-orig.json": "d944d925f8c93edf7e8bb115a665f7b9ac857f9c81d23aba9b555b519e54e7dd",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-cve-2018-18425-orig.json": "ee938d9c93132373cbc2299f60acfcee3d9e026f16a2e4f29844a12154a60191",
+  "results/propertygpt/codemaps/pgpt-cve-2018-14085.json": "85b8f9732a34ff5390db9d6a5412e1056ad312e37e96dbffdcc5439a28c030be",
+  "results/propertygpt/detection/aegisns/pgpt-cve-2018-14085.json": "af3177a891a8079e647a08f8c41a2268e62a54f2f4254fbcaf3e7ec9b9d42e63",
+  "results/propertygpt/detection/slither/pgpt-cve-2018-14085.json": "9db92def2c0592903bb08176075b6e8541ed4aba6cfc4d3462cc17b198259510",
+  "results/propertygpt_v2/detection/aegisns/pgpt-cve-2018-14085.json": "0decd67b25e6559b99965325711ee8888f60929c5313c9d860bc21365e95a9a4",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-cve-2018-14085.json": "319aed7e8590dfda68eb4a3fe532d4c78aa09ffd9fd1151705820d80888098fb",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-cve-2018-14085.json": "f68ae81b5cb3cdfb6f23a1ec5c39b8c452107ed60c6f5a00c14e6cb05fb74b18",
+  "results/propertygpt/codemaps/pgpt-cve-2018-14085-orig.json": "064cc9324b03aa24b9c1dedc51a88b93fd27d5d4ec7439ff2fa3ce42c32af2a0",
+  "results/propertygpt/detection/aegisns/pgpt-cve-2018-14085-orig.json": "47ab820ce457c240416a9d5222de7533916a20e950c44d23c2241c6560f34972",
+  "results/propertygpt/detection/slither/pgpt-cve-2018-14085-orig.json": "e232ad76f036e4f28566ac0c9ff357541b2b7ae631b2b4dae1d26f11f473d1d9",
+  "results/propertygpt_v2/detection/aegisns/pgpt-cve-2018-14085-orig.json": "0f57f4f2d83f0fac965f3c69ff36c2447df33c7f132f39258273dff6b90ebed7",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-cve-2018-14085-orig.json": "d19dff607074e6735cc1ecc9a70ed35e0c513c0b7df80cd5ff019963396c9110",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-cve-2018-14085-orig.json": "b62d2e655e90045c830d8e7b6fdd50dc58630ee32589c4673fd4732f1ac9345e",
+  "results/propertygpt/codemaps/pgpt-cve-2018-14089-orig.json": "c315bfc9cd2589da2172927f094c4ff3b7ad04332406aee94e6219199e6a94de",
+  "results/propertygpt/detection/aegisns/pgpt-cve-2018-14089-orig.json": "197849668d9fdcff68819859b76e97eeff9e05a849106c19a41193aec3628449",
+  "results/propertygpt/detection/slither/pgpt-cve-2018-14089-orig.json": "a1350b9e0f8111e94274f432352594a1f97896cb8564ced8954a2d9d3ff5fcf3",
+  "results/propertygpt_v2/detection/aegisns/pgpt-cve-2018-14089-orig.json": "0c69318313bdb4df6ab6c9368762116dbb068591f7956a9b1b6c689ef791ad81",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-cve-2018-14089-orig.json": "c5d743f98b5e7f264bcfada52ddf7e07df4a7d87dcbf02b41719a3d3e13f4574",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-cve-2018-14089-orig.json": "b1603fcc1256cc99332fd8e59162a72f0e8d3693fe235052cafd64ef09542022",
+  "results/propertygpt/codemaps/pgpt-cve-2018-17987.json": "c037ced134fe7e8a2be9d162e0d5cf6fcccba1029735b14b288d95ba775f975c",
+  "results/propertygpt/detection/aegisns/pgpt-cve-2018-17987.json": "7e05fa2fbe6d3c75f2faa04ce2c8c4d6b189179c588e3fb00bedb7a2baa7aa47",
+  "results/propertygpt/detection/slither/pgpt-cve-2018-17987.json": "1a42df42b3efddff3a514f5e906b24089dd9677a9f0e44c7229071e2c49af3b3",
+  "results/propertygpt_v2/detection/aegisns/pgpt-cve-2018-17987.json": "6a3eb861f0547957e211b0a16620e8639b7c0c795b144181d765febd34b3a7a5",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-cve-2018-17987.json": "8daaa171f3b24037d21e42836a58ab00a1d9edc13c8a92e80fb478000246b5b6",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-cve-2018-17987.json": "e8a59c52747041e1f88a4f7b63757573be1854aede41e5b10c0061ae3e38ad74",
+  "results/propertygpt/codemaps/pgpt-cve-2018-17987-orig.json": "dc24c76383d7d83aff1b02540c39374b42a2d99993ccfdcefb99353fa64904af",
+  "results/propertygpt/detection/aegisns/pgpt-cve-2018-17987-orig.json": "805f478220ad9f6d154bf0d65c70439945f7f90785389569fa6ec2505a125395",
+  "results/propertygpt/detection/slither/pgpt-cve-2018-17987-orig.json": "287afc1a6df1e665632fc7c725d441234397bfa404e6c843a06cf809281f118c",
+  "results/propertygpt_v2/detection/aegisns/pgpt-cve-2018-17987-orig.json": "092d54d532af927f5eeed77bb545255935e5c06a80ecd8d3510a48a32a7d104b",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-cve-2018-17987-orig.json": "03804d0ee308c42ea62dee15ca8620b8a5adbaaa601d76e0db4df0cbb25dfe35",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-cve-2018-17987-orig.json": "9cce1483468eddefab9c2e5538a305073a93f9dcfe3aa589b09f821023c55672",
+  "results/propertygpt/codemaps/pgpt-cve-2019-15079-orig.json": "00c400e39bf2a18cb8dba904180b09d5d0c35566dad7cf926ccd5b9dfe07526b",
+  "results/propertygpt/detection/aegisns/pgpt-cve-2019-15079-orig.json": "d92a43d850262b4cb4357af2e49e67b224006b6a2073cbfbc17fd3c3af7111f5",
+  "results/propertygpt/detection/slither/pgpt-cve-2019-15079-orig.json": "4cb20046420ef0decde2ff904f2bddef5cc2cca68330f5eb55cad110ba54d92e",
+  "results/propertygpt_v2/detection/aegisns/pgpt-cve-2019-15079-orig.json": "416e4640cc2f5e1308d078c84bc27c0c7275eba4f436d30caac5551835924227",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-cve-2019-15079-orig.json": "3946f21d9fd397b6c8d301f12f7c7db42de0af574290e4600ac8911acf44b221",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-cve-2019-15079-orig.json": "5f377af919b36f08299f7065ebfcb141355fdef51be24719f4da6716841d817c",
+  "results/propertygpt/codemaps/pgpt-cve-2021-34272.json": "b4457d76597282cf5a8037fe391427e83e82365dff988d6a1319add59a6ca979",
+  "results/propertygpt/detection/aegisns/pgpt-cve-2021-34272.json": "8f92684a4a110b59189eb910b0e4e79ef881af7231a91239ec3fd40866af0428",
+  "results/propertygpt/detection/slither/pgpt-cve-2021-34272.json": "cba26f957c0a5b39060261524ceb63f9b75a2908364e5bbc2dd9fdfd06aa830a",
+  "results/propertygpt_v2/detection/aegisns/pgpt-cve-2021-34272.json": "c141a9864f3e6c5914012a4badf0f4234562f34b130a5b962cf4b71d29081ccc",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-cve-2021-34272.json": "e497e3ecfad87047261e042930e87ab9eb3cf2cdaed9f2d415fa5478e48a251f",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-cve-2021-34272.json": "10c5575fbd597e0878deda0e8069f6016a46a1273f24f7fcdf510189637b9cd9",
+  "results/propertygpt/codemaps/pgpt-cve-2021-34272-orig.json": "9c2f4db2ebdb84437120199debb58d29f4eee2d3550315a1c92b6a06b848ae91",
+  "results/propertygpt/detection/aegisns/pgpt-cve-2021-34272-orig.json": "98df08f81934810ba50952e945bbb090c5ac4e6e2c95af900998caf5c34658fb",
+  "results/propertygpt/detection/slither/pgpt-cve-2021-34272-orig.json": "10e371213607ceeee8d40d19a0bd2401a722141f3b6c3a354732f6966d2812fb",
+  "results/propertygpt_v2/detection/aegisns/pgpt-cve-2021-34272-orig.json": "0bc06b9c56f539948dc667b1f17d7beb6604e1c7b6518337f9a16ec4842d059d",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-cve-2021-34272-orig.json": "66e5c39f7c01c72b5df12d54007da7672f5d5518c8d44aa41ffa0df9927d2cb2",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-cve-2021-34272-orig.json": "39ef4b0e659eff5827c9cc7de7c45de91283b35255ec72aeb70fd385620bb9a3",
+  "results/propertygpt/codemaps/pgpt-cve-2021-34270.json": "73ec69496e422ef9ebf3cf972e8f6dd3c15ad3b6bbc2a73d87d659d4ed50e7b8",
+  "results/propertygpt/detection/aegisns/pgpt-cve-2021-34270.json": "7e940a5d259e46ae6df519d47f9d4502c5417b0ef5305eb78ad0e4b48c919b8f",
+  "results/propertygpt/detection/slither/pgpt-cve-2021-34270.json": "dd7f95b89a0e6ab59976c75808a532540411891a8352154fb2027212eec47dff",
+  "results/propertygpt_v2/detection/aegisns/pgpt-cve-2021-34270.json": "a9391d9a6f0ae1d1244fd075e3d8b71111656a5cfa5c2ad0c143d91319353de2",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-cve-2021-34270.json": "094f4d0e8f2559b8db857b62b49ff019a2270a80d82a6302156a75f0d47e1531",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-cve-2021-34270.json": "3a3a92b20afd783ab242372a450a16de190d2d18e0d3ef9327340481a4348dc2",
+  "results/propertygpt/codemaps/pgpt-cve-2021-34270-orig.json": "ee5d193bbafa7b2dd57818f5a81fe5c33ed4c37041fbded21f637d1dba2d4afa",
+  "results/propertygpt/detection/aegisns/pgpt-cve-2021-34270-orig.json": "73f9a6e0581dcd1adb30781049db18f2672c8d7c42f685acdb6b8b39b321dd1d",
+  "results/propertygpt/detection/slither/pgpt-cve-2021-34270-orig.json": "1b15eaaaa4189072ff9e9077e0fa79eb7642a27eb232402e734298dcb2054b8f",
+  "results/propertygpt_v2/detection/aegisns/pgpt-cve-2021-34270-orig.json": "fe5f20bb78687e0b7e75139e85df79826e3f008786ab47e71a244afb07540d37",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-cve-2021-34270-orig.json": "7cf3cc5344fee1db7aa9e67e526221d5dbfc362adf3b1f46e63d3d792b40ec2d",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-cve-2021-34270-orig.json": "4cea285166c5574a40a79e0bb1fc305b11d68cf3be69d57be7e2ad2e0065ed54",
+  "results/propertygpt/codemaps/pgpt-cve-2018-14087.json": "b24a6d2252fffb92ca11f1f266a731d27d76c89a4fb3679002aeaa96c3cbfc0f",
+  "results/propertygpt/detection/aegisns/pgpt-cve-2018-14087.json": "9f457d78c51d55e62ba2a58e2050ae2981487d1d5956ec245fc48dfbcdb53e70",
+  "results/propertygpt/detection/slither/pgpt-cve-2018-14087.json": "14d468bd8be0c7f7bfd26aaff22ff4c33df60424a55cc14d55368bc759a16913",
+  "results/propertygpt_v2/detection/aegisns/pgpt-cve-2018-14087.json": "ad6ef13c74244425ef9d200664445c79ef00c532a6c0dd48d61401092039faa4",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-cve-2018-14087.json": "93363ac12c8e6352d0688d79e084028a829bd03e149ad5cfab1001c99d0694c1",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-cve-2018-14087.json": "b4a00723b06589f4597c1893018ffc579af5e41ba15461c2e9564e0f6b5e5c52",
+  "results/propertygpt/codemaps/pgpt-cve-2018-14087-orig.json": "e7630491ac2f3c21bb5a6344310383b0defde248afe9de5395668fc2f723aeee",
+  "results/propertygpt/detection/aegisns/pgpt-cve-2018-14087-orig.json": "2671cb459ef290b6cbc3c61e240994707318cf54acf2d506a21eb905bcebb9e3",
+  "results/propertygpt/detection/slither/pgpt-cve-2018-14087-orig.json": "bc8a5447d3661afb974087ba379765924a69a8213b8b20511e0cd2b2c8a23af5",
+  "results/propertygpt_v2/detection/aegisns/pgpt-cve-2018-14087-orig.json": "afd4e239a54f1e5aa6ba5f6c86d3c7652d3a0c1fe3746b8d0722775ac873f062",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-cve-2018-14087-orig.json": "b531f2bffe4e7b4d45c9822569836cc051ec40242fd9460200513f9461b0b663",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-cve-2018-14087-orig.json": "ee7cc3d4677df6da90a97bfc5ab7884c3d2e4074383e448e1548dcf14533145d",
+  "results/propertygpt/codemaps/pgpt-inc-dfxfinance.json": "a648e9b802bee22a5a6024095b88476f325eca6ca5031d1894acd1ed227c922b",
+  "results/propertygpt/detection/aegisns/pgpt-inc-dfxfinance.json": "7d2567f5c2e706d30352faa467d2da232c5b97442e78f0c96b018fc543eb6542",
+  "results/propertygpt/detection/slither/pgpt-inc-dfxfinance.json": "87aed9ccdb521b1dd42a6ffa8715bdc1f3c927d24e59d5affd33bcb1f4710ddf",
+  "results/propertygpt_v2/detection/aegisns/pgpt-inc-dfxfinance.json": "292e3d603be1dcf30f42fd958091feb4e1b2f6edfc7ba48406e4eb5b125585ae",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-inc-dfxfinance.json": "d2a647ff64f191930ac54f76eff668d6125158ed27758502322c14e41b571853",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-inc-dfxfinance.json": "99ee964bb815886d8427afa951ccd7a114fed5299499e053e788478c666a7ba6",
+  "results/propertygpt/codemaps/pgpt-inc-anyswap.json": "241bcc9e237add77bcbc1c1af3d1d327127f57f7bac13fc41b2d790df672cfab",
+  "results/propertygpt/detection/aegisns/pgpt-inc-anyswap.json": "5f1224b31eceee00e917db371065d20f6a2ba7d66e7c5f05a552173bc94a4f90",
+  "results/propertygpt/detection/slither/pgpt-inc-anyswap.json": "df8ec3b450131c184c7cf49a84c54d376cc12ad0da1f8f1078befed505fec9ea",
+  "results/propertygpt_v2/detection/aegisns/pgpt-inc-anyswap.json": "05c973409b4c9a39a2653aa67249c289df386ef1da7dda93d1fa76effa6eb800",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-inc-anyswap.json": "b2efaf67fae05dd0201680b8712665dcd4f537775f53a706577a71f9848b4245",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-inc-anyswap.json": "fbe81fc06377ec57f88df847e251ee0e5a5100550cf42ae5447f3d7cd82e895d",
+  "results/propertygpt/codemaps/pgpt-inc-dodo.json": "f092c485c546c8bcbffc1bd0788567f2a8457a8dccd8ae90efa5309e480f50de",
+  "results/propertygpt/detection/aegisns/pgpt-inc-dodo.json": "ce8494ae45de9d3e3f9dbec4937c81710e3610257ca0a5e9c5d5af3dc4b89adc",
+  "results/propertygpt/detection/slither/pgpt-inc-dodo.json": "74eef3f97bb317989e7f629453dd97c6f9eca90824a8a457d3ba7a8c72f1a9e4",
+  "results/propertygpt_v2/detection/aegisns/pgpt-inc-dodo.json": "d31505c494bef831a9a6ef3591fedb05d09d57594ed48919d08c11cc4164f6b3",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-inc-dodo.json": "e924e00baf4afc6786e5b8bf195689e36f9dbbf0039c1e2ca4296921c9b60b6b",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-inc-dodo.json": "38cff35344337b82c22a37cd9dc3902880b0ade6ab15bc78757a0b838a8ddff1",
+  "results/propertygpt/codemaps/pgpt-inc-melo.json": "c308f9884498dd9a4c2e5c95b2368ee860169f05878ede50049da4a95c992684",
+  "results/propertygpt/detection/aegisns/pgpt-inc-melo.json": "2201758ed038818e62c2817b8e1c03f1f6dcdc37f1bf2abbc1e1cee86a9aad34",
+  "results/propertygpt/detection/slither/pgpt-inc-melo.json": "969c9250ee79414a06c569e71a65a2cb55b582c847971169427bc29f3e308446",
+  "results/propertygpt_v2/detection/aegisns/pgpt-inc-melo.json": "67d65b473183f2d9f4be529564b8cc4e8ef26811a5034b825d93bf581772f5dc",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-inc-melo.json": "e93627041e398a353e6e72ea8713697216ec82591fc2873b7163e71a915ef899",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-inc-melo.json": "f1cf8e657b2907c04b58c393755fc06896dbdbd4fee7810454c7f5eeee59e3f6",
+  "results/propertygpt/codemaps/pgpt-inc-gymnetwork.json": "04aa1ef848f5af0ab8b6bc36a201aa28492859ea827242ce5093764373144050",
+  "results/propertygpt/detection/aegisns/pgpt-inc-gymnetwork.json": "6d5d4bfd92cf6d59df6b116c070d037e076686bdd56e3372adb8e90ddf7fc63a",
+  "results/propertygpt/detection/slither/pgpt-inc-gymnetwork.json": "d991877efdee8e3b5fa4d4ef177751e9c063440472848cb4c67d871b5a2841ca",
+  "results/propertygpt_v2/detection/aegisns/pgpt-inc-gymnetwork.json": "7e384d18494c135e943332a62625053a66e3faffdd1ce55b079b32ada549f567",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-inc-gymnetwork.json": "90ffa722942bc28fee6e5300bcfc6faa9286e1401b8366d7ee0bd5065c20a55b",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-inc-gymnetwork.json": "386125e1ea38f6ef1f8e6798296f50cad3b6509d6c06b5f67cff0cb752235dcc",
+  "results/propertygpt/codemaps/pgpt-inc-elasticswap.json": "3e0c610e5ab5a6b5e39890f095348dcdf2907caf4cc0c4ba44ca96c52854b5f8",
+  "results/propertygpt/detection/aegisns/pgpt-inc-elasticswap.json": "f0c63adb885b8e24896e4f81c927f21137ebae6a26f7bdb81d5f25fb6d90f24b",
+  "results/propertygpt/detection/slither/pgpt-inc-elasticswap.json": "5cf0f4617412c961294a0b95e2d343dbcbefcbbfc6b3bb17ba716e00c52e632d",
+  "results/propertygpt_v2/detection/aegisns/pgpt-inc-elasticswap.json": "c6012f5edce449696bfaab36a6e65fb450e46cb9b860a2e1bbe023050ec37181",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-inc-elasticswap.json": "b2c8d19ea7f5a52efcd268ba87f6cd2c927836609d6045c26e2f45e7c8ce98d9",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-inc-elasticswap.json": "a6dec9313806a9f04beb23969f3921a5c0c85f2e39f749ea72d0bf799940bfda",
+  "results/propertygpt/codemaps/pgpt-inc-monoswap.json": "ab42ae849ff8524ffa307c0a443039daf074dcb508b4b88ac5cad7001677c60a",
+  "results/propertygpt/detection/aegisns/pgpt-inc-monoswap.json": "41389616c079901ac354d42fc420e92ac2220303dd125dd1d05c75715f62048a",
+  "results/propertygpt/detection/slither/pgpt-inc-monoswap.json": "4e8ca2190e9ea188b978ac74e42f49f38c5e6521c5af809e129bc7f9d87512e4",
+  "results/propertygpt_v2/detection/aegisns/pgpt-inc-monoswap.json": "f857e431d3d7e7fdf9c8541153c8e21f2c0c4c0b0e14f49e58788c51bdd02445",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-inc-monoswap.json": "48e0c58444993f5935ac4e65801408236e9f543ea4685680725d2e2909cd930c",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-inc-monoswap.json": "b9ba9126a9e9f041a61fa6dc0adfb8e034348be1971e2b43a1e618ffd3bd3927",
+  "results/propertygpt/codemaps/pgpt-inc-nimbus.json": "78811a999ac9b07412849a351274d519d6fb3a6f595a7ecdb0c04561151df831",
+  "results/propertygpt/detection/aegisns/pgpt-inc-nimbus.json": "8a301031d071f9faf650eb6da0639f002afc453f2c964880790716e9f79d0d15",
+  "results/propertygpt/detection/slither/pgpt-inc-nimbus.json": "0002f2daba79f7f72e6ddc660f3a964d39d6d8a0053103b28b4e6244b73e5eb7",
+  "results/propertygpt_v2/detection/aegisns/pgpt-inc-nimbus.json": "f66ef8a86eb7191d3128a3657563b83e6fbcd84068766f7e1753bbc9af378f86",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-inc-nimbus.json": "5a6dd4882484cc82969756d6bd291ca8666070ffc263e7958bded8b8702e507d",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-inc-nimbus.json": "b2c90dfda24c72509339c3af3c7f2c6bd3e4f9d7f7b5298c3cf2fedfe2b23cc9",
+  "results/propertygpt/codemaps/pgpt-inc-vtf.json": "2b7023805466965bebd3740d1de02d6639a594ac413f6f0523767de06ee9c2c0",
+  "results/propertygpt/detection/aegisns/pgpt-inc-vtf.json": "350eba81479baadf45bb73960f86423b4dd74fafd7e4a27d2674c1b9a2d512a2",
+  "results/propertygpt/detection/slither/pgpt-inc-vtf.json": "e0edecee594ac5115d205afcefb7794dca7d8eff725411788bd1c0f62d1f976a",
+  "results/propertygpt_v2/detection/aegisns/pgpt-inc-vtf.json": "8c7ea3af2a5a0ec516dc1dba6f674a7d717a7f260d93592183aee88537fcce25",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-inc-vtf.json": "fc29a1e315078507c7db01074a51f330ca1ac367f3d36c451f2f8831059ff6da",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-inc-vtf.json": "2cd8ca93f32d450bb190a2e865ce28b002c3352e7d3a3e0ac088ba55a2481ad4",
+  "results/propertygpt/codemaps/pgpt-inc-nomad.json": "0b5fffbc08b61dbfd5954a44ff2ef614a24a6c217f5642989fe4daa368543b5d",
+  "results/propertygpt/detection/aegisns/pgpt-inc-nomad.json": "5b759464518544328ee02950de3e5ac8644908f5ad7d20ede445def607988a4c",
+  "results/propertygpt/detection/slither/pgpt-inc-nomad.json": "3a89159c95c72ea60ef08a70f4fedf6a365ba793e7069bd6dcff4eae1f7a3e0a",
+  "results/propertygpt_v2/detection/aegisns/pgpt-inc-nomad.json": "529f89405191f38fd440ad26eec82b0aa5898faa51f5f3fcdc9652f2e092d1ac",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-inc-nomad.json": "bc754a53113ef59cffffc9e4f1864da6e247efdeba05c915f2d050b6652c31a1",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-inc-nomad.json": "9a5a03fe5f52f03ad979e6554315aec29dfc5b2a5d00419d6c02a1543b778a44",
+  "results/propertygpt/codemaps/pgpt-inc-fortressloan.json": "a5b96cecbe0a991094e418a5c6f9144ce755cc9a93424e4d090dcf80d729bbc4",
+  "results/propertygpt/detection/aegisns/pgpt-inc-fortressloan.json": "316c54bcc2248c84fa8ad9dedbc2ab0e31c768c1b0deafb947ceb6d4f6e5cbbe",
+  "results/propertygpt/detection/slither/pgpt-inc-fortressloan.json": "46d4007f866b0ffc74a5057dd12dbb8eb9360b612875d6879cdfcec37577592a",
+  "results/propertygpt_v2/detection/aegisns/pgpt-inc-fortressloan.json": "64fe2bf4fdf36d7217518ab0757bc76a93dec04cec2998635bfd388e329fa8e8",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-inc-fortressloan.json": "94c7e45590f6c995bb64f25c4dc3c784d301a2904ea81664149ad3818a26301c",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-inc-fortressloan.json": "fa4dbe2ab03f0903009c70aad8c8d3605c898a5393d14f381a10658e9ed3c8a1",
+  "results/propertygpt/codemaps/pgpt-inc-shadowfinance.json": "5a75ccac2539339f501fdd8f23cf0e27fbb048e8a5c57cfc92a693ded2c21e08",
+  "results/propertygpt/detection/aegisns/pgpt-inc-shadowfinance.json": "ce3cfcafcf3101e19c16a8ce28f09812af785207644532ff1b76a472d9836785",
+  "results/propertygpt/detection/slither/pgpt-inc-shadowfinance.json": "57587d47d46e2f443c8b74166825aa6295d34e68b0a827b570b12b74c04ba0c3",
+  "results/propertygpt_v2/detection/aegisns/pgpt-inc-shadowfinance.json": "ad696cf377aba7b8ea7203ae0d4b850ddeb2349ecf0674b8952161d4cb3ea1b0",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-inc-shadowfinance.json": "ca6a3e5c13fb054b405ba7a2050c49344ee64e270e217c2c593e466387f166b4",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-inc-shadowfinance.json": "c1120defc5478d05b0a8296ce7020c2941f2b2e9f22712b9b9589b44b55ea750",
+  "results/propertygpt/codemaps/pgpt-inc-revest.json": "4fbc251a43045d8b3ce60a034e02679cf7984d9848606e0a0c1b6e879b9203d1",
+  "results/propertygpt/detection/aegisns/pgpt-inc-revest.json": "7eb04b0e14900762d261b4ef392b2528abb7dbff5c88514bf6528c30eff13d42",
+  "results/propertygpt/detection/slither/pgpt-inc-revest.json": "d88d1cc2a4e2f917c63ea11a7c20147bdd4e0157b4b728fab7c063de15b871aa",
+  "results/propertygpt_v2/detection/aegisns/pgpt-inc-revest.json": "3b5c0069226ca332788ae06de218bf90931782a88c5118039c87695ddbb202f4",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-inc-revest.json": "a52b4146cfd4365f30bb1fe541e26256bb94517c57ed15e763268164bad62b6f",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-inc-revest.json": "0ddb1112040f75f9c87f0811c71d209ad289ea7ffadbf7afe15aa1f1e38a884a",
+  "results/propertygpt/codemaps/pgpt-inc-cartel.json": "619ff1e63f3a021aada7d7f3b678bcb3e38132ec9bd26e06227c19dfa6d10a08",
+  "results/propertygpt/detection/aegisns/pgpt-inc-cartel.json": "0b82839ca4271c4f051e3ca49bd9a14f546a97c2e7633137363aea93b4ebf8ab",
+  "results/propertygpt/detection/slither/pgpt-inc-cartel.json": "c7fe91df68cfca0a53f45578bbf33e2454e0d3a5697f0e1b7a76f7a8dc7f533e",
+  "results/propertygpt_v2/detection/aegisns/pgpt-inc-cartel.json": "7fdd559a5def008bcf82c96c360e0b02a3bdb223c38c158985eced511c1d3b64",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-inc-cartel.json": "b196d2e57ca7a0606e4a1d9091e968e5517b3cc9731e55f06faf900c3526bfd6",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-inc-cartel.json": "f2fc6ed8a8406a0c83a22070fee458d3bfbb718d67c53ce528b8c1e35bc283c0",
+  "results/propertygpt/codemaps/pgpt-inc-sushiswap.json": "675a6172cd3bc4b85611990f4b1a524e9f3240101b40a8dc3aaa41626565ad0c",
+  "results/propertygpt/detection/aegisns/pgpt-inc-sushiswap.json": "3a83eb1f297e107a8de05656a37d37c87168bad64a90368ee8a10822c26914fd",
+  "results/propertygpt/detection/slither/pgpt-inc-sushiswap.json": "13eca86f4e00d31fc50aaf92aba13433a5d08628fdca22daf724c47c8fc01d97",
+  "results/propertygpt_v2/detection/aegisns/pgpt-inc-sushiswap.json": "39796095fab9c6daae77371a4e89047cc40eecea677b9bf45391ba546874a01a",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-inc-sushiswap.json": "88d5cbe57d3c26d84494115b34437c7bddf98e37c95d481053d64c866cd2757d",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-inc-sushiswap.json": "247929b0b90ea702bc44840b001d452089432599a7a11a55a1abebbe7d276f23",
+  "results/propertygpt/codemaps/pgpt-inc-ragnarok.json": "437ad1dce7a394e51d8e7f217dba8615cbf04776a19371f955e6d10509a3dca9",
+  "results/propertygpt/detection/aegisns/pgpt-inc-ragnarok.json": "b46874d584aa23b672f052a45f84788a819a583136fdbe0a83a0e4087d82a92b",
+  "results/propertygpt/detection/slither/pgpt-inc-ragnarok.json": "4994b05e1cbe053741ebff40267dc6e9076e4691d3a4e84939510a7e4b160460",
+  "results/propertygpt_v2/detection/aegisns/pgpt-inc-ragnarok.json": "5351e82883673adc49c76226c0a9c25839303b622bea4535808e1259395e88e0",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-inc-ragnarok.json": "843e096f91a95bd2f4d203aeb23292d3aeae1553d058e1f2951a7724e3dabbcb",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-inc-ragnarok.json": "dc9c25dc30d2779e031da07ba601a8f3a1c52a7d823f8230bcaecf34e79d59ae",
+  "results/propertygpt/codemaps/pgpt-inc-templedao.json": "513c04896d2ffe69f2ad29f5eb30c9cad279e89b9fd277942f15da55788ad0eb",
+  "results/propertygpt/detection/aegisns/pgpt-inc-templedao.json": "9a55c267cfd34d0748165c6b14d95ea9f633c178fe52af2b8ae4feee7010e1b8",
+  "results/propertygpt/detection/slither/pgpt-inc-templedao.json": "1730c6ea4a706a2d8cb00bd6e489889199a93a8f33b92b42a038569afe7f34d8",
+  "results/propertygpt_v2/detection/aegisns/pgpt-inc-templedao.json": "5a860682eb95b289dc5c930b4f6a6787d0d9ed475927ec8c5e26c984a61edaa1",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-inc-templedao.json": "2d2b870bdd01b12f84f627dcc38bdc3816be2f87bc9f27a555fdf947717bc0a2",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-inc-templedao.json": "50a779d155b07c8a84f6587327add91fdc5676d60953e0bebdc1f8d431a8bc7d",
+  "results/propertygpt/codemaps/pgpt-inc-babyswap.json": "3c7cd1ce961008d9dbac09ab19794718f31cbf4f79c34a78c338c45a6c641160",
+  "results/propertygpt/detection/aegisns/pgpt-inc-babyswap.json": "45850efd25f32fbabd777a0ac8c0db98f3a49b0c624f1259f9bdbb13d2bba794",
+  "results/propertygpt/detection/slither/pgpt-inc-babyswap.json": "b64d84189d980379b2ee5fc7c45baf8dc06f16533c7e8508575ff8fa844c0acf",
+  "results/propertygpt_v2/detection/aegisns/pgpt-inc-babyswap.json": "61024a1effe7ca5955d5273d9dc9ecad35b7e22ec2f03fa29a9725b225cf6f92",
+  "results/propertygpt_v3/detection/aegisns_v3/pgpt-inc-babyswap.json": "d778d06019c7811043e838b4f81fc3b4ec32a7ba9c7a2aa68ba628ae6fccbaa8",
+  "results/propertygpt_v3/detection/aegisns_v3_llm/pgpt-inc-babyswap.json": "38aa19ad0a3e24df836e2cd2080db2131c8de9f8ad43febe780534a4832a4e21"
+ },
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6"
+}

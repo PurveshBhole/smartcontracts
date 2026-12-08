@@ -1,0 +1,164 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-cc828feae554-BCFSafe",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-e27e6f90e451",
+  "files": [
+   [
+    "Target.sol",
+    "e6324a43d239ec14b6652f70defe4c8c559289033779ccbdc0a72f6eabe39d41"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "BCFSafe"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T10:08:19Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T10:08:20Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-e27e6f90e451",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-e27e6f90e451",
+  "findings": [
+   {
+    "id": "slither-0-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "returnMyMoney"
+    ],
+    "sites": [
+     {
+      "line": 9,
+      "function": "returnMyMoney",
+      "role": "function"
+     },
+     {
+      "line": 11,
+      "function": "returnMyMoney",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "BCFSafe.returnMyMoney(uint256) (Target.sol#9-13) ignores return value by owner.send(amount) (Target.sol#11)\n"
+    }
+   },
+   {
+    "id": "slither-1-timestamp",
+    "claim": "candidate",
+    "family": "environment_dependence",
+    "requirement": "timestamp",
+    "confirmed": false,
+    "functions": [
+     "returnMyMoney"
+    ],
+    "sites": [
+     {
+      "line": 9,
+      "function": "returnMyMoney",
+      "role": "function"
+     },
+     {
+      "line": 10,
+      "function": "returnMyMoney",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "BCFSafe.returnMyMoney(uint256) (Target.sol#9-13) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- msg.sender == owner && now > lockTime (Target.sol#10)\n"
+    }
+   },
+   {
+    "id": "slither-2-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-3-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "TimeDeposit"
+    ],
+    "sites": [
+     {
+      "line": 5,
+      "function": "TimeDeposit",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function BCFSafe.TimeDeposit() (Target.sol#5-8) is not in mixedCase\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.35,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.35,
+   "cpu_s": 0.35,
+   "max_rss_kb_children": 43484
+  },
+  "contract": "BCFSafe",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.62,
+  "cpu_s": 0.61,
+  "max_rss_kb": 43484,
+  "returncode": 0
+ }
+}

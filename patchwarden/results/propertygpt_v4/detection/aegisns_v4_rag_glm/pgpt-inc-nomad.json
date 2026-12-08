@@ -1,0 +1,543 @@
+{
+ "schema": "aegisns.propertygpt_v4_run/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4_rag_glm",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-nomad",
+ "code_deviations": [
+  "V4-D2"
+ ],
+ "inputs_given": {
+  "blind_id": "in-2e2777a20155",
+  "files": [
+   [
+    "Target.sol",
+    "d7adf630c5278593c23166d996f4ce15a1d3a3a326562c1f870e05c09c609d7f"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "VulnerableContract"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T16:46:02Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-04T16:46:50Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "in-2e2777a20155",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-2e2777a20155",
+  "findings": [
+   {
+    "id": "llm4.pgpt-inc-nomad.3836cc3e.1",
+    "family": "authorization",
+    "template": "llm4_function",
+    "requirement": "An account that fails the prover authorization check cannot bind or rebind a message to a root nor touch confirmation times.",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "prove(bytes32,bytes32)"
+    ],
+    "observed": [
+     "confirmAt",
+     "messages"
+    ],
+    "sites": [
+     {
+      "line": 39,
+      "function": "prove(bytes32,bytes32)",
+      "step_function": "prove(bytes32,bytes32)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "messages[_messageHash] = _root",
+      "variable": "messages"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "prove(bytes32,bytes32)",
+       "caller": "0x00000000000000000000000000000000000d0000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_function"
+   },
+   {
+    "id": "llm4.pgpt-inc-nomad.642940eb.6",
+    "family": "authorization",
+    "template": "llm4_transition",
+    "requirement": "No call by an unauthorized account may alter the confirmation timestamp recorded for the default zero root.",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "initialize()"
+    ],
+    "observed": [
+     "confirmAt"
+    ],
+    "sites": [
+     {
+      "line": 16,
+      "function": "initialize()",
+      "step_function": "initialize()",
+      "role": "direct",
+      "kind": "write",
+      "expression": "confirmAt[defaultRoot] = block.timestamp",
+      "variable": "confirmAt"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "initialize()",
+       "caller": "0x0046850000040001118001000090000000000002"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_transition"
+   },
+   {
+    "id": "llm4.pgpt-inc-nomad.b92d53ef.8",
+    "family": "account_isolation",
+    "template": "llm4_transition",
+    "requirement": "No call by an unauthorized account may modify the proof binding of a message hash it is not entitled to (checked on the zero message hash).",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "prove(bytes32,bytes32)"
+    ],
+    "observed": [
+     "messages"
+    ],
+    "sites": [
+     {
+      "line": 39,
+      "function": "prove(bytes32,bytes32)",
+      "step_function": "prove(bytes32,bytes32)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "messages[_messageHash] = _root",
+      "variable": "messages"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "prove(bytes32,bytes32)",
+       "caller": "0x0000000000000000000000000000000000010000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_transition"
+   },
+   {
+    "id": "llm4.pgpt-inc-nomad.333584aa.0",
+    "family": "state_transition",
+    "template": "llm4_function",
+    "requirement": "A message can only be processed if a non-zero root has been bound to it, so the default zero-root bypass is impossible.",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "initialize()",
+     "process(bytes32)"
+    ],
+    "observed": [
+     "messages"
+    ],
+    "sites": [],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "initialize()",
+       "caller": "0x00000000000000000000000000000000000d0000"
+      },
+      {
+       "function": "process(bytes32)",
+       "caller": "0x00000000000000000000000000000000000d0000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_function"
+   },
+   {
+    "id": "llm4.pgpt-inc-nomad.975af694.5",
+    "family": "authorization",
+    "template": "llm4_transition",
+    "requirement": "No call by an unauthorized account may turn the default zero root into an acceptable root.",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "initialize()"
+    ],
+    "observed": [
+     "confirmAt"
+    ],
+    "sites": [
+     {
+      "line": 16,
+      "function": "initialize()",
+      "step_function": "initialize()",
+      "role": "direct",
+      "kind": "write",
+      "expression": "confirmAt[defaultRoot] = block.timestamp",
+      "variable": "confirmAt"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "initialize()",
+       "caller": "0x0046850000040001118001000090000000000002"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_transition"
+   }
+  ],
+  "checks": [
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-nomad.e3321315.3",
+    "functions": [
+     "initialize()",
+     "process(bytes32)",
+     "prove(bytes32,bytes32)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 3 sequence check(s) inconclusive: prove(bytes32,bytes32) -> process(bytes32), process(bytes32), prove(bytes32,bytes32) -> prove(bytes32,bytes32) -> process(bytes32)"
+   },
+   {
+    "family": "authorization",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-nomad.3836cc3e.1",
+    "functions": [
+     "prove(bytes32,bytes32)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "authorization",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-nomad.642940eb.6",
+    "functions": [
+     "initialize()"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "state_transition",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-nomad.b620d968.4",
+    "functions": [
+     "initialize()"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "account_isolation",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-nomad.b92d53ef.8",
+    "functions": [
+     "prove(bytes32,bytes32)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "state_transition",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-nomad.333584aa.0",
+    "functions": [
+     "initialize()",
+     "process(bytes32)",
+     "prove(bytes32,bytes32)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "single_use",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-nomad.880409c5.2",
+    "functions": [
+     "prove(bytes32,bytes32)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "authorization",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-nomad.975af694.5",
+    "functions": [
+     "initialize()"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_invariant",
+    "candidate_id": "llm4.pgpt-inc-nomad.c3da571a.9",
+    "functions": [
+     "initialize()"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "single_use",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-nomad.d27a26f6.7",
+    "functions": [
+     "initialize()"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 46.82,
+   "error": null
+  },
+  "contract": "VulnerableContract",
+  "applicability_rejections": [],
+  "discovery_path": "results/propertygpt_v4/detection/aegisns_v4_rag_glm/raw/pgpt-inc-nomad/discovery/discovery.json",
+  "process": {
+   "wall_s": 46.82,
+   "cpu_s": 77.83,
+   "max_rss_kb_children": 353920
+  }
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "VulnerableContract",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 4,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-nomad.e3321315.3",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "Processing a message must not modify any proof binding or any recorded confirmation timestamp.",
+    "functions": [
+     "process(bytes32)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "process(bytes32)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-nomad.b620d968.4",
+    "template": "llm4_function",
+    "family": "model_proposed.state_transition",
+    "title": "A successful initialization of a fresh contract must record a confirmation timestamp for the default root and make it acceptable.",
+    "functions": [
+     "initialize()"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "initialize()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-nomad.880409c5.2",
+    "template": "llm4_function",
+    "family": "model_proposed.single_use",
+    "title": "Once a message's root binding is recorded, a later prove call cannot overwrite it.",
+    "functions": [
+     "prove(bytes32,bytes32)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "prove(bytes32,bytes32)"
+      ],
+      "status": "VIOLATED",
+      "reason": "a validated violating execution was found for the property",
+      "witness_steps": [
+       {
+        "function": "prove(bytes32,bytes32)",
+        "args": [
+         {
+          "name": "_messageHash",
+          "local": "s0arg0",
+          "abi_type": "bytes32",
+          "value": "0x0000000000000000000000000000000000000000000000000000000000000000"
+         },
+         {
+          "name": "_root",
+          "local": "s0arg1",
+          "abi_type": "bytes32",
+          "value": "0xfffffffffffffffffffffffffffffffffffffffbffffffffdfffffffffffffff"
+         }
+        ],
+        "caller": "0x00000000000000000000000000000000000d0000"
+       }
+      ]
+     }
+    ],
+    "status": "VIOLATED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-nomad.c3da571a.9",
+    "template": "llm4_invariant",
+    "family": "model_proposed.accounting",
+    "title": "A root can only be acceptable if a non-zero confirmation timestamp is recorded for it.",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "initialize()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-nomad.d27a26f6.7",
+    "template": "llm4_transition",
+    "family": "model_proposed.single_use",
+    "title": "After the default root has been given a confirmation timestamp, no call may change it, so initialize cannot take effect twice.",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "initialize()"
+      ],
+      "status": "VIOLATED",
+      "reason": "a validated violating execution was found for the property",
+      "witness_steps": [
+       {
+        "function": "initialize()",
+        "args": [],
+        "caller": "0x0046850000040001118000000090001000000002"
+       }
+      ]
+     }
+    ],
+    "status": "VIOLATED",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 14.1
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/propertygpt_v4/detection/aegisns_v4_rag_glm/raw/pgpt-inc-nomad/discovery"
+ ],
+ "usage": {
+  "wall_s": 47.45,
+  "cpu_s": 78.76,
+  "max_rss_kb": 353920,
+  "returncode": 0
+ }
+}

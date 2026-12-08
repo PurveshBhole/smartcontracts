@@ -1,0 +1,40 @@
+{
+ "schema": "aegisns.acfix_deviations/1",
+ "protocol": "bench/acfix/protocol.json (written 2026-12-01T14:55:13Z)",
+ "deviations": [
+  {
+   "id": "D-A1",
+   "when": "2026-12-01, after the model runs, before any grading",
+   "what": "The ACFix fragment integrator (src/aegisns/adapters/acfix_baseline.py) was written after the protocol. Applying the pre-registered rule literally exposed four places where the integrator, not the fragment, produced code that cannot compile; they were resolved as follows, identically for every fragment and before any fragment was graded: (a) contracts are located on comment-blanked text (the word 'contract' in comments had been taken for declarations); (b) a replaced function's doc comment is replaced with it (the old NatSpec documents the old parameters and solc rejects it); (c) a modifier, state variable, event, struct, enum or error whose name is already declared at contract level in the verified sources is not added a second time (the existing one is used); (d) statements are inserted right after the last local declaration they use, if any, otherwise at the start of the body.",
+   "why": "Without (a)-(d) fragments that a developer would apply without effort fail for reasons unrelated to their content. The remaining BUILD_FAILs reference identifiers that do not exist in the contract (e.g. hasRole/ADMIN_ROLE in contracts without role-based access control); those are kept.",
+   "effect": "ACFix (GPT-4): 14 of 25 fragments compile after integration; vanilla GPT-4: 11 of 25."
+  },
+  {
+   "id": "D-A2",
+   "when": "2026-12-01, before any grading",
+   "what": "The cache key of a case's controls (acfix_harness.baseline_path) now includes the hash of its legitimate-transaction file, so controls computed before the selection finished cannot be reused.",
+   "why": "Implementation safety; no effect on any result."
+  },
+  {
+   "id": "D-A3",
+   "when": "2026-12-01, during unit validation, before any grading",
+   "what": "A legitimate check counts only if it also runs the code under repair: each check is additionally run with the implementation replaced by a one-byte stub that always fails (INVALID), and a check whose success, return data and logs the stub does not change is set aside as vacuous. Unit validity criterion 3 becomes 'at least one legitimate check passes on the recompiled original and is not vacuous'.",
+   "why": "Behind proxies, recent transactions include upgrades of the proxy (HPAY: 6 of its 10) and calls made while an older implementation was active; they never execute the patched code and cannot detect harm. The filter is mechanical, applies to every approach, and was added before any patch was graded.",
+   "effect": "recorded per unit in results/acfix/validation/<row>.json (vacuous_checks)"
+  },
+  {
+   "id": "D-A4",
+   "when": "2026-12-01, during unit validation, before any grading",
+   "what": "Replays of legitimate transactions run with twice the transaction's gas limit plus 100,000 gas instead of exactly its gas limit (harness version 2; all controls recomputed).",
+   "why": "A correct patch adds checks and costs more gas; with the original limit a transaction sent with little headroom would run out of gas and the patch would be judged HARMFUL for that reason alone.",
+   "effect": "none on the controls' validity by construction; protects every approach equally"
+  },
+  {
+   "id": "D-A5",
+   "when": "2026-12-01, after unit validation, before any grading",
+   "what": "The reference fix of EFLeverVault (row 98) was corrected: it now marks both of the vault's own flash loans (deposit and withdraw, not only withdraw) and declares its flag after every other state variable. The original version made legitimate deposits fail and placed the flag before later state variables (solc 0.5.10 reports no storage layout, so the layout check could not catch it).",
+   "why": "An error in the harness author's reference fix, not a property of the unit; reference fixes are never shown to a model and only decide whether a unit can be passed at all.",
+   "also": "Two other reference fixes were judged HARMFUL and their units stay excluded, because the cause is in the legitimate set, not the fix: GYMNetwork (row 7), whose 'legitimate' transactions before the fork block are copycat exploits of the same bug (a fresh contract calling depositFromOtherContract for itself, traced with cast run), and Nomad Replica (row 102), whose relayer's process() calls before the attack succeeded only through the zero root the bug accepts."
+  }
+ ]
+}

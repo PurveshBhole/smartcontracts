@@ -1,0 +1,286 @@
+{
+ "schema": "aegisns.cgt2_run/1",
+ "protocol_sha256": "b599052261617bafb6d962d6bfc75da64c72bd053225b3299b2da22598018765",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-6f743a3b6551-MemberIdentityRegistry",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-5d0e631d85ef",
+  "files": [
+   [
+    "Target.sol",
+    "fe454682c26d2d266176fd39a8878d66765218b2fbe6e8c8faec15f18f569c95"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "MemberIdentityRegistry"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T20:20:37Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T20:22:08Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-5d0e631d85ef",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt2_mat/cg-5d0e631d85ef",
+  "findings": [],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "bringuPort(address)",
+     "claimIFactor(bytes32,uint256)",
+     "getHashID(address,bytes32)",
+     "getVerifiedHashID(address,bytes32)",
+     "revoke(bytes32,address)",
+     "revokeMyId(bytes32)",
+     "setCode(address,bytes32,uint256)",
+     "setPrice(uint256)",
+     "setWallet(address)",
+     "verifyCode(bytes32,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 2 sequence check(s) inconclusive: setWallet(address) -> claimIFactor(bytes32,uint256), claimIFactor(bytes32,uint256) -> claimIFactor(bytes32,uint256)"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.8fb73b98",
+    "functions": [
+     "bringuPort(address)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.547a91eb",
+    "functions": [
+     "setWallet(address)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.f013b42d",
+    "functions": [
+     "setPrice(uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 90.51,
+   "error": null
+  },
+  "contract": "MemberIdentityRegistry",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.0016168e",
+    "functions": [
+     "claimIFactor(bytes32,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; claimed: assigned param:hash; no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.52198529",
+    "functions": [
+     "verifyCode(bytes32,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; verified: assigned storage:claimed; verified: assigned storage:claimed"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.63aab12c",
+    "functions": [
+     "setCode(address,bytes32,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; code: assigned param:encrypted"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.06509550",
+    "functions": [
+     "revoke(bytes32,address)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; verified: delete"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.34ad4594",
+    "functions": [
+     "revokeMyId(bytes32)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; verified: delete"
+   }
+  ],
+  "discovery_path": "results/cgt2/detection/aegisns_v4/raw/cgt-6f743a3b6551-MemberIdentityRegistry/discovery/discovery.json",
+  "process": {
+   "wall_s": 90.51,
+   "cpu_s": 199.67,
+   "max_rss_kb_children": 1580848
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "MemberIdentityRegistry",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 14,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "claimIFactor(bytes32,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "claimIFactor(bytes32,uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "owner cannot be changed by an unauthorized caller",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.8fb73b98",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating bringuPort(address) with the same inputs changes nothing",
+    "functions": [
+     "bringuPort(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.547a91eb",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setWallet(address) with the same inputs changes nothing",
+    "functions": [
+     "setWallet(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.f013b42d",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setPrice(uint256) with the same inputs changes nothing",
+    "functions": [
+     "setPrice(uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 5.81
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt2/detection/aegisns_v4/raw/cgt-6f743a3b6551-MemberIdentityRegistry/discovery"
+ ],
+ "usage": {
+  "wall_s": 91.31,
+  "cpu_s": 200.86,
+  "max_rss_kb": 1580848,
+  "returncode": 0
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "schema": "aegisns.pilot_v2_preregistration/1",
+ "created_utc": "2026-11-27T06:30:56Z",
+ "written_before_any_run": true,
+ "decided_by": {
+  "researcher (session answers, 2026-11-27)": [
+   "model: Gemma4 31B",
+   "access: Ollama Cloud key",
+   "cases: carve the held-out ones out",
+   "runs: 1 per tool per case"
+  ],
+  "assistant (protocol details below, before any run)": [
+   "arms",
+   "budgets",
+   "prompts",
+   "grader",
+   "decision rule"
+  ]
+ },
+ "cases": {
+  "file": "bench/pilot_v2/cases.json",
+  "count": 20,
+  "per_category": 5,
+  "dataset": "sb-heists",
+  "revision": "ac0fbc21196e98f5f074a646e23b6d159a7451e3"
+ },
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "gemma4:31b",
+  "digest_listed": "221b330d11a8",
+  "modified_at_listed": "2026-04-02T09:00:00-08:00",
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 16384,
+   "num_predict": 4096
+  },
+  "seed": "0 for the first call of every arm on every case; attempt n uses seed n-1",
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "runs_per_tool_per_case": 1,
+ "compiler": "the grader's rule: the highest of solc 0.4.24, 0.4.25, 0.5.0 that satisfies the contract's pragma; optimizer on, 200 runs, for every arm",
+ "information_given": "the contract source exactly as sb-heists ships it, and one report: the category and the @vulnerable_at_lines of the file header. The same text for every model-based arm. No arm ever sees the exploit tests, their attacker contracts or the functional checks.",
+ "arms": {
+  "aegisns_v2": "revision 2, single-file path: (1) the model drafts an executable property as a Foundry test file (legitimate-use tests that must pass and an attack test that must fail on the original by an assertion); up to 2 attempts with the forge output fed back; otherwise UNSUPPORTED. (2) suspicious regions: functions containing the reported lines and functions the attack test calls. (3) k = 3 candidate patches per round, each with a different fix-pattern hint, up to 2 rounds, gate feedback between rounds. (4) gate: compiles; the attack test now passes and the legitimate-use tests still pass; one model-written fresh attack on the best passing candidate must not break the property (it counts only if it also breaks it on the original). The smallest passing patch is submitted. Pilot simplifications, disclosed: no Halmos symbolic re-check (properties are concrete tests), no existing-template path (every property is model-drafted).",
+  "control_direct": "same model, one prompt (contract + report) for the full patched contract; up to 3 independent attempts (seeds 0, 1, 2); the first that compiles is submitted",
+  "control_compiler": "same model; up to 3 attempts, each later attempt given the previous compiler errors; the first that compiles is submitted",
+  "coding_agent": "OpenCode with the same model through Ollama Cloud, one session per case in a directory holding only the contract and the report, with forge and solc on PATH; 20 minutes; the contract file at the end is submitted",
+  "sguard_plus": "no model; the contract only (Docker image aegisns/sguardplus:e2311934)"
+ },
+ "budget_per_case_per_arm": {
+  "model_calls_max": 12,
+  "wall_s_max": 1200,
+  "note": "the coding agent is limited by wall time only; its calls are counted"
+ },
+ "grader": {
+  "tool": "sb-heists evaluator at the pinned revision, on a separate clone",
+  "repaired": "the patch compiles, every exploit test for the contract fails (the attack no longer works) and every functional check passes",
+  "hidden_from": "every arm"
+ },
+ "secondary_measures": [
+  "compiles",
+  "patch size (changed lines)",
+  "model calls, tokens and wall time",
+  "contamination: token 8-gram overlap between model-written attacker code and the case's sb-heists *_attack.sol"
+ ],
+ "decision_rule": "Build the EVMbench whole-project mode only if AegisNS v2 repairs at least 3 more of the 20 cases than the coding agent and at least as many as each control. If the coding agent repairs at least as many as AegisNS v2, test AegisNS's checks as tools for the agent instead. With 20 cases and one run, the pilot is directional, not a significance test.",
+ "deferred": [
+  "ContractTinker (needs the report-format adapter; for the full comparison)",
+  "the shared extended preservation check (for the full comparison)"
+ ]
+}

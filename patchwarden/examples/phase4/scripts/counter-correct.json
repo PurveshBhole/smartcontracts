@@ -1,0 +1,23 @@
+{
+ "schema": "patchwarden.scripted_proposals/1",
+ "note": "Pre-written patch proposals for the deterministic demonstration (NOT produced by a language model).",
+ "proposals": [
+  {
+   "requirement_id": "no_wraparound:total",
+   "summary": "Reject additions that would wrap total (solc 0.4.25 has no checked arithmetic).",
+   "edits": [
+    {
+     "file": "Target.sol",
+     "location_id": "L1",
+     "anchor": {
+      "contract": "Counter",
+      "function": "add(uint256)"
+     },
+     "original": "        total += x;",
+     "replacement": "        require(total + x >= total);\n        total += x;",
+     "explanation": "total += x wraps for large x; the second add of the witness decreased total."
+    }
+   ]
+  }
+ ]
+}

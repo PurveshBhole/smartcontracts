@@ -1,0 +1,92 @@
+{
+ "schema": "aegisns.pilot_v2_hard_preregistration/1",
+ "created_utc": "2026-11-28T16:31:24Z",
+ "written_before_any_run": true,
+ "decided_by": {
+  "researcher (session, 2026-11-28)": [
+   "implement the remaining fixes and rerun on harder cases",
+   "cases: carve the 16 harder-category cases out of the held-out set"
+  ],
+  "assistant (before any run)": [
+   "arms",
+   "revision 4",
+   "category texts",
+   "analysis plan"
+  ]
+ },
+ "cases": {
+  "file": "bench/pilot_v2/hard/cases.json",
+  "count": 16,
+  "categories": {
+   "bad_randomness": 4,
+   "denial_of_service": 4,
+   "front_running": 3,
+   "other": 2,
+   "time_manipulation": 3
+  },
+  "dataset": "sb-heists",
+  "revision": "ac0fbc21196e98f5f074a646e23b6d159a7451e3",
+  "new_to_every_arm": "no arm or revision was developed on these cases"
+ },
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "gemma4:31b",
+  "digest_listed": "221b330d11a8",
+  "modified_at_listed": "2026-04-02T09:00:00-08:00",
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 16384,
+   "num_predict": 4096
+  },
+  "seed": "0 for the first call of every arm on every case; attempt n uses seed n-1",
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "runs_per_tool_per_case": 1,
+ "compiler": "the grader's rule: the highest of solc 0.4.24, 0.4.25, 0.5.0 that satisfies the contract's pragma; optimizer on, 200 runs, for every arm",
+ "information_given": "the contract source exactly as sb-heists ships it, and one report: the category and the @vulnerable_at_lines of the file header. The same text for every model-based arm. No arm ever sees the exploit tests, their attacker contracts or the functional checks.",
+ "arms": {
+  "control_direct": "as pre-registered for the pilot",
+  "control_compiler": "as pre-registered for the pilot",
+  "aegisns_v2": "revision 2 as pre-registered for the pilot, with deviation D1's compile-feedback fix",
+  "aegisns_v2_rev3": "revision 3 as recorded in bench/pilot_v2/protocol_addendum_rev3.json",
+  "aegisns_v2_rev4": "revision 3 plus R4 (a validated fixture first: the model writes the interface, helpers, setUp and a test_fixture_ready test from deployment facts extracted from the source; accepted when it builds, setUp succeeds and the test passes; 2 attempts; the property is then written on the verified fixture, else revision 3's property step runs) and R5 (unchecked-arithmetic guidance; an overflow panic is explained as the test's own 0.8 arithmetic); src/aegisns/pilot_v2/prompts_rev4.py",
+  "sguard_plus": "no model; run only if Docker is available",
+  "coding_agent": "not available (not built)"
+ },
+ "category_texts": "src/aegisns/pilot_v2/categories_extra.py: category names in the report, fix-pattern hints and template texts for the five categories; the same for every arm that uses them",
+ "prompts_fingerprints": {
+  "aegisns_v2": "08f9687e85426f74b9b5df67849255e9589b01e4df68ffe89238c6abf2e76d1f",
+  "control_direct": "08f9687e85426f74b9b5df67849255e9589b01e4df68ffe89238c6abf2e76d1f",
+  "control_compiler": "08f9687e85426f74b9b5df67849255e9589b01e4df68ffe89238c6abf2e76d1f",
+  "aegisns_v2_rev3": "b1ddaf3762afd6b687609e6db06df97f0c6083c8c90ed8e2cf1a2df292f2d7f3",
+  "aegisns_v2_rev4": "878f8f266f5f9578e9ed9b65eba456b07bf954e263ca43c1c8ef993df455912e"
+ },
+ "categories_extra_fingerprint": "53f1a4ba05e7ef8d69ca7c203817a70761ff0bbc735c8c4b1767a8c34c46e7f9",
+ "budget_per_case_per_arm": {
+  "model_calls_max": 12,
+  "wall_s_max": 1200,
+  "note": "the coding agent is limited by wall time only; its calls are counted"
+ },
+ "grader": {
+  "tool": "sb-heists evaluator at the pinned revision, on a separate clone",
+  "repaired": "the patch compiles, every exploit test for the contract fails (the attack no longer works) and every functional check passes",
+  "hidden_from": "every arm"
+ },
+ "not_applicable": {
+  "R6, the AegisNS template library": "AegisNS's property model excludes all five categories (OUT_OF_MODEL in src/aegisns/discovery/evaluate.py), so it cannot supply a property for any of these cases"
+ },
+ "analysis_plan": {
+  "primary": "cases repaired out of 16 per arm (hidden sb-heists grader)",
+  "secondary": [
+   "wrong patches submitted: submitted but not repaired (graded and not repaired, or not compiled)",
+   "precision: repaired / submitted",
+   "aegisns_v2 vs rev3 vs rev4 (effect of the fixes on new cases)",
+   "gate vs grader for the AegisNS arms (exploratory)",
+   "contamination: 8-gram overlap with the cases' sb-heists attacker contracts",
+   "KTH's published results for the same 16 contracts (context, other models)"
+  ],
+  "criterion": "stated in advance: aegisns_v2_rev4 adds value on these cases if it repairs at least as many as control_compiler, or if it submits fewer wrong patches than control_compiler while repairing at least as many as control_direct",
+  "caveat": "16 cases, one run: directional, not a significance test"
+ }
+}

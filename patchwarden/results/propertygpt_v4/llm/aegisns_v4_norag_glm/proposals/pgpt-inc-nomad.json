@@ -1,0 +1,764 @@
+{
+ "schema": "aegisns.pgpt_v4_proposal/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4_norag_glm.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-nomad",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "in-2e2777a20155",
+  "files": [
+   [
+    "Target.sol",
+    "d7adf630c5278593c23166d996f4ce15a1d3a3a326562c1f870e05c09c609d7f"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "VulnerableContract"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T17:43:05Z",
+ "arm": "aegisns_v4_norag_glm",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "glm-5.3-flash",
+  "digest_listed": "0c238824336d",
+  "modified_at_listed": "2026-08-26T07:00:00-07:00",
+  "parameters_listed": "321323031390 (FP8)",
+  "context_length_listed": 1048576,
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 131072,
+   "num_predict": 65536
+  },
+  "seed": "0 for the first call of every arm on every unit; call n uses seed n-1",
+  "request_timeout_s": 1200.0,
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "retrieval": false,
+ "served_listing": {
+  "digest": "0c238824336d",
+  "modified_at": "2026-08-26T07:00:00-07:00",
+  "matches_preregistered": true
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties_v4/1",
+  "unit": "pgpt-inc-nomad",
+  "contract": "VulnerableContract",
+  "view": {
+   "contract": "VulnerableContract",
+   "entry_points": [
+    {
+     "signature": "initialize()",
+     "params": [],
+     "payable": false
+    },
+    {
+     "signature": "process(bytes32)",
+     "params": [
+      "_messageHash"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "prove(bytes32,bytes32)",
+     "params": [
+      "_messageHash",
+      "_root"
+     ],
+     "payable": false
+    }
+   ],
+   "variables": [
+    {
+     "name": "messages",
+     "type": "mapping(bytes32 => bytes32)"
+    },
+    {
+     "name": "confirmAt",
+     "type": "mapping(bytes32 => uint256)"
+    }
+   ],
+   "views": [
+    "acceptableRoot(bytes32 _root) returns bool",
+    "messages(bytes32 key0) returns bytes32 [public variable]",
+    "confirmAt(bytes32 key0) returns uint256 [public variable]"
+   ]
+  },
+  "calls": [
+   {
+    "purpose": "propose",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 a752422089c3c03600d9222e4616502d0666317c5eaf970c3c396c092e43c6c3, 5368 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "{\"properties\": [\n  {\"title\": \"The zero root must never be marked as confirmed in confirmAt.\", \"family\": \"accounting\", \"kind\": \"invariant\", \"invariant\": \"post.confirmAt[0] == 0\"},\n  {\"title\": \"The zero root must never be an acceptable root.\", \"family\": \"state_transition\", \"kind\": \"invariant\", \"invariant\": \"!post.acceptableRoot(0)\"},\n  {\"title\": \"An attacker calling initialize() must not change the confirmation of the zero root.\", \"family\": \"authorization\", \"kind\": \"function\", \"function\": \"initialize()\", \"require\": \"true\", \"ensure\": \"pre.confirmAt[0] == post.confirmAt[0]\"},\n  {\"title\": \"A message whose hash has no proven root must never be processable.\", \"family\": \"state_transition\", \"kind\": \"function\", \"function\": \"process(bytes32)\", \"require\": \"pre.messages[arg._messageHash] == 0\", \"ensure\": \"false\"},\n  {\"title\": \"A message may only be processed if its recorded root has been proven and is confirmed.\", \"family\": \"accounting\", \"kind\": \"function\", \"function\": \"process(bytes32)\", \"require\": \"true\", \"ensure\": \"(pre.messages[arg._messageHash] != 0) && (post.acceptableRoot(post.messages[arg._messageHash]))\"},\n  {\"title\": \"Initialization cannot be repeated once the contract has been initialized.\", \"family\": \"single_use\", \"kind\": \"function\", \"function\": \"initialize()\", \"require\": \"pre.confirmAt[0] != 0\", \"ensure\": \"false\"},\n  {\"title\": \"An attacker must not be able to overwrite the root of an already proven message.\", \"family\": \"single_use\", \"kind\": \"function\", \"function\": \"prove(bytes32,bytes32)\", \"require\": \"pre.messages[arg._messageHash] != 0\", \"ensure\": \"post.messages[arg._messageHash] == pre.messages[arg._messageHash]\"},\n  {\"title\": \"No successful attacker call may ever change the confirmation timestamp of the zero root.\", \"family\": \"authorization\", \"kind\": \"transition\", \"require\": \"true\", \"ensure\": \"post.confirmAt[0] == pre.confirmAt[0]\"},\n  {\"title\": \"No successful attacker call may make the zero root acceptable.\", \"family\": \"state_transition\", \"kind\": \"transition\", \"require\": \"!(pre.acceptableRoot(0))\", \"ensure\": \"!(post.acceptableRoot(0))\"}\n]}",
+    "thinking_chars": 90468,
+    "record": {
+     "purpose": "propose",
+     "call": 1,
+     "seed": 0,
+     "model": "glm-5.3-flash",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "01371e5a357ecc6794dfe47a8bc2b60a3007d33c9287941049dccfeac56b46ec",
+     "started_utc": "2026-12-04T17:41:17Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T17:41:17Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 107.471
+      }
+     ],
+     "wall_s": 107.471,
+     "server_model": "glm-5.3-flash",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 1286,
+      "output_tokens": 21374,
+      "total_duration_s": 107.1833,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 2079,
+     "thinking_chars": 90468,
+     "content_sha256": "0fbc6be67f296e7c39a9c7a0e6ad4c1fc2ad3a3158ee68069863ef63cb9bed70",
+     "outcome": "ok"
+    },
+    "round": 0,
+    "accepted": 9,
+    "errors": []
+   }
+  ],
+  "accepted": [
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.0",
+    "title": "The zero root must never be marked as confirmed in confirmAt.",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "initialize()",
+      "process(bytes32)",
+      "prove(bytes32,bytes32)"
+     ]
+    },
+    "params": {
+     "invariant": "post.confirmAt[0] == 0",
+     "observes": [
+      "confirmAt"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "The zero root must never be marked as confirmed in confirmAt.",
+       "family": "accounting",
+       "kind": "invariant",
+       "invariant": "post.confirmAt[0] == 0"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.1",
+    "title": "The zero root must never be an acceptable root.",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "initialize()",
+      "process(bytes32)",
+      "prove(bytes32,bytes32)"
+     ]
+    },
+    "params": {
+     "invariant": "!post.acceptableRoot(0)",
+     "observes": [
+      "confirmAt"
+     ],
+     "declared_family": "state_transition"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "state_transition",
+      "raw": {
+       "title": "The zero root must never be an acceptable root.",
+       "family": "state_transition",
+       "kind": "invariant",
+       "invariant": "!post.acceptableRoot(0)"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.2",
+    "title": "An attacker calling initialize() must not change the confirmation of the zero root.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "initialize()"
+     ]
+    },
+    "params": {
+     "function": "initialize()",
+     "require": "true",
+     "ensure": "pre.confirmAt[0] == post.confirmAt[0]",
+     "observes": [
+      "confirmAt"
+     ],
+     "declared_family": "authorization"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "authorization",
+      "raw": {
+       "title": "An attacker calling initialize() must not change the confirmation of the zero root.",
+       "family": "authorization",
+       "kind": "function",
+       "function": "initialize()",
+       "require": "true",
+       "ensure": "pre.confirmAt[0] == post.confirmAt[0]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "initialize()"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.3",
+    "title": "A message whose hash has no proven root must never be processable.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "process(bytes32)"
+     ]
+    },
+    "params": {
+     "function": "process(bytes32)",
+     "require": "pre.messages[arg._messageHash] == 0",
+     "ensure": "false",
+     "observes": [
+      "messages"
+     ],
+     "declared_family": "state_transition"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "state_transition",
+      "raw": {
+       "title": "A message whose hash has no proven root must never be processable.",
+       "family": "state_transition",
+       "kind": "function",
+       "function": "process(bytes32)",
+       "require": "pre.messages[arg._messageHash] == 0",
+       "ensure": "false"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "process(bytes32)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.4",
+    "title": "A message may only be processed if its recorded root has been proven and is confirmed.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "process(bytes32)"
+     ]
+    },
+    "params": {
+     "function": "process(bytes32)",
+     "require": "true",
+     "ensure": "(pre.messages[arg._messageHash] != 0) && (post.acceptableRoot(post.messages[arg._messageHash]))",
+     "observes": [
+      "confirmAt",
+      "messages"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "A message may only be processed if its recorded root has been proven and is confirmed.",
+       "family": "accounting",
+       "kind": "function",
+       "function": "process(bytes32)",
+       "require": "true",
+       "ensure": "(pre.messages[arg._messageHash] != 0) && (post.acceptableRoot(post.messages[arg._messageHash]))"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "process(bytes32)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.5",
+    "title": "Initialization cannot be repeated once the contract has been initialized.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "initialize()"
+     ]
+    },
+    "params": {
+     "function": "initialize()",
+     "require": "pre.confirmAt[0] != 0",
+     "ensure": "false",
+     "observes": [
+      "confirmAt"
+     ],
+     "declared_family": "single_use"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "single_use",
+      "raw": {
+       "title": "Initialization cannot be repeated once the contract has been initialized.",
+       "family": "single_use",
+       "kind": "function",
+       "function": "initialize()",
+       "require": "pre.confirmAt[0] != 0",
+       "ensure": "false"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "initialize()"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.6",
+    "title": "An attacker must not be able to overwrite the root of an already proven message.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "prove(bytes32,bytes32)"
+     ]
+    },
+    "params": {
+     "function": "prove(bytes32,bytes32)",
+     "require": "pre.messages[arg._messageHash] != 0",
+     "ensure": "post.messages[arg._messageHash] == pre.messages[arg._messageHash]",
+     "observes": [
+      "messages"
+     ],
+     "declared_family": "single_use"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "single_use",
+      "raw": {
+       "title": "An attacker must not be able to overwrite the root of an already proven message.",
+       "family": "single_use",
+       "kind": "function",
+       "function": "prove(bytes32,bytes32)",
+       "require": "pre.messages[arg._messageHash] != 0",
+       "ensure": "post.messages[arg._messageHash] == pre.messages[arg._messageHash]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "prove(bytes32,bytes32)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.7",
+    "title": "No successful attacker call may ever change the confirmation timestamp of the zero root.",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "initialize()",
+      "process(bytes32)",
+      "prove(bytes32,bytes32)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.confirmAt[0] == pre.confirmAt[0]",
+     "observes": [
+      "confirmAt"
+     ],
+     "declared_family": "authorization"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "authorization",
+      "raw": {
+       "title": "No successful attacker call may ever change the confirmation timestamp of the zero root.",
+       "family": "authorization",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.confirmAt[0] == pre.confirmAt[0]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.8",
+    "title": "No successful attacker call may make the zero root acceptable.",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "initialize()",
+      "process(bytes32)",
+      "prove(bytes32,bytes32)"
+     ]
+    },
+    "params": {
+     "require": "!(pre.acceptableRoot(0))",
+     "ensure": "!(post.acceptableRoot(0))",
+     "observes": [
+      "confirmAt"
+     ],
+     "declared_family": "state_transition"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "state_transition",
+      "raw": {
+       "title": "No successful attacker call may make the zero root acceptable.",
+       "family": "state_transition",
+       "kind": "transition",
+       "require": "!(pre.acceptableRoot(0))",
+       "ensure": "!(post.acceptableRoot(0))"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   }
+  ],
+  "rejected": [],
+  "duplicates": 0,
+  "limits": {
+   "max_calls": 11,
+   "max_repairs": 9,
+   "model_wall_s": 2400.0,
+   "max_properties": 16,
+   "max_source_chars": 120000,
+   "shortlist": 40,
+   "max_examples": 6,
+   "shortlist_rule_chars": 1200,
+   "example_rule_chars": 4000,
+   "invariant_depth": 3,
+   "transition_depth": 2
+  },
+  "retrieval": null,
+  "properties": 9,
+  "budget": {
+   "max_calls": 11,
+   "calls": 1,
+   "budget_s": 2400.0,
+   "started_utc": "2026-12-04T17:41:17Z",
+   "elapsed_s": 107.475,
+   "remaining_s": 2292.525,
+   "expired": false,
+   "events": []
+  }
+ },
+ "status": "ok",
+ "child_wall_s": 108.21,
+ "child_peak_rss_kb": 70384,
+ "usage": {
+  "wall_s": 108.73,
+  "cpu_s": 0.78,
+  "max_rss_kb": 70384,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T17:43:05Z"
+}

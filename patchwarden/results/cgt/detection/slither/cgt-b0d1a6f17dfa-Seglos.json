@@ -1,0 +1,2220 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-b0d1a6f17dfa-Seglos",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-0e56f595d8dc",
+  "files": [
+   [
+    "Target.sol",
+    "5030d25a339c166135871755a3bc8493276d596a21155a887471754498dc648a"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.11"
+  },
+  "contract_candidates": [
+   "Seglos"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T08:12:51Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T08:12:52Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-0e56f595d8dc",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-0e56f595d8dc",
+  "findings": [
+   {
+    "id": "slither-0-reentrancy-no-eth",
+    "claim": "finding",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-no-eth",
+    "confirmed": false,
+    "functions": [
+     "exitTrade",
+     "getCurrentPrice",
+     "getPrice",
+     "getCurrentTimestamp"
+    ],
+    "sites": [
+     {
+      "line": 67,
+      "function": "exitTrade",
+      "role": "function"
+     },
+     {
+      "line": 80,
+      "function": "exitTrade",
+      "role": "node"
+     },
+     {
+      "line": 124,
+      "function": "getCurrentPrice",
+      "role": "node"
+     },
+     {
+      "line": 129,
+      "function": "getPrice",
+      "role": "node"
+     },
+     {
+      "line": 87,
+      "function": "exitTrade",
+      "role": "node"
+     },
+     {
+      "line": 134,
+      "function": "getCurrentTimestamp",
+      "role": "node"
+     },
+     {
+      "line": 87,
+      "function": "exitTrade",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "Reentrancy in Seglos.exitTrade(uint256) (Target.sol#67-109):\n\tExternal calls:\n\t- getCurrentPrice() <= getPrice(trade.time) / 2 (Target.sol#80)\n\t\t- PriceContract.getCurrentPrice() (Target.sol#124)\n\t\t- PriceContract.getPrice(_time) (Target.sol#129)\n\t- trade.exit = getCurrentTimestamp() (Target.sol#87)"
+    }
+   },
+   {
+    "id": "slither-1-events-maths",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "events-maths",
+    "confirmed": false,
+    "functions": [
+     "setTradingLimit"
+    ],
+    "sites": [
+     {
+      "line": 151,
+      "function": "setTradingLimit",
+      "role": "function"
+     },
+     {
+      "line": 155,
+      "function": "setTradingLimit",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Seglos.setTradingLimit(uint256) (Target.sol#151-156) should emit an event for: \n\t- tradingLimit = _limit (Target.sol#155) \n"
+    }
+   },
+   {
+    "id": "slither-2-events-maths",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "events-maths",
+    "confirmed": false,
+    "functions": [
+     "setFee"
+    ],
+    "sites": [
+     {
+      "line": 144,
+      "function": "setFee",
+      "role": "function"
+     },
+     {
+      "line": 148,
+      "function": "setFee",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Seglos.setFee(uint256) (Target.sol#144-149) should emit an event for: \n\t- Fee = _fee (Target.sol#148) \n"
+    }
+   },
+   {
+    "id": "slither-3-events-maths",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "events-maths",
+    "confirmed": false,
+    "functions": [
+     "withdrawLiquidity"
+    ],
+    "sites": [
+     {
+      "line": 164,
+      "function": "withdrawLiquidity",
+      "role": "function"
+     },
+     {
+      "line": 172,
+      "function": "withdrawLiquidity",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Seglos.withdrawLiquidity(uint256) (Target.sol#164-176) should emit an event for: \n\t- liquidityPool = liquidityPool - _eth (Target.sol#172) \n"
+    }
+   },
+   {
+    "id": "slither-4-events-maths",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "events-maths",
+    "confirmed": false,
+    "functions": [
+     "depositLiquidity"
+    ],
+    "sites": [
+     {
+      "line": 158,
+      "function": "depositLiquidity",
+      "role": "function"
+     },
+     {
+      "line": 161,
+      "function": "depositLiquidity",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Seglos.depositLiquidity() (Target.sol#158-162) should emit an event for: \n\t- liquidityPool = liquidityPool + msg.value (Target.sol#161) \n"
+    }
+   },
+   {
+    "id": "slither-5-reentrancy-benign",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-benign",
+    "confirmed": false,
+    "functions": [
+     "exitTrade",
+     "getCurrentPrice",
+     "getPrice",
+     "getCurrentTimestamp"
+    ],
+    "sites": [
+     {
+      "line": 67,
+      "function": "exitTrade",
+      "role": "function"
+     },
+     {
+      "line": 80,
+      "function": "exitTrade",
+      "role": "node"
+     },
+     {
+      "line": 124,
+      "function": "getCurrentPrice",
+      "role": "node"
+     },
+     {
+      "line": 129,
+      "function": "getPrice",
+      "role": "node"
+     },
+     {
+      "line": 87,
+      "function": "exitTrade",
+      "role": "node"
+     },
+     {
+      "line": 134,
+      "function": "getCurrentTimestamp",
+      "role": "node"
+     },
+     {
+      "line": 95,
+      "function": "exitTrade",
+      "role": "node"
+     },
+     {
+      "line": 124,
+      "function": "getCurrentPrice",
+      "role": "node"
+     },
+     {
+      "line": 129,
+      "function": "getPrice",
+      "role": "node"
+     },
+     {
+      "line": 80,
+      "function": "exitTrade",
+      "role": "node"
+     },
+     {
+      "line": 124,
+      "function": "getCurrentPrice",
+      "role": "node"
+     },
+     {
+      "line": 129,
+      "function": "getPrice",
+      "role": "node"
+     },
+     {
+      "line": 87,
+      "function": "exitTrade",
+      "role": "node"
+     },
+     {
+      "line": 134,
+      "function": "getCurrentTimestamp",
+      "role": "node"
+     },
+     {
+      "line": 95,
+      "function": "exitTrade",
+      "role": "node"
+     },
+     {
+      "line": 124,
+      "function": "getCurrentPrice",
+      "role": "node"
+     },
+     {
+      "line": 129,
+      "function": "getPrice",
+      "role": "node"
+     },
+     {
+      "line": 97,
+      "function": "exitTrade",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Reentrancy in Seglos.exitTrade(uint256) (Target.sol#67-109):\n\tExternal calls:\n\t- getCurrentPrice() <= getPrice(trade.time) / 2 (Target.sol#80)\n\t\t- PriceContract.getCurrentPrice() (Target.sol#124)\n\t\t- PriceContract.getPrice(_time) (Target.sol#129)\n\t- trade.exit = getCurrentTimestamp() (Target.sol#87)"
+    }
+   },
+   {
+    "id": "slither-6-reentrancy-benign",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-benign",
+    "confirmed": false,
+    "functions": [
+     "exitTrade",
+     "getCurrentPrice",
+     "getPrice",
+     "getCurrentTimestamp"
+    ],
+    "sites": [
+     {
+      "line": 67,
+      "function": "exitTrade",
+      "role": "function"
+     },
+     {
+      "line": 80,
+      "function": "exitTrade",
+      "role": "node"
+     },
+     {
+      "line": 124,
+      "function": "getCurrentPrice",
+      "role": "node"
+     },
+     {
+      "line": 129,
+      "function": "getPrice",
+      "role": "node"
+     },
+     {
+      "line": 87,
+      "function": "exitTrade",
+      "role": "node"
+     },
+     {
+      "line": 134,
+      "function": "getCurrentTimestamp",
+      "role": "node"
+     },
+     {
+      "line": 80,
+      "function": "exitTrade",
+      "role": "node"
+     },
+     {
+      "line": 124,
+      "function": "getCurrentPrice",
+      "role": "node"
+     },
+     {
+      "line": 129,
+      "function": "getPrice",
+      "role": "node"
+     },
+     {
+      "line": 87,
+      "function": "exitTrade",
+      "role": "node"
+     },
+     {
+      "line": 134,
+      "function": "getCurrentTimestamp",
+      "role": "node"
+     },
+     {
+      "line": 91,
+      "function": "exitTrade",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Reentrancy in Seglos.exitTrade(uint256) (Target.sol#67-109):\n\tExternal calls:\n\t- getCurrentPrice() <= getPrice(trade.time) / 2 (Target.sol#80)\n\t\t- PriceContract.getCurrentPrice() (Target.sol#124)\n\t\t- PriceContract.getPrice(_time) (Target.sol#129)\n\t- trade.exit = getCurrentTimestamp() (Target.sol#87)"
+    }
+   },
+   {
+    "id": "slither-7-reentrancy-benign",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-benign",
+    "confirmed": false,
+    "functions": [
+     "createTrade",
+     "getCurrentTimestamp"
+    ],
+    "sites": [
+     {
+      "line": 41,
+      "function": "createTrade",
+      "role": "function"
+     },
+     {
+      "line": 60,
+      "function": "createTrade",
+      "role": "node"
+     },
+     {
+      "line": 134,
+      "function": "getCurrentTimestamp",
+      "role": "node"
+     },
+     {
+      "line": 60,
+      "function": "createTrade",
+      "role": "node"
+     },
+     {
+      "line": 134,
+      "function": "getCurrentTimestamp",
+      "role": "node"
+     },
+     {
+      "line": 62,
+      "function": "createTrade",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Reentrancy in Seglos.createTrade() (Target.sol#41-65):\n\tExternal calls:\n\t- trades[tradeId] = Trade(msg.sender,eth * 2,getCurrentTimestamp(),0) (Target.sol#60)\n\t\t- PriceContract.getCurrentTimestamp() (Target.sol#134)\n\tState variables written after the call(s):\n\t- trader[msg.sender].push(tradeId) (Tar"
+    }
+   },
+   {
+    "id": "slither-8-reentrancy-events",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-events",
+    "confirmed": false,
+    "functions": [
+     "createTrade",
+     "getCurrentTimestamp"
+    ],
+    "sites": [
+     {
+      "line": 41,
+      "function": "createTrade",
+      "role": "function"
+     },
+     {
+      "line": 60,
+      "function": "createTrade",
+      "role": "node"
+     },
+     {
+      "line": 134,
+      "function": "getCurrentTimestamp",
+      "role": "node"
+     },
+     {
+      "line": 64,
+      "function": "createTrade",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Reentrancy in Seglos.createTrade() (Target.sol#41-65):\n\tExternal calls:\n\t- trades[tradeId] = Trade(msg.sender,eth * 2,getCurrentTimestamp(),0) (Target.sol#60)\n\t\t- PriceContract.getCurrentTimestamp() (Target.sol#134)\n\tEvent emitted after the call(s):\n\t- createTradeEvent(msg.sender,tradeId) (Target.so"
+    }
+   },
+   {
+    "id": "slither-9-reentrancy-events",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-events",
+    "confirmed": false,
+    "functions": [
+     "exitTrade",
+     "getCurrentPrice",
+     "getPrice",
+     "getCurrentTimestamp"
+    ],
+    "sites": [
+     {
+      "line": 67,
+      "function": "exitTrade",
+      "role": "function"
+     },
+     {
+      "line": 80,
+      "function": "exitTrade",
+      "role": "node"
+     },
+     {
+      "line": 124,
+      "function": "getCurrentPrice",
+      "role": "node"
+     },
+     {
+      "line": 129,
+      "function": "getPrice",
+      "role": "node"
+     },
+     {
+      "line": 87,
+      "function": "exitTrade",
+      "role": "node"
+     },
+     {
+      "line": 134,
+      "function": "getCurrentTimestamp",
+      "role": "node"
+     },
+     {
+      "line": 95,
+      "function": "exitTrade",
+      "role": "node"
+     },
+     {
+      "line": 124,
+      "function": "getCurrentPrice",
+      "role": "node"
+     },
+     {
+      "line": 129,
+      "function": "getPrice",
+      "role": "node"
+     },
+     {
+      "line": 101,
+      "function": "exitTrade",
+      "role": "node"
+     },
+     {
+      "line": 108,
+      "function": "exitTrade",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Reentrancy in Seglos.exitTrade(uint256) (Target.sol#67-109):\n\tExternal calls:\n\t- getCurrentPrice() <= getPrice(trade.time) / 2 (Target.sol#80)\n\t\t- PriceContract.getCurrentPrice() (Target.sol#124)\n\t\t- PriceContract.getPrice(_time) (Target.sol#129)\n\t- trade.exit = getCurrentTimestamp() (Target.sol#87)"
+    }
+   },
+   {
+    "id": "slither-10-timestamp",
+    "claim": "candidate",
+    "family": "environment_dependence",
+    "requirement": "timestamp",
+    "confirmed": false,
+    "functions": [
+     "exitTrade"
+    ],
+    "sites": [
+     {
+      "line": 67,
+      "function": "exitTrade",
+      "role": "function"
+     },
+     {
+      "line": 77,
+      "function": "exitTrade",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Seglos.exitTrade(uint256) (Target.sol#67-109) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- now >= trade.time + 604800 (Target.sol#77)\n"
+    }
+   },
+   {
+    "id": "slither-11-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "depositLiquidity"
+    ],
+    "sites": [
+     {
+      "line": 160,
+      "function": "depositLiquidity",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#160):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-12-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "createTrade"
+    ],
+    "sites": [
+     {
+      "line": 54,
+      "function": "createTrade",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#54):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-13-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "createTrade"
+    ],
+    "sites": [
+     {
+      "line": 48,
+      "function": "createTrade",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#48):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-14-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "createTrade"
+    ],
+    "sites": [
+     {
+      "line": 51,
+      "function": "createTrade",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#51):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-15-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "Door"
+    ],
+    "sites": [
+     {
+      "line": 140,
+      "function": "Door",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#140):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-16-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "setTradingLimit"
+    ],
+    "sites": [
+     {
+      "line": 154,
+      "function": "setTradingLimit",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#154):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-17-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "withdrawLiquidity"
+    ],
+    "sites": [
+     {
+      "line": 170,
+      "function": "withdrawLiquidity",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#170):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-18-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "withdrawLiquidity"
+    ],
+    "sites": [
+     {
+      "line": 167,
+      "function": "withdrawLiquidity",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#167):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-19-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "setFee"
+    ],
+    "sites": [
+     {
+      "line": 147,
+      "function": "setFee",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#147):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-20-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "exitTrade"
+    ],
+    "sites": [
+     {
+      "line": 75,
+      "function": "exitTrade",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#75):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-21-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "withdrawLiquidity"
+    ],
+    "sites": [
+     {
+      "line": 175,
+      "function": "withdrawLiquidity",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#175):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-22-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "exitTrade"
+    ],
+    "sites": [
+     {
+      "line": 85,
+      "function": "exitTrade",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#85):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-23-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "exitTrade"
+    ],
+    "sites": [
+     {
+      "line": 104,
+      "function": "exitTrade",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#104):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-24-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 1,
+      "function": null,
+      "role": "pragma"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Version constraint ^0.4.9 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreatio"
+    }
+   },
+   {
+    "id": "slither-25-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.11 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-26-missing-inheritance",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "missing-inheritance",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 9,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 10,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 11,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 12,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 13,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 14,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 15,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 16,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 17,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 18,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 19,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 20,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 21,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 22,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 23,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 24,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 25,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 26,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 27,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 28,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 29,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 30,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 31,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 32,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 33,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 34,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 35,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 36,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 37,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 38,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 39,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 40,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 41,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 42,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 43,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 44,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 45,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 46,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 47,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 48,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 49,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 50,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 51,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 52,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 53,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 54,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 55,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 56,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 57,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 58,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 59,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 60,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 61,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 62,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 63,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 64,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 65,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 66,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 67,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 68,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 69,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 70,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 71,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 72,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 73,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 74,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 75,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 76,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 77,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 78,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 79,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 80,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 81,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 82,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 83,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 84,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 85,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 86,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 87,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 88,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 89,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 90,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 91,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 92,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 93,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 94,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 95,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 96,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 97,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 98,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 99,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 100,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 101,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 102,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 103,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 104,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 105,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 106,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 107,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 108,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 109,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 110,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 111,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 112,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 113,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 114,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 115,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 116,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 117,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 118,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 119,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 120,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 121,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 122,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 123,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 124,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 125,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 126,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 127,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 128,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 129,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 130,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 131,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 132,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 133,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 134,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 135,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 136,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 137,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 138,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 139,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 140,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 141,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 142,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 143,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 144,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 145,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 146,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 147,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 148,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 149,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 150,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 151,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 152,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 153,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 154,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 155,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 156,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 157,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 158,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 159,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 160,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 161,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 162,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 163,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 164,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 165,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 166,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 167,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 168,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 169,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 170,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 171,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 172,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 173,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 174,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 175,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 176,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 177,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 178,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 3,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 4,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 5,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 6,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 7,
+      "function": null,
+      "role": "contract"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Seglos (Target.sol#9-178) should inherit from CoinbasePriceTicker (Target.sol#3-7)\n"
+    }
+   },
+   {
+    "id": "slither-27-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "withdrawLiquidity"
+    ],
+    "sites": [
+     {
+      "line": 164,
+      "function": "withdrawLiquidity",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter Seglos.withdrawLiquidity(uint256)._eth (Target.sol#164) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-28-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 29,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event Seglos.createTradeEvent(address,uint256) (Target.sol#29) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-29-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 13,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable Seglos.Open (Target.sol#13) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-30-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "Door"
+    ],
+    "sites": [
+     {
+      "line": 137,
+      "function": "Door",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter Seglos.Door(bool)._door (Target.sol#137) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-31-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "Door"
+    ],
+    "sites": [
+     {
+      "line": 137,
+      "function": "Door",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function Seglos.Door(bool) (Target.sol#137-142) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-32-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "getTrade"
+    ],
+    "sites": [
+     {
+      "line": 116,
+      "function": "getTrade",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter Seglos.getTrade(uint256)._trade (Target.sol#116) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-33-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 14,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable Seglos.Fee (Target.sol#14) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-34-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "getPrice"
+    ],
+    "sites": [
+     {
+      "line": 127,
+      "function": "getPrice",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter Seglos.getPrice(uint256)._time (Target.sol#127) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-35-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "exitTrade"
+    ],
+    "sites": [
+     {
+      "line": 67,
+      "function": "exitTrade",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter Seglos.exitTrade(uint256)._trade (Target.sol#67) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-36-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 12,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable Seglos.PriceContract (Target.sol#12) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-37-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setTradingLimit"
+    ],
+    "sites": [
+     {
+      "line": 151,
+      "function": "setTradingLimit",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter Seglos.setTradingLimit(uint256)._limit (Target.sol#151) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-38-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 30,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event Seglos.exitTradeEvent(address,uint256) (Target.sol#30) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-39-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 11,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable Seglos.Admin (Target.sol#11) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-40-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setFee"
+    ],
+    "sites": [
+     {
+      "line": 144,
+      "function": "setFee",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter Seglos.setFee(uint256)._fee (Target.sol#144) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-41-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "exitTrade"
+    ],
+    "sites": [
+     {
+      "line": 67,
+      "function": "exitTrade",
+      "role": "function"
+     },
+     {
+      "line": 101,
+      "function": "exitTrade",
+      "role": "node"
+     },
+     {
+      "line": 108,
+      "function": "exitTrade",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in Seglos.exitTrade(uint256) (Target.sol#67-109):\n\tExternal calls:\n\t- sent = trade.trader.send(traderEth) (Target.sol#101)\n\tEvent emitted after the call(s):\n\t- exitTradeEvent(trade.trader,_trade) (Target.sol#108)\n"
+    }
+   },
+   {
+    "id": "slither-42-too-many-digits",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "too-many-digits",
+    "confirmed": false,
+    "functions": [
+     "createTrade"
+    ],
+    "sites": [
+     {
+      "line": 41,
+      "function": "createTrade",
+      "role": "function"
+     },
+     {
+      "line": 44,
+      "function": "createTrade",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Seglos.createTrade() (Target.sol#41-65) uses literals with too many digits:\n\t- fee = msg.value * Fee / 100000 (Target.sol#44)\n"
+    }
+   },
+   {
+    "id": "slither-43-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 29,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event Seglos.createTradeEvent(address,uint256) (Target.sol#29) has address parameters but no indexed parameters\n"
+    }
+   },
+   {
+    "id": "slither-44-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 30,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event Seglos.exitTradeEvent(address,uint256) (Target.sol#30) has address parameters but no indexed parameters\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.55,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.55,
+   "cpu_s": 0.55,
+   "max_rss_kb_children": 46584
+  },
+  "contract": "Seglos",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.79,
+  "cpu_s": 0.79,
+  "max_rss_kb": 46584,
+  "returncode": 0
+ }
+}

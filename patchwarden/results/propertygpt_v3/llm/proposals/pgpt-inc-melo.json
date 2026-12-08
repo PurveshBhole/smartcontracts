@@ -1,0 +1,791 @@
+{
+ "schema": "aegisns.pgpt_v3_proposal/1",
+ "protocol_sha256": "ffebbbc6f9c79cfe16a1c2615fb4a512a535e6395569d951c058d1bd16f036b4",
+ "tool": "aegisns_v3_llm.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+ "unit_id": "pgpt-inc-melo",
+ "code_deviations": [
+  "D4"
+ ],
+ "inputs_given": {
+  "blind_id": "in-a22b761aaf7e",
+  "files": [
+   [
+    "Target.sol",
+    "06bbbf88968e9912e8dd751fbc696cd5bd3b4f7e1cc06caccc72ad861ebcb257"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.5.11"
+  },
+  "contract_candidates": [
+   "cERC20"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T07:18:35Z",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "gemma4:31b",
+  "digest_listed": "221b330d11a8",
+  "modified_at_listed": "2026-04-02T09:00:00-08:00",
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 65536,
+   "num_predict": 4096
+  },
+  "seed": "0 for the first call of every arm on every case; attempt n uses seed n-1",
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties/1",
+  "unit": "pgpt-inc-melo",
+  "contract": "cERC20",
+  "view": {
+   "contract": "cERC20",
+   "entry_points": [
+    {
+     "signature": "transfer(address,uint256)",
+     "params": [
+      "recipient",
+      "amount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "approve(address,uint256)",
+     "params": [
+      "spender",
+      "amount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "transferFrom(address,address,uint256)",
+     "params": [
+      "sender",
+      "recipient",
+      "amount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "increaseAllowance(address,uint256)",
+     "params": [
+      "spender",
+      "addedValue"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "decreaseAllowance(address,uint256)",
+     "params": [
+      "spender",
+      "subtractedValue"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "mint(address,uint256,string)",
+     "params": [
+      "account",
+      "amount",
+      "txId"
+     ],
+     "payable": false
+    }
+   ],
+   "variables": [
+    {
+     "name": "_balances",
+     "type": "mapping(address => uint256)"
+    },
+    {
+     "name": "_allowances",
+     "type": "mapping(address => mapping(address => uint256))"
+    },
+    {
+     "name": "_totalSupply",
+     "type": "uint256"
+    },
+    {
+     "name": "_decimals",
+     "type": "uint8"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 3824850f76fa7df03172091211d3fa7de7cf4ccf4c82d1ad2a4de3695256a93b, 10441 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Only authorized accounts can mint tokens\",\n      \"family\": \"authorization\",\n      \"kind\": \"function\",\n      \"function\": \"mint(address,uint256,string)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._totalSupply == pre._totalSupply\"\n    },\n    {\n      \"title\": \"Total supply must equal the sum of all balances\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post._totalSupply >= 0\"\n    },\n    {\n      \"title\": \"Transfer should not change total supply\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"function\",\n      \"function\": \"transfer(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._totalSupply == pre._totalSupply\"\n    },\n    {\n      \"title\": \"TransferFrom should not change total supply\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"function\",\n      \"function\": \"transferFrom(address,address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._totalSupply == pre._totalSupply\"\n    },\n    {\n      \"title\": \"Transfer should only decrease sender balance and increase recipient balance\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"transfer(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._balances[caller] == pre._balances[caller] - arg.amount && post._balances[arg.recipient] == pre._balances[arg.recipient] + arg.amount\"\n    },\n    {\n      \"title\": \"TransferFrom should decrease sender balance and increase recipient balance\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"transferFrom(address,address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._balances[arg.sender] == pre._balances[arg.sender] - arg.amount && post._balances[arg.recipient] == pre._balances[arg.recipient] + arg.amount\"\n    },\n    {\n      \"title\": \"TransferFrom must decrease the allowance of the spender\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transferFrom(address,address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._allowances[arg.sender][caller] == pre._allowances[arg.sender][caller] - arg.amount\"\n    },\n    {\n      \"title\": \"Approve should only change the allowance for the caller\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"approve(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._allowances[caller][arg.spender] == arg.amount\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "propose",
+     "call": 1,
+     "seed": 0,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 65536,
+      "num_predict": 4096,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "83001f85555d53c950086e1e8eb0646f573f9a68878e571b680adc5c1c78e523",
+     "started_utc": "2026-12-04T07:18:33Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T07:18:33Z",
+       "timeout_s": 600.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.756
+      }
+     ],
+     "wall_s": 1.756,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 2763,
+      "output_tokens": 708,
+      "total_duration_s": 1.5673,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 2470,
+     "thinking_chars": 0,
+     "content_sha256": "2abdb12faa193032d6c139c715742bb357b680158da12e7ded0f7e8b00381af3",
+     "outcome": "ok"
+    },
+    "errors": []
+   }
+  ],
+  "accepted": [
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.0",
+    "title": "Only authorized accounts can mint tokens",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "cERC20",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "mint(address,uint256,string)"
+     ]
+    },
+    "params": {
+     "function": "mint(address,uint256,string)",
+     "require": "true",
+     "ensure": "post._totalSupply == pre._totalSupply",
+     "observes": [
+      "_totalSupply"
+     ],
+     "declared_family": "authorization"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "authorization",
+      "raw": {
+       "title": "Only authorized accounts can mint tokens",
+       "family": "authorization",
+       "kind": "function",
+       "function": "mint(address,uint256,string)",
+       "require": "true",
+       "ensure": "post._totalSupply == pre._totalSupply"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (name=AegisNS, symbol=AegisNS, decimals=18, account=@deployer, amount=1000000000000000000); a typical configuration, not the production one"
+     }
+    },
+    "_functions": [
+     "mint(address,uint256,string)"
+    ],
+    "deployment": {
+     "constructor_args": [
+      "AegisNS",
+      "AegisNS",
+      18,
+      "@deployer",
+      1000000000000000000
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.1",
+    "title": "Total supply must equal the sum of all balances",
+    "kind": "state_invariant",
+    "template": "llm_invariant",
+    "target": {
+     "contract": "cERC20",
+     "functions": [
+      "approve(address,uint256)",
+      "decreaseAllowance(address,uint256)",
+      "increaseAllowance(address,uint256)",
+      "mint(address,uint256,string)",
+      "transfer(address,uint256)",
+      "transferFrom(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "post._totalSupply >= 0",
+     "observes": [
+      "_totalSupply"
+     ],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "Total supply must equal the sum of all balances",
+       "family": "asset_conservation",
+       "kind": "invariant",
+       "invariant": "post._totalSupply >= 0"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (name=AegisNS, symbol=AegisNS, decimals=18, account=@deployer, amount=1000000000000000000); a typical configuration, not the production one"
+     }
+    },
+    "_functions": [],
+    "deployment": {
+     "constructor_args": [
+      "AegisNS",
+      "AegisNS",
+      18,
+      "@deployer",
+      1000000000000000000
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.2",
+    "title": "Transfer should not change total supply",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "cERC20",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "transfer(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "transfer(address,uint256)",
+     "require": "true",
+     "ensure": "post._totalSupply == pre._totalSupply",
+     "observes": [
+      "_totalSupply"
+     ],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "Transfer should not change total supply",
+       "family": "asset_conservation",
+       "kind": "function",
+       "function": "transfer(address,uint256)",
+       "require": "true",
+       "ensure": "post._totalSupply == pre._totalSupply"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (name=AegisNS, symbol=AegisNS, decimals=18, account=@deployer, amount=1000000000000000000); a typical configuration, not the production one"
+     }
+    },
+    "_functions": [
+     "transfer(address,uint256)"
+    ],
+    "deployment": {
+     "constructor_args": [
+      "AegisNS",
+      "AegisNS",
+      18,
+      "@deployer",
+      1000000000000000000
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.3",
+    "title": "TransferFrom should not change total supply",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "cERC20",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "transferFrom(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "transferFrom(address,address,uint256)",
+     "require": "true",
+     "ensure": "post._totalSupply == pre._totalSupply",
+     "observes": [
+      "_totalSupply"
+     ],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "TransferFrom should not change total supply",
+       "family": "asset_conservation",
+       "kind": "function",
+       "function": "transferFrom(address,address,uint256)",
+       "require": "true",
+       "ensure": "post._totalSupply == pre._totalSupply"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (name=AegisNS, symbol=AegisNS, decimals=18, account=@deployer, amount=1000000000000000000); a typical configuration, not the production one"
+     }
+    },
+    "_functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "deployment": {
+     "constructor_args": [
+      "AegisNS",
+      "AegisNS",
+      18,
+      "@deployer",
+      1000000000000000000
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.4",
+    "title": "Transfer should only decrease sender balance and increase recipient balance",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "cERC20",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "transfer(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "transfer(address,uint256)",
+     "require": "true",
+     "ensure": "post._balances[caller] == pre._balances[caller] - arg.amount && post._balances[arg.recipient] == pre._balances[arg.recipient] + arg.amount",
+     "observes": [
+      "_balances"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "account_isolation",
+      "raw": {
+       "title": "Transfer should only decrease sender balance and increase recipient balance",
+       "family": "account_isolation",
+       "kind": "function",
+       "function": "transfer(address,uint256)",
+       "require": "true",
+       "ensure": "post._balances[caller] == pre._balances[caller] - arg.amount && post._balances[arg.recipient] == pre._balances[arg.recipient] + arg.amount"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (name=AegisNS, symbol=AegisNS, decimals=18, account=@deployer, amount=1000000000000000000); a typical configuration, not the production one"
+     }
+    },
+    "_functions": [
+     "transfer(address,uint256)"
+    ],
+    "deployment": {
+     "constructor_args": [
+      "AegisNS",
+      "AegisNS",
+      18,
+      "@deployer",
+      1000000000000000000
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.5",
+    "title": "TransferFrom should decrease sender balance and increase recipient balance",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "cERC20",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "transferFrom(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "transferFrom(address,address,uint256)",
+     "require": "true",
+     "ensure": "post._balances[arg.sender] == pre._balances[arg.sender] - arg.amount && post._balances[arg.recipient] == pre._balances[arg.recipient] + arg.amount",
+     "observes": [
+      "_balances"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "account_isolation",
+      "raw": {
+       "title": "TransferFrom should decrease sender balance and increase recipient balance",
+       "family": "account_isolation",
+       "kind": "function",
+       "function": "transferFrom(address,address,uint256)",
+       "require": "true",
+       "ensure": "post._balances[arg.sender] == pre._balances[arg.sender] - arg.amount && post._balances[arg.recipient] == pre._balances[arg.recipient] + arg.amount"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (name=AegisNS, symbol=AegisNS, decimals=18, account=@deployer, amount=1000000000000000000); a typical configuration, not the production one"
+     }
+    },
+    "_functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "deployment": {
+     "constructor_args": [
+      "AegisNS",
+      "AegisNS",
+      18,
+      "@deployer",
+      1000000000000000000
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.6",
+    "title": "TransferFrom must decrease the allowance of the spender",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "cERC20",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "transferFrom(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "transferFrom(address,address,uint256)",
+     "require": "true",
+     "ensure": "post._allowances[arg.sender][caller] == pre._allowances[arg.sender][caller] - arg.amount",
+     "observes": [
+      "_allowances"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "TransferFrom must decrease the allowance of the spender",
+       "family": "accounting",
+       "kind": "function",
+       "function": "transferFrom(address,address,uint256)",
+       "require": "true",
+       "ensure": "post._allowances[arg.sender][caller] == pre._allowances[arg.sender][caller] - arg.amount"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (name=AegisNS, symbol=AegisNS, decimals=18, account=@deployer, amount=1000000000000000000); a typical configuration, not the production one"
+     }
+    },
+    "_functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "deployment": {
+     "constructor_args": [
+      "AegisNS",
+      "AegisNS",
+      18,
+      "@deployer",
+      1000000000000000000
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.7",
+    "title": "Approve should only change the allowance for the caller",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "cERC20",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "approve(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "approve(address,uint256)",
+     "require": "true",
+     "ensure": "post._allowances[caller][arg.spender] == arg.amount",
+     "observes": [
+      "_allowances"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "account_isolation",
+      "raw": {
+       "title": "Approve should only change the allowance for the caller",
+       "family": "account_isolation",
+       "kind": "function",
+       "function": "approve(address,uint256)",
+       "require": "true",
+       "ensure": "post._allowances[caller][arg.spender] == arg.amount"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (name=AegisNS, symbol=AegisNS, decimals=18, account=@deployer, amount=1000000000000000000); a typical configuration, not the production one"
+     }
+    },
+    "_functions": [
+     "approve(address,uint256)"
+    ],
+    "deployment": {
+     "constructor_args": [
+      "AegisNS",
+      "AegisNS",
+      18,
+      "@deployer",
+      1000000000000000000
+     ]
+    }
+   }
+  ],
+  "rejected": [],
+  "limits": {
+   "max_calls": 2,
+   "model_wall_s": 900.0,
+   "max_properties": 8,
+   "max_source_chars": 120000
+  },
+  "properties": 8
+ },
+ "status": "ok",
+ "child_wall_s": 2.04,
+ "child_peak_rss_kb": 71964,
+ "usage": {
+  "wall_s": 2.47,
+  "cpu_s": 0.71,
+  "max_rss_kb": 71964,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T07:18:35Z"
+}

@@ -1,0 +1,60 @@
+{
+ "schema": "aegisns.phase61_repair_oracle/1",
+ "case_id": "p2x-9fe31be514",
+ "contract": "Counter",
+ "vulnerability_class": "arithmetic",
+ "requirement": {
+  "id": "counter.add_no_wraparound",
+  "statement": "add(x) never decreases total: a successful add(x) increases total by exactly x, and an addition whose result does not fit in uint256 must revert.",
+  "formal": "for every state and x: add(x) succeeds => total' = total + x (no modular reduction)",
+  "functions": [
+   "add(uint256)"
+  ],
+  "variables": [
+   "total"
+  ]
+ },
+ "justification": [
+  {
+   "kind": "documented_requirement",
+   "ref": "phase2-examples ground truth of p2x-9fe31be514: intended_requirement and seeded_defect of the authored fixture (CounterOverflowVulnerable.sol)"
+  },
+  {
+   "kind": "weakness_classification",
+   "ref": "SWC-101 Integer Overflow and Underflow",
+   "url": "https://swcregistry.io/docs/SWC-101"
+  },
+  {
+   "kind": "language_semantics",
+   "ref": "solc 0.4.x unsigned arithmetic wraps modulo 2^256 (checked arithmetic is the default only from solc 0.8.0)"
+  }
+ ],
+ "legitimate_behaviour": [
+  "successive additions accumulate",
+  "an addition whose result fits (up to type(uint256).max) succeeds",
+  "adding zero keeps total"
+ ],
+ "observations": [],
+ "tests": {
+  "security": "Security.t.sol",
+  "preservation": "Preservation.t.sol"
+ },
+ "authoring": {
+  "author": "AegisNS Phase 6.1 maintainers",
+  "written_from": [
+   "the justification references listed",
+   "the original (vulnerable) source"
+  ],
+  "independent_of": [
+   "AegisNS findings, discovery records and repair tasks",
+   "every repair tool's patches",
+   "reference fixes and corrected twins"
+  ],
+  "frozen_before_patch_evaluation": true
+ },
+ "review": {
+  "required": 2,
+  "reviews": [],
+  "adjudications": []
+ }
+}

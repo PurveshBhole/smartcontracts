@@ -1,0 +1,792 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-ad32d63f6344-HonestDice",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-e6941eb6cf09",
+  "files": [
+   [
+    "Target.sol",
+    "3029e89841b3b6f26589b08d3de9c25a627056b0df0ad79465be4fd36fb3b4e0"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "HonestDice"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T10:08:25Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T10:08:26Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-e6941eb6cf09",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-e6941eb6cf09",
+  "findings": [
+   {
+    "id": "slither-0-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "roll"
+    ],
+    "sites": [
+     {
+      "line": 28,
+      "function": "roll",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "HonestDice.roll(uint256,bytes32) (Target.sol#28-35) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n"
+    }
+   },
+   {
+    "id": "slither-1-uninitialized-state",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "uninitialized-state",
+    "confirmed": false,
+    "functions": [
+     "roll",
+     "getBetsLocked",
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 14,
+      "function": null,
+      "role": "variable"
+     },
+     {
+      "line": 28,
+      "function": "roll",
+      "role": "function"
+     },
+     {
+      "line": 128,
+      "function": "getBetsLocked",
+      "role": "function"
+     },
+     {
+      "line": 147,
+      "function": "withdraw",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "HonestDice.betsLocked (Target.sol#14) is never initialized. It is used in:\n\t- HonestDice.roll(uint256,bytes32) (Target.sol#28-35)\n\t- HonestDice.getBetsLocked() (Target.sol#128-130)\n\t- HonestDice.withdraw(uint256) (Target.sol#147-151)\n"
+    }
+   },
+   {
+    "id": "slither-2-divide-before-multiply",
+    "claim": "finding",
+    "family": "arithmetic",
+    "requirement": "divide-before-multiply",
+    "confirmed": false,
+    "functions": [
+     "calcWinnings"
+    ],
+    "sites": [
+     {
+      "line": 83,
+      "function": "calcWinnings",
+      "role": "function"
+     },
+     {
+      "line": 85,
+      "function": "calcWinnings",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "HonestDice.calcWinnings(uint256,uint256) (Target.sol#83-86) performs a multiplication on the result of a division:\n\t- (value * 99 / 100) * 256 / chance (Target.sol#85)\n"
+    }
+   },
+   {
+    "id": "slither-3-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "claim"
+    ],
+    "sites": [
+     {
+      "line": 92,
+      "function": "claim",
+      "role": "function"
+     },
+     {
+      "line": 97,
+      "function": "claim",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "HonestDice.claim(bytes32) (Target.sol#92-102) ignores return value by msg.sender.send(calcWinnings(r.value,r.chance) - seedCost) (Target.sol#97)\n"
+    }
+   },
+   {
+    "id": "slither-4-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 147,
+      "function": "withdraw",
+      "role": "function"
+     },
+     {
+      "line": 150,
+      "function": "withdraw",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "HonestDice.withdraw(uint256) (Target.sol#147-151) ignores return value by owner.send(amount) (Target.sol#150)\n"
+    }
+   },
+   {
+    "id": "slither-5-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "claimTimeout"
+    ],
+    "sites": [
+     {
+      "line": 112,
+      "function": "claimTimeout",
+      "role": "function"
+     },
+     {
+      "line": 116,
+      "function": "claimTimeout",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "HonestDice.claimTimeout() (Target.sol#112-118) ignores return value by msg.sender.send(r.value) (Target.sol#116)\n"
+    }
+   },
+   {
+    "id": "slither-6-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "roll"
+    ],
+    "sites": [
+     {
+      "line": 28,
+      "function": "roll",
+      "role": "function"
+     },
+     {
+      "line": 30,
+      "function": "roll",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "HonestDice.roll(uint256,bytes32) (Target.sol#28-35) ignores return value by msg.sender.send(msg.value) (Target.sol#30)\n"
+    }
+   },
+   {
+    "id": "slither-7-shadowing-local",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "shadowing-local",
+    "confirmed": false,
+    "functions": [
+     "hashTo256",
+     "hash"
+    ],
+    "sites": [
+     {
+      "line": 44,
+      "function": "hashTo256",
+      "role": "variable"
+     },
+     {
+      "line": 49,
+      "function": "hash",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "High",
+     "description": "HonestDice.hashTo256(bytes32).hash (Target.sol#44) shadows:\n\t- HonestDice.hash(bytes32) (Target.sol#49-52) (function)\n"
+    }
+   },
+   {
+    "id": "slither-8-shadowing-local",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "shadowing-local",
+    "confirmed": false,
+    "functions": [
+     "lockBetsForWithdraw"
+    ],
+    "sites": [
+     {
+      "line": 139,
+      "function": "lockBetsForWithdraw",
+      "role": "variable"
+     },
+     {
+      "line": 14,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "High",
+     "description": "HonestDice.lockBetsForWithdraw().betsLocked (Target.sol#139) shadows:\n\t- HonestDice.betsLocked (Target.sol#14) (state variable)\n"
+    }
+   },
+   {
+    "id": "slither-9-shadowing-local",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "shadowing-local",
+    "confirmed": false,
+    "functions": [
+     "unlockBets"
+    ],
+    "sites": [
+     {
+      "line": 144,
+      "function": "unlockBets",
+      "role": "variable"
+     },
+     {
+      "line": 14,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "High",
+     "description": "HonestDice.unlockBets().betsLocked (Target.sol#144) shadows:\n\t- HonestDice.betsLocked (Target.sol#14) (state variable)\n"
+    }
+   },
+   {
+    "id": "slither-10-missing-zero-check",
+    "claim": "candidate",
+    "family": "authorization",
+    "requirement": "missing-zero-check",
+    "confirmed": false,
+    "functions": [
+     "setFeed"
+    ],
+    "sites": [
+     {
+      "line": 132,
+      "function": "setFeed",
+      "role": "variable"
+     },
+     {
+      "line": 134,
+      "function": "setFeed",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "HonestDice.setFeed(address).newFeed (Target.sol#132) lacks a zero-check on :\n\t\t- feed = newFeed (Target.sol#134)\n"
+    }
+   },
+   {
+    "id": "slither-11-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "didWin"
+    ],
+    "sites": [
+     {
+      "line": 76,
+      "function": "didWin",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected sha3()(secret) != r.secretHash (Target.sol#76):\n\t- Usage of \"sha3()\" should be replaced with \"keccak256()\"\n"
+    }
+   },
+   {
+    "id": "slither-12-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "getResult"
+    ],
+    "sites": [
+     {
+      "line": 68,
+      "function": "getResult",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected sha3()(secret) != r.secretHash (Target.sol#68):\n\t- Usage of \"sha3()\" should be replaced with \"keccak256()\"\n"
+    }
+   },
+   {
+    "id": "slither-13-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "didWin"
+    ],
+    "sites": [
+     {
+      "line": 77,
+      "function": "didWin",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected hashTo256(sha3()(secret,r.serverSeed)) < r.chance (Target.sol#77):\n\t- Usage of \"sha3()\" should be replaced with \"keccak256()\"\n"
+    }
+   },
+   {
+    "id": "slither-14-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "claim"
+    ],
+    "sites": [
+     {
+      "line": 95,
+      "function": "claim",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected sha3()(secret) != r.secretHash (Target.sol#95):\n\t- Usage of \"sha3()\" should be replaced with \"keccak256()\"\n"
+    }
+   },
+   {
+    "id": "slither-15-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "hash"
+    ],
+    "sites": [
+     {
+      "line": 51,
+      "function": "hash",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected uint256(sha3()(input)) (Target.sol#51):\n\t- Usage of \"sha3()\" should be replaced with \"keccak256()\"\n"
+    }
+   },
+   {
+    "id": "slither-16-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "claim"
+    ],
+    "sites": [
+     {
+      "line": 96,
+      "function": "claim",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected hashTo256(sha3()(secret,r.serverSeed)) < r.chance (Target.sol#96):\n\t- Usage of \"sha3()\" should be replaced with \"keccak256()\"\n"
+    }
+   },
+   {
+    "id": "slither-17-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "getResult"
+    ],
+    "sites": [
+     {
+      "line": 69,
+      "function": "getResult",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected hashTo256(sha3()(secret,r.serverSeed)) (Target.sol#69):\n\t- Usage of \"sha3()\" should be replaced with \"keccak256()\"\n"
+    }
+   },
+   {
+    "id": "slither-18-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-19-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "isReadyFor"
+    ],
+    "sites": [
+     {
+      "line": 58,
+      "function": "isReadyFor",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter HonestDice.isReadyFor(address)._user (Target.sol#58) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-20-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 18,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Constant HonestDice.maxPayout (Target.sol#18) is not in UPPER_CASE_WITH_UNDERSCORES\n"
+    }
+   },
+   {
+    "id": "slither-21-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 19,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Constant HonestDice.seedCost (Target.sol#19) is not in UPPER_CASE_WITH_UNDERSCORES\n"
+    }
+   },
+   {
+    "id": "slither-22-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 21,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Constant HonestDice.timeout (Target.sol#21) is not in UPPER_CASE_WITH_UNDERSCORES\n"
+    }
+   },
+   {
+    "id": "slither-23-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "claimTimeout"
+    ],
+    "sites": [
+     {
+      "line": 112,
+      "function": "claimTimeout",
+      "role": "function"
+     },
+     {
+      "line": 116,
+      "function": "claimTimeout",
+      "role": "node"
+     },
+     {
+      "line": 117,
+      "function": "claimTimeout",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in HonestDice.claimTimeout() (Target.sol#112-118):\n\tExternal calls:\n\t- msg.sender.send(r.value) (Target.sol#116)\n\tState variables written after the call(s):\n\t- delete rolls[msg.sender] (Target.sol#117)\n"
+    }
+   },
+   {
+    "id": "slither-24-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "claim"
+    ],
+    "sites": [
+     {
+      "line": 92,
+      "function": "claim",
+      "role": "function"
+     },
+     {
+      "line": 97,
+      "function": "claim",
+      "role": "node"
+     },
+     {
+      "line": 101,
+      "function": "claim",
+      "role": "node"
+     },
+     {
+      "line": 98,
+      "function": "claim",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in HonestDice.claim(bytes32) (Target.sol#92-102):\n\tExternal calls:\n\t- msg.sender.send(calcWinnings(r.value,r.chance) - seedCost) (Target.sol#97)\n\tState variables written after the call(s):\n\t- delete rolls[msg.sender] (Target.sol#101)\n\tEvent emitted after the call(s):\n\t- Won(msg.sender,r.v"
+    }
+   },
+   {
+    "id": "slither-25-too-many-digits",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "too-many-digits",
+    "confirmed": false,
+    "functions": [
+     "slitherConstructorConstantVariables"
+    ],
+    "sites": [
+     {
+      "line": 1,
+      "function": "slitherConstructorConstantVariables",
+      "role": "function"
+     },
+     {
+      "line": 19,
+      "function": "slitherConstructorConstantVariables",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "HonestDice.slitherConstructorConstantVariables() (Target.sol#1-153) uses literals with too many digits:\n\t- seedCost = 100000000000000000 (Target.sol#19)\n"
+    }
+   },
+   {
+    "id": "slither-26-too-many-digits",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "too-many-digits",
+    "confirmed": false,
+    "functions": [
+     "slitherConstructorVariables"
+    ],
+    "sites": [
+     {
+      "line": 1,
+      "function": "slitherConstructorVariables",
+      "role": "function"
+     },
+     {
+      "line": 17,
+      "function": "slitherConstructorVariables",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "HonestDice.slitherConstructorVariables() (Target.sol#1-153) uses literals with too many digits:\n\t- minimumBet = 1 * 1000000000000000000 (Target.sol#17)\n"
+    }
+   },
+   {
+    "id": "slither-27-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 14,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "HonestDice.betsLocked (Target.sol#14) should be constant \n"
+    }
+   },
+   {
+    "id": "slither-28-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 17,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "HonestDice.minimumBet (Target.sol#17) should be constant \n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.46,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.46,
+   "cpu_s": 0.45,
+   "max_rss_kb_children": 47120
+  },
+  "contract": "HonestDice",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.73,
+  "cpu_s": 0.73,
+  "max_rss_kb": 47120,
+  "returncode": 0
+ }
+}

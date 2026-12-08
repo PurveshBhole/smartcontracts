@@ -1,0 +1,255 @@
+{
+  "schema": "aegisns.propertygpt_tool_run/1",
+  "protocol_sha256": "ed212005738e6068928085e60a82d8496ec615da7d7d6f4d8d80605d1ba2a7f5",
+  "tool": "aegisns",
+  "tool_info": {
+    "name": "aegisns",
+    "kind": "detection",
+    "repository": "this repository",
+    "pinned": "rules hash f0acc0e40298cddf (frozen at Phase 3.1)",
+    "license": "-",
+    "documented_inputs": "the blind task view (sanitized sources, compiler)",
+    "documented_requirements": "Slither, Halmos/Z3, Foundry",
+    "scope": [
+      "access_control",
+      "arithmetic",
+      "state_transition",
+      "accounting",
+      "multi_transaction"
+    ],
+    "inspected": "frozen detector; Phase 3.1 protocol (hard per-contract limit)",
+    "notes": []
+  },
+  "unit_id": "pgpt-inc-bgld",
+  "inputs_given": {
+    "blind_id": "in-b83211a74784",
+    "files": [
+      [
+        "Target.sol",
+        "7af00bb28a6a187a8ff48ade68f98aa29ecad4beef0a4d7b08b12491e5391b39"
+      ]
+    ],
+    "entry_file": "Target.sol",
+    "compiler": {
+      "evm_version": null,
+      "optimizer": false,
+      "optimizer_runs": 200,
+      "version": "0.8.0"
+    },
+    "contract_candidates": [
+      "SimplifiedDeflationaryToken"
+    ]
+  },
+  "constraints": {
+    "sequential": true,
+    "cpus": "0,1",
+    "address_space_limit_bytes": 8589934592,
+    "budget_s": 240.0
+  },
+  "started_utc": "2026-12-03T14:43:23Z",
+  "status": "EXECUTED",
+  "finished_utc": "2026-12-03T14:44:56Z",
+  "findings_record": {
+    "schema": "aegisns.findings/1",
+    "tool": {
+      "name": "aegisns",
+      "version": "rules f0acc0e40298cddf",
+      "config": {
+        "time_limit_s": 240.0,
+        "mode": "blind"
+      }
+    },
+    "case_id": "in-b83211a74784",
+    "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-b83211a74784",
+    "findings": [
+      {
+        "id": "single_use.single_use.06f80502",
+        "family": "single_use",
+        "template": "single_use",
+        "requirement": "excludeFromFee(address) succeeds at most once per account",
+        "claim": "hypothesis",
+        "confirmed": true,
+        "applicability": "unresolved",
+        "functions": [
+          "excludeFromFee(address)",
+          "excludeFromFee(address)"
+        ],
+        "observed": [
+          "isExcludedFromFee"
+        ],
+        "sites": [
+          {
+            "line": 45,
+            "function": "excludeFromFee(address)",
+            "step_function": "excludeFromFee(address)",
+            "role": "direct",
+            "kind": "write",
+            "expression": "isExcludedFromFee[account] = true",
+            "variable": "isExcludedFromFee"
+          }
+        ],
+        "evidence": {
+          "conclusion": "confirmed_violation_unresolved_hypothesis",
+          "replay": "CONFIRMED",
+          "witness_steps": [
+            {
+              "function": "excludeFromFee(address)",
+              "caller": "0x00000000000000000000000000000000000de910"
+            },
+            {
+              "function": "excludeFromFee(address)",
+              "caller": "0x00000000000000000000000000000000000de910"
+            }
+          ],
+          "verification": "VIOLATED"
+        }
+      }
+    ],
+    "checks": [
+      {
+        "family": "asset_conservation",
+        "template": "transfer_conservation",
+        "candidate_id": "asset_consistency.transfer_conservation.99f46b87",
+        "functions": [
+          "transfer(address,uint256)"
+        ],
+        "status": "decided",
+        "outcome": "held",
+        "budget_status": "completed",
+        "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+      },
+      {
+        "family": "authorization",
+        "template": "authority_integrity",
+        "candidate_id": "authorization_integrity.authority_integrity.0fca711c",
+        "functions": [
+          "excludeFromFee(address)",
+          "includeInFee(address)",
+          "transfer(address,uint256)"
+        ],
+        "status": "decided",
+        "outcome": "held",
+        "budget_status": "completed",
+        "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+      },
+      {
+        "family": "authorization",
+        "template": "authority_integrity",
+        "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+        "functions": [
+          "excludeFromFee(address)",
+          "includeInFee(address)",
+          "transfer(address,uint256)"
+        ],
+        "status": "decided",
+        "outcome": "held",
+        "budget_status": "completed",
+        "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+      },
+      {
+        "family": "single_use",
+        "template": "single_use",
+        "candidate_id": "single_use.single_use.06f80502",
+        "functions": [
+          "excludeFromFee(address)"
+        ],
+        "status": "violated",
+        "outcome": "violated_unresolved",
+        "budget_status": "completed",
+        "reason": "replay-confirmed violation of an inferred hypothesis whose applicability is unresolved (the code does not show the behaviour is forbidden); review required, not a vulnerability"
+      },
+      {
+        "family": "idempotency",
+        "template": "idempotent",
+        "candidate_id": "idempotency.idempotent.1972e78f",
+        "functions": [
+          "includeInFee(address)"
+        ],
+        "status": "decided",
+        "outcome": "held",
+        "budget_status": "completed",
+        "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+      },
+      {
+        "family": "idempotency",
+        "template": "idempotent",
+        "candidate_id": "idempotency.idempotent.55548908",
+        "functions": [
+          "excludeFromFee(address)"
+        ],
+        "status": "decided",
+        "outcome": "held",
+        "budget_status": "completed",
+        "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+      }
+    ],
+    "run": {
+      "status": "completed",
+      "wall_s": 92.07,
+      "error": null
+    },
+    "contract": "SimplifiedDeflationaryToken",
+    "applicability_rejections": [
+      {
+        "family": "account_isolation",
+        "template": "account_isolation",
+        "candidate_id": "asset_consistency.account_isolation.ca75286f",
+        "functions": [
+          "transfer(address,uint256)"
+        ],
+        "reason": "victim_can_be_funded: no parameter-less payable credit function to fund a second account in the initial state"
+      },
+      {
+        "family": "arithmetic",
+        "template": "no_wraparound",
+        "candidate_id": "arithmetic.no_wraparound.da3d92bd",
+        "functions": [
+          "transfer(address,uint256)"
+        ],
+        "reason": "wrapping_arithmetic_possible: solc 0.8 >= 0.8 and the update is checked: an overflow/underflow reverts instead of wrapping"
+      },
+      {
+        "family": "arithmetic",
+        "template": "no_wraparound",
+        "candidate_id": "arithmetic.no_wraparound.607d6a81",
+        "functions": [
+          "transfer(address,uint256)"
+        ],
+        "reason": "wrapping_arithmetic_possible: solc 0.8 >= 0.8 and the update is checked: an overflow/underflow reverts instead of wrapping"
+      },
+      {
+        "family": "single_use",
+        "template": "single_use",
+        "candidate_id": "single_use.single_use.a5f0ac62",
+        "functions": [
+          "includeInFee(address)"
+        ],
+        "reason": "marker_set_to_true: assigned constant:false"
+      },
+      {
+        "family": "idempotency",
+        "template": "idempotent",
+        "candidate_id": "idempotency.idempotent.3b88ef57",
+        "functions": [
+          "transfer(address,uint256)"
+        ],
+        "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balances: read-modify-write (+ other) accumulates on every call; balances: read-modify-write (- param:amount) accumulates on every call; balances: read-modify-write (+ param:amount) accumulates on every call"
+      }
+    ],
+    "discovery_path": "results/propertygpt/detection/aegisns/raw/pgpt-inc-bgld/discovery/discovery.json",
+    "process": {
+      "wall_s": 92.07,
+      "cpu_s": 129.36,
+      "max_rss_kb_children": 939820
+    }
+  },
+  "raw": [
+    "results/propertygpt/detection/aegisns/raw/pgpt-inc-bgld/discovery"
+  ],
+  "usage": {
+    "wall_s": 92.73,
+    "cpu_s": 130.46,
+    "max_rss_kb": 939820,
+    "returncode": 0
+  }
+}

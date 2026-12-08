@@ -1,0 +1,595 @@
+{
+ "schema": "aegisns.pgpt_v3_proposal/1",
+ "protocol_sha256": "ffebbbc6f9c79cfe16a1c2615fb4a512a535e6395569d951c058d1bd16f036b4",
+ "tool": "aegisns_v3_llm.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+ "unit_id": "pgpt-inc-monoswap",
+ "inputs_given": {
+  "blind_id": "in-8418dd89f6fa",
+  "files": [
+   [
+    "Target.sol",
+    "936fe310017a422c499ffb5a06f782a7654391a01b36778cc3efe245587d1a21"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "SimplifiedLiquidityPool"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T06:00:18Z",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "gemma4:31b",
+  "digest_listed": "221b330d11a8",
+  "modified_at_listed": "2026-04-02T09:00:00-08:00",
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 65536,
+   "num_predict": 4096
+  },
+  "seed": "0 for the first call of every arm on every case; attempt n uses seed n-1",
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties/1",
+  "unit": "pgpt-inc-monoswap",
+  "contract": "SimplifiedLiquidityPool",
+  "view": {
+   "contract": "SimplifiedLiquidityPool",
+   "entry_points": [
+    {
+     "signature": "addLiquidity(address,uint256)",
+     "params": [
+      "token",
+      "amount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "removeLiquidity(address,address,uint256)",
+     "params": [
+      "token",
+      "to",
+      "amount"
+     ],
+     "payable": false
+    }
+   ],
+   "variables": [
+    {
+     "name": "owner",
+     "type": "address"
+    },
+    {
+     "name": "liquidityBalance",
+     "type": "mapping(address => mapping(address => uint256))"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 b64ea19368c687f267cc92bb5cd77fac02efe544f21923c0564bf6948bbef291, 4031 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Users can only remove their own liquidity\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"removeLiquidity(address,address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"arg.to == caller\"\n    },\n    {\n      \"title\": \"Liquidity balance of other users must not change when removing liquidity\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"removeLiquidity(address,address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"arg.to != caller implies post.liquidityBalance[arg.token][arg.to] == pre.liquidityBalance[arg.token][arg.to]\"\n    },\n    {\n      \"title\": \"Adding liquidity increases the caller's balance by the specified amount\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"addLiquidity(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.liquidityBalance[arg.token][caller] >= pre.liquidityBalance[arg.token][caller]\"\n    },\n    {\n      \"title\": \"Removing liquidity decreases the target's balance by the specified amount\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"removeLiquidity(address,address,uint256)\",\n      \"require\": \"pre.liquidityBalance[arg.token][arg.to] >= arg.amount\",\n      \"ensure\": \"post.liquidityBalance[arg.token][arg.to] <= pre.liquidityBalance[arg.token][arg.to]\"\n    },\n    {\n      \"title\": \"Liquidity balance cannot be negative\",\n      \"family\": \"arithmetic\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"true\"\n    },\n    {\n      \"title\": \"The owner of the contract cannot be changed by an unauthorized user\",\n      \"family\": \"authorization\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post.owner == deployer\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "propose",
+     "call": 1,
+     "seed": 0,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 65536,
+      "num_predict": 4096,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "5feb0a48802f09354458c51b51b9f7a579d728d763f2818c1d142500113f6106",
+     "started_utc": "2026-12-04T06:00:15Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T06:00:15Z",
+       "timeout_s": 600.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.408
+      }
+     ],
+     "wall_s": 1.408,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 1028,
+      "output_tokens": 521,
+      "total_duration_s": 1.1986,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 1765,
+     "thinking_chars": 0,
+     "content_sha256": "b1d0381693506f07aad5c3b3e57d1b5aebe4ff61e1a23ab03f2fb6d115eb6142",
+     "outcome": "ok"
+    },
+    "errors": [
+     "property 2 (Liquidity balance of other users must not change when removing liquidity): unknown identifier 'implies' in expression (compiled: 's0arg1 != caller implies o0 == o1')"
+    ]
+   },
+   {
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 b64ea19368c687f267cc92bb5cd77fac02efe544f21923c0564bf6948bbef291, 4031 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 b1d0381693506f07aad5c3b3e57d1b5aebe4ff61e1a23ab03f2fb6d115eb6142, 1765 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 b0d20f4b01d145168bf24db29920925ae7dfe5a522ed583830a6a95f2a185ed0, 309 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Users can only remove their own liquidity\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"removeLiquidity(address,address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"arg.to == caller\"\n    },\n    {\n      \"title\": \"Liquidity balance of other users must not change when removing liquidity\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"removeLiquidity(address,address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"(!(arg.to != caller) || (post.liquidityBalance[arg.token][arg.to] == pre.liquidityBalance[arg.token][arg.to]))\"\n    },\n    {\n      \"title\": \"Adding liquidity increases the caller's balance by the specified amount\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"addLiquidity(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.liquidityBalance[arg.token][caller] >= pre.liquidityBalance[arg.token][caller]\"\n    },\n    {\n      \"title\": \"Removing liquidity decreases the target's balance by the specified amount\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"removeLiquidity(address,address,uint256)\",\n      \"require\": \"pre.liquidityBalance[arg.token][arg.to] >= arg.amount\",\n      \"ensure\": \"post.liquidityBalance[arg.token][arg.to] <= pre.liquidityBalance[arg.token][arg.to]\"\n    },\n    {\n      \"title\": \"Liquidity balance cannot be negative\",\n      \"family\": \"arithmetic\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"true\"\n    },\n    {\n      \"title\": \"The owner of the contract cannot be changed by an unauthorized user\",\n      \"family\": \"authorization\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post.owner == deployer\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "repair",
+     "call": 2,
+     "seed": 1,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 65536,
+      "num_predict": 4096,
+      "seed": 1
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "7d06c75aa27c9bf56b81229790624856adb2c88a4b9589b9a6ccd673f424e61b",
+     "started_utc": "2026-12-04T06:00:17Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T06:00:17Z",
+       "timeout_s": 600.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.287
+      }
+     ],
+     "wall_s": 1.288,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 1631,
+      "output_tokens": 525,
+      "total_duration_s": 1.0837,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 1767,
+     "thinking_chars": 0,
+     "content_sha256": "2f438682b42caeb89957857a0d345328717cd9de37a4ab6426a182a861c6fdd6",
+     "outcome": "ok"
+    },
+    "errors": []
+   }
+  ],
+  "accepted": [
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.0",
+    "title": "Users can only remove their own liquidity",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "SimplifiedLiquidityPool",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "removeLiquidity(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "removeLiquidity(address,address,uint256)",
+     "require": "true",
+     "ensure": "arg.to == caller",
+     "observes": [],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "account_isolation",
+      "raw": {
+       "title": "Users can only remove their own liquidity",
+       "family": "account_isolation",
+       "kind": "function",
+       "function": "removeLiquidity(address,address,uint256)",
+       "require": "true",
+       "ensure": "arg.to == caller"
+      }
+     }
+    },
+    "_functions": [
+     "removeLiquidity(address,address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.1",
+    "title": "Liquidity balance of other users must not change when removing liquidity",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "SimplifiedLiquidityPool",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "removeLiquidity(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "removeLiquidity(address,address,uint256)",
+     "require": "true",
+     "ensure": "(!(arg.to != caller) || (post.liquidityBalance[arg.token][arg.to] == pre.liquidityBalance[arg.token][arg.to]))",
+     "observes": [
+      "liquidityBalance"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "account_isolation",
+      "raw": {
+       "title": "Liquidity balance of other users must not change when removing liquidity",
+       "family": "account_isolation",
+       "kind": "function",
+       "function": "removeLiquidity(address,address,uint256)",
+       "require": "true",
+       "ensure": "(!(arg.to != caller) || (post.liquidityBalance[arg.token][arg.to] == pre.liquidityBalance[arg.token][arg.to]))"
+      }
+     }
+    },
+    "_functions": [
+     "removeLiquidity(address,address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.2",
+    "title": "Adding liquidity increases the caller's balance by the specified amount",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "SimplifiedLiquidityPool",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "addLiquidity(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "addLiquidity(address,uint256)",
+     "require": "true",
+     "ensure": "post.liquidityBalance[arg.token][caller] >= pre.liquidityBalance[arg.token][caller]",
+     "observes": [
+      "liquidityBalance"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "Adding liquidity increases the caller's balance by the specified amount",
+       "family": "accounting",
+       "kind": "function",
+       "function": "addLiquidity(address,uint256)",
+       "require": "true",
+       "ensure": "post.liquidityBalance[arg.token][caller] >= pre.liquidityBalance[arg.token][caller]"
+      }
+     }
+    },
+    "_functions": [
+     "addLiquidity(address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.3",
+    "title": "Removing liquidity decreases the target's balance by the specified amount",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "SimplifiedLiquidityPool",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "removeLiquidity(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "removeLiquidity(address,address,uint256)",
+     "require": "pre.liquidityBalance[arg.token][arg.to] >= arg.amount",
+     "ensure": "post.liquidityBalance[arg.token][arg.to] <= pre.liquidityBalance[arg.token][arg.to]",
+     "observes": [
+      "liquidityBalance"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "Removing liquidity decreases the target's balance by the specified amount",
+       "family": "accounting",
+       "kind": "function",
+       "function": "removeLiquidity(address,address,uint256)",
+       "require": "pre.liquidityBalance[arg.token][arg.to] >= arg.amount",
+       "ensure": "post.liquidityBalance[arg.token][arg.to] <= pre.liquidityBalance[arg.token][arg.to]"
+      }
+     }
+    },
+    "_functions": [
+     "removeLiquidity(address,address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.4",
+    "title": "Liquidity balance cannot be negative",
+    "kind": "state_invariant",
+    "template": "llm_invariant",
+    "target": {
+     "contract": "SimplifiedLiquidityPool",
+     "functions": [
+      "addLiquidity(address,uint256)",
+      "removeLiquidity(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "true",
+     "observes": [],
+     "declared_family": "arithmetic"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "arithmetic",
+      "raw": {
+       "title": "Liquidity balance cannot be negative",
+       "family": "arithmetic",
+       "kind": "invariant",
+       "invariant": "true"
+      }
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.5",
+    "title": "The owner of the contract cannot be changed by an unauthorized user",
+    "kind": "state_invariant",
+    "template": "llm_invariant",
+    "target": {
+     "contract": "SimplifiedLiquidityPool",
+     "functions": [
+      "addLiquidity(address,uint256)",
+      "removeLiquidity(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "post.owner == deployer",
+     "observes": [
+      "owner"
+     ],
+     "declared_family": "authorization"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "authorization",
+      "raw": {
+       "title": "The owner of the contract cannot be changed by an unauthorized user",
+       "family": "authorization",
+       "kind": "invariant",
+       "invariant": "post.owner == deployer"
+      }
+     }
+    },
+    "_functions": []
+   }
+  ],
+  "rejected": [],
+  "limits": {
+   "max_calls": 2,
+   "model_wall_s": 900.0,
+   "max_properties": 8,
+   "max_source_chars": 120000
+  },
+  "properties": 6
+ },
+ "status": "ok",
+ "child_wall_s": 2.9,
+ "child_peak_rss_kb": 67076,
+ "usage": {
+  "wall_s": 3.34,
+  "cpu_s": 0.62,
+  "max_rss_kb": 67076,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T06:00:18Z"
+}

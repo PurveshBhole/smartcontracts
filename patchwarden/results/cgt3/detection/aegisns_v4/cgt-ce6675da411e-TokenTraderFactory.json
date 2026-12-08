@@ -1,0 +1,273 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-ce6675da411e-TokenTraderFactory",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-ce2cf635c038",
+  "files": [
+   [
+    "Target.sol",
+    "8c4123642787cbd9eff4dbc7500b0909079652f80a22ae886092a165a616f67f"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "TokenTraderFactory"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-07T04:23:42Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-07T04:28:04Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-ce2cf635c038",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-ce2cf635c038",
+  "findings": [],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "activate(bool,bool)",
+     "buy()",
+     "deposit()",
+     "fallback",
+     "sell(uint256)",
+     "transferOwnership(address)",
+     "withdraw(uint256)",
+     "withdrawAsset(uint256)",
+     "withdrawToken(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 40 sequence check(s) inconclusive: withdraw(uint256), transferOwnership(address) -> buy(), buy(), transferOwnership(address) -> sell(uint256), sell(uint256), <fallback>"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "functions": [
+     "transferOwnership(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: transferOwnership(address)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.1e4b93fa",
+    "functions": [
+     "activate(bool,bool)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: activate(bool,bool) -> activate(bool,bool)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.f1dcac99",
+    "functions": [
+     "transferOwnership(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: transferOwnership(address) -> transferOwnership(address)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 260.91,
+   "error": null
+  },
+  "contract": "TokenTrader",
+  "applicability_rejections": [
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.2edd8302",
+    "functions": [
+     "activate(bool,bool)"
+    ],
+    "reason": "marker_set_to_true: assigned param:_sellsTokens"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.63e19781",
+    "functions": [
+     "activate(bool,bool)"
+    ],
+    "reason": "marker_set_to_true: assigned param:_buysTokens"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v4/raw/cgt-ce6675da411e-TokenTraderFactory/discovery/discovery.json",
+  "process": {
+   "wall_s": 260.91,
+   "cpu_s": 539.65,
+   "max_rss_kb_children": 908944
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "TokenTrader",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": "0xa77ac0de",
+   "stub_selectors": 23,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "withdraw(uint256)",
+     "buy()",
+     "sell(uint256)",
+     "fallback"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "withdraw(uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:parsing-error: WARNING  Skipped ERC20Constant.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error); global warning:parsing-error: WARNING  Skipped ERC20.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error); global warning:parsing-error: WARNING  Skipped ERC20Stateful.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error)",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "buy()"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:parsing-error: WARNING  Skipped ERC20Constant.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error); global warning:parsing-error: WARNING  Skipped ERC20.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error); global warning:parsing-error: WARNING  Skipped ERC20Stateful.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error); unmodeled behaviour: buy(): external call TMP_23.balanceOf (callee contract code is not deployed in the harness); unmodeled behaviour: buy(): external call TMP_33.transfer (callee contract code is not deployed in the harness)",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "sell(uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:parsing-error: WARNING  Skipped ERC20Constant.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error); global warning:parsing-error: WARNING  Skipped ERC20.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error); global warning:parsing-error: WARNING  Skipped ERC20Stateful.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error); unmodeled behaviour: sell(uint256): external call TMP_46.transferFrom (callee contract code is not deployed in the harness)",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "<fallback>"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:parsing-error: WARNING  Skipped ERC20Constant.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error); global warning:parsing-error: WARNING  Skipped ERC20.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error); global warning:parsing-error: WARNING  Skipped ERC20Stateful.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error); unmodeled behaviour: <fallback>: external call TMP_23.balanceOf (callee contract code is not deployed in the harness); unmodeled behaviour: <fallback>: external call TMP_33.transfer (callee contract code is not deployed in the harness)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "owner cannot be changed by an unauthorized caller",
+    "functions": [
+     "transferOwnership(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transferOwnership(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:parsing-error: WARNING  Skipped ERC20Constant.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error); global warning:parsing-error: WARNING  Skipped ERC20.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error); global warning:parsing-error: WARNING  Skipped ERC20Stateful.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.1e4b93fa",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating activate(bool,bool) with the same inputs changes nothing",
+    "functions": [
+     "activate(bool,bool)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.f1dcac99",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating transferOwnership(address) with the same inputs changes nothing",
+    "functions": [
+     "transferOwnership(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 20.84
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt3/detection/aegisns_v4/raw/cgt-ce6675da411e-TokenTraderFactory/discovery"
+ ],
+ "usage": {
+  "wall_s": 261.79,
+  "cpu_s": 541.24,
+  "max_rss_kb": 908944,
+  "returncode": 0
+ }
+}

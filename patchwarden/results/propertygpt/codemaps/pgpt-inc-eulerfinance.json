@@ -1,0 +1,283 @@
+{
+  "schema": "aegisns.codemap/1",
+  "task_id": "pgpt-inc-eulerfinance",
+  "status": "OK",
+  "error": null,
+  "contracts": {
+    "VulnerableReserve": {
+      "kind": "contract",
+      "deployable": true,
+      "lines": [
+        4,
+        50
+      ],
+      "inheritance": [],
+      "functions": {
+        "donateToReserves(uint256)": {
+          "name": "donateToReserves",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            12,
+            20
+          ],
+          "header": 12,
+          "lines": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "writes": [
+            {
+              "variable": "balances",
+              "line": 15,
+              "op": "rmw",
+              "operator": "-",
+              "expression": "balances[msg.sender] -= amount",
+              "via": "function"
+            },
+            {
+              "variable": "totalReserve",
+              "line": 16,
+              "op": "rmw",
+              "operator": "+",
+              "expression": "totalReserve += amount",
+              "via": "function"
+            }
+          ],
+          "transfers": [],
+          "calls": [],
+          "guards": [
+            {
+              "variable": "balances",
+              "line": 13,
+              "expression": "require(bool,string)(balances[msg.sender] >= amount,Insufficient balance)"
+            }
+          ],
+          "reads": [
+            "balances",
+            "totalReserve"
+          ],
+          "condition_reads": [
+            "balances"
+          ],
+          "auth_vars": []
+        },
+        "deposit(uint256)": {
+          "name": "deposit",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            22,
+            24
+          ],
+          "header": 22,
+          "lines": [
+            22,
+            23,
+            24
+          ],
+          "writes": [
+            {
+              "variable": "balances",
+              "line": 23,
+              "op": "rmw",
+              "operator": "+",
+              "expression": "balances[msg.sender] += amount",
+              "via": "function"
+            }
+          ],
+          "transfers": [],
+          "calls": [],
+          "guards": [],
+          "reads": [
+            "balances"
+          ],
+          "condition_reads": [],
+          "auth_vars": []
+        },
+        "borrow(uint256)": {
+          "name": "borrow",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            26,
+            29
+          ],
+          "header": 26,
+          "lines": [
+            26,
+            27,
+            28,
+            29
+          ],
+          "writes": [
+            {
+              "variable": "balances",
+              "line": 27,
+              "op": "rmw",
+              "operator": "+",
+              "expression": "balances[msg.sender] += amount",
+              "via": "function"
+            },
+            {
+              "variable": "debts",
+              "line": 28,
+              "op": "rmw",
+              "operator": "+",
+              "expression": "debts[msg.sender] += amount",
+              "via": "function"
+            }
+          ],
+          "transfers": [],
+          "calls": [],
+          "guards": [],
+          "reads": [
+            "balances",
+            "debts"
+          ],
+          "condition_reads": [],
+          "auth_vars": []
+        },
+        "repay(uint256)": {
+          "name": "repay",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            31,
+            37
+          ],
+          "header": 31,
+          "lines": [
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37
+          ],
+          "writes": [
+            {
+              "variable": "balances",
+              "line": 35,
+              "op": "rmw",
+              "operator": "-",
+              "expression": "balances[msg.sender] -= amount",
+              "via": "function"
+            },
+            {
+              "variable": "debts",
+              "line": 36,
+              "op": "rmw",
+              "operator": "-",
+              "expression": "debts[msg.sender] -= amount",
+              "via": "function"
+            }
+          ],
+          "transfers": [],
+          "calls": [],
+          "guards": [
+            {
+              "variable": "balances",
+              "line": 32,
+              "expression": "require(bool,string)(balances[msg.sender] >= amount,Insufficient balance)"
+            },
+            {
+              "variable": "debts",
+              "line": 33,
+              "expression": "require(bool,string)(debts[msg.sender] >= amount,Debt is less than amount)"
+            }
+          ],
+          "reads": [
+            "balances",
+            "debts"
+          ],
+          "condition_reads": [
+            "balances",
+            "debts"
+          ],
+          "auth_vars": []
+        },
+        "getBalance(address)": {
+          "name": "getBalance",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            39,
+            41
+          ],
+          "header": 39,
+          "lines": [
+            39,
+            40,
+            41
+          ],
+          "writes": [],
+          "transfers": [],
+          "calls": [],
+          "guards": [],
+          "reads": [
+            "balances"
+          ],
+          "condition_reads": [],
+          "auth_vars": []
+        },
+        "getDebt(address)": {
+          "name": "getDebt",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            43,
+            45
+          ],
+          "header": 43,
+          "lines": [
+            43,
+            44,
+            45
+          ],
+          "writes": [],
+          "transfers": [],
+          "calls": [],
+          "guards": [],
+          "reads": [
+            "debts"
+          ],
+          "condition_reads": [],
+          "auth_vars": []
+        },
+        "getReserve()": {
+          "name": "getReserve",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            47,
+            49
+          ],
+          "header": 47,
+          "lines": [
+            47,
+            48,
+            49
+          ],
+          "writes": [],
+          "transfers": [],
+          "calls": [],
+          "guards": [],
+          "reads": [
+            "totalReserve"
+          ],
+          "condition_reads": [],
+          "auth_vars": []
+        }
+      }
+    }
+  }
+}

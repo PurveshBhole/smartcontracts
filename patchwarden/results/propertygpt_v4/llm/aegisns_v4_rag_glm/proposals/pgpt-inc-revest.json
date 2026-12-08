@@ -1,0 +1,1375 @@
+{
+ "schema": "aegisns.pgpt_v4_proposal/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4_rag_glm.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-revest",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "in-c19f493e14a5",
+  "files": [
+   [
+    "Target.sol",
+    "7b0f0bfef51d382cf72692a13df5387f0a917017954dfa7867c85668f31008b8"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "SimplifiedVault"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T16:50:03Z",
+ "arm": "aegisns_v4_rag_glm",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "glm-5.3-flash",
+  "digest_listed": "0c238824336d",
+  "modified_at_listed": "2026-08-26T07:00:00-07:00",
+  "parameters_listed": "321323031390 (FP8)",
+  "context_length_listed": 1048576,
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 131072,
+   "num_predict": 65536
+  },
+  "seed": "0 for the first call of every arm on every unit; call n uses seed n-1",
+  "request_timeout_s": 1200.0,
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "retrieval": true,
+ "knowledge_base": {
+  "commit": "24a80982a6d3d69ad70a114490847d4cccc0609e",
+  "files": {
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality.csv": "ca068d2c90203400788b5a6fe54923acbfab5dc11b60b78a79df96045775beae",
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality_responses.csv": "ca09bd3764eb7607d685f430c197633df27be55082f1f16f8962e21318b6bce8"
+  }
+ },
+ "served_listing": {
+  "digest": "0c238824336d",
+  "modified_at": "2026-08-26T07:00:00-07:00",
+  "matches_preregistered": true
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties_v4/1",
+  "unit": "pgpt-inc-revest",
+  "contract": "SimplifiedVault",
+  "view": {
+   "contract": "SimplifiedVault",
+   "entry_points": [
+    {
+     "signature": "createFNFT(uint256,uint256)",
+     "params": [
+      "fnftId",
+      "initialDeposit"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "handleMultipleDeposits(uint256,uint256,uint256)",
+     "params": [
+      "fnftId",
+      "newFNFTId",
+      "amount"
+     ],
+     "payable": false
+    }
+   ],
+   "variables": [],
+   "views": [
+    "getDepositAmount(uint256 fnftId) returns uint256"
+   ]
+  },
+  "calls": [
+   {
+    "purpose": "select",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 5fdda33a38d7f696bf0c36668ed4800760c5e5b6f177a4b5dc6c7b810d47084c, 66288 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"selected\": [\n    {\n      \"id\": \"kb292\",\n      \"reason\": \"The contract's core functionality is recording deposit amounts keyed by fnftId. Adapt this 'deposit must increase the recorded balance by exactly the deposited amount' idea to verify that createFNFT stores exactly initialDeposit under fnftId, and that handleMultipleDeposits sets both fnfts[fnftId] and (when newFNFTId != 0) fnfts[newFNFTId] to exactly `amount`.\"\n    },\n    {\n      \"id\": \"kb299\",\n      \"reason\": \"The 'Deposit must not decrease' requirement is a monotonicity constraint on a stored deposited-value. Adapting the everDeposited pattern (value only changes via designated methods and only additively) directly targets the key risks: createFNFT can overwrite an existing fnftId with a smaller/zero deposit, and the write to fnfts[newFNFTId] can decrease an existing FNFT's deposit without any guard.\"\n    },\n    {\n      \"id\": \"kb040\",\n      \"reason\": \"Revert-condition specification is directly relevant: a withrevert-style rule should assert that handleMultipleDeposits reverts whenever amount < fnfts[fnftId].depositAmount, and would also reveal that createFNFT has no guard at all against decreasing or wiping an existing deposit.\"\n    },\n    {\n      \"id\": \"kb047\",\n      \"reason\": \"Deposit composition/additivity testing: comparing sequential deposit operations against a single combined operation helps expose that deposits here are absolute overwrites and that handleMultipleDeposits duplicates the same amount into a brand-new FNFT (potential double-counting of value) rather than composing additively.\"\n    },\n    {\n      \"id\": \"kb169\",\n      \"reason\": \"Order-independence (commutativity) of operations is a useful idea here: calls touching different fnftIds (createFNFT / handleMultipleDeposits) should commute and yield the same final stored amounts regardless of order, catching hidden coupling introduced by the dual write in handleMultipleDeposits.\"\n    },\n    {\n      \"id\": \"kb078\",\n      \"reason\": \"Non-interference idea applies: any operation on one FNFT (or by one caller) must not affect the deposit amounts of unrelated FNFT ids. Since handleMultipleDeposits writes two mapping entries in one call, an isolation property over other ids verifies its blast radius is exactly limited to fnftId and newFNFTId.\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 33299,
+    "record": {
+     "purpose": "select",
+     "call": 1,
+     "seed": 0,
+     "model": "glm-5.3-flash",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "2ae63dfce35992d0bcbf7a1d540782a221e646a5d8ae0ff5a564e01718a7e3d0",
+     "started_utc": "2026-12-04T16:45:28Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T16:45:28Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 63.199
+      }
+     ],
+     "wall_s": 63.199,
+     "server_model": "glm-5.3-flash",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 14788,
+      "output_tokens": 8170,
+      "total_duration_s": 62.6748,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 2325,
+     "thinking_chars": 33299,
+     "content_sha256": "f9ebbb43e21e64279c9df093bdbb2c41a105019c46d7a01dfda26f033c793d6d",
+     "outcome": "ok"
+    }
+   },
+   {
+    "purpose": "propose",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 c756f432368d40402da8e6205c76ac896171c342de07cc509539aac7605a21a2, 13578 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"handleMultipleDeposits cannot decrease the deposit recorded under newFNFTId, because the deposit-must-not-decrease requirement must also cover the second id that gets written.\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"handleMultipleDeposits(uint256,uint256,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.getDepositAmount(arg.newFNFTId) >= pre.getDepositAmount(arg.newFNFTId)\"\n    },\n    {\n      \"title\": \"handleMultipleDeposits cannot overwrite a different existing FNFT with a lower amount: when amount is below the deposit recorded under a nonzero newFNFTId different from fnftId, that entry must be left unchanged (or the call must revert).\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"handleMultipleDeposits(uint256,uint256,uint256)\",\n      \"require\": \"(arg.newFNFTId != 0) && (arg.newFNFTId != arg.fnftId) && (pre.getDepositAmount(arg.newFNFTId) > arg.amount)\",\n      \"ensure\": \"post.getDepositAmount(arg.newFNFTId) == pre.getDepositAmount(arg.newFNFTId)\"\n    },\n    {\n      \"title\": \"createFNFT cannot lower the deposit amount already recorded under fnftId, so an existing FNFT cannot be overwritten with a smaller deposit.\",\n      \"family\": \"single_use\",\n      \"kind\": \"function\",\n      \"function\": \"createFNFT(uint256,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.getDepositAmount(arg.fnftId) >= pre.getDepositAmount(arg.fnftId)\"\n    },\n    {\n      \"title\": \"If createFNFT would write a deposit lower than the one already recorded under fnftId, the existing record must be left unchanged (the call reverts or skips the overwrite).\",\n      \"family\": \"single_use\",\n      \"kind\": \"function\",\n      \"function\": \"createFNFT(uint256,uint256)\",\n      \"require\": \"pre.getDepositAmount(arg.fnftId) > arg.initialDeposit\",\n      \"ensure\": \"post.getDepositAmount(arg.fnftId) == pre.getDepositAmount(arg.fnftId)\"\n    },\n    {\n      \"title\": \"The recorded deposit amount of FNFT id 1 never decreases as a result of any successful call by the attacker.\",\n      \"family\": \"accounting\",\n      \"kind\": \"transition\",\n      \"require\": \"true\",\n      \"ensure\": \"post.getDepositAmount(1) >= pre.getDepositAmount(1)\"\n    },\n    {\n      \"title\": \"The recorded deposit amount of FNFT id 2 never decreases as a result of any successful call by the attacker.\",\n      \"family\": \"accounting\",\n      \"kind\": \"transition\",\n      \"require\": \"true\",\n      \"ensure\": \"post.getDepositAmount(2) >= pre.getDepositAmount(2)\"\n    },\n    {\n      \"title\": \"FNFT id 0 is a reserved null sentinel and its recorded deposit amount always stays zero.\",\n      \"family\": \"accounting\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post.getDepositAmount(0) == 0\"\n    },\n    {\n      \"title\": \"A successful handleMultipleDeposits records exactly the submitted amount as the deposit amount of fnftId.\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"handleMultipleDeposits(uint256,uint256,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.getDepositAmount(arg.fnftId) == arg.amount\"\n    },\n    {\n      \"title\": \"handleMultipleDeposits never decreases the recorded deposit of fnftId itself, preserving the existing deposit-must-not-decrease check against regressions.\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"handleMultipleDeposits(uint256,uint256,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.getDepositAmount(arg.fnftId) >= pre.getDepositAmount(arg.fnftId)\"\n    },\n    {\n      \"title\": \"When newFNFTId is a fresh id (nonzero and currently unrecorded), handleMultipleDeposits records exactly the submitted amount as its deposit amount.\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"handleMultipleDeposits(uint256,uint256,uint256)\",\n      \"require\": \"(arg.newFNFTId != 0) && (pre.getDepositAmount(arg.newFNFTId) == 0)\",\n      \"ensure\": \"post.getDepositAmount(arg.newFNFTId) == arg.amount\"\n    },\n    {\n      \"title\": \"handleMultipleDeposits must not alter the FNFT record of an id unrelated to its fnftId and newFNFTId arguments.\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"handleMultipleDeposits(uint256,uint256,uint256)\",\n      \"require\": \"(arg.fnftId != 42) && (arg.newFNFTId != 42)\",\n      \"ensure\": \"post.getDepositAmount(42) == pre.getDepositAmount(42)\"\n    },\n    {\n      \"title\": \"createFNFT must not alter the FNFT record of any id other than the one it creates.\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"createFNFT(uint256,uint256)\",\n      \"require\": \"arg.fnftId != 42\",\n      \"ensure\": \"post.getDepositAmount(42) == pre.getDepositAmount(42)\"\n    },\n    {\n      \"title\": \"A handleMultipleDeposits call with newFNFTId equal to zero must not create or modify any FNFT record for id 0.\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"handleMultipleDeposits(uint256,uint256,uint256)\",\n      \"require\": \"arg.newFNFTId == 0\",\n      \"ensure\": \"post.getDepositAmount(0) == pre.getDepositAmount(0)\"\n    },\n    {\n      \"title\": \"createFNFT must record exactly the submitted initialDeposit as the deposit amount of fnftId.\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"createFNFT(uint256,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.getDepositAmount(arg.fnftId) == arg.initialDeposit\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 165434,
+    "record": {
+     "purpose": "propose",
+     "call": 2,
+     "seed": 1,
+     "model": "glm-5.3-flash",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 1
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "14348b7563748d54a086c8d26c9f843edff1d2f80952ae7e11ae0d9d2f5e590e",
+     "started_utc": "2026-12-04T16:46:31Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T16:46:31Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 212.386
+      }
+     ],
+     "wall_s": 212.386,
+     "server_model": "glm-5.3-flash",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 3189,
+      "output_tokens": 42451,
+      "total_duration_s": 211.8724,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 5464,
+     "thinking_chars": 165434,
+     "content_sha256": "e1377056be61ebe27c17bc3a32974006dba7778eaa87f32290f8dd260f32020a",
+     "outcome": "ok"
+    },
+    "round": 0,
+    "accepted": 14,
+    "errors": []
+   }
+  ],
+  "accepted": [
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.0",
+    "title": "handleMultipleDeposits cannot decrease the deposit recorded under newFNFTId, because the deposit-must-not-decrease requirement must also cover the second id that gets written.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimplifiedVault",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "handleMultipleDeposits(uint256,uint256,uint256)"
+     ]
+    },
+    "params": {
+     "function": "handleMultipleDeposits(uint256,uint256,uint256)",
+     "require": "true",
+     "ensure": "post.getDepositAmount(arg.newFNFTId) >= pre.getDepositAmount(arg.newFNFTId)",
+     "observes": [
+      "fnfts"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "handleMultipleDeposits cannot decrease the deposit recorded under newFNFTId, because the deposit-must-not-decrease requirement must also cover the second id that gets written.",
+       "family": "accounting",
+       "kind": "function",
+       "function": "handleMultipleDeposits(uint256,uint256,uint256)",
+       "require": "true",
+       "ensure": "post.getDepositAmount(arg.newFNFTId) >= pre.getDepositAmount(arg.newFNFTId)"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "handleMultipleDeposits(uint256,uint256,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.1",
+    "title": "handleMultipleDeposits cannot overwrite a different existing FNFT with a lower amount: when amount is below the deposit recorded under a nonzero newFNFTId different from fnftId, that entry must be left unchanged (or the call must revert).",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimplifiedVault",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "handleMultipleDeposits(uint256,uint256,uint256)"
+     ]
+    },
+    "params": {
+     "function": "handleMultipleDeposits(uint256,uint256,uint256)",
+     "require": "(arg.newFNFTId != 0) && (arg.newFNFTId != arg.fnftId) && (pre.getDepositAmount(arg.newFNFTId) > arg.amount)",
+     "ensure": "post.getDepositAmount(arg.newFNFTId) == pre.getDepositAmount(arg.newFNFTId)",
+     "observes": [
+      "fnfts"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "handleMultipleDeposits cannot overwrite a different existing FNFT with a lower amount: when amount is below the deposit recorded under a nonzero newFNFTId different from fnftId, that entry must be left unchanged (or the call must revert).",
+       "family": "accounting",
+       "kind": "function",
+       "function": "handleMultipleDeposits(uint256,uint256,uint256)",
+       "require": "(arg.newFNFTId != 0) && (arg.newFNFTId != arg.fnftId) && (pre.getDepositAmount(arg.newFNFTId) > arg.amount)",
+       "ensure": "post.getDepositAmount(arg.newFNFTId) == pre.getDepositAmount(arg.newFNFTId)"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "handleMultipleDeposits(uint256,uint256,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.2",
+    "title": "createFNFT cannot lower the deposit amount already recorded under fnftId, so an existing FNFT cannot be overwritten with a smaller deposit.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimplifiedVault",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "createFNFT(uint256,uint256)"
+     ]
+    },
+    "params": {
+     "function": "createFNFT(uint256,uint256)",
+     "require": "true",
+     "ensure": "post.getDepositAmount(arg.fnftId) >= pre.getDepositAmount(arg.fnftId)",
+     "observes": [
+      "fnfts"
+     ],
+     "declared_family": "single_use"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "single_use",
+      "raw": {
+       "title": "createFNFT cannot lower the deposit amount already recorded under fnftId, so an existing FNFT cannot be overwritten with a smaller deposit.",
+       "family": "single_use",
+       "kind": "function",
+       "function": "createFNFT(uint256,uint256)",
+       "require": "true",
+       "ensure": "post.getDepositAmount(arg.fnftId) >= pre.getDepositAmount(arg.fnftId)"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "createFNFT(uint256,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.3",
+    "title": "If createFNFT would write a deposit lower than the one already recorded under fnftId, the existing record must be left unchanged (the call reverts or skips the overwrite).",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimplifiedVault",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "createFNFT(uint256,uint256)"
+     ]
+    },
+    "params": {
+     "function": "createFNFT(uint256,uint256)",
+     "require": "pre.getDepositAmount(arg.fnftId) > arg.initialDeposit",
+     "ensure": "post.getDepositAmount(arg.fnftId) == pre.getDepositAmount(arg.fnftId)",
+     "observes": [
+      "fnfts"
+     ],
+     "declared_family": "single_use"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "single_use",
+      "raw": {
+       "title": "If createFNFT would write a deposit lower than the one already recorded under fnftId, the existing record must be left unchanged (the call reverts or skips the overwrite).",
+       "family": "single_use",
+       "kind": "function",
+       "function": "createFNFT(uint256,uint256)",
+       "require": "pre.getDepositAmount(arg.fnftId) > arg.initialDeposit",
+       "ensure": "post.getDepositAmount(arg.fnftId) == pre.getDepositAmount(arg.fnftId)"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "createFNFT(uint256,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.4",
+    "title": "The recorded deposit amount of FNFT id 1 never decreases as a result of any successful call by the attacker.",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "SimplifiedVault",
+     "functions": [
+      "createFNFT(uint256,uint256)",
+      "handleMultipleDeposits(uint256,uint256,uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.getDepositAmount(1) >= pre.getDepositAmount(1)",
+     "observes": [
+      "fnfts"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "The recorded deposit amount of FNFT id 1 never decreases as a result of any successful call by the attacker.",
+       "family": "accounting",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.getDepositAmount(1) >= pre.getDepositAmount(1)"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.5",
+    "title": "The recorded deposit amount of FNFT id 2 never decreases as a result of any successful call by the attacker.",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "SimplifiedVault",
+     "functions": [
+      "createFNFT(uint256,uint256)",
+      "handleMultipleDeposits(uint256,uint256,uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.getDepositAmount(2) >= pre.getDepositAmount(2)",
+     "observes": [
+      "fnfts"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "The recorded deposit amount of FNFT id 2 never decreases as a result of any successful call by the attacker.",
+       "family": "accounting",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.getDepositAmount(2) >= pre.getDepositAmount(2)"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.6",
+    "title": "FNFT id 0 is a reserved null sentinel and its recorded deposit amount always stays zero.",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "SimplifiedVault",
+     "functions": [
+      "createFNFT(uint256,uint256)",
+      "handleMultipleDeposits(uint256,uint256,uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "post.getDepositAmount(0) == 0",
+     "observes": [
+      "fnfts"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "FNFT id 0 is a reserved null sentinel and its recorded deposit amount always stays zero.",
+       "family": "accounting",
+       "kind": "invariant",
+       "invariant": "post.getDepositAmount(0) == 0"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.7",
+    "title": "A successful handleMultipleDeposits records exactly the submitted amount as the deposit amount of fnftId.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimplifiedVault",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "handleMultipleDeposits(uint256,uint256,uint256)"
+     ]
+    },
+    "params": {
+     "function": "handleMultipleDeposits(uint256,uint256,uint256)",
+     "require": "true",
+     "ensure": "post.getDepositAmount(arg.fnftId) == arg.amount",
+     "observes": [
+      "fnfts"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "A successful handleMultipleDeposits records exactly the submitted amount as the deposit amount of fnftId.",
+       "family": "accounting",
+       "kind": "function",
+       "function": "handleMultipleDeposits(uint256,uint256,uint256)",
+       "require": "true",
+       "ensure": "post.getDepositAmount(arg.fnftId) == arg.amount"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "handleMultipleDeposits(uint256,uint256,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.8",
+    "title": "handleMultipleDeposits never decreases the recorded deposit of fnftId itself, preserving the existing deposit-must-not-decrease check against regressions.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimplifiedVault",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "handleMultipleDeposits(uint256,uint256,uint256)"
+     ]
+    },
+    "params": {
+     "function": "handleMultipleDeposits(uint256,uint256,uint256)",
+     "require": "true",
+     "ensure": "post.getDepositAmount(arg.fnftId) >= pre.getDepositAmount(arg.fnftId)",
+     "observes": [
+      "fnfts"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "handleMultipleDeposits never decreases the recorded deposit of fnftId itself, preserving the existing deposit-must-not-decrease check against regressions.",
+       "family": "accounting",
+       "kind": "function",
+       "function": "handleMultipleDeposits(uint256,uint256,uint256)",
+       "require": "true",
+       "ensure": "post.getDepositAmount(arg.fnftId) >= pre.getDepositAmount(arg.fnftId)"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "handleMultipleDeposits(uint256,uint256,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.9",
+    "title": "When newFNFTId is a fresh id (nonzero and currently unrecorded), handleMultipleDeposits records exactly the submitted amount as its deposit amount.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimplifiedVault",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "handleMultipleDeposits(uint256,uint256,uint256)"
+     ]
+    },
+    "params": {
+     "function": "handleMultipleDeposits(uint256,uint256,uint256)",
+     "require": "(arg.newFNFTId != 0) && (pre.getDepositAmount(arg.newFNFTId) == 0)",
+     "ensure": "post.getDepositAmount(arg.newFNFTId) == arg.amount",
+     "observes": [
+      "fnfts"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "When newFNFTId is a fresh id (nonzero and currently unrecorded), handleMultipleDeposits records exactly the submitted amount as its deposit amount.",
+       "family": "accounting",
+       "kind": "function",
+       "function": "handleMultipleDeposits(uint256,uint256,uint256)",
+       "require": "(arg.newFNFTId != 0) && (pre.getDepositAmount(arg.newFNFTId) == 0)",
+       "ensure": "post.getDepositAmount(arg.newFNFTId) == arg.amount"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "handleMultipleDeposits(uint256,uint256,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.10",
+    "title": "handleMultipleDeposits must not alter the FNFT record of an id unrelated to its fnftId and newFNFTId arguments.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimplifiedVault",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "handleMultipleDeposits(uint256,uint256,uint256)"
+     ]
+    },
+    "params": {
+     "function": "handleMultipleDeposits(uint256,uint256,uint256)",
+     "require": "(arg.fnftId != 42) && (arg.newFNFTId != 42)",
+     "ensure": "post.getDepositAmount(42) == pre.getDepositAmount(42)",
+     "observes": [
+      "fnfts"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "account_isolation",
+      "raw": {
+       "title": "handleMultipleDeposits must not alter the FNFT record of an id unrelated to its fnftId and newFNFTId arguments.",
+       "family": "account_isolation",
+       "kind": "function",
+       "function": "handleMultipleDeposits(uint256,uint256,uint256)",
+       "require": "(arg.fnftId != 42) && (arg.newFNFTId != 42)",
+       "ensure": "post.getDepositAmount(42) == pre.getDepositAmount(42)"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "handleMultipleDeposits(uint256,uint256,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.11",
+    "title": "createFNFT must not alter the FNFT record of any id other than the one it creates.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimplifiedVault",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "createFNFT(uint256,uint256)"
+     ]
+    },
+    "params": {
+     "function": "createFNFT(uint256,uint256)",
+     "require": "arg.fnftId != 42",
+     "ensure": "post.getDepositAmount(42) == pre.getDepositAmount(42)",
+     "observes": [
+      "fnfts"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "account_isolation",
+      "raw": {
+       "title": "createFNFT must not alter the FNFT record of any id other than the one it creates.",
+       "family": "account_isolation",
+       "kind": "function",
+       "function": "createFNFT(uint256,uint256)",
+       "require": "arg.fnftId != 42",
+       "ensure": "post.getDepositAmount(42) == pre.getDepositAmount(42)"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "createFNFT(uint256,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.12",
+    "title": "A handleMultipleDeposits call with newFNFTId equal to zero must not create or modify any FNFT record for id 0.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimplifiedVault",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "handleMultipleDeposits(uint256,uint256,uint256)"
+     ]
+    },
+    "params": {
+     "function": "handleMultipleDeposits(uint256,uint256,uint256)",
+     "require": "arg.newFNFTId == 0",
+     "ensure": "post.getDepositAmount(0) == pre.getDepositAmount(0)",
+     "observes": [
+      "fnfts"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "A handleMultipleDeposits call with newFNFTId equal to zero must not create or modify any FNFT record for id 0.",
+       "family": "accounting",
+       "kind": "function",
+       "function": "handleMultipleDeposits(uint256,uint256,uint256)",
+       "require": "arg.newFNFTId == 0",
+       "ensure": "post.getDepositAmount(0) == pre.getDepositAmount(0)"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "handleMultipleDeposits(uint256,uint256,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.13",
+    "title": "createFNFT must record exactly the submitted initialDeposit as the deposit amount of fnftId.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimplifiedVault",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "createFNFT(uint256,uint256)"
+     ]
+    },
+    "params": {
+     "function": "createFNFT(uint256,uint256)",
+     "require": "true",
+     "ensure": "post.getDepositAmount(arg.fnftId) == arg.initialDeposit",
+     "observes": [
+      "fnfts"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "createFNFT must record exactly the submitted initialDeposit as the deposit amount of fnftId.",
+       "family": "accounting",
+       "kind": "function",
+       "function": "createFNFT(uint256,uint256)",
+       "require": "true",
+       "ensure": "post.getDepositAmount(arg.fnftId) == arg.initialDeposit"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "createFNFT(uint256,uint256)"
+    ]
+   }
+  ],
+  "rejected": [],
+  "duplicates": 0,
+  "limits": {
+   "max_calls": 11,
+   "max_repairs": 9,
+   "model_wall_s": 2400.0,
+   "max_properties": 16,
+   "max_source_chars": 120000,
+   "shortlist": 40,
+   "max_examples": 6,
+   "shortlist_rule_chars": 1200,
+   "example_rule_chars": 4000,
+   "invariant_depth": 3,
+   "transition_depth": 2
+  },
+  "retrieval": {
+   "query_words": [
+    "amount",
+    "create",
+    "deposit",
+    "deposits",
+    "fnft",
+    "fnfts",
+    "get",
+    "handle",
+    "initial",
+    "multiple",
+    "simplified",
+    "vault"
+   ],
+   "shortlist": [
+    {
+     "id": "kb419",
+     "name": "inv_sumAllBalance_eq_totalSupply__underline",
+     "score": 20.5003
+    },
+    {
+     "id": "kb418",
+     "name": "lastVaultBalance_LEQ_ATokenBalThis",
+     "score": 20.3252
+    },
+    {
+     "id": "kb417",
+     "name": "positiveSupply_imply_positiveAssets_other",
+     "score": 19.0288
+    },
+    {
+     "id": "kb139",
+     "name": "validBalanceTotalLong",
+     "score": 14.196
+    },
+    {
+     "id": "kb421",
+     "name": "inv_sumAllBalance_eq_totalSupply__underline",
+     "score": 13.7151
+    },
+    {
+     "id": "kb135",
+     "name": "validBalanceTotalCollateralPostExpiry",
+     "score": 13.3736
+    },
+    {
+     "id": "kb136",
+     "name": "validBalanceTotalCollateral",
+     "score": 13.3457
+    },
+    {
+     "id": "kb307",
+     "name": "validChangeToUnbondedValue",
+     "score": 13.1031
+    },
+    {
+     "id": "kb308",
+     "name": "validChangeToUnbondedValue",
+     "score": 13.0789
+    },
+    {
+     "id": "kb051",
+     "name": "cl_pairAndTokenBalancesNonIncreasing",
+     "score": 12.8426
+    },
+    {
+     "id": "kb033",
+     "name": "tr_incentivesForUsersChanges",
+     "score": 11.6199
+    },
+    {
+     "id": "kb169",
+     "name": "inverse",
+     "score": 11.3124
+    },
+    {
+     "id": "kb292",
+     "name": "depositsMustIncreaseCashBalance",
+     "score": 11.2338
+    },
+    {
+     "id": "kb138",
+     "name": "validState",
+     "score": 10.8331
+    },
+    {
+     "id": "kb140",
+     "name": "validBalanceTotalLong",
+     "score": 10.8025
+    },
+    {
+     "id": "kb383",
+     "name": "no_double_vote_referendum_vote",
+     "score": 10.6733
+    },
+    {
+     "id": "kb104",
+     "name": "total_vs_protocol_Fees",
+     "score": 10.2183
+    },
+    {
+     "id": "kb047",
+     "name": "hl_depositAdditivity",
+     "score": 9.7206
+    },
+    {
+     "id": "kb151",
+     "name": "callOptionsPreExpiry",
+     "score": 9.7032
+    },
+    {
+     "id": "kb149",
+     "name": "callOptionsPreExpiry",
+     "score": 9.6668
+    },
+    {
+     "id": "kb552",
+     "name": "cannotCancelDepositAndGainBothTokens",
+     "score": 9.6509
+    },
+    {
+     "id": "kb556",
+     "name": "depositWithdrawReversed",
+     "score": 9.6239
+    },
+    {
+     "id": "kb549",
+     "name": "depositWithdrawReversed",
+     "score": 9.5754
+    },
+    {
+     "id": "kb299",
+     "name": "validChangeToEverDeposited",
+     "score": 9.3338
+    },
+    {
+     "id": "kb050",
+     "name": "tr_incentivesForUsersChanges",
+     "score": 9.3193
+    },
+    {
+     "id": "kb040",
+     "name": "hl_whatShouldRevert",
+     "score": 9.2165
+    },
+    {
+     "id": "kb046",
+     "name": "op_tokenIncentivesForUsersUnchange",
+     "score": 9.0731
+    },
+    {
+     "id": "kb048",
+     "name": "op_tokenIncentiveIssuerRefundUnchange",
+     "score": 9.0599
+    },
+    {
+     "id": "kb038",
+     "name": "transition_balThisZero",
+     "score": 9.0466
+    },
+    {
+     "id": "kb032",
+     "name": "tr_pairOnlyChange",
+     "score": 8.7661
+    },
+    {
+     "id": "kb129",
+     "name": "zeroMintDoesNotIncreaseBalance",
+     "score": 8.7038
+    },
+    {
+     "id": "kb034",
+     "name": "tr_incentiveIssuerRefundChanges",
+     "score": 8.6139
+    },
+    {
+     "id": "kb554",
+     "name": "cancelAfterDepositGivesBackExactAmount",
+     "score": 8.598
+    },
+    {
+     "id": "kb120",
+     "name": "additiveMint",
+     "score": 8.5842
+    },
+    {
+     "id": "kb340",
+     "name": "level_does_not_decrease_after_transferUnderlyingTo_followed_by_handleRepayment",
+     "score": 8.494
+    },
+    {
+     "id": "kb126",
+     "name": "zeroMintDoesNotIncreaseBalance",
+     "score": 8.4838
+    },
+    {
+     "id": "kb115",
+     "name": "mintDoesNotDecreaseBalance",
+     "score": 8.4749
+    },
+    {
+     "id": "kb027",
+     "name": "staking_non_trivial_rJoe",
+     "score": 8.4583
+    },
+    {
+     "id": "kb078",
+     "name": "tokensNonInterference",
+     "score": 8.3401
+    },
+    {
+     "id": "kb076",
+     "name": "totalMoneyIsConstant",
+     "score": 8.089
+    }
+   ],
+   "selected": [
+    {
+     "id": "kb292",
+     "reason": "The contract's core functionality is recording deposit amounts keyed by fnftId. Adapt this 'deposit must increase the recorded balance by exactly the deposited amount' idea to verify that createFNFT stores exactly initialDeposit under fnftId, and that handleMultipleDeposits sets both fnfts[fnftId] a"
+    },
+    {
+     "id": "kb299",
+     "reason": "The 'Deposit must not decrease' requirement is a monotonicity constraint on a stored deposited-value. Adapting the everDeposited pattern (value only changes via designated methods and only additively) directly targets the key risks: createFNFT can overwrite an existing fnftId with a smaller/zero dep"
+    },
+    {
+     "id": "kb040",
+     "reason": "Revert-condition specification is directly relevant: a withrevert-style rule should assert that handleMultipleDeposits reverts whenever amount < fnfts[fnftId].depositAmount, and would also reveal that createFNFT has no guard at all against decreasing or wiping an existing deposit."
+    },
+    {
+     "id": "kb047",
+     "reason": "Deposit composition/additivity testing: comparing sequential deposit operations against a single combined operation helps expose that deposits here are absolute overwrites and that handleMultipleDeposits duplicates the same amount into a brand-new FNFT (potential double-counting of value) rather tha"
+    },
+    {
+     "id": "kb169",
+     "reason": "Order-independence (commutativity) of operations is a useful idea here: calls touching different fnftIds (createFNFT / handleMultipleDeposits) should commute and yield the same final stored amounts regardless of order, catching hidden coupling introduced by the dual write in handleMultipleDeposits."
+    },
+    {
+     "id": "kb078",
+     "reason": "Non-interference idea applies: any operation on one FNFT (or by one caller) must not affect the deposit amounts of unrelated FNFT ids. Since handleMultipleDeposits writes two mapping entries in one call, an isolation property over other ids verifies its blast radius is exactly limited to fnftId and "
+    }
+   ],
+   "source": "model"
+  },
+  "properties": 14,
+  "budget": {
+   "max_calls": 11,
+   "calls": 2,
+   "budget_s": 2400.0,
+   "started_utc": "2026-12-04T16:45:28Z",
+   "elapsed_s": 275.596,
+   "remaining_s": 2124.404,
+   "expired": false,
+   "events": []
+  }
+ },
+ "status": "ok",
+ "child_wall_s": 276.11,
+ "child_peak_rss_kb": 76208,
+ "usage": {
+  "wall_s": 276.6,
+  "cpu_s": 0.8,
+  "max_rss_kb": 76208,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T16:50:03Z"
+}

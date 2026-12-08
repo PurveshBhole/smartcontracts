@@ -1,0 +1,629 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-f3b13595a854-untrustedChildWithdraw",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-e16ae0834479",
+  "files": [
+   [
+    "Target.sol",
+    "74615bd9a6cd89ab895c10aeb4c8193661571d75e45afca70c0e4020a8ccc4c4"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "untrustedChildWithdraw"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T10:08:18Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T10:08:18Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-e16ae0834479",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-e16ae0834479",
+  "findings": [
+   {
+    "id": "slither-0-divide-before-multiply",
+    "claim": "finding",
+    "family": "arithmetic",
+    "requirement": "divide-before-multiply",
+    "confirmed": false,
+    "functions": [
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 56,
+      "function": "withdraw",
+      "role": "function"
+     },
+     {
+      "line": 59,
+      "function": "withdraw",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "untrustedChildWithdraw.withdraw(uint256) (Target.sol#56-64) performs a multiplication on the result of a division:\n\t- adjustedBalance = balance * (whiteList[proposalId].numerator / ratioDenominator) (Target.sol#59)\n"
+    }
+   },
+   {
+    "id": "slither-1-divide-before-multiply",
+    "claim": "finding",
+    "family": "arithmetic",
+    "requirement": "divide-before-multiply",
+    "confirmed": false,
+    "functions": [
+     "requiredEndowment"
+    ],
+    "sites": [
+     {
+      "line": 41,
+      "function": "requiredEndowment",
+      "role": "function"
+     },
+     {
+      "line": 46,
+      "function": "requiredEndowment",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "untrustedChildWithdraw.requiredEndowment() (Target.sol#41-49) performs a multiplication on the result of a division:\n\t- sum += (child.totalSupply() * (untrustedTokenNumerator[i] / ratioDenominator)) (Target.sol#46)\n"
+    }
+   },
+   {
+    "id": "slither-2-calls-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "calls-loop",
+    "confirmed": false,
+    "functions": [
+     "untrustedChildWithdraw"
+    ],
+    "sites": [
+     {
+      "line": 30,
+      "function": "untrustedChildWithdraw",
+      "role": "function"
+     },
+     {
+      "line": 33,
+      "function": "untrustedChildWithdraw",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "untrustedChildWithdraw.untrustedChildWithdraw() (Target.sol#30-35) has external calls inside a loop: whiteList[proposalId] = childDAO(DAO(mainDAO.getNewDAOAddress(proposalId)),untrustedTokenNumerator[i]) (Target.sol#33)\n"
+    }
+   },
+   {
+    "id": "slither-3-calls-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "calls-loop",
+    "confirmed": false,
+    "functions": [
+     "requiredEndowment"
+    ],
+    "sites": [
+     {
+      "line": 41,
+      "function": "requiredEndowment",
+      "role": "function"
+     },
+     {
+      "line": 46,
+      "function": "requiredEndowment",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "untrustedChildWithdraw.requiredEndowment() (Target.sol#41-49) has external calls inside a loop: sum += (child.totalSupply() * (untrustedTokenNumerator[i] / ratioDenominator)) (Target.sol#46)\n"
+    }
+   },
+   {
+    "id": "slither-4-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 63,
+      "function": "withdraw",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#63):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-5-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-6-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 16,
+      "function": null,
+      "role": "struct"
+     },
+     {
+      "line": 17,
+      "function": null,
+      "role": "struct"
+     },
+     {
+      "line": 18,
+      "function": null,
+      "role": "struct"
+     },
+     {
+      "line": 19,
+      "function": null,
+      "role": "struct"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Struct untrustedChildWithdraw.childDAO (Target.sol#16-19) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-7-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 14,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 15,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 16,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 17,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 18,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 19,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 20,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 21,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 22,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 23,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 24,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 25,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 26,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 27,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 28,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 29,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 30,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 31,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 32,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 33,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 34,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 35,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 36,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 37,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 38,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 39,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 40,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 41,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 42,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 43,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 44,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 45,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 46,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 47,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 48,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 49,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 50,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 51,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 52,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 53,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 54,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 55,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 56,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 57,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 58,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 59,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 60,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 61,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 62,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 63,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 64,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 65,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 66,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 67,
+      "function": null,
+      "role": "contract"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Contract untrustedChildWithdraw (Target.sol#14-67) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-8-too-many-digits",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "too-many-digits",
+    "confirmed": false,
+    "functions": [
+     "slitherConstructorVariables"
+    ],
+    "sites": [
+     {
+      "line": 14,
+      "function": "slitherConstructorVariables",
+      "role": "function"
+     },
+     {
+      "line": 23,
+      "function": "slitherConstructorVariables",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "untrustedChildWithdraw.slitherConstructorVariables() (Target.sol#14-67) uses literals with too many digits:\n\t- ratioDenominator = 1000000000 (Target.sol#23)\n"
+    }
+   },
+   {
+    "id": "slither-9-cache-array-length",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "cache-array-length",
+    "confirmed": false,
+    "functions": [
+     "untrustedChildWithdraw"
+    ],
+    "sites": [
+     {
+      "line": 31,
+      "function": "untrustedChildWithdraw",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "Loop condition i < untrustedProposals.length (Target.sol#31) should use cached array length instead of referencing `length` member of the storage array.\n "
+    }
+   },
+   {
+    "id": "slither-10-cache-array-length",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "cache-array-length",
+    "confirmed": false,
+    "functions": [
+     "requiredEndowment"
+    ],
+    "sites": [
+     {
+      "line": 43,
+      "function": "requiredEndowment",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "Loop condition i < untrustedProposals.length (Target.sol#43) should use cached array length instead of referencing `length` member of the storage array.\n "
+    }
+   },
+   {
+    "id": "slither-11-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 23,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "untrustedChildWithdraw.ratioDenominator (Target.sol#23) should be constant \n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.39,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.39,
+   "cpu_s": 0.38,
+   "max_rss_kb_children": 44684
+  },
+  "contract": "untrustedChildWithdraw",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.62,
+  "cpu_s": 0.62,
+  "max_rss_kb": 44684,
+  "returncode": 0
+ }
+}

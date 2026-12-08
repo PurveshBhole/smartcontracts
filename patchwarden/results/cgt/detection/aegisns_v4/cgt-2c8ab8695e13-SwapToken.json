@@ -1,0 +1,1406 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-2c8ab8695e13-SwapToken",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-73416258217f",
+  "files": [
+   [
+    "Target.sol",
+    "f8c79b893217cdec456ac58770cca9faa70440dc77636894b9a3c6348f3bd20a"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "SwapToken"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T10:48:03Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T10:54:04Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-73416258217f",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-73416258217f",
+  "findings": [
+   {
+    "id": "arithmetic.no_wraparound.42b3dce2",
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "requirement": "mintIssuerToken(address,uint256) does not wrap balanceOfIssuer[target] around (addition)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "mintIssuerToken(address,uint256)",
+     "mintIssuerToken(address,uint256)"
+    ],
+    "observed": [
+     "balanceOfIssuer"
+    ],
+    "sites": [
+     {
+      "line": 122,
+      "function": "mintIssuerToken(address,uint256)",
+      "step_function": "mintIssuerToken(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balanceOfIssuer[target] += mintedAmount",
+      "variable": "balanceOfIssuer"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "mintIssuerToken(address,uint256)",
+       "caller": "0x00000000000000000000000000000000000de910"
+      },
+      {
+       "function": "mintIssuerToken(address,uint256)",
+       "caller": "0x00000000000000000000000000000000000de910"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "arithmetic.no_wraparound.e9051af6",
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "requirement": "mintBuyerToken(address,uint256) does not wrap balanceOfBuyer[target] around (addition)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "mintBuyerToken(address,uint256)",
+     "mintBuyerToken(address,uint256)"
+    ],
+    "observed": [
+     "balanceOfBuyer"
+    ],
+    "sites": [
+     {
+      "line": 114,
+      "function": "mintBuyerToken(address,uint256)",
+      "step_function": "mintBuyerToken(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balanceOfBuyer[target] += mintedAmount",
+      "variable": "balanceOfBuyer"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "mintBuyerToken(address,uint256)",
+       "caller": "0x00000000000000000000000000000000000de910"
+      },
+      {
+       "function": "mintBuyerToken(address,uint256)",
+       "caller": "0x00000000000000000000000000000000000de910"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "arithmetic.no_wraparound.7dd80448",
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "requirement": "distroyIssuerToken(uint256) does not wrap totalIssuerSupply around (subtraction)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "distroyIssuerToken(uint256)"
+    ],
+    "observed": [
+     "totalIssuerSupply"
+    ],
+    "sites": [
+     {
+      "line": 139,
+      "function": "distroyIssuerToken(uint256)",
+      "step_function": "distroyIssuerToken(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "totalIssuerSupply -= burnAmount",
+      "variable": "totalIssuerSupply"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "distroyIssuerToken(uint256)",
+       "caller": "0x00000000000000000000000000000000000de910"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "arithmetic.no_wraparound.8ad64f04",
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "requirement": "distroyBuyerToken(uint256) does not wrap totalBuyerSupply around (subtraction)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "distroyBuyerToken(uint256)"
+    ],
+    "observed": [
+     "totalBuyerSupply"
+    ],
+    "sites": [
+     {
+      "line": 133,
+      "function": "distroyBuyerToken(uint256)",
+      "step_function": "distroyBuyerToken(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "totalBuyerSupply -= burnAmount",
+      "variable": "totalBuyerSupply"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "distroyBuyerToken(uint256)",
+       "caller": "0x00000000000000000000000000000000000de910"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "arithmetic.no_wraparound.c44ede66",
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "requirement": "mintIssuerToken(address,uint256) does not wrap totalIssuerSupply around (addition)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "mintIssuerToken(address,uint256)",
+     "mintIssuerToken(address,uint256)"
+    ],
+    "observed": [
+     "totalIssuerSupply"
+    ],
+    "sites": [
+     {
+      "line": 123,
+      "function": "mintIssuerToken(address,uint256)",
+      "step_function": "mintIssuerToken(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "totalIssuerSupply += mintedAmount",
+      "variable": "totalIssuerSupply"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "mintIssuerToken(address,uint256)",
+       "caller": "0x00000000000000000000000000000000000de910"
+      },
+      {
+       "function": "mintIssuerToken(address,uint256)",
+       "caller": "0x00000000000000000000000000000000000de910"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "arithmetic.no_wraparound.c9ff0849",
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "requirement": "mintBuyerToken(address,uint256) does not wrap totalBuyerSupply around (addition)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "mintBuyerToken(address,uint256)",
+     "mintBuyerToken(address,uint256)"
+    ],
+    "observed": [
+     "totalBuyerSupply"
+    ],
+    "sites": [
+     {
+      "line": 115,
+      "function": "mintBuyerToken(address,uint256)",
+      "step_function": "mintBuyerToken(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "totalBuyerSupply += mintedAmount",
+      "variable": "totalBuyerSupply"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "mintBuyerToken(address,uint256)",
+       "caller": "0x00000000000000000000000000000000000de910"
+      },
+      {
+       "function": "mintBuyerToken(address,uint256)",
+       "caller": "0x00000000000000000000000000000000000de910"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.30455c2c",
+    "functions": [
+     "buyBuyerTokens()",
+     "buyIssuerTokens()",
+     "defineProjectWallet(address)",
+     "distroyBuyerToken(uint256)",
+     "distroyIssuerToken(uint256)",
+     "mintBuyerToken(address,uint256)",
+     "mintIssuerToken(address,uint256)",
+     "moveFunds()",
+     "sellBuyerTokens(uint256)",
+     "sellIssuerTokens(uint256)",
+     "setCreditStatus(bool)",
+     "transferBuyer(address,uint256)",
+     "transferIssue(address,uint256)",
+     "transferOwnership(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 32 of 57 sequences before the time limit; only 32 of 57 required sequence checks produced a result; 32 sequence check(s) inconclusive: sellBuyerTokens(uint256), sellIssuerTokens(uint256), moveFunds(), transferOwnership(address) -> moveFunds(), defineProjectWallet(address) -> m"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "supply_consistency",
+    "candidate_id": "asset_consistency.supply_consistency.49d568d9",
+    "functions": [
+     "distroyBuyerToken(uint256)",
+     "mintBuyerToken(address,uint256)",
+     "transferBuyer(address,uint256)",
+     "transferOwnership(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 5 of 47 sequences before the time limit; only 5 of 47 required sequence checks produced a result; 5 sequence check(s) inconclusive: mintBuyerToken(address,uint256), transferOwnership(address) -> mintBuyerToken(address,uint256), mintBuyerToken(address,uint256) -> mintBuyerToken"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "supply_consistency",
+    "candidate_id": "asset_consistency.supply_consistency.b875f548",
+    "functions": [
+     "buyIssuerTokens()",
+     "distroyIssuerToken(uint256)",
+     "mintIssuerToken(address,uint256)",
+     "transferIssue(address,uint256)",
+     "transferOwnership(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 6 of 46 sequences before the time limit; only 6 of 46 required sequence checks produced a result; 6 sequence check(s) inconclusive: mintIssuerToken(address,uint256), transferOwnership(address) -> mintIssuerToken(address,uint256), mintIssuerToken(address,uint256) -> mintIssuerT"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "transfer_conservation",
+    "candidate_id": "asset_consistency.transfer_conservation.3e6c644d",
+    "functions": [
+     "transferBuyer(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: transferBuyer(address,uint256)"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "transfer_conservation",
+    "candidate_id": "asset_consistency.transfer_conservation.5792e2fd",
+    "functions": [
+     "transferIssue(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: transferIssue(address,uint256)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.3665d94e",
+    "functions": [
+     "buyBuyerTokens()",
+     "distroyBuyerToken(uint256)",
+     "mintBuyerToken(address,uint256)",
+     "sellBuyerTokens(uint256)",
+     "transferBuyer(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 6 of 37 sequences before the time limit; only 6 of 37 required sequence checks produced a result; 6 sequence check(s) inconclusive: transferBuyer(address,uint256), mintBuyerToken(address,uint256) -> transferBuyer(address,uint256), distroyBuyerToken(uint256) -> transferBuyer(ad"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.39b7cf08",
+    "functions": [
+     "buyIssuerTokens()",
+     "distroyIssuerToken(uint256)",
+     "mintIssuerToken(address,uint256)",
+     "sellIssuerTokens(uint256)",
+     "transferIssue(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 6 of 36 sequences before the time limit; only 6 of 36 required sequence checks produced a result; 6 sequence check(s) inconclusive: transferIssue(address,uint256), mintIssuerToken(address,uint256) -> transferIssue(address,uint256), distroyIssuerToken(uint256) -> transferIssue("
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.42b3dce2",
+    "functions": [
+     "mintIssuerToken(address,uint256)",
+     "transferOwnership(address)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.e9051af6",
+    "functions": [
+     "distroyBuyerToken(uint256)",
+     "mintBuyerToken(address,uint256)",
+     "transferOwnership(address)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_overflow_expr",
+    "candidate_id": "arithmetic.no_overflow_expr.0f71f926.probe",
+    "functions": [
+     "sellBuyerTokens(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 1 of 81 sequences before the time limit; only 1 of 81 required sequence checks produced a result; 1 sequence check(s) inconclusive: sellBuyerTokens(uint256)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_overflow_expr",
+    "candidate_id": "arithmetic.no_overflow_expr.c28fa9f1.probe",
+    "functions": [
+     "sellIssuerTokens(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 1 of 64 sequences before the time limit; only 1 of 64 required sequence checks produced a result; 1 sequence check(s) inconclusive: sellIssuerTokens(uint256)"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "functions": [
+     "transferOwnership(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: transferOwnership(address)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.44a555bd",
+    "functions": [
+     "buyBuyerTokens()",
+     "distroyBuyerToken(uint256)",
+     "mintBuyerToken(address,uint256)",
+     "sellBuyerTokens(uint256)",
+     "transferBuyer(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 6 of 37 sequences before the time limit; only 6 of 37 required sequence checks produced a result; 6 sequence check(s) inconclusive: transferBuyer(address,uint256), mintBuyerToken(address,uint256) -> transferBuyer(address,uint256), distroyBuyerToken(uint256) -> transferBuyer(ad"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.d6eed5d9",
+    "functions": [
+     "buyIssuerTokens()",
+     "distroyIssuerToken(uint256)",
+     "mintIssuerToken(address,uint256)",
+     "sellIssuerTokens(uint256)",
+     "transferIssue(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 6 of 36 sequences before the time limit; only 6 of 36 required sequence checks produced a result; 6 sequence check(s) inconclusive: transferIssue(address,uint256), mintIssuerToken(address,uint256) -> transferIssue(address,uint256), distroyIssuerToken(uint256) -> transferIssue("
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.7dd80448",
+    "functions": [
+     "distroyIssuerToken(uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.8ad64f04",
+    "functions": [
+     "distroyBuyerToken(uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_overflow_expr",
+    "candidate_id": "arithmetic.no_overflow_expr.0f71f926",
+    "functions": [
+     "sellBuyerTokens(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 1 of 81 sequences before the time limit; only 1 of 81 required sequence checks produced a result; 1 sequence check(s) inconclusive: sellBuyerTokens(uint256)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_overflow_expr",
+    "candidate_id": "arithmetic.no_overflow_expr.c28fa9f1",
+    "functions": [
+     "sellIssuerTokens(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 1 of 64 sequences before the time limit; only 1 of 64 required sequence checks produced a result; 1 sequence check(s) inconclusive: sellIssuerTokens(uint256)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.c44ede66",
+    "functions": [
+     "distroyIssuerToken(uint256)",
+     "mintIssuerToken(address,uint256)",
+     "transferOwnership(address)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.c9ff0849",
+    "functions": [
+     "distroyBuyerToken(uint256)",
+     "mintBuyerToken(address,uint256)",
+     "transferOwnership(address)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.0ed65269",
+    "functions": [
+     "setPrices(uint256,uint256,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: setPrices(uint256,uint256,uint256) -> setPrices(uint256,uint256,uint256)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.1dfb8602",
+    "functions": [
+     "setCreditStatus(bool)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: setCreditStatus(bool) -> setCreditStatus(bool)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.844a0614",
+    "functions": [
+     "defineProjectWallet(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: defineProjectWallet(address) -> defineProjectWallet(address)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.f1dcac99",
+    "functions": [
+     "transferOwnership(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: transferOwnership(address) -> transferOwnership(address)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound_deep",
+    "candidate_id": "arithmetic.no_wraparound_deep.162d645f",
+    "functions": [
+     "mintIssuerToken(address,uint256)",
+     "transferIssue(address,uint256)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound_deep",
+    "candidate_id": "arithmetic.no_wraparound_deep.9ab90878",
+    "functions": [
+     "mintBuyerToken(address,uint256)",
+     "transferBuyer(address,uint256)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 360.14,
+   "error": null
+  },
+  "contract": "SwapToken",
+  "applicability_rejections": [
+   {
+    "family": "accounting",
+    "template": "ledger_credit",
+    "candidate_id": "asset_consistency.ledger_credit.1f306802",
+    "functions": [
+     "buyBuyerTokens()"
+    ],
+    "reason": "credit_operand_is_msg_value: operand is 'other'"
+   },
+   {
+    "family": "account_isolation",
+    "template": "account_isolation",
+    "candidate_id": "asset_consistency.account_isolation.30455c2c",
+    "functions": [
+     "buyBuyerTokens()",
+     "distroyBuyerToken(uint256)",
+     "sellBuyerTokens(uint256)",
+     "transferBuyer(address,uint256)"
+    ],
+    "reason": "victim_can_be_funded: no parameter-less payable credit function to fund a second account in the initial state"
+   },
+   {
+    "family": "accounting",
+    "template": "ledger_credit",
+    "candidate_id": "asset_consistency.ledger_credit.e6a3cad1",
+    "functions": [
+     "buyIssuerTokens()"
+    ],
+    "reason": "credit_operand_is_msg_value: operand is 'other'"
+   },
+   {
+    "family": "account_isolation",
+    "template": "account_isolation",
+    "candidate_id": "asset_consistency.account_isolation.dccfe450",
+    "functions": [
+     "buyIssuerTokens()",
+     "distroyIssuerToken(uint256)",
+     "sellIssuerTokens(uint256)",
+     "transferIssue(address,uint256)"
+    ],
+    "reason": "victim_can_be_funded: no parameter-less payable credit function to fund a second account in the initial state"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.8ed6e906",
+    "functions": [
+     "setCreditStatus(bool)"
+    ],
+    "reason": "marker_set_to_true: assigned param:_status"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.f5e5a5d8",
+    "functions": [
+     "mintBuyerToken(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balanceOfBuyer: read-modify-write (+ param:mintedAmount) accumulates on every call; totalBuyerSupply: read-modify-write (+ param:mintedAmount) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.d056676c",
+    "functions": [
+     "mintIssuerToken(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balanceOfIssuer: read-modify-write (+ param:mintedAmount) accumulates on every call; totalIssuerSupply: read-modify-write (+ param:mintedAmount) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.fc4860a2",
+    "functions": [
+     "distroyBuyerToken(uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balanceOfBuyer: read-modify-write (- param:burnAmount) accumulates on every call; totalBuyerSupply: read-modify-write (- param:burnAmount) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.336e59f7",
+    "functions": [
+     "distroyIssuerToken(uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balanceOfIssuer: read-modify-write (- param:burnAmount) accumulates on every call; totalIssuerSupply: read-modify-write (- param:burnAmount) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.e1a621df",
+    "functions": [
+     "transferBuyer(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balanceOfBuyer: read-modify-write (- param:_value) accumulates on every call; balanceOfBuyer: read-modify-write (+ param:_value) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.245a0d33",
+    "functions": [
+     "transferIssue(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balanceOfIssuer: read-modify-write (- param:_value) accumulates on every call; balanceOfIssuer: read-modify-write (+ param:_value) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.9f0bb8a9",
+    "functions": [
+     "approve(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; allowance: assigned param:_value"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.0ea5652e",
+    "functions": [
+     "approveAndCall(address,uint256,bytes)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; allowance: assigned param:_value; no_external_effects: sends ether / calls out; fixed_size_arguments: dynamic-size argument"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.047519e1",
+    "functions": [
+     "buyBuyerTokens()"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balanceOfBuyer: read-modify-write (+ other) accumulates on every call; balanceOfBuyer: read-modify-write (- other) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.da7a6488",
+    "functions": [
+     "buyIssuerTokens()"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balanceOfIssuer: read-modify-write (+ other) accumulates on every call; balanceOfIssuer: read-modify-write (- other) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.09c9b646",
+    "functions": [
+     "sellBuyerTokens(uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balanceOfBuyer: read-modify-write (+ param:amount) accumulates on every call; balanceOfBuyer: read-modify-write (- param:amount) accumulates on every call; no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.d7e04606",
+    "functions": [
+     "sellIssuerTokens(uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balanceOfIssuer: read-modify-write (+ param:amount) accumulates on every call; balanceOfIssuer: read-modify-write (- param:amount) accumulates on every call; no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.f5e5a5d8",
+    "functions": [
+     "mintBuyerToken(address,uint256)"
+    ],
+    "reason": "unguarded_entry: guarded by an authorization predicate (privileged issuance)"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.d056676c",
+    "functions": [
+     "mintIssuerToken(address,uint256)"
+    ],
+    "reason": "unguarded_entry: guarded by an authorization predicate (privileged issuance)"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.e1a621df",
+    "functions": [
+     "transferBuyer(address,uint256)"
+    ],
+    "reason": "credits_a_single_entry_of_a_ledger: every credited ledger has several entries written (a transfer between accounts)"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.245a0d33",
+    "functions": [
+     "transferIssue(address,uint256)"
+    ],
+    "reason": "credits_a_single_entry_of_a_ledger: every credited ledger has several entries written (a transfer between accounts)"
+   }
+  ],
+  "discovery_path": "results/cgt/detection/aegisns_v4/raw/cgt-2c8ab8695e13-SwapToken/discovery/discovery.json",
+  "process": {
+   "wall_s": 360.14,
+   "cpu_s": 650.59,
+   "max_rss_kb_children": 2982364
+  },
+  "raw_sources_removed": [
+   {
+    "path": "discovery/replays/x0/replay_1/src/Target.sol",
+    "sha256": "f8c79b893217cdec456ac58770cca9faa70440dc77636894b9a3c6348f3bd20a",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x1/replay_1/src/Target.sol",
+    "sha256": "f8c79b893217cdec456ac58770cca9faa70440dc77636894b9a3c6348f3bd20a",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x2/replay_1/src/Target.sol",
+    "sha256": "f8c79b893217cdec456ac58770cca9faa70440dc77636894b9a3c6348f3bd20a",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x3/replay_1/src/Target.sol",
+    "sha256": "f8c79b893217cdec456ac58770cca9faa70440dc77636894b9a3c6348f3bd20a",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x4/replay_1/src/Target.sol",
+    "sha256": "f8c79b893217cdec456ac58770cca9faa70440dc77636894b9a3c6348f3bd20a",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x5/replay_1/src/Target.sol",
+    "sha256": "f8c79b893217cdec456ac58770cca9faa70440dc77636894b9a3c6348f3bd20a",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x6/replay_1/src/Target.sol",
+    "sha256": "f8c79b893217cdec456ac58770cca9faa70440dc77636894b9a3c6348f3bd20a",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x7/replay_1/src/Target.sol",
+    "sha256": "f8c79b893217cdec456ac58770cca9faa70440dc77636894b9a3c6348f3bd20a",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x8/replay_1/src/Target.sol",
+    "sha256": "f8c79b893217cdec456ac58770cca9faa70440dc77636894b9a3c6348f3bd20a",
+    "is_the_input": true
+   }
+  ]
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "SwapToken",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [
+   {
+    "tier": "symbolic_state",
+    "candidate_id": "asset_consistency.account_isolation.d390774f",
+    "template": "account_isolation",
+    "title": "transactions by other accounts never decrease balanceOfBuyer[@user1] (from an arbitrary state)",
+    "functions": [
+     "buyBuyerTokens()",
+     "distroyBuyerToken(uint256)",
+     "sellBuyerTokens(uint256)",
+     "transferBuyer(address,uint256)"
+    ],
+    "variables": [
+     "balanceOfBuyer"
+    ],
+    "assumptions": [
+     "EOA adversary: externally owned accounts only, no adversary contract code; each transaction is mined in its own block on the pinned environment schedule",
+     "the adversary is not authorized by any authorization predicate of the contract in the pre-state",
+     "the adversary is not the victim (@user1)",
+     "initial state: no deployed state gives the victim a balance: checked from an ARBITRARY symbolic storage state (tier 2, never replayed, reported separately)",
+     "deployment: constructor arguments synthesized from their types (_buyerTokenName=AegisNS, _buyerSymbol=AegisNS, _buyerDecimals=18, _issuerTokenName=AegisNS, _issuerSymbol=AegisNS, _issuerDecimals=18, _collectionFunds=@deployer, _startBlock=1000000000000000000, _endBlock=1000000000000000000); a typical configuration, not the production one",
+     "the adversary is none of the addresses stored in ['owner', 'project_wallet', 'collectionFunds'] at the start (rules v3)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "distroyBuyerToken(uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:parsing-error: WARNING  Skipped tokenRecipient.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error)",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "buyBuyerTokens()"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:parsing-error: WARNING  Skipped tokenRecipient.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error)",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "transferOwnership(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:parsing-error: WARNING  Skipped tokenRecipient.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error)",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "defineProjectWallet(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:parsing-error: WARNING  Skipped tokenRecipient.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error)",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "mintBuyerToken(address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:parsing-error: WARNING  Skipped tokenRecipient.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error)",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "mintIssuerToken(address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:parsing-error: WARNING  Skipped tokenRecipient.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error)",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "distroyIssuerToken(uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:parsing-error: WARNING  Skipped tokenRecipient.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error)",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "transferBuyer(address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: stopped at the hard per-contract time limit; global warning:parsing-error: WARNING  Skipped tokenRecipient.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error))",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "tier-2 budget reached"
+   },
+   {
+    "tier": "symbolic_state",
+    "candidate_id": "asset_consistency.account_isolation.0ecec1de",
+    "template": "account_isolation",
+    "title": "transactions by other accounts never decrease balanceOfIssuer[@user1] (from an arbitrary state)",
+    "functions": [
+     "buyIssuerTokens()",
+     "distroyIssuerToken(uint256)",
+     "sellIssuerTokens(uint256)",
+     "transferIssue(address,uint256)"
+    ],
+    "variables": [
+     "balanceOfIssuer"
+    ],
+    "assumptions": [
+     "EOA adversary: externally owned accounts only, no adversary contract code; each transaction is mined in its own block on the pinned environment schedule",
+     "the adversary is not authorized by any authorization predicate of the contract in the pre-state",
+     "the adversary is not the victim (@user1)",
+     "initial state: no deployed state gives the victim a balance: checked from an ARBITRARY symbolic storage state (tier 2, never replayed, reported separately)",
+     "deployment: constructor arguments synthesized from their types (_buyerTokenName=AegisNS, _buyerSymbol=AegisNS, _buyerDecimals=18, _issuerTokenName=AegisNS, _issuerSymbol=AegisNS, _issuerDecimals=18, _collectionFunds=@deployer, _startBlock=1000000000000000000, _endBlock=1000000000000000000); a typical configuration, not the production one",
+     "the adversary is none of the addresses stored in ['owner', 'project_wallet', 'collectionFunds'] at the start (rules v3)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "tier-2 budget reached"
+   }
+  ],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": "0xa77ac0de",
+   "stub_selectors": 35,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 60.03,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.30455c2c",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "sellBuyerTokens(uint256)",
+     "sellIssuerTokens(uint256)",
+     "moveFunds()"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "sellBuyerTokens(uint256)"
+      ],
+      "status": "VIOLATED",
+      "reason": "a validated violating execution was found for the property (note: the run also reported global warning:parsing-error: WARNING  Skipped tokenRecipient.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error))",
+      "witness_steps": [
+       {
+        "function": "sellBuyerTokens(uint256)",
+        "args": [
+         {
+          "name": "amount",
+          "local": "s0arg0",
+          "abi_type": "uint256",
+          "value": 1949967978757
+         }
+        ],
+        "caller": "0x00000000000000000000000000000000a77ac0de"
+       }
+      ]
+     }
+    ],
+    "status": "VIOLATED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.supply_consistency.49d568d9",
+    "template": "supply_consistency",
+    "family": "asset_consistency",
+    "title": "mintBuyerToken(address,uint256) changes the total of balanceOfBuyer exactly as it changes totalBuyerSupply",
+    "functions": [
+     "mintBuyerToken(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "mintBuyerToken(address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:parsing-error: WARNING  Skipped tokenRecipient.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.supply_consistency.b875f548",
+    "template": "supply_consistency",
+    "family": "asset_consistency",
+    "title": "mintIssuerToken(address,uint256) changes the total of balanceOfIssuer exactly as it changes totalIssuerSupply",
+    "functions": [
+     "mintIssuerToken(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "mintIssuerToken(address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:parsing-error: WARNING  Skipped tokenRecipient.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.transfer_conservation.3e6c644d",
+    "template": "transfer_conservation",
+    "family": "asset_consistency",
+    "title": "transferBuyer(address,uint256) conserves the total of balanceOfBuyer across sender and recipient",
+    "functions": [
+     "transferBuyer(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transferBuyer(address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:parsing-error: WARNING  Skipped tokenRecipient.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.transfer_conservation.5792e2fd",
+    "template": "transfer_conservation",
+    "family": "asset_consistency",
+    "title": "transferIssue(address,uint256) conserves the total of balanceOfIssuer across sender and recipient",
+    "functions": [
+     "transferIssue(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transferIssue(address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:parsing-error: WARNING  Skipped tokenRecipient.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_wraparound.3665d94e",
+    "template": "no_wraparound",
+    "family": "arithmetic",
+    "title": "transferBuyer(address,uint256) does not wrap balanceOfBuyer[_to] around (addition)",
+    "functions": [
+     "transferBuyer(address,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_wraparound.39b7cf08",
+    "template": "no_wraparound",
+    "family": "arithmetic",
+    "title": "transferIssue(address,uint256) does not wrap balanceOfIssuer[_to] around (addition)",
+    "functions": [
+     "transferIssue(address,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_overflow_expr.0f71f926.probe",
+    "template": "no_overflow_expr",
+    "family": "arithmetic",
+    "title": "sellBuyerTokens(uint256): param:amount * storage:cPT does not overflow uint256 (probe: s{L}.arg0 = 2**255)",
+    "functions": [
+     "sellBuyerTokens(uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "sellBuyerTokens(uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s; global warning:parsing-error: WARNING  Skipped tokenRecipient.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error))",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_overflow_expr.c28fa9f1.probe",
+    "template": "no_overflow_expr",
+    "family": "arithmetic",
+    "title": "sellIssuerTokens(uint256): param:amount * storage:premium does not overflow uint256 (probe: s{L}.arg0 = 2**255)",
+    "functions": [
+     "sellIssuerTokens(uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "sellIssuerTokens(uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: stopped at the hard per-contract time limit; global warning:parsing-error: WARNING  Skipped tokenRecipient.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error))",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "owner cannot be changed by an unauthorized caller",
+    "functions": [
+     "transferOwnership(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_wraparound.44a555bd",
+    "template": "no_wraparound",
+    "family": "arithmetic",
+    "title": "transferBuyer(address,uint256) does not wrap balanceOfBuyer[msg.sender] around (subtraction)",
+    "functions": [
+     "transferBuyer(address,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_wraparound.d6eed5d9",
+    "template": "no_wraparound",
+    "family": "arithmetic",
+    "title": "transferIssue(address,uint256) does not wrap balanceOfIssuer[msg.sender] around (subtraction)",
+    "functions": [
+     "transferIssue(address,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_overflow_expr.0f71f926",
+    "template": "no_overflow_expr",
+    "family": "arithmetic",
+    "title": "sellBuyerTokens(uint256): param:amount * storage:cPT does not overflow uint256",
+    "functions": [
+     "sellBuyerTokens(uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_overflow_expr.c28fa9f1",
+    "template": "no_overflow_expr",
+    "family": "arithmetic",
+    "title": "sellIssuerTokens(uint256): param:amount * storage:premium does not overflow uint256",
+    "functions": [
+     "sellIssuerTokens(uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.0ed65269",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setPrices(uint256,uint256,uint256) with the same inputs changes nothing",
+    "functions": [
+     "setPrices(uint256,uint256,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.1dfb8602",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setCreditStatus(bool) with the same inputs changes nothing",
+    "functions": [
+     "setCreditStatus(bool)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.844a0614",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating defineProjectWallet(address) with the same inputs changes nothing",
+    "functions": [
+     "defineProjectWallet(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.f1dcac99",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating transferOwnership(address) with the same inputs changes nothing",
+    "functions": [
+     "transferOwnership(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_wraparound_deep.162d645f",
+    "template": "no_wraparound_deep",
+    "family": "arithmetic",
+    "title": "transferIssue(address,uint256) does not wrap balanceOfIssuer[_to] around (addition), after two calls to mintIssuerToken(address,uint256)",
+    "functions": [
+     "transferIssue(address,uint256)",
+     "mintIssuerToken(address,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_wraparound_deep.9ab90878",
+    "template": "no_wraparound_deep",
+    "family": "arithmetic",
+    "title": "transferBuyer(address,uint256) does not wrap balanceOfBuyer[_to] around (addition), after two calls to mintBuyerToken(address,uint256)",
+    "functions": [
+     "transferBuyer(address,uint256)",
+     "mintBuyerToken(address,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 60.04
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt/detection/aegisns_v4/raw/cgt-2c8ab8695e13-SwapToken/discovery"
+ ],
+ "usage": {
+  "wall_s": 361.44,
+  "cpu_s": 653.45,
+  "max_rss_kb": 2982364,
+  "returncode": 0
+ }
+}

@@ -1,0 +1,251 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-d5150c92d221-EdgelessToken",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-5f7aa9101dac",
+  "files": [
+   [
+    "Target.sol",
+    "30c3fb32f42139bf1afdc7b2bea23e26b6a4496d133bbb12cbb2fd559adefdde"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "EdgelessToken"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T18:44:01Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T18:48:04Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-5f7aa9101dac",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-5f7aa9101dac",
+  "findings": [],
+  "checks": [
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.4b6685e7",
+    "functions": [
+     "approve(address,uint256)",
+     "burn()",
+     "getInterval()",
+     "lock(address,uint256)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 34 of 43 sequences before the time limit; only 34 of 43 required sequence checks produced a result; 34 sequence check(s) inconclusive: transferFrom(address,address,uint256), transfer(address,uint256) -> transferFrom(address,address,uint256), transferFrom(address,address,uint25"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.00bec165",
+    "functions": [
+     "burn()"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: burn() -> burn()"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 242.9,
+   "error": null
+  },
+  "contract": "EdgelessToken",
+  "applicability_rejections": [
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.e987e41f",
+    "functions": [
+     "burn()"
+    ],
+    "reason": "marker_set_on_every_successful_call: burned is written on some paths only: a successful call that does not set it may be repeated legitimately (rules v3)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.3b88ef57",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; currentInterval: assigned expr; balanceOf: assigned expr; balanceOf: assigned expr"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.9f0bb8a9",
+    "functions": [
+     "approve(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; allowance: assigned param:_value"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.4b6685e7",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; currentInterval: assigned expr; balanceOf: assigned expr; balanceOf: assigned expr; allowance: assigned expr"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.494da494",
+    "functions": [
+     "lock(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; currentInterval: assigned expr; locked: assigned expr"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.d6102a9c",
+    "functions": [
+     "getInterval()"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; currentInterval: assigned expr"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.3b88ef57",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "reason": "credits_a_single_entry_of_a_ledger: every credited ledger has several entries written (a transfer between accounts)"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v4/raw/cgt-d5150c92d221-EdgelessToken/discovery/discovery.json",
+  "process": {
+   "wall_s": 242.9,
+   "cpu_s": 632.91,
+   "max_rss_kb_children": 514844
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "EdgelessToken",
+  "tier2_budget_s": 60.0,
+  "static": [
+   {
+    "tier": "static",
+    "template": "predictable_randomness",
+    "family": "randomness",
+    "function": "getInterval()",
+    "name": "getInterval",
+    "sources": [
+     "block.timestamp"
+    ],
+    "sinks": [
+     "to_condition"
+    ],
+    "lines": [
+     120,
+     121,
+     123
+    ],
+    "statement": "block data ['block.timestamp'] reaches condition in getInterval: a miner or a contract calling in the same block can predict or steer the outcome"
+   }
+  ],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [
+    "0x3230bbe64eccd66f62913679c8966cf9f41166"
+   ],
+   "attacker_stub_address": null,
+   "stub_selectors": 16,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.no_free_credit.4b6685e7",
+    "template": "no_free_credit",
+    "family": "asset_consistency",
+    "title": "transferFrom(address,address,uint256) cannot increase recorded balances without payment",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transferFrom(address,address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed:  starts here and spans across multiple lines).\nWarning: Function state mutability can be restricted to pure\nsrc/Target.sol:32:3: Warning: Function state mutability can be restricted to pure\n  function assert(bool assertion) internal {\n  ^ (Relevant source part starts here and spans across multiple lines).\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_asset_consistency_no_free_credit_4b6685e7__m0.t.sol:113:59:\n    |\n113 |             bytes32 o5_s1 = keccak256(abi.encode(address((caller)), uint256(o5_s0)));\n    |                                                           ^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.00bec165",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating burn() with the same inputs changes nothing",
+    "functions": [
+     "burn()"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 2.78
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt3/detection/aegisns_v4/raw/cgt-d5150c92d221-EdgelessToken/discovery"
+ ],
+ "usage": {
+  "wall_s": 243.72,
+  "cpu_s": 634.81,
+  "max_rss_kb": 514844,
+  "returncode": 0
+ }
+}

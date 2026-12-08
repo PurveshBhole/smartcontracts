@@ -1,0 +1,66 @@
+{
+ "schema": "aegisns.phase61_repair_oracle/1",
+ "case_id": "sbh-63c4287850",
+ "contract": "BecToken",
+ "vulnerability_class": "arithmetic",
+ "requirement": {
+  "id": "bectoken.batch_transfer_no_overflow",
+  "statement": "batchTransfer(receivers, v) debits the sender by exactly receivers.length x v and creates no tokens; a product that does not fit must revert.",
+  "formal": "batchTransfer succeeds => balances'[sender] = balances[sender] - cnt*v (integers, cnt*v < 2^256) and each receiver gains exactly v",
+  "functions": [
+   "batchTransfer(address[],uint256)"
+  ],
+  "variables": [
+   "balances"
+  ]
+ },
+ "justification": [
+  {
+   "kind": "dataset_documentation",
+   "ref": "sb-heists@ac0fbc21196e smartbugs-curated/0.4.x/contracts/dataset/arithmetic/BECToken.sol: DASP category directory and @vulnerable_at_lines 264"
+  },
+  {
+   "kind": "weakness_classification",
+   "ref": "SWC-101 Integer Overflow and Underflow",
+   "url": "https://swcregistry.io/docs/SWC-101"
+  },
+  {
+   "kind": "dataset_exploit_test",
+   "ref": "sb-heists@ac0fbc21196e smartbugs-curated/0.4.x/test/arithmetic/BECToken_test.js (Hardhat): the documented exploit scenario the security tests reimplement in Foundry"
+  },
+  {
+   "kind": "incident",
+   "ref": "CVE-2018-10299 (BeautyChain 'batchOverflow', April 2018)"
+  }
+ ],
+ "legitimate_behaviour": [
+  "the deployer holds the total supply",
+  "a batch transfer of a small amount credits every receiver",
+  "transfer, approve and transferFrom work",
+  "a paused token rejects transfers",
+  "a batch with more than 20 receivers or a zero value reverts"
+ ],
+ "observations": [],
+ "tests": {
+  "security": "Security.t.sol",
+  "preservation": "Preservation.t.sol"
+ },
+ "authoring": {
+  "author": "AegisNS Phase 6.1 maintainers",
+  "written_from": [
+   "the justification references listed",
+   "the original (vulnerable) source"
+  ],
+  "independent_of": [
+   "AegisNS findings, discovery records and repair tasks",
+   "every repair tool's patches",
+   "reference fixes and corrected twins"
+  ],
+  "frozen_before_patch_evaluation": true
+ },
+ "review": {
+  "required": 2,
+  "reviews": [],
+  "adjudications": []
+ }
+}

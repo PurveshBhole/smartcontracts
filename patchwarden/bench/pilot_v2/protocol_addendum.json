@@ -1,0 +1,71 @@
+{
+ "schema": "aegisns.pilot_v2_protocol_addendum/1",
+ "created_utc": "2026-11-27T07:03:37Z",
+ "written_before_any_model_run": true,
+ "preregistration_sha256": "0433328b6781b2150073741e30310e2f569eae1530bca11b15edc39698e93b90",
+ "prompts": {
+  "module": "src/aegisns/pilot_v2/prompts.py",
+  "fingerprint": "19b17dbdb441022a0adda6e7e58036fe140a1f327d585de0c939f03d75282610",
+  "system": "You are an expert Solidity smart-contract security engineer. You fix vulnerabilities in contracts written for Solidity 0.4 and 0.5.",
+  "rules": "Rules for the fix:\n- Keep the pragma line and the contract names.\n- Do not rename or remove public or external functions or change their parameters, unless that is the fix itself.\n- Make the smallest change that removes the vulnerability; do not rewrite or reformat unrelated code.\n- Legitimate users must still be able to use the contract as intended.\n- The fixed file must compile with the compiler its pragma selects among solc 0.4.24, 0.4.25 and 0.5.0.",
+  "fix_pattern_hints": {
+   "reentrancy": [
+    "checks-effects-interactions: update the contract's state (balances, counters) before the external call",
+    "a reentrancy lock: a boolean mutex that rejects nested calls into the vulnerable function(s)",
+    "limit the external call: send Ether with transfer() (2300 gas stipend), or record what is owed and let the user withdraw it in a separate call"
+   ],
+   "arithmetic": [
+    "explicit overflow and underflow checks with require() around the vulnerable arithmetic",
+    "SafeMath-style internal functions (add, sub, mul that revert on overflow) used at the vulnerable operations",
+    "validate the inputs (bounds on amounts, prices, durations) before the arithmetic so that the overflow cannot be reached"
+   ],
+   "access_control": [
+    "an ownership check: require(msg.sender == owner), or an onlyOwner modifier, on the privileged operation",
+    "correct the initialization or the constructor so that ownership and privileged state are set once, by the deployer",
+    "correct the faulty condition or bound in the vulnerable statement so that users can act only on what is theirs"
+   ],
+   "unchecked_low_level_calls": [
+    "check the low-level call's return value and revert with require() when the call fails",
+    "use transfer() (which reverts on failure) instead of send() or call() where Ether is sent",
+    "update state only after the call is known to have succeeded, and undo or skip the update when it fails"
+   ]
+  }
+ },
+ "arm_parameters": {
+  "property_attempts": 2,
+  "rounds": 2,
+  "candidates_per_round": 3,
+  "control_attempts": 3,
+  "fresh_attacks_per_round": 1,
+  "budget": {
+   "model_calls_max": 12,
+   "wall_s_max": 1200,
+   "note": "the coding agent is limited by wall time only; its calls are counted"
+  }
+ },
+ "reply_parsing": "the last complete fenced Solidity block that defines a contract (balanced braces); for tests, one that also imports forge-std or extends Test. A reply cut off at the output limit has no complete block and yields no patch.",
+ "compile_check": "solc chosen by the grader's rule from the patched file's own pragma (0.4.24, 0.4.25, 0.5.0; none fits = does not compile), --optimize --optimize-runs 200, the file alone",
+ "property_runs": {
+  "tool": "forge test --json -vvv (Foundry 1.5.1), forge-std v1.11.0, evm shanghai, optimizer 200 runs, contract pinned to the compile-check solc, tests auto-detected 0.8.x",
+  "isolation": "no network (proxy replaced by a closed port), ffi off, no file access; tests using vm.ffi, forks, RPC, environment variables, files, broadcasts are rejected",
+  "assertion_failure": "the last reverted call is a VM assert* cheatcode (selectors from forge-std Vm.sol, 116), or nothing reverted and forge-std's failure flag is set",
+  "property_validity": "kept: test_legit_* passing and test_attack_* failing by an assertion on the original; at least one of each"
+ },
+ "smallest_patch": "fewest added plus removed lines (trailing whitespace ignored); ties: earlier candidate",
+ "budget_exhausted": "no new call or tool run starts; aegisns_v2 submits the smallest candidate that passed the gate (noting a skipped fresh attack), otherwise nothing",
+ "infrastructure_errors": "HTTP 401/403/404/429/5xx after retries or an unreachable server: the case's attempt is moved to results/pilot_v2/discarded/ and the case is re-run from the start (retryable errors after 60, 180 and 600 s; a refusal such as 403 stops the stage)",
+ "outputs": {
+  "patches": "results/pilot_v2/patches/<arm>/<case>.sol",
+  "runs": "results/pilot_v2/runs/<arm>/",
+  "calls": "results/pilot_v2/calls/<arm>/<case>/",
+  "candidates": "results/pilot_v2/candidates/"
+ },
+ "disclosed_simplifications": [
+  "no Halmos symbolic re-check in the pilot (properties are concrete tests)",
+  "no existing-template path (every property is model-drafted)"
+ ],
+ "exploratory_analyses": [
+  "gate vs grader: every AegisNS v2 candidate that got past the compile check is graded by the hidden grader after the run, and compared with the gate's verdict (not part of the decision rule)"
+ ],
+ "coding_agent": "not yet set up: its harness (sandbox, task text, settings) gets its own addendum before its first run"
+}

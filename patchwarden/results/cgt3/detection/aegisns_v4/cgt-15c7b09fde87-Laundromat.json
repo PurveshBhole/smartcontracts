@@ -1,0 +1,175 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-15c7b09fde87-Laundromat",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-7d5e1d71d8bc",
+  "files": [
+   [
+    "Target.sol",
+    "f7a97626824456df7f150f7164f227a90139e4ea4327909ce7864ae9f4dc12a2"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "Laundromat"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T21:15:43Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T21:16:11Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-7d5e1d71d8bc",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-7d5e1d71d8bc",
+  "findings": [],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "deposit(uint256,uint256)",
+     "fallback",
+     "withdrawFinal()",
+     "withdrawStart(uint256[],uint256,uint256,uint256)",
+     "withdrawStep()"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 6 sequence check(s) inconclusive: withdrawFinal(), withdrawStart(uint256[],uint256,uint256,uint256) -> withdrawFinal(), withdrawStep() -> withdrawFinal(), withdrawFinal() -> withdrawFinal(), deposit(uint256,uint256) -> withdrawFinal(), <fallback> -> withdrawFinal()"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 27.47,
+   "error": null
+  },
+  "contract": "Laundromat",
+  "applicability_rejections": [
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.781068cb",
+    "functions": [
+     "withdrawFinal()"
+    ],
+    "reason": "marker_not_reset_by_same_function: the function writes the marker more than once"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.b264de50",
+    "functions": [
+     "deposit(uint256,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; pubkeys1: assigned param:_pubkey1; pubkeys2: assigned param:_pubkey2; gotParticipants: read-modify-write (+ constant:1) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.e26dde0a",
+    "functions": [
+     "withdrawFinal()"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v4/raw/cgt-15c7b09fde87-Laundromat/discovery/discovery.json",
+  "process": {
+   "wall_s": 27.47,
+   "cpu_s": 30.9,
+   "max_rss_kb_children": 414664
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "Laundromat",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [
+    "0x600ad7b57f3e6aeee53acb8704a5ed50b60cacd6"
+   ],
+   "attacker_stub_address": "0xa77ac0de",
+   "stub_selectors": 18,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "withdrawFinal()"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "withdrawFinal()"
+      ],
+      "status": "VIOLATED",
+      "reason": "a validated violating execution was found for the property (note: the run also reported global warning:parsing-error: WARNING  Skipped ArithLib.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error))",
+      "witness_steps": [
+       {
+        "function": "withdrawFinal()",
+        "args": [],
+        "caller": "0x0637f05e02fd80100840108400000003dece02a4"
+       }
+      ]
+     }
+    ],
+    "status": "VIOLATED",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 8.01
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt3/detection/aegisns_v4/raw/cgt-15c7b09fde87-Laundromat/discovery"
+ ],
+ "usage": {
+  "wall_s": 28.25,
+  "cpu_s": 32.01,
+  "max_rss_kb": 414664,
+  "returncode": 0
+ }
+}

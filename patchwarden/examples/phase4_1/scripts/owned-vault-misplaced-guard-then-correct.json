@@ -1,0 +1,44 @@
+{
+ "schema": "patchwarden.scripted_proposals/1",
+ "note": "Pre-written proposals for the deterministic Phase 4.1 demonstration (NOT produced by a language model).",
+ "proposals": [
+  {
+   "requirement_id": "authority_integrity:owner",
+   "summary": "Only the owner may accept ownership.",
+   "edits": [
+    {
+     "file": "Target.sol",
+     "location_id": "L3",
+     "anchor": {
+      "contract": "OwnedVault",
+      "function": "acceptOwnership()",
+      "start_line": 25,
+      "end_line": 29
+     },
+     "original": "        require(msg.sender == pendingOwner, \"not proposed\");",
+     "replacement": "        require(msg.sender == owner, \"not owner\");\n        require(msg.sender == pendingOwner, \"not proposed\");",
+     "explanation": "The attacker's acceptOwnership() call is rejected."
+    }
+   ]
+  },
+  {
+   "requirement_id": "authority_integrity:owner",
+   "summary": "Only the current owner may propose a new owner.",
+   "edits": [
+    {
+     "file": "Target.sol",
+     "location_id": "L1",
+     "anchor": {
+      "contract": "OwnedVault",
+      "function": "proposeOwner(address)",
+      "start_line": 21,
+      "end_line": 23
+     },
+     "original": "        pendingOwner = next;",
+     "replacement": "        require(msg.sender == owner, \"not owner\");\n        pendingOwner = next;",
+     "explanation": "proposeOwner wrote pendingOwner for any caller."
+    }
+   ]
+  }
+ ]
+}

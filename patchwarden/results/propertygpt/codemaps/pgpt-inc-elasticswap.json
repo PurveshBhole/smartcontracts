@@ -1,0 +1,255 @@
+{
+  "schema": "aegisns.codemap/1",
+  "task_id": "pgpt-inc-elasticswap",
+  "status": "OK",
+  "error": null,
+  "contracts": {
+    "ElasticTokenSwap": {
+      "kind": "contract",
+      "deployable": true,
+      "lines": [
+        8,
+        64
+      ],
+      "inheritance": [],
+      "functions": {
+        "constructor": {
+          "name": "constructor",
+          "entry_point": true,
+          "constructor": true,
+          "span": [
+            19,
+            23
+          ],
+          "header": 19,
+          "lines": [
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "writes": [
+            {
+              "variable": "baseTokenReserve",
+              "line": 20,
+              "op": "assign",
+              "operator": null,
+              "expression": "baseTokenReserve = 1000",
+              "via": "function"
+            },
+            {
+              "variable": "quoteTokenReserve",
+              "line": 21,
+              "op": "assign",
+              "operator": null,
+              "expression": "quoteTokenReserve = 500",
+              "via": "function"
+            },
+            {
+              "variable": "baseTokenTotalSupply",
+              "line": 22,
+              "op": "assign",
+              "operator": null,
+              "expression": "baseTokenTotalSupply = 1000",
+              "via": "function"
+            }
+          ],
+          "transfers": [],
+          "calls": [],
+          "guards": [],
+          "reads": [],
+          "condition_reads": [],
+          "auth_vars": []
+        },
+        "rebase(uint256)": {
+          "name": "rebase",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            26,
+            28
+          ],
+          "header": 26,
+          "lines": [
+            26,
+            27,
+            28
+          ],
+          "writes": [
+            {
+              "variable": "baseTokenTotalSupply",
+              "line": 27,
+              "op": "assign",
+              "operator": null,
+              "expression": "baseTokenTotalSupply = newSupply",
+              "via": "function"
+            }
+          ],
+          "transfers": [],
+          "calls": [],
+          "guards": [],
+          "reads": [],
+          "condition_reads": [],
+          "auth_vars": []
+        },
+        "addLiquidity(uint256,uint256)": {
+          "name": "addLiquidity",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            31,
+            46
+          ],
+          "header": 31,
+          "lines": [
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46
+          ],
+          "writes": [
+            {
+              "variable": "baseTokenReserve",
+              "line": 39,
+              "op": "rmw",
+              "operator": "+",
+              "expression": "baseTokenReserve += baseAmount",
+              "via": "function"
+            },
+            {
+              "variable": "quoteTokenReserve",
+              "line": 40,
+              "op": "rmw",
+              "operator": "+",
+              "expression": "quoteTokenReserve += quoteAmount",
+              "via": "function"
+            },
+            {
+              "variable": "totalLiquidity",
+              "line": 42,
+              "op": "rmw",
+              "operator": "+",
+              "expression": "totalLiquidity += liquidityIssued",
+              "via": "function"
+            },
+            {
+              "variable": "liquidityBalance",
+              "line": 43,
+              "op": "rmw",
+              "operator": "+",
+              "expression": "liquidityBalance[msg.sender] += liquidityIssued",
+              "via": "function"
+            }
+          ],
+          "transfers": [],
+          "calls": [],
+          "guards": [],
+          "reads": [
+            "baseTokenReserve",
+            "liquidityBalance",
+            "quoteTokenReserve",
+            "totalLiquidity"
+          ],
+          "condition_reads": [
+            "totalLiquidity"
+          ],
+          "auth_vars": []
+        },
+        "removeLiquidity(uint256)": {
+          "name": "removeLiquidity",
+          "entry_point": true,
+          "constructor": false,
+          "span": [
+            49,
+            63
+          ],
+          "header": 49,
+          "lines": [
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "writes": [
+            {
+              "variable": "baseTokenReserve",
+              "line": 56,
+              "op": "rmw",
+              "operator": "-",
+              "expression": "baseTokenReserve -= baseAmount",
+              "via": "function"
+            },
+            {
+              "variable": "quoteTokenReserve",
+              "line": 57,
+              "op": "rmw",
+              "operator": "-",
+              "expression": "quoteTokenReserve -= quoteAmount",
+              "via": "function"
+            },
+            {
+              "variable": "totalLiquidity",
+              "line": 59,
+              "op": "rmw",
+              "operator": "-",
+              "expression": "totalLiquidity -= liquidity",
+              "via": "function"
+            },
+            {
+              "variable": "liquidityBalance",
+              "line": 60,
+              "op": "rmw",
+              "operator": "-",
+              "expression": "liquidityBalance[msg.sender] -= liquidity",
+              "via": "function"
+            }
+          ],
+          "transfers": [],
+          "calls": [],
+          "guards": [
+            {
+              "variable": "totalLiquidity",
+              "line": 51,
+              "expression": "require(bool,string)(totalLiquidity > 0,No liquidity available)"
+            }
+          ],
+          "reads": [
+            "baseTokenReserve",
+            "liquidityBalance",
+            "quoteTokenReserve",
+            "totalLiquidity"
+          ],
+          "condition_reads": [
+            "liquidityBalance",
+            "totalLiquidity"
+          ],
+          "auth_vars": []
+        }
+      }
+    }
+  }
+}

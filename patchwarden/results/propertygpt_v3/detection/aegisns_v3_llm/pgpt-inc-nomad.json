@@ -1,0 +1,196 @@
+{
+ "schema": "aegisns.propertygpt_v3_run/1",
+ "protocol_sha256": "ffebbbc6f9c79cfe16a1c2615fb4a512a535e6395569d951c058d1bd16f036b4",
+ "tool": "aegisns_v3_llm",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+ "unit_id": "pgpt-inc-nomad",
+ "code_deviations": [
+  "D4"
+ ],
+ "inputs_given": {
+  "blind_id": "in-2e2777a20155",
+  "files": [
+   [
+    "Target.sol",
+    "d7adf630c5278593c23166d996f4ce15a1d3a3a326562c1f870e05c09c609d7f"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "VulnerableContract"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T08:45:03Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-04T08:45:36Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "in-2e2777a20155",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-2e2777a20155",
+  "findings": [
+   {
+    "id": "llm.pgpt-inc-nomad.f45c3987.1",
+    "family": "state_transition",
+    "template": "llm_function",
+    "requirement": "The zero root should not be used to validate messages",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "initialize()",
+     "process(bytes32)"
+    ],
+    "observed": [
+     "messages"
+    ],
+    "sites": [],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "initialize()",
+       "caller": "0x00000000000000000000000000000000000d0000"
+      },
+      {
+       "function": "process(bytes32)",
+       "caller": "0x00000000000000000000000000000000000d0000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm_function"
+   }
+  ],
+  "checks": [
+   {
+    "family": "state_transition",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-nomad.ebb97769.4",
+    "functions": [
+     "initialize()",
+     "process(bytes32)",
+     "prove(bytes32,bytes32)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 3 sequence check(s) inconclusive: prove(bytes32,bytes32) -> process(bytes32), process(bytes32), prove(bytes32,bytes32) -> prove(bytes32,bytes32) -> process(bytes32)"
+   },
+   {
+    "family": "single_use",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-nomad.26fa5efc.3",
+    "functions": [
+     "initialize()"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "state_transition",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-nomad.420b9d49.2",
+    "functions": [
+     "prove(bytes32,bytes32)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "state_transition",
+    "template": "llm_invariant",
+    "candidate_id": "llm.pgpt-inc-nomad.fb72c382.0",
+    "functions": [
+     "initialize()",
+     "process(bytes32)",
+     "prove(bytes32,bytes32)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 3 sequence check(s) inconclusive: initialize(), process(bytes32), prove(bytes32,bytes32)"
+   },
+   {
+    "family": "state_transition",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-nomad.f45c3987.1",
+    "functions": [
+     "initialize()",
+     "process(bytes32)",
+     "prove(bytes32,bytes32)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 31.13,
+   "error": null
+  },
+  "contract": "VulnerableContract",
+  "applicability_rejections": [],
+  "discovery_path": "results/propertygpt_v3/detection/aegisns_v3_llm/raw/pgpt-inc-nomad/discovery/discovery.json",
+  "process": {
+   "wall_s": 31.13,
+   "cpu_s": 58.26,
+   "max_rss_kb_children": 351900
+  }
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "VulnerableContract",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 4,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+ "raw": [
+  "results/propertygpt_v3/detection/aegisns_v3_llm/raw/pgpt-inc-nomad/discovery"
+ ],
+ "usage": {
+  "wall_s": 32.24,
+  "cpu_s": 59.35,
+  "max_rss_kb": 351900,
+  "returncode": 0
+ }
+}

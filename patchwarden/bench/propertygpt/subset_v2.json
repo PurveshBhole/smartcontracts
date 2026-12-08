@@ -1,0 +1,892 @@
+{
+ "schema": "aegisns.pgpt_subset/1",
+ "written_utc": "2026-12-03T15:44:45Z",
+ "written_before_any_rules_v2_run": true,
+ "purpose": "the PropertyGPT RQ2 units whose benchmark data has none of the issues found in the v1 comparison; ground truth stays the benchmark's own labels (native_labels.json)",
+ "rules": {
+  "I1_no_labeled_function_in_input": "the benchmark labels one or more functions and none of them exists in the released input, so no finding can be located against the label",
+  "I2_no_function_labeled": "the benchmark names no vulnerable function (type only), so a finding cannot be located at all and any finding of a compatible type would count",
+  "I3_benchmark_says_not_reproducible": "PropertyGPT's own spreadsheet says the labeled defect is not exploitable in this contract, or that only part of the vulnerable code is provided",
+  "I4_input_contains_the_fix": "the input contains the check whose absence the benchmark's own description names as the defect"
+ },
+ "not_issues": [
+  "a defect that needs a privileged caller (the CVE descriptions say so for some units)",
+  "a defect that needs contracts the input does not contain (routers, tokens, factories): a limitation of a deploy-and-replay detector, not of the data; these units stay in",
+  "a labeled function missing when another labeled function exists (dfxFinance `flash`, monoSwap `_removeLiquidityHelper`): the label can still be located",
+  "simplified re-creations written by the PropertyGPT authors (the benchmark says the vulnerable code is provided correctly for them)"
+ ],
+ "sources": {
+  "pgpt_repo_commit": "24a80982a6d3d69ad70a114490847d4cccc0609e",
+  "sheets": {
+   "cve": {
+    "file": "RQ2 cve/CVEs_comparision.xlsx",
+    "sha256": "ae1d3418a0bfd7af75deb20e5dbd62da1c123274839348a766980d7557574e09"
+   },
+   "incident": {
+    "file": "RQ2 smartInv/assets/SmartInvRQ1 -3-.xlsx",
+    "sha256": "807ee14c8a475840fb9054a6fad7dc9bb7ed2268bbf81a225692d4c2af44a6a8"
+   }
+  },
+  "native_labels_sha256": "dace186e0a316a1359caa2b4fdfc1bf94cda4bc190fad21f4803a96b7a79d97a",
+  "units_sha256": "460ba06082d13a4ad6919472e175a84b83be66258cb9be0306d098b5c9494840"
+ },
+ "tracks": {
+  "A": {
+   "units": 13,
+   "in_subset": [
+    "pgpt-cve-2021-34273",
+    "pgpt-cve-2021-33403",
+    "pgpt-cve-2018-14085",
+    "pgpt-cve-2018-17987",
+    "pgpt-cve-2021-34272",
+    "pgpt-cve-2021-34270",
+    "pgpt-cve-2018-14087"
+   ],
+   "left_out": {
+    "pgpt-cve-2018-18425": [
+     "I4_input_contains_the_fix"
+    ],
+    "pgpt-cve-2021-3004": [
+     "I2_no_function_labeled"
+    ],
+    "pgpt-cve-2018-14089": [
+     "I4_input_contains_the_fix"
+    ],
+    "pgpt-cve-2018-17111": [
+     "I3_benchmark_says_not_reproducible"
+    ],
+    "pgpt-cve-2019-15079": [
+     "I1_no_labeled_function_in_input"
+    ],
+    "pgpt-cve-2023-26488": [
+     "I2_no_function_labeled"
+    ]
+   }
+  },
+  "B": {
+   "units": 13,
+   "in_subset": [
+    "pgpt-cve-2021-34273-orig",
+    "pgpt-cve-2021-33403-orig",
+    "pgpt-cve-2018-18425-orig",
+    "pgpt-cve-2018-14085-orig",
+    "pgpt-cve-2018-14089-orig",
+    "pgpt-cve-2018-17987-orig",
+    "pgpt-cve-2019-15079-orig",
+    "pgpt-cve-2021-34272-orig",
+    "pgpt-cve-2021-34270-orig",
+    "pgpt-cve-2018-14087-orig"
+   ],
+   "left_out": {
+    "pgpt-cve-2021-3004": [
+     "I2_no_function_labeled"
+    ],
+    "pgpt-cve-2018-17111": [
+     "I3_benchmark_says_not_reproducible"
+    ],
+    "pgpt-cve-2023-26488": [
+     "I2_no_function_labeled"
+    ]
+   }
+  },
+  "C": {
+   "units": 24,
+   "in_subset": [
+    "pgpt-inc-dfxfinance",
+    "pgpt-inc-anyswap",
+    "pgpt-inc-dodo",
+    "pgpt-inc-melo",
+    "pgpt-inc-gymnetwork",
+    "pgpt-inc-elasticswap",
+    "pgpt-inc-monoswap",
+    "pgpt-inc-nimbus",
+    "pgpt-inc-vtf",
+    "pgpt-inc-nomad",
+    "pgpt-inc-fortressloan",
+    "pgpt-inc-shadowfinance",
+    "pgpt-inc-revest",
+    "pgpt-inc-cartel",
+    "pgpt-inc-sushiswap",
+    "pgpt-inc-ragnarok",
+    "pgpt-inc-templedao",
+    "pgpt-inc-babyswap"
+   ],
+   "left_out": {
+    "pgpt-inc-bancor": [
+     "I4_input_contains_the_fix"
+    ],
+    "pgpt-inc-beautychain": [
+     "I1_no_labeled_function_in_input"
+    ],
+    "pgpt-inc-bgld": [
+     "I1_no_labeled_function_in_input"
+    ],
+    "pgpt-inc-eulerfinance": [
+     "I3_benchmark_says_not_reproducible"
+    ],
+    "pgpt-inc-umbrella": [
+     "I1_no_labeled_function_in_input"
+    ],
+    "pgpt-inc-chainswap": [
+     "I1_no_labeled_function_in_input"
+    ]
+   }
+  }
+ },
+ "units": [
+  {
+   "unit_id": "pgpt-cve-2021-34273",
+   "tracks": [
+    "A"
+   ],
+   "benchmark_functions": [
+    "owned"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "c5cdc4f1ad1d5dc67c7ab7b179d37daf53398d9102bbb11ba3b60c1147972f9a",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-cve-2021-34273-orig",
+   "tracks": [
+    "B"
+   ],
+   "benchmark_functions": [
+    "owned"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "eb9a183ab7d196fa7a66f7a0ef4936c69f1e78b1122b1c4182ebbaaadb05030a",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-cve-2021-33403",
+   "tracks": [
+    "A"
+   ],
+   "benchmark_functions": [
+    "transfer"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "3afcfa3709eab8844eacb0d0bd1c693f8551700fa919ee385498b66d3eeb9b8a",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-cve-2021-33403-orig",
+   "tracks": [
+    "B"
+   ],
+   "benchmark_functions": [
+    "transfer"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "d0b6daecae0d5722fdfce8afbfeb0b02bb9f0b74c3929e4a26c49c0fdbdf983c",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-cve-2018-18425",
+   "tracks": [
+    "A"
+   ],
+   "benchmark_functions": [
+    "doAirdrop"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [
+    {
+     "rule": "I4_input_contains_the_fix",
+     "evidence": [
+      {
+       "source": "RQ2 cve/CVEs_comparision.xlsx",
+       "row": "CVE-2018-18425",
+       "column": "Description",
+       "quote": "doAirdrop 功能不检查空投量与代币总供应量之间的数值关系"
+      },
+      {
+       "source": "analysed input",
+       "line": 88,
+       "quote": "require(totalDistributed.add(amount) <= totalSupply, \"Would exceed total supply\");"
+      }
+     ],
+     "reading": "the description says doAirdrop does not check the airdrop amount against the total supply; the port (PropertyGPT's simplified 0.6.12 version) checks exactly that"
+    }
+   ],
+   "input_sha256": "02ffb49fcf22318e46bbeae0f413b1735447934edb15e315ed812d75629a0cc8",
+   "in_subset": false
+  },
+  {
+   "unit_id": "pgpt-cve-2018-18425-orig",
+   "tracks": [
+    "B"
+   ],
+   "benchmark_functions": [
+    "doAirdrop"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "1fd22b15bf6a22c6096d683590d9dbb78e7a0eade54f8250d6330e34730258e3",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-cve-2021-3004",
+   "tracks": [
+    "A",
+    "B"
+   ],
+   "benchmark_functions": [],
+   "labeled_functions_missing_from_input": [],
+   "issues": [
+    {
+     "rule": "I2_no_function_labeled",
+     "evidence": "benchmark type 'logic error', no function named"
+    }
+   ],
+   "input_sha256": "d5014d5ad7c3b925e5e82f13144fef44064368c995117c4c2f945d856c474fc9",
+   "in_subset": false
+  },
+  {
+   "unit_id": "pgpt-cve-2018-14085",
+   "tracks": [
+    "A"
+   ],
+   "benchmark_functions": [
+    "sweep"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "897c6dc7ba40c54a4261fbf46a233964a818fd3fb0348b4305ac32d31975f6ac",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-cve-2018-14085-orig",
+   "tracks": [
+    "B"
+   ],
+   "benchmark_functions": [
+    "sweep"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "ee835bf4d6f6455809b87f77af47bf7fca2d8afa5f94152ec8f57cfe08ccd86c",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-cve-2018-14089",
+   "tracks": [
+    "A"
+   ],
+   "benchmark_functions": [
+    "transferFrom"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [
+    {
+     "rule": "I4_input_contains_the_fix",
+     "evidence": [
+      {
+       "source": "RQ2 cve/CVEs_comparision.xlsx",
+       "row": "CVE-2018-14089",
+       "column": "Description",
+       "quote": "bool sufficientAllowance = allowance <= _value;"
+      },
+      {
+       "source": "analysed input",
+       "line": 24,
+       "quote": "bool sufficientFunds = fromBalance >= _value;"
+      },
+      {
+       "source": "analysed input",
+       "line": 25,
+       "quote": "bool sufficientAllowance = allowance >= _value;"
+      }
+     ],
+     "reading": "the description quotes the inverted comparisons as the defect; the port has them the right way round"
+    }
+   ],
+   "input_sha256": "a1a1a4f558a393f957dd3bc81fee2f32ea5f12dbc13ceaff2b63e08f3c3d2b7e",
+   "in_subset": false
+  },
+  {
+   "unit_id": "pgpt-cve-2018-14089-orig",
+   "tracks": [
+    "B"
+   ],
+   "benchmark_functions": [
+    "transferFrom"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "72e7313e6e53de35c9713f131c16d13ae5700add55d3c9a76305ca2d62bae889",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-cve-2018-17111",
+   "tracks": [
+    "A",
+    "B"
+   ],
+   "benchmark_functions": [
+    "onlyOwner"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [
+    {
+     "rule": "I3_benchmark_says_not_reproducible",
+     "evidence": [
+      {
+       "source": "RQ2 cve/CVEs_comparision.xlsx",
+       "row": "CVE-2018-17111",
+       "column": "Description",
+       "quote": "This bug is not exploitable, because the code does not use this modifier."
+      }
+     ],
+     "reading": "the CVE description quoted by the benchmark says the faulty onlyOwner modifier is used by no function"
+    }
+   ],
+   "input_sha256": "89942da895356706ed3b4366779ba7a7cc6c49cc6c720fd11783e0e9b2ca8523",
+   "in_subset": false
+  },
+  {
+   "unit_id": "pgpt-cve-2018-17987",
+   "tracks": [
+    "A"
+   ],
+   "benchmark_functions": [
+    "determineWinner"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "5791538c267bf6e6746a4b0c757b5234606b462159a7d18198a0d3ed4ac1f9b6",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-cve-2018-17987-orig",
+   "tracks": [
+    "B"
+   ],
+   "benchmark_functions": [
+    "determineWinner"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "0759180732fa249c83f2c94cd56d33a2d6db8605c6c213fae7e15ab86a480e66",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-cve-2019-15079",
+   "tracks": [
+    "A"
+   ],
+   "benchmark_functions": [
+    "EAI_TokenERC20"
+   ],
+   "labeled_functions_missing_from_input": [
+    "EAI_TokenERC20"
+   ],
+   "issues": [
+    {
+     "rule": "I1_no_labeled_function_in_input",
+     "evidence": "labeled ['EAI_TokenERC20']; not declared in the input: ['EAI_TokenERC20']"
+    }
+   ],
+   "input_sha256": "22c5b9544169485f370e104a652bb7aa6c2273a5359297db0985532389296c09",
+   "in_subset": false
+  },
+  {
+   "unit_id": "pgpt-cve-2019-15079-orig",
+   "tracks": [
+    "B"
+   ],
+   "benchmark_functions": [
+    "EAI_TokenERC20"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "04f4946e164401a5af02c8616c5dc97ebb4a7ce53514748e9e53a025a4f8fbcf",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-cve-2023-26488",
+   "tracks": [
+    "A",
+    "B"
+   ],
+   "benchmark_functions": [],
+   "labeled_functions_missing_from_input": [],
+   "issues": [
+    {
+     "rule": "I2_no_function_labeled",
+     "evidence": "benchmark type 'logic error', no function named"
+    }
+   ],
+   "input_sha256": "01c04348897395c58972599b94139f1ad7fc88ae1fc448336cb21032f50cc299",
+   "in_subset": false
+  },
+  {
+   "unit_id": "pgpt-cve-2021-34272",
+   "tracks": [
+    "A"
+   ],
+   "benchmark_functions": [
+    "owned"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "c5cdc4f1ad1d5dc67c7ab7b179d37daf53398d9102bbb11ba3b60c1147972f9a",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-cve-2021-34272-orig",
+   "tracks": [
+    "B"
+   ],
+   "benchmark_functions": [
+    "owned"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "7b5138bc982fd72610aa76003496f49cc3cfa7c33be141597dc72d708b366723",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-cve-2021-34270",
+   "tracks": [
+    "A"
+   ],
+   "benchmark_functions": [
+    "mintToken"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "82288ca7b24b001f4c05c953c480c5e83b521d2c5f029638b411426ea6520b78",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-cve-2021-34270-orig",
+   "tracks": [
+    "B"
+   ],
+   "benchmark_functions": [
+    "mintToken"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "92e94e38555648ac810bd2ff6eb5a4dec58f82e4597d06d86a4990f37b059f6e",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-cve-2018-14087",
+   "tracks": [
+    "A"
+   ],
+   "benchmark_functions": [
+    "fallback"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "0df19607f5c9b1bb3bee45ec8dd13a814c1f93b664d87137b622429dba45a497",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-cve-2018-14087-orig",
+   "tracks": [
+    "B"
+   ],
+   "benchmark_functions": [
+    "fallback"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "7df0723c7765def4db375c3e1c95f54d4b7e607fe041d88333e53c6fc3db7369",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-inc-dfxfinance",
+   "tracks": [
+    "C"
+   ],
+   "benchmark_functions": [
+    "flash",
+    "deposit"
+   ],
+   "labeled_functions_missing_from_input": [
+    "flash"
+   ],
+   "issues": [],
+   "input_sha256": "6c35b1ba263c488616fb2e4747e1f7477c0f5e2eec55f2394e7c29fa8f335011",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-inc-anyswap",
+   "tracks": [
+    "C"
+   ],
+   "benchmark_functions": [
+    "anySwapOutUnderlyingWithPermit"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "e958f8b5d765724d5081c1bdfa06fffbb0c01034be85ec32d476d68da621371a",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-inc-dodo",
+   "tracks": [
+    "C"
+   ],
+   "benchmark_functions": [
+    "init"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "c0c6bd4c6ad56daaabaa5e09f147640143b26513014b34ac0ecf5c4118608f63",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-inc-bancor",
+   "tracks": [
+    "C"
+   ],
+   "benchmark_functions": [
+    "safeTransferFrom"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [
+    {
+     "rule": "I4_input_contains_the_fix",
+     "evidence": [
+      {
+       "source": "RQ2 smartInv/assets/SmartInvRQ1 -3-.xlsx",
+       "row": "Bancor",
+       "column": "Analysis",
+       "quote": "導致任何人皆可呼叫此函數，將他人的 Token 轉移"
+      },
+      {
+       "source": "analysed input",
+       "line": 33,
+       "quote": "transferFrom(_from, _to, _value);"
+      },
+      {
+       "source": "analysed input",
+       "line": 22,
+       "quote": "require(allowance[from][msg.sender] >= value, \"Insufficient allowance\");"
+      }
+     ],
+     "reading": "the analysis says anyone can call safeTransferFrom to move other people's tokens; in the input safeTransferFrom makes an internal call to transferFrom, which requires the caller's own allowance from _from"
+    }
+   ],
+   "input_sha256": "6c92527747aec28b8fab29680bfb9322a12058f58296c20fb758f60a9eebb599",
+   "in_subset": false
+  },
+  {
+   "unit_id": "pgpt-inc-beautychain",
+   "tracks": [
+    "C"
+   ],
+   "benchmark_functions": [
+    "batchTransfer"
+   ],
+   "labeled_functions_missing_from_input": [
+    "batchTransfer"
+   ],
+   "issues": [
+    {
+     "rule": "I1_no_labeled_function_in_input",
+     "evidence": "labeled ['batchTransfer']; not declared in the input: ['batchTransfer']"
+    }
+   ],
+   "input_sha256": "bfab63b9d0512d89c737cce90f5ddd655d02085d875e92373977507638b49ef6",
+   "in_subset": false
+  },
+  {
+   "unit_id": "pgpt-inc-melo",
+   "tracks": [
+    "C"
+   ],
+   "benchmark_functions": [
+    "mint"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "06bbbf88968e9912e8dd751fbc696cd5bd3b4f7e1cc06caccc72ad861ebcb257",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-inc-bgld",
+   "tracks": [
+    "C"
+   ],
+   "benchmark_functions": [
+    "_transfer"
+   ],
+   "labeled_functions_missing_from_input": [
+    "_transfer"
+   ],
+   "issues": [
+    {
+     "rule": "I1_no_labeled_function_in_input",
+     "evidence": "labeled ['_transfer']; not declared in the input: ['_transfer']"
+    }
+   ],
+   "input_sha256": "7af00bb28a6a187a8ff48ade68f98aa29ecad4beef0a4d7b08b12491e5391b39",
+   "in_subset": false
+  },
+  {
+   "unit_id": "pgpt-inc-gymnetwork",
+   "tracks": [
+    "C"
+   ],
+   "benchmark_functions": [
+    "depositFromOtherContract"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "b2c0ccb6f873a551dcab8e8c42c5b287dcf511444d3c3c9d68ac85c787c1dc82",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-inc-elasticswap",
+   "tracks": [
+    "C"
+   ],
+   "benchmark_functions": [
+    "addLiquidity",
+    "removeLiquidity"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "032e6be8b2b66a3d48d0f6e0a925c30042068709c76b27ca440f150d7af3bbbe",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-inc-eulerfinance",
+   "tracks": [
+    "C"
+   ],
+   "benchmark_functions": [
+    "donateToReserves"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [
+    {
+     "rule": "I3_benchmark_says_not_reproducible",
+     "evidence": [
+      {
+       "source": "RQ2 smartInv/assets/SmartInvRQ1 -3-.xlsx",
+       "row": "EulerFinance",
+       "column": "propertyGPT",
+       "quote": "Only part of the vulnerability core code can be provided"
+      }
+     ],
+     "reading": "the benchmark's own note for the code given to PropertyGPT"
+    }
+   ],
+   "input_sha256": "6a0120211036b83b2174302ca1988f2b4fb93ef92ac4f598e5482f77bd0bf4b7",
+   "in_subset": false
+  },
+  {
+   "unit_id": "pgpt-inc-monoswap",
+   "tracks": [
+    "C"
+   ],
+   "benchmark_functions": [
+    "removeLiquidity",
+    "_removeLiquidityHelper"
+   ],
+   "labeled_functions_missing_from_input": [
+    "_removeLiquidityHelper"
+   ],
+   "issues": [],
+   "input_sha256": "936fe310017a422c499ffb5a06f782a7654391a01b36778cc3efe245587d1a21",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-inc-nimbus",
+   "tracks": [
+    "C"
+   ],
+   "benchmark_functions": [
+    "swap"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "2145395c9b24471d406861c4017979dd8049f23a7618fa579b896250188b8922",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-inc-vtf",
+   "tracks": [
+    "C"
+   ],
+   "benchmark_functions": [
+    "updateUserBalance"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "1651ef2716891560fbf1cc8313a879f8a34e240d20a74af814cca5cacc56da1e",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-inc-nomad",
+   "tracks": [
+    "C"
+   ],
+   "benchmark_functions": [
+    "initialize",
+    "process"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "d7adf630c5278593c23166d996f4ce15a1d3a3a326562c1f870e05c09c609d7f",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-inc-umbrella",
+   "tracks": [
+    "C"
+   ],
+   "benchmark_functions": [
+    "_withdraw"
+   ],
+   "labeled_functions_missing_from_input": [
+    "_withdraw"
+   ],
+   "issues": [
+    {
+     "rule": "I1_no_labeled_function_in_input",
+     "evidence": "labeled ['_withdraw']; not declared in the input: ['_withdraw']"
+    }
+   ],
+   "input_sha256": "b7b6d414770cd78562a7a2fc6ce7e7bf5a8ced38f6f206a4ff14dd6d93b89847",
+   "in_subset": false
+  },
+  {
+   "unit_id": "pgpt-inc-fortressloan",
+   "tracks": [
+    "C"
+   ],
+   "benchmark_functions": [
+    "submit"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "ebb6266c59403334312b13e57a1f7f4fdc8d16a76790bf2be892d373fa203a3f",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-inc-shadowfinance",
+   "tracks": [
+    "C"
+   ],
+   "benchmark_functions": [
+    "burn"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "8e7cacd080c7697faf0f3e13b0720db89d3800426b4a2b068e0d1037231d15db",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-inc-revest",
+   "tracks": [
+    "C"
+   ],
+   "benchmark_functions": [
+    "handleMultipleDeposits"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "7b0f0bfef51d382cf72692a13df5387f0a917017954dfa7867c85668f31008b8",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-inc-cartel",
+   "tracks": [
+    "C"
+   ],
+   "benchmark_functions": [
+    "transferFrom",
+    "_approve"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "b27717e970a82e38634fa867d09372e29432088a3973fafb207463760bc08aeb",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-inc-sushiswap",
+   "tracks": [
+    "C"
+   ],
+   "benchmark_functions": [
+    "batch"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "52db2d9afd4c0d63a153c0cdec7bc0038fdb0378604e7c78c70303a4d03cc78c",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-inc-chainswap",
+   "tracks": [
+    "C"
+   ],
+   "benchmark_functions": [
+    "authQuotaOf"
+   ],
+   "labeled_functions_missing_from_input": [
+    "authQuotaOf"
+   ],
+   "issues": [
+    {
+     "rule": "I1_no_labeled_function_in_input",
+     "evidence": "labeled ['authQuotaOf']; not declared in the input: ['authQuotaOf']"
+    }
+   ],
+   "input_sha256": "b38606980db885c97f694f9d20ba331fb12fcccb9ff15397a1979f9d90683e85",
+   "in_subset": false
+  },
+  {
+   "unit_id": "pgpt-inc-ragnarok",
+   "tracks": [
+    "C"
+   ],
+   "benchmark_functions": [
+    "transferOwnership"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "052957c848ae22eacf0e3b31ec0e416e41632b674313df079e2d8a4c571f1d22",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-inc-templedao",
+   "tracks": [
+    "C"
+   ],
+   "benchmark_functions": [
+    "migrateStake"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "cf02ec9688f12b53ff907e38717aea1701abc54288fb3357448900575b56e34e",
+   "in_subset": true
+  },
+  {
+   "unit_id": "pgpt-inc-babyswap",
+   "tracks": [
+    "C"
+   ],
+   "benchmark_functions": [
+    "swapExactTokensForTokens"
+   ],
+   "labeled_functions_missing_from_input": [],
+   "issues": [],
+   "input_sha256": "d9085682a91cae12ed1e542afcb1370b371a02333d83ff43052e4987869d838c",
+   "in_subset": true
+  }
+ ]
+}

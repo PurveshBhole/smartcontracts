@@ -1,0 +1,166 @@
+{
+  "schema": "aegisns.propertygpt_tool_run/1",
+  "protocol_sha256": "ed212005738e6068928085e60a82d8496ec615da7d7d6f4d8d80605d1ba2a7f5",
+  "tool": "aegisns",
+  "tool_info": {
+    "name": "aegisns",
+    "kind": "detection",
+    "repository": "this repository",
+    "pinned": "rules hash f0acc0e40298cddf (frozen at Phase 3.1)",
+    "license": "-",
+    "documented_inputs": "the blind task view (sanitized sources, compiler)",
+    "documented_requirements": "Slither, Halmos/Z3, Foundry",
+    "scope": [
+      "access_control",
+      "arithmetic",
+      "state_transition",
+      "accounting",
+      "multi_transaction"
+    ],
+    "inspected": "frozen detector; Phase 3.1 protocol (hard per-contract limit)",
+    "notes": []
+  },
+  "unit_id": "pgpt-inc-elasticswap",
+  "inputs_given": {
+    "blind_id": "in-cdbe7d0922ae",
+    "files": [
+      [
+        "Target.sol",
+        "032e6be8b2b66a3d48d0f6e0a925c30042068709c76b27ca440f150d7af3bbbe"
+      ]
+    ],
+    "entry_file": "Target.sol",
+    "compiler": {
+      "evm_version": null,
+      "optimizer": false,
+      "optimizer_runs": 200,
+      "version": "0.8.0"
+    },
+    "contract_candidates": [
+      "ElasticTokenSwap"
+    ]
+  },
+  "constraints": {
+    "sequential": true,
+    "cpus": "0,1",
+    "address_space_limit_bytes": 8589934592,
+    "budget_s": 240.0
+  },
+  "started_utc": "2026-12-03T14:45:07Z",
+  "status": "EXECUTED",
+  "finished_utc": "2026-12-03T14:45:13Z",
+  "findings_record": {
+    "schema": "aegisns.findings/1",
+    "tool": {
+      "name": "aegisns",
+      "version": "rules f0acc0e40298cddf",
+      "config": {
+        "time_limit_s": 240.0,
+        "mode": "blind"
+      }
+    },
+    "case_id": "in-cdbe7d0922ae",
+    "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-cdbe7d0922ae",
+    "findings": [],
+    "checks": [
+      {
+        "family": "idempotency",
+        "template": "idempotent",
+        "candidate_id": "idempotency.idempotent.345c7996",
+        "functions": [
+          "rebase(uint256)"
+        ],
+        "status": "decided",
+        "outcome": "held",
+        "budget_status": "completed",
+        "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+      }
+    ],
+    "run": {
+      "status": "completed",
+      "wall_s": 5.75,
+      "error": null
+    },
+    "contract": "ElasticTokenSwap",
+    "applicability_rejections": [
+      {
+        "family": "account_isolation",
+        "template": "account_isolation",
+        "candidate_id": "asset_consistency.account_isolation.8dae969b",
+        "functions": [
+          "removeLiquidity(uint256)"
+        ],
+        "reason": "victim_can_be_funded: no parameter-less payable credit function to fund a second account in the initial state"
+      },
+      {
+        "family": "arithmetic",
+        "template": "no_wraparound",
+        "candidate_id": "arithmetic.no_wraparound.47d714e6",
+        "functions": [
+          "addLiquidity(uint256,uint256)"
+        ],
+        "reason": "wrapping_arithmetic_possible: solc 0.8 >= 0.8 and the update is checked: an overflow/underflow reverts instead of wrapping"
+      },
+      {
+        "family": "arithmetic",
+        "template": "no_wraparound",
+        "candidate_id": "arithmetic.no_wraparound.114a4cb6",
+        "functions": [
+          "addLiquidity(uint256,uint256)"
+        ],
+        "reason": "wrapping_arithmetic_possible: solc 0.8 >= 0.8 and the update is checked: an overflow/underflow reverts instead of wrapping"
+      },
+      {
+        "family": "arithmetic",
+        "template": "no_wraparound",
+        "candidate_id": "arithmetic.no_wraparound.53dfb4bb",
+        "functions": [
+          "removeLiquidity(uint256)"
+        ],
+        "reason": "wrapping_arithmetic_possible: solc 0.8 >= 0.8 and the update is checked: an overflow/underflow reverts instead of wrapping"
+      },
+      {
+        "family": "arithmetic",
+        "template": "no_wraparound",
+        "candidate_id": "arithmetic.no_wraparound.7c6e7351",
+        "functions": [
+          "removeLiquidity(uint256)"
+        ],
+        "reason": "wrapping_arithmetic_possible: solc 0.8 >= 0.8 and the update is checked: an overflow/underflow reverts instead of wrapping"
+      },
+      {
+        "family": "idempotency",
+        "template": "idempotent",
+        "candidate_id": "idempotency.idempotent.e4e35d85",
+        "functions": [
+          "addLiquidity(uint256,uint256)"
+        ],
+        "reason": "assigns_from_inputs: no observable assignment from inputs/constants; baseTokenReserve: read-modify-write (+ param:baseAmount) accumulates on every call; quoteTokenReserve: read-modify-write (+ param:quoteAmount) accumulates on every call; totalLiquidity: read-modify-write (+ other) accumulates on ev"
+      },
+      {
+        "family": "idempotency",
+        "template": "idempotent",
+        "candidate_id": "idempotency.idempotent.13100148",
+        "functions": [
+          "removeLiquidity(uint256)"
+        ],
+        "reason": "assigns_from_inputs: no observable assignment from inputs/constants; baseTokenReserve: read-modify-write (- other) accumulates on every call; quoteTokenReserve: read-modify-write (- other) accumulates on every call; totalLiquidity: read-modify-write (- param:liquidity) accumulates on every call; liq"
+      }
+    ],
+    "discovery_path": "results/propertygpt/detection/aegisns/raw/pgpt-inc-elasticswap/discovery/discovery.json",
+    "process": {
+      "wall_s": 5.75,
+      "cpu_s": 5.62,
+      "max_rss_kb_children": 318264
+    }
+  },
+  "raw": [
+    "results/propertygpt/detection/aegisns/raw/pgpt-inc-elasticswap/discovery"
+  ],
+  "usage": {
+    "wall_s": 6.18,
+    "cpu_s": 6.22,
+    "max_rss_kb": 318264,
+    "returncode": 0
+  }
+}

@@ -1,0 +1,165 @@
+{
+ "schema": "aegisns.cgt2_run/1",
+ "protocol_sha256": "b599052261617bafb6d962d6bfc75da64c72bd053225b3299b2da22598018765",
+ "tool": "aegisns_v5",
+ "role": "sample",
+ "unit_id": "cgt-a585aed1d179-WithdrawDAO",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-4c503d27caea",
+  "files": [
+   [
+    "Target.sol",
+    "80b0e32da97d6993869563cfa288feb699198af09dde62e2fee3e494cd0a3768"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "WithdrawDAO"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T19:48:10Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T19:48:24Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-4c503d27caea",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt2_mat/cg-4c503d27caea",
+  "findings": [
+   {
+    "id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "requirement": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "trusteeWithdraw()"
+    ],
+    "observed": [],
+    "sites": [
+     {
+      "line": 21,
+      "function": "trusteeWithdraw()",
+      "step_function": "trusteeWithdraw()",
+      "role": "direct",
+      "kind": "transfer",
+      "expression": "trustee.send((this.balance + mainDAO.balanceOf(this)) - mainDAO.totalSupply())",
+      "variable": null
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "trusteeWithdraw()",
+       "caller": "0x0000000000000000000000000000000000010000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "trusteeWithdraw()",
+     "withdraw()"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 13.78,
+   "error": null
+  },
+  "contract": "WithdrawDAO",
+  "applicability_rejections": [],
+  "discovery_path": "results/cgt2/detection/aegisns_v5/raw/cgt-a585aed1d179-WithdrawDAO/discovery/discovery.json",
+  "process": {
+   "wall_s": 13.78,
+   "cpu_s": 13.63,
+   "max_rss_kb_children": 333304
+  },
+  "raw_sources_removed": [
+   {
+    "path": "discovery/replays/x0/replay_1/src/Target.sol",
+    "sha256": "80b0e32da97d6993869563cfa288feb699198af09dde62e2fee3e494cd0a3768",
+    "is_the_input": true
+   }
+  ]
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "WithdrawDAO",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [
+    "0x1ca6abd14d30affe533b24d7a21bff4c2d5e1f3b",
+    "0x98dac39fdcc5c9a8dfc6f63898b62704806851b4"
+   ],
+   "attacker_stub_address": null,
+   "stub_selectors": 7,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 0.0,
+  "rules_v5": {
+   "new_candidates": [],
+   "dropped_as_v4_duplicates": 0,
+   "rule_errors": [],
+   "tail": null,
+   "modular_tier": "v4's candidates only"
+  }
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd",
+ "raw": [
+  "results/cgt2/detection/aegisns_v5/raw/cgt-a585aed1d179-WithdrawDAO/discovery"
+ ],
+ "usage": {
+  "wall_s": 14.33,
+  "cpu_s": 14.46,
+  "max_rss_kb": 333304,
+  "returncode": 0
+ }
+}

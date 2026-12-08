@@ -1,0 +1,573 @@
+{
+ "schema": "aegisns.propertygpt_v4_run/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4_norag_glm",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-fortressloan",
+ "code_deviations": [
+  "V4-D2"
+ ],
+ "inputs_given": {
+  "blind_id": "in-7b539883b02e",
+  "files": [
+   [
+    "Target.sol",
+    "ebb6266c59403334312b13e57a1f7f4fdc8d16a76790bf2be892d373fa203a3f"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "VulnerableSubmit"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T18:53:35Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-04T18:54:35Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "in-7b539883b02e",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-7b539883b02e",
+  "findings": [
+   {
+    "id": "llm4.pgpt-inc-fortressloan.0afabb2d.4",
+    "family": "authorization",
+    "template": "llm4_function",
+    "requirement": "submit must have no effect when successfully invoked by any account other than the deployer.",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "submit(uint256,string)"
+    ],
+    "observed": [
+     "lastDataTimestamp"
+    ],
+    "sites": [
+     {
+      "line": 14,
+      "function": "submit(uint256,string)",
+      "step_function": "submit(uint256,string)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "lastDataTimestamp = _dataTimestamp",
+      "variable": "lastDataTimestamp"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "submit(uint256,string)",
+       "caller": "0x0046850000040001118001000090000000000002"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_function"
+   },
+   {
+    "id": "llm4.pgpt-inc-fortressloan.1b16d8e3.5",
+    "family": "state_transition",
+    "template": "llm4_transition",
+    "requirement": "The data-feed timestamp must not advance as a result of attacker activity.",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "submit(uint256,string)"
+    ],
+    "observed": [
+     "lastDataTimestamp"
+    ],
+    "sites": [
+     {
+      "line": 14,
+      "function": "submit(uint256,string)",
+      "step_function": "submit(uint256,string)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "lastDataTimestamp = _dataTimestamp",
+      "variable": "lastDataTimestamp"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "submit(uint256,string)",
+       "caller": "0x0046850000040001118001000090000000000002"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_transition"
+   },
+   {
+    "id": "llm4.pgpt-inc-fortressloan.2b5ba11b.3",
+    "family": "authorization",
+    "template": "llm4_function",
+    "requirement": "A submission carrying a newer timestamp from an unauthorized account must not be accepted.",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "submit(uint256,string)"
+    ],
+    "observed": [
+     "lastDataTimestamp"
+    ],
+    "sites": [
+     {
+      "line": 14,
+      "function": "submit(uint256,string)",
+      "step_function": "submit(uint256,string)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "lastDataTimestamp = _dataTimestamp",
+      "variable": "lastDataTimestamp"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "submit(uint256,string)",
+       "caller": "0x0046850000040001118001000090000000000002"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_function"
+   },
+   {
+    "id": "llm4.pgpt-inc-fortressloan.5b108d0e.2",
+    "family": "authorization",
+    "template": "llm4_function",
+    "requirement": "A successful submit call by the attacker must not change lastDataTimestamp.",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "submit(uint256,string)"
+    ],
+    "observed": [
+     "lastDataTimestamp"
+    ],
+    "sites": [
+     {
+      "line": 14,
+      "function": "submit(uint256,string)",
+      "step_function": "submit(uint256,string)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "lastDataTimestamp = _dataTimestamp",
+      "variable": "lastDataTimestamp"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "submit(uint256,string)",
+       "caller": "0x0046850000040001118001000090000000000002"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_function"
+   },
+   {
+    "id": "llm4.pgpt-inc-fortressloan.da23a424.6",
+    "family": "state_transition",
+    "template": "llm4_function",
+    "requirement": "A successful submit call by the attacker must not move the feed state machine forward.",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "submit(uint256,string)"
+    ],
+    "observed": [
+     "lastDataTimestamp"
+    ],
+    "sites": [
+     {
+      "line": 14,
+      "function": "submit(uint256,string)",
+      "step_function": "submit(uint256,string)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "lastDataTimestamp = _dataTimestamp",
+      "variable": "lastDataTimestamp"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "submit(uint256,string)",
+       "caller": "0x0046850000040001118001000090000000000002"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_function"
+   },
+   {
+    "id": "llm4.pgpt-inc-fortressloan.9cc62c37.0",
+    "family": "authorization",
+    "template": "llm4_transition",
+    "requirement": "Any successful call by a non-privileged account must leave lastDataTimestamp unchanged.",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "submit(uint256,string)"
+    ],
+    "observed": [
+     "lastDataTimestamp"
+    ],
+    "sites": [
+     {
+      "line": 14,
+      "function": "submit(uint256,string)",
+      "step_function": "submit(uint256,string)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "lastDataTimestamp = _dataTimestamp",
+      "variable": "lastDataTimestamp"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "submit(uint256,string)",
+       "caller": "0x0046850000040001118001000090000000000002"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_transition"
+   },
+   {
+    "id": "llm4.pgpt-inc-fortressloan.e0ceef01.1",
+    "family": "authorization",
+    "template": "llm4_transition",
+    "requirement": "lastDataTimestamp may only be modified by the privileged deployer account.",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "submit(uint256,string)"
+    ],
+    "observed": [
+     "lastDataTimestamp"
+    ],
+    "sites": [
+     {
+      "line": 14,
+      "function": "submit(uint256,string)",
+      "step_function": "submit(uint256,string)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "lastDataTimestamp = _dataTimestamp",
+      "variable": "lastDataTimestamp"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "submit(uint256,string)",
+       "caller": "0x0046850000040001118001000090000000000002"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_transition"
+   }
+  ],
+  "checks": [
+   {
+    "family": "authorization",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-fortressloan.0afabb2d.4",
+    "functions": [
+     "submit(uint256,string)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "state_transition",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-fortressloan.1b16d8e3.5",
+    "functions": [
+     "submit(uint256,string)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "asset_outflow",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-fortressloan.a9eda300.10",
+    "functions": [
+     "submit(uint256,string)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "asset_outflow",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-fortressloan.74f6d3d5.9",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "authorization",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-fortressloan.2b5ba11b.3",
+    "functions": [
+     "submit(uint256,string)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "authorization",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-fortressloan.5b108d0e.2",
+    "functions": [
+     "submit(uint256,string)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "state_transition",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-fortressloan.da23a424.6",
+    "functions": [
+     "submit(uint256,string)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-fortressloan.fa8ed6c0.8",
+    "functions": [
+     "submit(uint256,string)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "authorization",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-fortressloan.9cc62c37.0",
+    "functions": [
+     "submit(uint256,string)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-fortressloan.b650766f.7",
+    "functions": [
+     "submit(uint256,string)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "authorization",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-fortressloan.e0ceef01.1",
+    "functions": [
+     "submit(uint256,string)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 58.98,
+   "error": null
+  },
+  "contract": "VulnerableSubmit",
+  "applicability_rejections": [],
+  "discovery_path": "results/propertygpt_v4/detection/aegisns_v4_norag_glm/raw/pgpt-inc-fortressloan/discovery/discovery.json",
+  "process": {
+   "wall_s": 58.98,
+   "cpu_s": 98.68,
+   "max_rss_kb_children": 342984
+  }
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "VulnerableSubmit",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 2,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-fortressloan.a9eda300.10",
+    "template": "llm4_function",
+    "family": "model_proposed.asset_outflow",
+    "title": "submit must not accept ether from the attacker.",
+    "functions": [
+     "submit(uint256,string)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "submit(uint256,string)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-fortressloan.74f6d3d5.9",
+    "template": "llm4_transition",
+    "family": "model_proposed.asset_outflow",
+    "title": "Calls by the attacker must not move ether into or out of the contract.",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-fortressloan.fa8ed6c0.8",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "A submission that passes the freshness check must record exactly the submitted timestamp.",
+    "functions": [
+     "submit(uint256,string)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "submit(uint256,string)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-fortressloan.b650766f.7",
+    "template": "llm4_transition",
+    "family": "model_proposed.accounting",
+    "title": "lastDataTimestamp must never decrease across any sequence of calls.",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "submit(uint256,string)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 9.42
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/propertygpt_v4/detection/aegisns_v4_norag_glm/raw/pgpt-inc-fortressloan/discovery"
+ ],
+ "usage": {
+  "wall_s": 59.8,
+  "cpu_s": 99.79,
+  "max_rss_kb": 342984,
+  "returncode": 0
+ }
+}

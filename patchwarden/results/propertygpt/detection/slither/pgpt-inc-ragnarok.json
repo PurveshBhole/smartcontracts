@@ -1,0 +1,4781 @@
+{
+  "schema": "aegisns.propertygpt_tool_run/1",
+  "protocol_sha256": "ed212005738e6068928085e60a82d8496ec615da7d7d6f4d8d80605d1ba2a7f5",
+  "tool": "slither",
+  "tool_info": {
+    "name": "slither",
+    "kind": "detection",
+    "repository": "https://github.com/crytic/slither",
+    "pinned": "slither-analyzer 0.11.6 (PyPI)",
+    "license": "AGPL-3.0",
+    "documented_inputs": "a Solidity file and the solc binary of its version",
+    "documented_requirements": "Python 3.8+, solc",
+    "scope": [
+      "reentrancy",
+      "unchecked_low_level_calls",
+      "access_control",
+      "time_manipulation",
+      "bad_randomness",
+      "denial_of_service"
+    ],
+    "inspected": "installed package; detector list (slither --list-detectors)",
+    "notes": [
+      "High/Medium impact = claimed finding; arithmetic overflow has no Slither detector for 0.4.x"
+    ]
+  },
+  "unit_id": "pgpt-inc-ragnarok",
+  "inputs_given": {
+    "blind_id": "in-4614fa5031d2",
+    "files": [
+      [
+        "Target.sol",
+        "052957c848ae22eacf0e3b31ec0e416e41632b674313df079e2d8a4c571f1d22"
+      ]
+    ],
+    "entry_file": "Target.sol",
+    "compiler": {
+      "evm_version": null,
+      "optimizer": false,
+      "optimizer_runs": 200,
+      "version": "0.8.4"
+    },
+    "contract_candidates": [
+      "ROIToken"
+    ]
+  },
+  "constraints": {
+    "sequential": true,
+    "cpus": "0,1",
+    "address_space_limit_bytes": 8589934592,
+    "budget_s": 240.0
+  },
+  "started_utc": "2026-12-03T14:58:34Z",
+  "status": "EXECUTED",
+  "finished_utc": "2026-12-03T14:58:35Z",
+  "findings_record": {
+    "schema": "aegisns.findings/1",
+    "tool": {
+      "name": "slither",
+      "version": "0.11.6",
+      "config": {}
+    },
+    "case_id": "in-4614fa5031d2",
+    "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-4614fa5031d2",
+    "findings": [
+      {
+        "id": "slither-0-arbitrary-send-eth",
+        "claim": "finding",
+        "family": "asset_outflow",
+        "requirement": "arbitrary-send-eth",
+        "confirmed": false,
+        "functions": [
+          "swapETHForTokens"
+        ],
+        "sites": [
+          {
+            "line": 837,
+            "function": "swapETHForTokens",
+            "role": "function"
+          },
+          {
+            "line": 844,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 845,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 846,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 847,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 848,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 849,
+            "function": "swapETHForTokens",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "High",
+          "confidence": "Medium",
+          "description": "ROIToken.swapETHForTokens(uint256) (Target.sol#837-852) sends eth to arbitrary user\n\tDangerous calls:\n\t- uniswapV2Router.swapExactETHForTokensSupportingFeeOnTransferTokens{value: amount}(0,path,deadAddress,block.timestamp.add(300)) (Target.sol#844-849)\n"
+        }
+      },
+      {
+        "id": "slither-1-arbitrary-send-eth",
+        "claim": "finding",
+        "family": "asset_outflow",
+        "requirement": "arbitrary-send-eth",
+        "confirmed": false,
+        "functions": [
+          "addLiquidity"
+        ],
+        "sites": [
+          {
+            "line": 854,
+            "function": "addLiquidity",
+            "role": "function"
+          },
+          {
+            "line": 859,
+            "function": "addLiquidity",
+            "role": "node"
+          },
+          {
+            "line": 860,
+            "function": "addLiquidity",
+            "role": "node"
+          },
+          {
+            "line": 861,
+            "function": "addLiquidity",
+            "role": "node"
+          },
+          {
+            "line": 862,
+            "function": "addLiquidity",
+            "role": "node"
+          },
+          {
+            "line": 863,
+            "function": "addLiquidity",
+            "role": "node"
+          },
+          {
+            "line": 864,
+            "function": "addLiquidity",
+            "role": "node"
+          },
+          {
+            "line": 865,
+            "function": "addLiquidity",
+            "role": "node"
+          },
+          {
+            "line": 866,
+            "function": "addLiquidity",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "High",
+          "confidence": "Medium",
+          "description": "ROIToken.addLiquidity(uint256,uint256) (Target.sol#854-867) sends eth to arbitrary user\n\tDangerous calls:\n\t- uniswapV2Router.addLiquidityETH{value: ethAmount}(address(this),tokenAmount,0,0,owner(),block.timestamp) (Target.sol#859-866)\n"
+        }
+      },
+      {
+        "id": "slither-2-weak-prng",
+        "claim": "finding",
+        "family": "randomness",
+        "requirement": "weak-prng",
+        "confirmed": false,
+        "functions": [
+          "_transfer"
+        ],
+        "sites": [
+          {
+            "line": 680,
+            "function": "_transfer",
+            "role": "function"
+          },
+          {
+            "line": 741,
+            "function": "_transfer",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "High",
+          "confidence": "Medium",
+          "description": "ROIToken._transfer(address,address,uint256) (Target.sol#680-797) uses a weak PRNG: \"_bBSLimit = _bBSLimitMin + uint256(keccak256(bytes)(abi.encodePacked(block.timestamp,block.difficulty))) % (_bBSLimitMax - _bBSLimitMin + 1) (Target.sol#741)\" \n"
+        }
+      },
+      {
+        "id": "slither-3-reentrancy-eth",
+        "claim": "finding",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-eth",
+        "confirmed": false,
+        "functions": [
+          "_transfer",
+          "swapTokensForEth",
+          "swapETHForTokens",
+          "transferToAddressETH",
+          "_takeLiquidity",
+          "_transferStandard",
+          "_transferToExcluded",
+          "_transferBothExcluded",
+          "_transferFromExcluded",
+          "_reflectFee",
+          "lockTheSwap"
+        ],
+        "sites": [
+          {
+            "line": 680,
+            "function": "_transfer",
+            "role": "function"
+          },
+          {
+            "line": 709,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 826,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 827,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 828,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 829,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 830,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 831,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 832,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 744,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 844,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 845,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 846,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 847,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 848,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 849,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 709,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 1150,
+            "function": "transferToAddressETH",
+            "role": "node"
+          },
+          {
+            "line": 744,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 844,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 845,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 846,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 847,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 848,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 849,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 796,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 973,
+            "function": "_takeLiquidity",
+            "role": "node"
+          },
+          {
+            "line": 889,
+            "function": "_transferStandard",
+            "role": "node"
+          },
+          {
+            "line": 898,
+            "function": "_transferToExcluded",
+            "role": "node"
+          },
+          {
+            "line": 919,
+            "function": "_transferBothExcluded",
+            "role": "node"
+          },
+          {
+            "line": 909,
+            "function": "_transferFromExcluded",
+            "role": "node"
+          },
+          {
+            "line": 890,
+            "function": "_transferStandard",
+            "role": "node"
+          },
+          {
+            "line": 910,
+            "function": "_transferFromExcluded",
+            "role": "node"
+          },
+          {
+            "line": 900,
+            "function": "_transferToExcluded",
+            "role": "node"
+          },
+          {
+            "line": 921,
+            "function": "_transferBothExcluded",
+            "role": "node"
+          },
+          {
+            "line": 796,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 928,
+            "function": "_reflectFee",
+            "role": "node"
+          },
+          {
+            "line": 796,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 975,
+            "function": "_takeLiquidity",
+            "role": "node"
+          },
+          {
+            "line": 908,
+            "function": "_transferFromExcluded",
+            "role": "node"
+          },
+          {
+            "line": 918,
+            "function": "_transferBothExcluded",
+            "role": "node"
+          },
+          {
+            "line": 899,
+            "function": "_transferToExcluded",
+            "role": "node"
+          },
+          {
+            "line": 920,
+            "function": "_transferBothExcluded",
+            "role": "node"
+          },
+          {
+            "line": 744,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 526,
+            "function": "lockTheSwap",
+            "role": "node"
+          },
+          {
+            "line": 528,
+            "function": "lockTheSwap",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "High",
+          "confidence": "Medium",
+          "description": "Reentrancy in ROIToken._transfer(address,address,uint256) (Target.sol#680-797):\n\tExternal calls:\n\t- swapTokens(contractTokenBalance) (Target.sol#709)\n\t\t- uniswapV2Router.swapExactTokensForETHSupportingFeeOnTransferTokens(tokenAmount,0,path,address(this),block.timestamp) (Target.sol#826-832)\n\t- buyBa"
+        }
+      },
+      {
+        "id": "slither-4-reentrancy-eth",
+        "claim": "finding",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-eth",
+        "confirmed": false,
+        "functions": [
+          "_transfer",
+          "swapTokensForEth",
+          "transferToAddressETH",
+          "_removeOldSellHistories"
+        ],
+        "sites": [
+          {
+            "line": 680,
+            "function": "_transfer",
+            "role": "function"
+          },
+          {
+            "line": 709,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 826,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 827,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 828,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 829,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 830,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 831,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 832,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 709,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 1150,
+            "function": "transferToAddressETH",
+            "role": "node"
+          },
+          {
+            "line": 736,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 1037,
+            "function": "_removeOldSellHistories",
+            "role": "node"
+          },
+          {
+            "line": 1038,
+            "function": "_removeOldSellHistories",
+            "role": "node"
+          },
+          {
+            "line": 1048,
+            "function": "_removeOldSellHistories",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "High",
+          "confidence": "Medium",
+          "description": "Reentrancy in ROIToken._transfer(address,address,uint256) (Target.sol#680-797):\n\tExternal calls:\n\t- swapTokens(contractTokenBalance) (Target.sol#709)\n\t\t- uniswapV2Router.swapExactTokensForETHSupportingFeeOnTransferTokens(tokenAmount,0,path,address(this),block.timestamp) (Target.sol#826-832)\n\tExterna"
+        }
+      },
+      {
+        "id": "slither-5-uninitialized-local",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "uninitialized-local",
+        "confirmed": false,
+        "functions": [
+          "_transfer"
+        ],
+        "sites": [
+          {
+            "line": 696,
+            "function": "_transfer",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "ROIToken._transfer(address,address,uint256).sellHistory (Target.sol#696) is a local variable never initialized\n"
+        }
+      },
+      {
+        "id": "slither-6-unused-return",
+        "claim": "finding",
+        "family": "other",
+        "requirement": "unused-return",
+        "confirmed": false,
+        "functions": [
+          "addLiquidity"
+        ],
+        "sites": [
+          {
+            "line": 854,
+            "function": "addLiquidity",
+            "role": "function"
+          },
+          {
+            "line": 859,
+            "function": "addLiquidity",
+            "role": "node"
+          },
+          {
+            "line": 860,
+            "function": "addLiquidity",
+            "role": "node"
+          },
+          {
+            "line": 861,
+            "function": "addLiquidity",
+            "role": "node"
+          },
+          {
+            "line": 862,
+            "function": "addLiquidity",
+            "role": "node"
+          },
+          {
+            "line": 863,
+            "function": "addLiquidity",
+            "role": "node"
+          },
+          {
+            "line": 864,
+            "function": "addLiquidity",
+            "role": "node"
+          },
+          {
+            "line": 865,
+            "function": "addLiquidity",
+            "role": "node"
+          },
+          {
+            "line": 866,
+            "function": "addLiquidity",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Medium",
+          "confidence": "Medium",
+          "description": "ROIToken.addLiquidity(uint256,uint256) (Target.sol#854-867) ignores return value by uniswapV2Router.addLiquidityETH{value: ethAmount}(address(this),tokenAmount,0,0,owner(),block.timestamp) (Target.sol#859-866)\n"
+        }
+      },
+      {
+        "id": "slither-7-shadowing-local",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "shadowing-local",
+        "confirmed": false,
+        "functions": [
+          "_approve",
+          "owner"
+        ],
+        "sites": [
+          {
+            "line": 672,
+            "function": "_approve",
+            "role": "variable"
+          },
+          {
+            "line": 171,
+            "function": "owner",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "High",
+          "description": "ROIToken._approve(address,address,uint256).owner (Target.sol#672) shadows:\n\t- Ownable.owner() (Target.sol#171-173) (function)\n"
+        }
+      },
+      {
+        "id": "slither-8-shadowing-local",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "shadowing-local",
+        "confirmed": false,
+        "functions": [
+          "allowance",
+          "owner"
+        ],
+        "sites": [
+          {
+            "line": 581,
+            "function": "allowance",
+            "role": "variable"
+          },
+          {
+            "line": 171,
+            "function": "owner",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "High",
+          "description": "ROIToken.allowance(address,address).owner (Target.sol#581) shadows:\n\t- Ownable.owner() (Target.sol#171-173) (function)\n"
+        }
+      },
+      {
+        "id": "slither-9-events-maths",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "events-maths",
+        "confirmed": false,
+        "functions": [
+          "SetBuyBackTimeInterval"
+        ],
+        "sites": [
+          {
+            "line": 1065,
+            "function": "SetBuyBackTimeInterval",
+            "role": "function"
+          },
+          {
+            "line": 1066,
+            "function": "SetBuyBackTimeInterval",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "ROIToken.SetBuyBackTimeInterval(uint256) (Target.sol#1065-1067) should emit an event for: \n\t- _buyBackTimeInterval = newMinutes * 60 (Target.sol#1066) \n"
+        }
+      },
+      {
+        "id": "slither-10-events-maths",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "events-maths",
+        "confirmed": false,
+        "functions": [
+          "setSellFee"
+        ],
+        "sites": [
+          {
+            "line": 1091,
+            "function": "setSellFee",
+            "role": "function"
+          },
+          {
+            "line": 1092,
+            "function": "setSellFee",
+            "role": "node"
+          },
+          {
+            "line": 1093,
+            "function": "setSellFee",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "ROIToken.setSellFee(uint256,uint256) (Target.sol#1091-1094) should emit an event for: \n\t- _sellTaxFee = sellTaxFee (Target.sol#1092) \n\t- _sellLiquidityFee = sellLiquidityFee (Target.sol#1093) \n"
+        }
+      },
+      {
+        "id": "slither-11-events-maths",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "events-maths",
+        "confirmed": false,
+        "functions": [
+          "setMaxTxAmount"
+        ],
+        "sites": [
+          {
+            "line": 1104,
+            "function": "setMaxTxAmount",
+            "role": "function"
+          },
+          {
+            "line": 1105,
+            "function": "setMaxTxAmount",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "ROIToken.setMaxTxAmount(uint256) (Target.sol#1104-1106) should emit an event for: \n\t- _maxTxAmount = maxTxAmount (Target.sol#1105) \n"
+        }
+      },
+      {
+        "id": "slither-12-events-maths",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "events-maths",
+        "confirmed": false,
+        "functions": [
+          "setBuyBackSellLimit"
+        ],
+        "sites": [
+          {
+            "line": 1100,
+            "function": "setBuyBackSellLimit",
+            "role": "function"
+          },
+          {
+            "line": 1101,
+            "function": "setBuyBackSellLimit",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "ROIToken.setBuyBackSellLimit(uint256) (Target.sol#1100-1102) should emit an event for: \n\t- buyBackSellLimit = buyBackSellSetLimit (Target.sol#1101) \n"
+        }
+      },
+      {
+        "id": "slither-13-events-maths",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "events-maths",
+        "confirmed": false,
+        "functions": [
+          "setTaxFeePercent"
+        ],
+        "sites": [
+          {
+            "line": 1082,
+            "function": "setTaxFeePercent",
+            "role": "function"
+          },
+          {
+            "line": 1083,
+            "function": "setTaxFeePercent",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "ROIToken.setTaxFeePercent(uint256) (Target.sol#1082-1084) should emit an event for: \n\t- _taxFee = taxFee (Target.sol#1083) \n"
+        }
+      },
+      {
+        "id": "slither-14-events-maths",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "events-maths",
+        "confirmed": false,
+        "functions": [
+          "SetBuyBackDivisor"
+        ],
+        "sites": [
+          {
+            "line": 1057,
+            "function": "SetBuyBackDivisor",
+            "role": "function"
+          },
+          {
+            "line": 1058,
+            "function": "SetBuyBackDivisor",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "ROIToken.SetBuyBackDivisor(uint256) (Target.sol#1057-1059) should emit an event for: \n\t- _buyBackDivisor = newDivisor (Target.sol#1058) \n"
+        }
+      },
+      {
+        "id": "slither-15-events-maths",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "events-maths",
+        "confirmed": false,
+        "functions": [
+          "setMarketingDivisor"
+        ],
+        "sites": [
+          {
+            "line": 1108,
+            "function": "setMarketingDivisor",
+            "role": "function"
+          },
+          {
+            "line": 1109,
+            "function": "setMarketingDivisor",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "ROIToken.setMarketingDivisor(uint256) (Target.sol#1108-1110) should emit an event for: \n\t- marketingDivisor = divisor (Target.sol#1109) \n"
+        }
+      },
+      {
+        "id": "slither-16-events-maths",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "events-maths",
+        "confirmed": false,
+        "functions": [
+          "SetBuyBackMaxTimeForHistories"
+        ],
+        "sites": [
+          {
+            "line": 1053,
+            "function": "SetBuyBackMaxTimeForHistories",
+            "role": "function"
+          },
+          {
+            "line": 1054,
+            "function": "SetBuyBackMaxTimeForHistories",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "ROIToken.SetBuyBackMaxTimeForHistories(uint256) (Target.sol#1053-1055) should emit an event for: \n\t- _buyBackMaxTimeForHistories = newMinutes * 60 (Target.sol#1054) \n"
+        }
+      },
+      {
+        "id": "slither-17-events-maths",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "events-maths",
+        "confirmed": false,
+        "functions": [
+          "SetSwapMinutes"
+        ],
+        "sites": [
+          {
+            "line": 1078,
+            "function": "SetSwapMinutes",
+            "role": "function"
+          },
+          {
+            "line": 1079,
+            "function": "SetSwapMinutes",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "ROIToken.SetSwapMinutes(uint256) (Target.sol#1078-1080) should emit an event for: \n\t- _intervalMinutesForSwap = newMinutes * 60 (Target.sol#1079) \n"
+        }
+      },
+      {
+        "id": "slither-18-events-maths",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "events-maths",
+        "confirmed": false,
+        "functions": [
+          "SetBuyBackRangeRate"
+        ],
+        "sites": [
+          {
+            "line": 1069,
+            "function": "SetBuyBackRangeRate",
+            "role": "function"
+          },
+          {
+            "line": 1071,
+            "function": "SetBuyBackRangeRate",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "ROIToken.SetBuyBackRangeRate(uint256) (Target.sol#1069-1072) should emit an event for: \n\t- _buyBackRangeRate = newPercent (Target.sol#1071) \n"
+        }
+      },
+      {
+        "id": "slither-19-events-maths",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "events-maths",
+        "confirmed": false,
+        "functions": [
+          "setNumTokensSellToAddToBuyBack"
+        ],
+        "sites": [
+          {
+            "line": 1112,
+            "function": "setNumTokensSellToAddToBuyBack",
+            "role": "function"
+          },
+          {
+            "line": 1113,
+            "function": "setNumTokensSellToAddToBuyBack",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "ROIToken.setNumTokensSellToAddToBuyBack(uint256) (Target.sol#1112-1114) should emit an event for: \n\t- minimumTokensBeforeSwap = _minimumTokensBeforeSwap (Target.sol#1113) \n"
+        }
+      },
+      {
+        "id": "slither-20-events-maths",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "events-maths",
+        "confirmed": false,
+        "functions": [
+          "setLiquidityFeePercent"
+        ],
+        "sites": [
+          {
+            "line": 1096,
+            "function": "setLiquidityFeePercent",
+            "role": "function"
+          },
+          {
+            "line": 1097,
+            "function": "setLiquidityFeePercent",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "ROIToken.setLiquidityFeePercent(uint256) (Target.sol#1096-1098) should emit an event for: \n\t- _liquidityFee = liquidityFee (Target.sol#1097) \n"
+        }
+      },
+      {
+        "id": "slither-21-events-maths",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "events-maths",
+        "confirmed": false,
+        "functions": [
+          "setBuyFee"
+        ],
+        "sites": [
+          {
+            "line": 1086,
+            "function": "setBuyFee",
+            "role": "function"
+          },
+          {
+            "line": 1087,
+            "function": "setBuyFee",
+            "role": "node"
+          },
+          {
+            "line": 1088,
+            "function": "setBuyFee",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "ROIToken.setBuyFee(uint256,uint256) (Target.sol#1086-1089) should emit an event for: \n\t- _buyTaxFee = buyTaxFee (Target.sol#1087) \n\t- _buyLiquidityFee = buyLiquidityFee (Target.sol#1088) \n"
+        }
+      },
+      {
+        "id": "slither-22-missing-zero-check",
+        "claim": "candidate",
+        "family": "authorization",
+        "requirement": "missing-zero-check",
+        "confirmed": false,
+        "functions": [
+          "setMarketingAddress"
+        ],
+        "sites": [
+          {
+            "line": 1116,
+            "function": "setMarketingAddress",
+            "role": "variable"
+          },
+          {
+            "line": 1117,
+            "function": "setMarketingAddress",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "ROIToken.setMarketingAddress(address)._marketingAddress (Target.sol#1116) lacks a zero-check on :\n\t\t- marketingAddress = address(_marketingAddress) (Target.sol#1117)\n"
+        }
+      },
+      {
+        "id": "slither-23-reentrancy-benign",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-benign",
+        "confirmed": false,
+        "functions": [
+          "_transfer",
+          "swapTokensForEth",
+          "swapETHForTokens",
+          "removeAllFee",
+          "restoreAllFee",
+          "_reflectFee"
+        ],
+        "sites": [
+          {
+            "line": 680,
+            "function": "_transfer",
+            "role": "function"
+          },
+          {
+            "line": 709,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 826,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 827,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 828,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 829,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 830,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 831,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 832,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 744,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 844,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 845,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 846,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 847,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 848,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 849,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 709,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 826,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 827,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 828,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 829,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 830,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 831,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 832,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 744,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 844,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 845,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 846,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 847,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 848,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 849,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 760,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 997,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 762,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 766,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 997,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 768,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 773,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 997,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 775,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 780,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 787,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 997,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 790,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 796,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 1002,
+            "function": "restoreAllFee",
+            "role": "node"
+          },
+          {
+            "line": 997,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 760,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 994,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 766,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 994,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 773,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 994,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 787,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 994,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 796,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 994,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 760,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 993,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 766,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 993,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 773,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 993,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 787,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 993,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 796,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 993,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 796,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 929,
+            "function": "_reflectFee",
+            "role": "node"
+          },
+          {
+            "line": 760,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 996,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 761,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 766,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 996,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 767,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 773,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 996,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 774,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 779,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 787,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 996,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 789,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 796,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 1001,
+            "function": "restoreAllFee",
+            "role": "node"
+          },
+          {
+            "line": 996,
+            "function": "removeAllFee",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in ROIToken._transfer(address,address,uint256) (Target.sol#680-797):\n\tExternal calls:\n\t- swapTokens(contractTokenBalance) (Target.sol#709)\n\t\t- uniswapV2Router.swapExactTokensForETHSupportingFeeOnTransferTokens(tokenAmount,0,path,address(this),block.timestamp) (Target.sol#826-832)\n\t- buyBa"
+        }
+      },
+      {
+        "id": "slither-24-reentrancy-benign",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-benign",
+        "confirmed": false,
+        "functions": [
+          "changeRouterVersion"
+        ],
+        "sites": [
+          {
+            "line": 1153,
+            "function": "changeRouterVersion",
+            "role": "function"
+          },
+          {
+            "line": 1159,
+            "function": "changeRouterVersion",
+            "role": "node"
+          },
+          {
+            "line": 1160,
+            "function": "changeRouterVersion",
+            "role": "node"
+          },
+          {
+            "line": 1159,
+            "function": "changeRouterVersion",
+            "role": "node"
+          },
+          {
+            "line": 1160,
+            "function": "changeRouterVersion",
+            "role": "node"
+          },
+          {
+            "line": 1162,
+            "function": "changeRouterVersion",
+            "role": "node"
+          },
+          {
+            "line": 1165,
+            "function": "changeRouterVersion",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in ROIToken.changeRouterVersion(address) (Target.sol#1153-1166):\n\tExternal calls:\n\t- _pair = IUniswapV2Factory(_uniswapV2Router.factory()).createPair(address(this),_uniswapV2Router.WETH()) (Target.sol#1159-1160)\n\tState variables written after the call(s):\n\t- uniswapV2Pair = _pair (Target."
+        }
+      },
+      {
+        "id": "slither-25-reentrancy-benign",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-benign",
+        "confirmed": false,
+        "functions": [
+          "transferFrom",
+          "swapETHForTokens",
+          "swapTokensForEth",
+          "_approve"
+        ],
+        "sites": [
+          {
+            "line": 590,
+            "function": "transferFrom",
+            "role": "function"
+          },
+          {
+            "line": 591,
+            "function": "transferFrom",
+            "role": "node"
+          },
+          {
+            "line": 844,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 845,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 846,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 847,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 848,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 849,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 826,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 827,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 828,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 829,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 830,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 831,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 832,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 591,
+            "function": "transferFrom",
+            "role": "node"
+          },
+          {
+            "line": 844,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 845,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 846,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 847,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 848,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 849,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 826,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 827,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 828,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 829,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 830,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 831,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 832,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 592,
+            "function": "transferFrom",
+            "role": "node"
+          },
+          {
+            "line": 676,
+            "function": "_approve",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in ROIToken.transferFrom(address,address,uint256) (Target.sol#590-594):\n\tExternal calls:\n\t- _transfer(sender,recipient,amount) (Target.sol#591)\n\t\t- uniswapV2Router.swapExactETHForTokensSupportingFeeOnTransferTokens{value: amount}(0,path,deadAddress,block.timestamp.add(300)) (Target.sol#84"
+        }
+      },
+      {
+        "id": "slither-26-reentrancy-events",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-events",
+        "confirmed": false,
+        "functions": [
+          "transferFrom",
+          "swapETHForTokens",
+          "swapTokensForEth",
+          "transferToAddressETH",
+          "_approve"
+        ],
+        "sites": [
+          {
+            "line": 590,
+            "function": "transferFrom",
+            "role": "function"
+          },
+          {
+            "line": 591,
+            "function": "transferFrom",
+            "role": "node"
+          },
+          {
+            "line": 844,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 845,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 846,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 847,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 848,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 849,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 826,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 827,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 828,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 829,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 830,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 831,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 832,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 591,
+            "function": "transferFrom",
+            "role": "node"
+          },
+          {
+            "line": 1150,
+            "function": "transferToAddressETH",
+            "role": "node"
+          },
+          {
+            "line": 844,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 845,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 846,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 847,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 848,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 849,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 677,
+            "function": "_approve",
+            "role": "node"
+          },
+          {
+            "line": 592,
+            "function": "transferFrom",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in ROIToken.transferFrom(address,address,uint256) (Target.sol#590-594):\n\tExternal calls:\n\t- _transfer(sender,recipient,amount) (Target.sol#591)\n\t\t- uniswapV2Router.swapExactETHForTokensSupportingFeeOnTransferTokens{value: amount}(0,path,deadAddress,block.timestamp.add(300)) (Target.sol#84"
+        }
+      },
+      {
+        "id": "slither-27-reentrancy-events",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-events",
+        "confirmed": false,
+        "functions": [
+          "swapETHForTokens"
+        ],
+        "sites": [
+          {
+            "line": 837,
+            "function": "swapETHForTokens",
+            "role": "function"
+          },
+          {
+            "line": 844,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 845,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 846,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 847,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 848,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 849,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 851,
+            "function": "swapETHForTokens",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in ROIToken.swapETHForTokens(uint256) (Target.sol#837-852):\n\tExternal calls:\n\t- uniswapV2Router.swapExactETHForTokensSupportingFeeOnTransferTokens{value: amount}(0,path,deadAddress,block.timestamp.add(300)) (Target.sol#844-849)\n\tEvent emitted after the call(s):\n\t- SwapETHForTokens(amount,"
+        }
+      },
+      {
+        "id": "slither-28-reentrancy-events",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-events",
+        "confirmed": false,
+        "functions": [
+          "swapTokensForEth"
+        ],
+        "sites": [
+          {
+            "line": 817,
+            "function": "swapTokensForEth",
+            "role": "function"
+          },
+          {
+            "line": 826,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 827,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 828,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 829,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 830,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 831,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 832,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 834,
+            "function": "swapTokensForEth",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in ROIToken.swapTokensForEth(uint256) (Target.sol#817-835):\n\tExternal calls:\n\t- uniswapV2Router.swapExactTokensForETHSupportingFeeOnTransferTokens(tokenAmount,0,path,address(this),block.timestamp) (Target.sol#826-832)\n\tEvent emitted after the call(s):\n\t- SwapTokensForETH(tokenAmount,path)"
+        }
+      },
+      {
+        "id": "slither-29-reentrancy-events",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-events",
+        "confirmed": false,
+        "functions": [
+          "_transfer",
+          "swapTokensForEth",
+          "swapETHForTokens",
+          "transferToAddressETH",
+          "_transferStandard",
+          "_transferFromExcluded",
+          "_transferToExcluded",
+          "_transferBothExcluded"
+        ],
+        "sites": [
+          {
+            "line": 680,
+            "function": "_transfer",
+            "role": "function"
+          },
+          {
+            "line": 709,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 826,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 827,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 828,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 829,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 830,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 831,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 832,
+            "function": "swapTokensForEth",
+            "role": "node"
+          },
+          {
+            "line": 744,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 844,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 845,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 846,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 847,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 848,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 849,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 709,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 1150,
+            "function": "transferToAddressETH",
+            "role": "node"
+          },
+          {
+            "line": 744,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 844,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 845,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 846,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 847,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 848,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 849,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 851,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 744,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 893,
+            "function": "_transferStandard",
+            "role": "node"
+          },
+          {
+            "line": 796,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 913,
+            "function": "_transferFromExcluded",
+            "role": "node"
+          },
+          {
+            "line": 796,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 903,
+            "function": "_transferToExcluded",
+            "role": "node"
+          },
+          {
+            "line": 796,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 924,
+            "function": "_transferBothExcluded",
+            "role": "node"
+          },
+          {
+            "line": 796,
+            "function": "_transfer",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Reentrancy in ROIToken._transfer(address,address,uint256) (Target.sol#680-797):\n\tExternal calls:\n\t- swapTokens(contractTokenBalance) (Target.sol#709)\n\t\t- uniswapV2Router.swapExactTokensForETHSupportingFeeOnTransferTokens(tokenAmount,0,path,address(this),block.timestamp) (Target.sol#826-832)\n\t- buyBa"
+        }
+      },
+      {
+        "id": "slither-30-timestamp",
+        "claim": "candidate",
+        "family": "environment_dependence",
+        "requirement": "timestamp",
+        "confirmed": false,
+        "functions": [
+          "unlock"
+        ],
+        "sites": [
+          {
+            "line": 206,
+            "function": "unlock",
+            "role": "function"
+          },
+          {
+            "line": 208,
+            "function": "unlock",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "Ownable.unlock() (Target.sol#206-211) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool,string)(block.timestamp > _lockTime,Contract is locked until 7 days) (Target.sol#208)\n"
+        }
+      },
+      {
+        "id": "slither-31-timestamp",
+        "claim": "candidate",
+        "family": "environment_dependence",
+        "requirement": "timestamp",
+        "confirmed": false,
+        "functions": [
+          "_transfer"
+        ],
+        "sites": [
+          {
+            "line": 680,
+            "function": "_transfer",
+            "role": "function"
+          },
+          {
+            "line": 706,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 726,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 743,
+            "function": "_transfer",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "ROIToken._transfer(address,address,uint256) (Target.sol#680-797) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- overMinimumTokenBalance && _startTimeForSwap + _intervalMinutesForSwap <= block.timestamp (Target.sol#706)\n\t- _sellHistories[i].time >= startTime (Target.sol#726)\n\t- balance > _"
+        }
+      },
+      {
+        "id": "slither-32-timestamp",
+        "claim": "candidate",
+        "family": "environment_dependence",
+        "requirement": "timestamp",
+        "confirmed": false,
+        "functions": [
+          "buyBackTokens"
+        ],
+        "sites": [
+          {
+            "line": 811,
+            "function": "buyBackTokens",
+            "role": "function"
+          },
+          {
+            "line": 812,
+            "function": "buyBackTokens",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "ROIToken.buyBackTokens(uint256) (Target.sol#811-815) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- amount > 0 (Target.sol#812)\n"
+        }
+      },
+      {
+        "id": "slither-33-timestamp",
+        "claim": "candidate",
+        "family": "environment_dependence",
+        "requirement": "timestamp",
+        "confirmed": false,
+        "functions": [
+          "_removeOldSellHistories"
+        ],
+        "sites": [
+          {
+            "line": 1029,
+            "function": "_removeOldSellHistories",
+            "role": "function"
+          },
+          {
+            "line": 1035,
+            "function": "_removeOldSellHistories",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Low",
+          "confidence": "Medium",
+          "description": "ROIToken._removeOldSellHistories() (Target.sol#1029-1051) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- _sellHistories[j].time >= maxStartTimeForHistories (Target.sol#1035)\n"
+        }
+      },
+      {
+        "id": "slither-34-assembly",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "assembly",
+        "confirmed": false,
+        "functions": [
+          "isContract"
+        ],
+        "sites": [
+          {
+            "line": 101,
+            "function": "isContract",
+            "role": "function"
+          },
+          {
+            "line": 108,
+            "function": "isContract",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Address.isContract(address) (Target.sol#101-110) uses assembly\n\t- INLINE ASM (Target.sol#108)\n"
+        }
+      },
+      {
+        "id": "slither-35-assembly",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "assembly",
+        "confirmed": false,
+        "functions": [
+          "_functionCallWithValue"
+        ],
+        "sites": [
+          {
+            "line": 138,
+            "function": "_functionCallWithValue",
+            "role": "function"
+          },
+          {
+            "line": 147,
+            "function": "_functionCallWithValue",
+            "role": "node"
+          },
+          {
+            "line": 148,
+            "function": "_functionCallWithValue",
+            "role": "node"
+          },
+          {
+            "line": 149,
+            "function": "_functionCallWithValue",
+            "role": "node"
+          },
+          {
+            "line": 150,
+            "function": "_functionCallWithValue",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Address._functionCallWithValue(address,bytes,uint256,string) (Target.sol#138-155) uses assembly\n\t- INLINE ASM (Target.sol#147-150)\n"
+        }
+      },
+      {
+        "id": "slither-36-costly-loop",
+        "claim": "candidate",
+        "family": "liveness",
+        "requirement": "costly-loop",
+        "confirmed": false,
+        "functions": [
+          "includeInReward"
+        ],
+        "sites": [
+          {
+            "line": 659,
+            "function": "includeInReward",
+            "role": "function"
+          },
+          {
+            "line": 666,
+            "function": "includeInReward",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "Medium",
+          "description": "ROIToken.includeInReward(address) (Target.sol#659-670) has costly operations inside a loop:\n\t- _excluded.pop() (Target.sol#666)\n"
+        }
+      },
+      {
+        "id": "slither-37-cyclomatic-complexity",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "cyclomatic-complexity",
+        "confirmed": false,
+        "functions": [
+          "_transfer"
+        ],
+        "sites": [
+          {
+            "line": 680,
+            "function": "_transfer",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "ROIToken._transfer(address,address,uint256) (Target.sol#680-797) has a high cyclomatic complexity (19).\n"
+        }
+      },
+      {
+        "id": "slither-38-dead-code",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "dead-code",
+        "confirmed": false,
+        "functions": [
+          "addLiquidity"
+        ],
+        "sites": [
+          {
+            "line": 854,
+            "function": "addLiquidity",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "Medium",
+          "description": "ROIToken.addLiquidity(uint256,uint256) (Target.sol#854-867) is never used and should be removed\n"
+        }
+      },
+      {
+        "id": "slither-39-dead-code",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "dead-code",
+        "confirmed": false,
+        "functions": [
+          "_msgData"
+        ],
+        "sites": [
+          {
+            "line": 24,
+            "function": "_msgData",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "Medium",
+          "description": "Context._msgData() (Target.sol#24-27) is never used and should be removed\n"
+        }
+      },
+      {
+        "id": "slither-40-function-init-state",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "function-init-state",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 464,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "ROIToken._previousTaxFee (Target.sol#464) is set pre-construction with a non-constant function or state variable:\n\t- _taxFee\n"
+        }
+      },
+      {
+        "id": "slither-41-function-init-state",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "function-init-state",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 467,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "ROIToken._previousLiquidityFee (Target.sol#467) is set pre-construction with a non-constant function or state variable:\n\t- _liquidityFee\n"
+        }
+      },
+      {
+        "id": "slither-42-function-init-state",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "function-init-state",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 441,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "ROIToken._rTotal (Target.sol#441) is set pre-construction with a non-constant function or state variable:\n\t- (MAX - (MAX % _tTotal))\n"
+        }
+      },
+      {
+        "id": "slither-43-solc-version",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "solc-version",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 17,
+            "function": null,
+            "role": "pragma"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Version constraint ^0.8.0 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess\n\t- AbiReencodingHeadOverflowWithStaticArrayCleanup\n\t- DirtyBytesArrayToStorage\n\t- DataLocationCha"
+        }
+      },
+      {
+        "id": "slither-44-low-level-calls",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "low-level-calls",
+        "confirmed": false,
+        "functions": [
+          "_functionCallWithValue"
+        ],
+        "sites": [
+          {
+            "line": 138,
+            "function": "_functionCallWithValue",
+            "role": "function"
+          },
+          {
+            "line": 141,
+            "function": "_functionCallWithValue",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Low level call in Address._functionCallWithValue(address,bytes,uint256,string) (Target.sol#138-155):\n\t- (success,returndata) = target.call{value: weiValue}(data) (Target.sol#141)\n"
+        }
+      },
+      {
+        "id": "slither-45-low-level-calls",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "low-level-calls",
+        "confirmed": false,
+        "functions": [
+          "sendValue"
+        ],
+        "sites": [
+          {
+            "line": 112,
+            "function": "sendValue",
+            "role": "function"
+          },
+          {
+            "line": 116,
+            "function": "sendValue",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Low level call in Address.sendValue(address,uint256) (Target.sol#112-118):\n\t- (success,None) = recipient.call{value: amount}() (Target.sol#116)\n"
+        }
+      },
+      {
+        "id": "slither-46-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "calculateLiquidityFee"
+        ],
+        "sites": [
+          {
+            "line": 984,
+            "function": "calculateLiquidityFee",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter ROIToken.calculateLiquidityFee(uint256)._amount (Target.sol#984) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-47-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "setAddressFee"
+        ],
+        "sites": [
+          {
+            "line": 1189,
+            "function": "setAddressFee",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter ROIToken.setAddressFee(address,bool,uint256,uint256)._addressTaxFee (Target.sol#1189) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-48-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "setAddressFee"
+        ],
+        "sites": [
+          {
+            "line": 1189,
+            "function": "setAddressFee",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter ROIToken.setAddressFee(address,bool,uint256,uint256)._address (Target.sol#1189) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-49-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 473,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable ROIToken._sellLiquidityFee (Target.sol#473) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-50-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 492,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable ROIToken._buyBackDivisor (Target.sol#492) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-51-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "setAutoBuyBackEnabled"
+        ],
+        "sites": [
+          {
+            "line": 1130,
+            "function": "setAutoBuyBackEnabled",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter ROIToken.setAutoBuyBackEnabled(bool)._enabled (Target.sol#1130) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-52-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "GetSwapMinutes"
+        ],
+        "sites": [
+          {
+            "line": 1074,
+            "function": "GetSwapMinutes",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function ROIToken.GetSwapMinutes() (Target.sol#1074-1076) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-53-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "setBuyAddressFee"
+        ],
+        "sites": [
+          {
+            "line": 1195,
+            "function": "setBuyAddressFee",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter ROIToken.setBuyAddressFee(address,bool,uint256,uint256)._enable (Target.sol#1195) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-54-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 463,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable ROIToken._taxFee (Target.sol#463) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-55-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "Sweep"
+        ],
+        "sites": [
+          {
+            "line": 1178,
+            "function": "Sweep",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function ROIToken.Sweep() (Target.sol#1178-1181) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-56-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "transferForeignToken"
+        ],
+        "sites": [
+          {
+            "line": 1172,
+            "function": "transferForeignToken",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter ROIToken.transferForeignToken(address,address)._to (Target.sol#1172) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-57-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "setNumTokensSellToAddToBuyBack"
+        ],
+        "sites": [
+          {
+            "line": 1112,
+            "function": "setNumTokensSellToAddToBuyBack",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter ROIToken.setNumTokensSellToAddToBuyBack(uint256)._minimumTokensBeforeSwap (Target.sol#1112) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-58-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "setSellAddressFee"
+        ],
+        "sites": [
+          {
+            "line": 1201,
+            "function": "setSellAddressFee",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter ROIToken.setSellAddressFee(address,bool,uint256,uint256)._address (Target.sol#1201) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-59-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "SetBuyBackTimeInterval"
+        ],
+        "sites": [
+          {
+            "line": 1065,
+            "function": "SetBuyBackTimeInterval",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function ROIToken.SetBuyBackTimeInterval(uint256) (Target.sol#1065-1067) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-60-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 476,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable ROIToken._intervalMinutesForSwap (Target.sol#476) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-61-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "SetBuyBackMaxTimeForHistories"
+        ],
+        "sites": [
+          {
+            "line": 1053,
+            "function": "SetBuyBackMaxTimeForHistories",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function ROIToken.SetBuyBackMaxTimeForHistories(uint256) (Target.sol#1053-1055) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-62-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "GetBuyBackTimeInterval"
+        ],
+        "sites": [
+          {
+            "line": 1061,
+            "function": "GetBuyBackTimeInterval",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function ROIToken.GetBuyBackTimeInterval() (Target.sol#1061-1063) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-63-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 475,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable ROIToken._startTimeForSwap (Target.sol#475) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-64-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "PERMIT_TYPEHASH"
+        ],
+        "sites": [
+          {
+            "line": 252,
+            "function": "PERMIT_TYPEHASH",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function IUniswapV2Pair.PERMIT_TYPEHASH() (Target.sol#252) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-65-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 466,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable ROIToken._liquidityFee (Target.sol#466) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-66-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 494,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable ROIToken._buyBackMaxTimeForHistories (Target.sol#494) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-67-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "MINIMUM_LIQUIDITY"
+        ],
+        "sites": [
+          {
+            "line": 268,
+            "function": "MINIMUM_LIQUIDITY",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function IUniswapV2Pair.MINIMUM_LIQUIDITY() (Target.sol#268) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-68-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "setBuyAddressFee"
+        ],
+        "sites": [
+          {
+            "line": 1195,
+            "function": "setBuyAddressFee",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter ROIToken.setBuyAddressFee(address,bool,uint256,uint256)._address (Target.sol#1195) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-69-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 472,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable ROIToken._sellTaxFee (Target.sol#472) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-70-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "DOMAIN_SEPARATOR"
+        ],
+        "sites": [
+          {
+            "line": 251,
+            "function": "DOMAIN_SEPARATOR",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function IUniswapV2Pair.DOMAIN_SEPARATOR() (Target.sol#251) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-71-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "setBuyAddressFee"
+        ],
+        "sites": [
+          {
+            "line": 1195,
+            "function": "setBuyAddressFee",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter ROIToken.setBuyAddressFee(address,bool,uint256,uint256)._addressLiquidityFee (Target.sol#1195) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-72-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "setSellAddressFee"
+        ],
+        "sites": [
+          {
+            "line": 1201,
+            "function": "setSellAddressFee",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter ROIToken.setSellAddressFee(address,bool,uint256,uint256)._addressLiquidityFee (Target.sol#1201) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-73-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "SetBuyBackDivisor"
+        ],
+        "sites": [
+          {
+            "line": 1057,
+            "function": "SetBuyBackDivisor",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function ROIToken.SetBuyBackDivisor(uint256) (Target.sol#1057-1059) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-74-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "setAddressFee"
+        ],
+        "sites": [
+          {
+            "line": 1189,
+            "function": "setAddressFee",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter ROIToken.setAddressFee(address,bool,uint256,uint256)._enable (Target.sol#1189) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-75-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 470,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable ROIToken._buyLiquidityFee (Target.sol#470) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-76-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 478,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable ROIToken._buyBackRangeRate (Target.sol#478) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-77-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "setAddressFee"
+        ],
+        "sites": [
+          {
+            "line": 1189,
+            "function": "setAddressFee",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter ROIToken.setAddressFee(address,bool,uint256,uint256)._addressLiquidityFee (Target.sol#1189) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-78-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "setBuyAddressFee"
+        ],
+        "sites": [
+          {
+            "line": 1195,
+            "function": "setBuyAddressFee",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter ROIToken.setBuyAddressFee(address,bool,uint256,uint256)._addressTaxFee (Target.sol#1195) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-79-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 503,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable ROIToken._isEnabledBuyBackAndBurn (Target.sol#503) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-80-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "Sweep"
+        ],
+        "sites": [
+          {
+            "line": 1183,
+            "function": "Sweep",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function ROIToken.Sweep(uint256) (Target.sol#1183-1187) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-81-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "setSwapAndLiquifyEnabled"
+        ],
+        "sites": [
+          {
+            "line": 1120,
+            "function": "setSwapAndLiquifyEnabled",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter ROIToken.setSwapAndLiquifyEnabled(bool)._enabled (Target.sol#1120) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-82-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "calculateTaxFee"
+        ],
+        "sites": [
+          {
+            "line": 978,
+            "function": "calculateTaxFee",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter ROIToken.calculateTaxFee(uint256)._amount (Target.sol#978) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-83-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "setSellAddressFee"
+        ],
+        "sites": [
+          {
+            "line": 1201,
+            "function": "setSellAddressFee",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter ROIToken.setSellAddressFee(address,bool,uint256,uint256)._enable (Target.sol#1201) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-84-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "setMarketingAddress"
+        ],
+        "sites": [
+          {
+            "line": 1116,
+            "function": "setMarketingAddress",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter ROIToken.setMarketingAddress(address)._marketingAddress (Target.sol#1116) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-85-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 491,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable ROIToken._isAutoBuyBack (Target.sol#491) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-86-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "setBuyBackEnabled"
+        ],
+        "sites": [
+          {
+            "line": 1125,
+            "function": "setBuyBackEnabled",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter ROIToken.setBuyBackEnabled(bool)._enabled (Target.sol#1125) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-87-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 469,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable ROIToken._buyTaxFee (Target.sol#469) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-88-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "SetSwapMinutes"
+        ],
+        "sites": [
+          {
+            "line": 1078,
+            "function": "SetSwapMinutes",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function ROIToken.SetSwapMinutes(uint256) (Target.sol#1078-1080) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-89-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "WETH"
+        ],
+        "sites": [
+          {
+            "line": 289,
+            "function": "WETH",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function IUniswapV2Router01.WETH() (Target.sol#289) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-90-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "transferForeignToken"
+        ],
+        "sites": [
+          {
+            "line": 1172,
+            "function": "transferForeignToken",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter ROIToken.transferForeignToken(address,address)._token (Target.sol#1172) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-91-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 490,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable ROIToken._sellHistories (Target.sol#490) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-92-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 481,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable ROIToken._addressFees (Target.sol#481) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-93-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "changeRouterVersion"
+        ],
+        "sites": [
+          {
+            "line": 1153,
+            "function": "changeRouterVersion",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter ROIToken.changeRouterVersion(address)._router (Target.sol#1153) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-94-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "setSellAddressFee"
+        ],
+        "sites": [
+          {
+            "line": 1201,
+            "function": "setSellAddressFee",
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Parameter ROIToken.setSellAddressFee(address,bool,uint256,uint256)._addressTaxFee (Target.sol#1201) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-95-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 493,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable ROIToken._buyBackTimeInterval (Target.sol#493) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-96-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 485,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Variable ROIToken._maxTxAmount (Target.sol#485) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-97-naming-convention",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "naming-convention",
+        "confirmed": false,
+        "functions": [
+          "SetBuyBackRangeRate"
+        ],
+        "sites": [
+          {
+            "line": 1069,
+            "function": "SetBuyBackRangeRate",
+            "role": "function"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Function ROIToken.SetBuyBackRangeRate(uint256) (Target.sol#1069-1072) is not in mixedCase\n"
+        }
+      },
+      {
+        "id": "slither-98-redundant-statements",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "redundant-statements",
+        "confirmed": false,
+        "functions": [
+          "_msgData"
+        ],
+        "sites": [
+          {
+            "line": 25,
+            "function": "_msgData",
+            "role": "node"
+          },
+          {
+            "line": 19,
+            "function": null,
+            "role": "contract"
+          },
+          {
+            "line": 20,
+            "function": null,
+            "role": "contract"
+          },
+          {
+            "line": 21,
+            "function": null,
+            "role": "contract"
+          },
+          {
+            "line": 22,
+            "function": null,
+            "role": "contract"
+          },
+          {
+            "line": 23,
+            "function": null,
+            "role": "contract"
+          },
+          {
+            "line": 24,
+            "function": null,
+            "role": "contract"
+          },
+          {
+            "line": 25,
+            "function": null,
+            "role": "contract"
+          },
+          {
+            "line": 26,
+            "function": null,
+            "role": "contract"
+          },
+          {
+            "line": 27,
+            "function": null,
+            "role": "contract"
+          },
+          {
+            "line": 28,
+            "function": null,
+            "role": "contract"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "High",
+          "description": "Redundant expression \"this (Target.sol#25)\" inContext (Target.sol#19-28)\n"
+        }
+      },
+      {
+        "id": "slither-99-reentrancy-unlimited-gas",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-unlimited-gas",
+        "confirmed": false,
+        "functions": [
+          "transferFrom",
+          "transferToAddressETH",
+          "swapETHForTokens",
+          "_approve"
+        ],
+        "sites": [
+          {
+            "line": 590,
+            "function": "transferFrom",
+            "role": "function"
+          },
+          {
+            "line": 591,
+            "function": "transferFrom",
+            "role": "node"
+          },
+          {
+            "line": 1150,
+            "function": "transferToAddressETH",
+            "role": "node"
+          },
+          {
+            "line": 591,
+            "function": "transferFrom",
+            "role": "node"
+          },
+          {
+            "line": 1150,
+            "function": "transferToAddressETH",
+            "role": "node"
+          },
+          {
+            "line": 844,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 845,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 846,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 847,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 848,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 849,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 592,
+            "function": "transferFrom",
+            "role": "node"
+          },
+          {
+            "line": 676,
+            "function": "_approve",
+            "role": "node"
+          },
+          {
+            "line": 677,
+            "function": "_approve",
+            "role": "node"
+          },
+          {
+            "line": 592,
+            "function": "transferFrom",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "Medium",
+          "description": "Reentrancy in ROIToken.transferFrom(address,address,uint256) (Target.sol#590-594):\n\tExternal calls:\n\t- _transfer(sender,recipient,amount) (Target.sol#591)\n\t\t- recipient.transfer(amount) (Target.sol#1150)\n\tExternal calls sending eth:\n\t- _transfer(sender,recipient,amount) (Target.sol#591)\n\t\t- recipien"
+        }
+      },
+      {
+        "id": "slither-100-reentrancy-unlimited-gas",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-unlimited-gas",
+        "confirmed": false,
+        "functions": [
+          "_transfer",
+          "transferToAddressETH",
+          "swapETHForTokens",
+          "removeAllFee",
+          "restoreAllFee",
+          "_takeLiquidity",
+          "_transferStandard",
+          "_transferToExcluded",
+          "_transferBothExcluded",
+          "_transferFromExcluded",
+          "_reflectFee",
+          "lockTheSwap"
+        ],
+        "sites": [
+          {
+            "line": 680,
+            "function": "_transfer",
+            "role": "function"
+          },
+          {
+            "line": 709,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 1150,
+            "function": "transferToAddressETH",
+            "role": "node"
+          },
+          {
+            "line": 709,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 1150,
+            "function": "transferToAddressETH",
+            "role": "node"
+          },
+          {
+            "line": 744,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 844,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 845,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 846,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 847,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 848,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 849,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 760,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 997,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 762,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 766,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 997,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 768,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 773,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 997,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 775,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 780,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 787,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 997,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 790,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 796,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 1002,
+            "function": "restoreAllFee",
+            "role": "node"
+          },
+          {
+            "line": 997,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 760,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 994,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 766,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 994,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 773,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 994,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 787,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 994,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 796,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 994,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 760,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 993,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 766,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 993,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 773,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 993,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 787,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 993,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 796,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 993,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 796,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 973,
+            "function": "_takeLiquidity",
+            "role": "node"
+          },
+          {
+            "line": 889,
+            "function": "_transferStandard",
+            "role": "node"
+          },
+          {
+            "line": 898,
+            "function": "_transferToExcluded",
+            "role": "node"
+          },
+          {
+            "line": 919,
+            "function": "_transferBothExcluded",
+            "role": "node"
+          },
+          {
+            "line": 909,
+            "function": "_transferFromExcluded",
+            "role": "node"
+          },
+          {
+            "line": 890,
+            "function": "_transferStandard",
+            "role": "node"
+          },
+          {
+            "line": 910,
+            "function": "_transferFromExcluded",
+            "role": "node"
+          },
+          {
+            "line": 900,
+            "function": "_transferToExcluded",
+            "role": "node"
+          },
+          {
+            "line": 921,
+            "function": "_transferBothExcluded",
+            "role": "node"
+          },
+          {
+            "line": 796,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 928,
+            "function": "_reflectFee",
+            "role": "node"
+          },
+          {
+            "line": 796,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 929,
+            "function": "_reflectFee",
+            "role": "node"
+          },
+          {
+            "line": 796,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 975,
+            "function": "_takeLiquidity",
+            "role": "node"
+          },
+          {
+            "line": 908,
+            "function": "_transferFromExcluded",
+            "role": "node"
+          },
+          {
+            "line": 918,
+            "function": "_transferBothExcluded",
+            "role": "node"
+          },
+          {
+            "line": 899,
+            "function": "_transferToExcluded",
+            "role": "node"
+          },
+          {
+            "line": 920,
+            "function": "_transferBothExcluded",
+            "role": "node"
+          },
+          {
+            "line": 760,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 996,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 761,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 766,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 996,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 767,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 773,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 996,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 774,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 779,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 787,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 996,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 789,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 796,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 1001,
+            "function": "restoreAllFee",
+            "role": "node"
+          },
+          {
+            "line": 996,
+            "function": "removeAllFee",
+            "role": "node"
+          },
+          {
+            "line": 744,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 526,
+            "function": "lockTheSwap",
+            "role": "node"
+          },
+          {
+            "line": 528,
+            "function": "lockTheSwap",
+            "role": "node"
+          },
+          {
+            "line": 851,
+            "function": "swapETHForTokens",
+            "role": "node"
+          },
+          {
+            "line": 744,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 893,
+            "function": "_transferStandard",
+            "role": "node"
+          },
+          {
+            "line": 796,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 913,
+            "function": "_transferFromExcluded",
+            "role": "node"
+          },
+          {
+            "line": 796,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 903,
+            "function": "_transferToExcluded",
+            "role": "node"
+          },
+          {
+            "line": 796,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 924,
+            "function": "_transferBothExcluded",
+            "role": "node"
+          },
+          {
+            "line": 796,
+            "function": "_transfer",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "Medium",
+          "description": "Reentrancy in ROIToken._transfer(address,address,uint256) (Target.sol#680-797):\n\tExternal calls:\n\t- swapTokens(contractTokenBalance) (Target.sol#709)\n\t\t- recipient.transfer(amount) (Target.sol#1150)\n\tExternal calls sending eth:\n\t- swapTokens(contractTokenBalance) (Target.sol#709)\n\t\t- recipient.trans"
+        }
+      },
+      {
+        "id": "slither-101-reentrancy-unlimited-gas",
+        "claim": "candidate",
+        "family": "asset_outflow",
+        "requirement": "reentrancy-unlimited-gas",
+        "confirmed": false,
+        "functions": [
+          "_transfer",
+          "transferToAddressETH",
+          "_removeOldSellHistories"
+        ],
+        "sites": [
+          {
+            "line": 680,
+            "function": "_transfer",
+            "role": "function"
+          },
+          {
+            "line": 709,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 1150,
+            "function": "transferToAddressETH",
+            "role": "node"
+          },
+          {
+            "line": 736,
+            "function": "_transfer",
+            "role": "node"
+          },
+          {
+            "line": 1037,
+            "function": "_removeOldSellHistories",
+            "role": "node"
+          },
+          {
+            "line": 1038,
+            "function": "_removeOldSellHistories",
+            "role": "node"
+          },
+          {
+            "line": 1048,
+            "function": "_removeOldSellHistories",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "Medium",
+          "description": "Reentrancy in ROIToken._transfer(address,address,uint256) (Target.sol#680-797):\n\tExternal calls:\n\t- swapTokens(contractTokenBalance) (Target.sol#709)\n\t\t- recipient.transfer(amount) (Target.sol#1150)\n\tState variables written after the call(s):\n\t- _removeOldSellHistories() (Target.sol#736)\n\t\t- _sellHi"
+        }
+      },
+      {
+        "id": "slither-102-too-many-digits",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "too-many-digits",
+        "confirmed": false,
+        "functions": [
+          "slitherConstructorVariables"
+        ],
+        "sites": [
+          {
+            "line": 424,
+            "function": "slitherConstructorVariables",
+            "role": "function"
+          },
+          {
+            "line": 486,
+            "function": "slitherConstructorVariables",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "Medium",
+          "description": "ROIToken.slitherConstructorVariables() (Target.sol#424-1208) uses literals with too many digits:\n\t- minimumTokensBeforeSwap = 200000 * 10 ** 6 * 10 ** 9 (Target.sol#486)\n"
+        }
+      },
+      {
+        "id": "slither-103-too-many-digits",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "too-many-digits",
+        "confirmed": false,
+        "functions": [
+          "slitherConstructorVariables"
+        ],
+        "sites": [
+          {
+            "line": 424,
+            "function": "slitherConstructorVariables",
+            "role": "function"
+          },
+          {
+            "line": 485,
+            "function": "slitherConstructorVariables",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "Medium",
+          "description": "ROIToken.slitherConstructorVariables() (Target.sol#424-1208) uses literals with too many digits:\n\t- _maxTxAmount = 10000000 * 10 ** 6 * 10 ** 9 (Target.sol#485)\n"
+        }
+      },
+      {
+        "id": "slither-104-too-many-digits",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "too-many-digits",
+        "confirmed": false,
+        "functions": [
+          "prepareForPreSale"
+        ],
+        "sites": [
+          {
+            "line": 1135,
+            "function": "prepareForPreSale",
+            "role": "function"
+          },
+          {
+            "line": 1139,
+            "function": "prepareForPreSale",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "Medium",
+          "description": "ROIToken.prepareForPreSale() (Target.sol#1135-1140) uses literals with too many digits:\n\t- _maxTxAmount = 1000000000 * 10 ** 6 * 10 ** 9 (Target.sol#1139)\n"
+        }
+      },
+      {
+        "id": "slither-105-too-many-digits",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "too-many-digits",
+        "confirmed": false,
+        "functions": [
+          "afterPreSale"
+        ],
+        "sites": [
+          {
+            "line": 1142,
+            "function": "afterPreSale",
+            "role": "function"
+          },
+          {
+            "line": 1146,
+            "function": "afterPreSale",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Informational",
+          "confidence": "Medium",
+          "description": "ROIToken.afterPreSale() (Target.sol#1142-1147) uses literals with too many digits:\n\t- _maxTxAmount = 10000000 * 10 ** 6 * 10 ** 9 (Target.sol#1146)\n"
+        }
+      },
+      {
+        "id": "slither-106-cache-array-length",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "cache-array-length",
+        "confirmed": false,
+        "functions": [
+          "_transfer"
+        ],
+        "sites": [
+          {
+            "line": 724,
+            "function": "_transfer",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Optimization",
+          "confidence": "High",
+          "description": "Loop condition i < _sellHistories.length (Target.sol#724) should use cached array length instead of referencing `length` member of the storage array.\n "
+        }
+      },
+      {
+        "id": "slither-107-cache-array-length",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "cache-array-length",
+        "confirmed": false,
+        "functions": [
+          "_getCurrentSupply"
+        ],
+        "sites": [
+          {
+            "line": 961,
+            "function": "_getCurrentSupply",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Optimization",
+          "confidence": "High",
+          "description": "Loop condition i < _excluded.length (Target.sol#961) should use cached array length instead of referencing `length` member of the storage array.\n "
+        }
+      },
+      {
+        "id": "slither-108-cache-array-length",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "cache-array-length",
+        "confirmed": false,
+        "functions": [
+          "_removeOldSellHistories"
+        ],
+        "sites": [
+          {
+            "line": 1033,
+            "function": "_removeOldSellHistories",
+            "role": "node"
+          }
+        ],
+        "evidence": {
+          "impact": "Optimization",
+          "confidence": "High",
+          "description": "Loop condition j < _sellHistories.length (Target.sol#1033) should use cached array length instead of referencing `length` member of the storage array.\n "
+        }
+      },
+      {
+        "id": "slither-109-constable-states",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "constable-states",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 444,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Optimization",
+          "confidence": "High",
+          "description": "ROIToken._name (Target.sol#444) should be constant \n"
+        }
+      },
+      {
+        "id": "slither-110-constable-states",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "constable-states",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 503,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Optimization",
+          "confidence": "High",
+          "description": "ROIToken._isEnabledBuyBackAndBurn (Target.sol#503) should be constant \n"
+        }
+      },
+      {
+        "id": "slither-111-constable-states",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "constable-states",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 445,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Optimization",
+          "confidence": "High",
+          "description": "ROIToken._symbol (Target.sol#445) should be constant \n"
+        }
+      },
+      {
+        "id": "slither-112-constable-states",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "constable-states",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 440,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Optimization",
+          "confidence": "High",
+          "description": "ROIToken._tTotal (Target.sol#440) should be constant \n"
+        }
+      },
+      {
+        "id": "slither-113-constable-states",
+        "claim": "candidate",
+        "family": "other",
+        "requirement": "constable-states",
+        "confirmed": false,
+        "functions": [],
+        "sites": [
+          {
+            "line": 446,
+            "function": null,
+            "role": "variable"
+          }
+        ],
+        "evidence": {
+          "impact": "Optimization",
+          "confidence": "High",
+          "description": "ROIToken._decimals (Target.sol#446) should be constant \n"
+        }
+      }
+    ],
+    "checks": [],
+    "run": {
+      "status": "completed",
+      "wall_s": 1.29,
+      "error": null
+    },
+    "process": {
+      "returncode": 0,
+      "timed_out": false,
+      "wall_s": 1.29,
+      "cpu_s": 1.25,
+      "max_rss_kb_children": 81976
+    },
+    "contract": "ROIToken"
+  },
+  "raw": [
+    "results/propertygpt/detection/slither/raw/pgpt-inc-ragnarok/slither.json"
+  ],
+  "usage": {
+    "wall_s": 1.57,
+    "cpu_s": 1.52,
+    "max_rss_kb": 81976,
+    "returncode": 0
+  }
+}

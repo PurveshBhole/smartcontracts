@@ -1,0 +1,186 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-2cf96d4750c0-FairExchange",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-7d9aeb4ab03e",
+  "files": [
+   [
+    "Target.sol",
+    "fcda91d96fa6e5032c4894bde67a080e6d9f224d602880b6e1c2a24f929e4451"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "FairExchange"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T11:09:10Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T11:10:19Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-7d9aeb4ab03e",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-7d9aeb4ab03e",
+  "findings": [],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "deliver(uint256,uint256,uint256,uint256)",
+     "deposit(uint256,uint256)",
+     "finish(uint256,uint256)",
+     "newInstance(address[],uint256,uint256[],uint256,uint256)",
+     "refund(uint256,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: newInstance(address[],uint256,uint256[],uint256,uint256) -> finish(uint256,uint256)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 67.42,
+   "error": null
+  },
+  "contract": "FairExchange",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.f9156f4b",
+    "functions": [
+     "newInstance(address[],uint256,uint256[],uint256,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; counter: read-modify-write (+ constant:1) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.f1c44314",
+    "functions": [
+     "deliver(uint256,uint256,uint256,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; instance: assigned param:token"
+   }
+  ],
+  "discovery_path": "results/cgt/detection/aegisns_v4/raw/cgt-2cf96d4750c0-FairExchange/discovery/discovery.json",
+  "process": {
+   "wall_s": 67.42,
+   "cpu_s": 96.36,
+   "max_rss_kb_children": 530084
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "FairExchange",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 7,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "finish(uint256,uint256)",
+     "refund(uint256,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "finish(uint256,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s)",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "refund(uint256,uint256)"
+      ],
+      "status": "VIOLATED",
+      "reason": "a validated violating execution was found for the property",
+      "witness_steps": [
+       {
+        "function": "refund(uint256,uint256)",
+        "args": [
+         {
+          "name": "index",
+          "local": "s0arg0",
+          "abi_type": "uint256",
+          "value": 13164036458569648337239753460458804039861886925068638906788872192
+         },
+         {
+          "name": "PartyNumber",
+          "local": "s0arg1",
+          "abi_type": "uint256",
+          "value": 0
+         }
+        ],
+        "caller": "0x0000000000000000000000002000000000000000"
+       }
+      ]
+     }
+    ],
+    "status": "VIOLATED",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 21.79
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt/detection/aegisns_v4/raw/cgt-2cf96d4750c0-FairExchange/discovery"
+ ],
+ "usage": {
+  "wall_s": 68.28,
+  "cpu_s": 97.44,
+  "max_rss_kb": 530084,
+  "returncode": 0
+ }
+}

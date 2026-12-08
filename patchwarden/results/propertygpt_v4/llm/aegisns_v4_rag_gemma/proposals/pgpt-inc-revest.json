@@ -1,0 +1,942 @@
+{
+ "schema": "aegisns.pgpt_v4_proposal/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4_rag_gemma.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-revest",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "in-c19f493e14a5",
+  "files": [
+   [
+    "Target.sol",
+    "7b0f0bfef51d382cf72692a13df5387f0a917017954dfa7867c85668f31008b8"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "SimplifiedVault"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T11:34:40Z",
+ "arm": "aegisns_v4_rag_gemma",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "gemma4:31b",
+  "digest_listed": "221b330d11a8",
+  "modified_at_listed": "2026-04-02T09:00:00-08:00",
+  "parameters_listed": "32682372656 (BF16)",
+  "context_length_listed": 262144,
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 131072,
+   "num_predict": 65536
+  },
+  "seed": "0 for the first call of every arm on every unit; call n uses seed n-1",
+  "request_timeout_s": 1200.0,
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "retrieval": true,
+ "knowledge_base": {
+  "commit": "24a80982a6d3d69ad70a114490847d4cccc0609e",
+  "files": {
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality.csv": "ca068d2c90203400788b5a6fe54923acbfab5dc11b60b78a79df96045775beae",
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality_responses.csv": "ca09bd3764eb7607d685f430c197633df27be55082f1f16f8962e21318b6bce8"
+  }
+ },
+ "served_listing": {
+  "digest": "221b330d11a8",
+  "modified_at": "2026-04-02T09:00:00-08:00",
+  "matches_preregistered": true
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties_v4/1",
+  "unit": "pgpt-inc-revest",
+  "contract": "SimplifiedVault",
+  "view": {
+   "contract": "SimplifiedVault",
+   "entry_points": [
+    {
+     "signature": "createFNFT(uint256,uint256)",
+     "params": [
+      "fnftId",
+      "initialDeposit"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "handleMultipleDeposits(uint256,uint256,uint256)",
+     "params": [
+      "fnftId",
+      "newFNFTId",
+      "amount"
+     ],
+     "payable": false
+    }
+   ],
+   "variables": [],
+   "views": [
+    "getDepositAmount(uint256 fnftId) returns uint256"
+   ]
+  },
+  "calls": [
+   {
+    "purpose": "select",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 5fdda33a38d7f696bf0c36668ed4800760c5e5b6f177a4b5dc6c7b810d47084c, 66288 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\"selected\": [\n  {\"id\": \"kb292\", \"reason\": \"The target contract manages deposits (depositAmount) for FNFTs. This property verifies that a deposit operation correctly increases the balance, which is directly applicable to verifying that handleMultipleDeposits correctly updates the depositAmount.\"},\n  {\"id\": \"kb299\", \"reason\": \"This property verifies that a specific state variable (everDeposited) only changes when specific functions are called. This is useful for ensuring that fnfts[fnftId].depositAmount is only modified by createFNFT and handleMultipleDeposits.\"},\n  {\"id\": \"kb033\", \"reason\": \"Similar to kb299, this verifies that state changes are restricted to specific methods. It can be used to ensure that the vault's configuration cannot be altered by unauthorized or unexpected function calls.\"},\n  {\"id\": \"kb136\", \"reason\": \"This property focuses on the consistency of stored balances in a vault after various operations. Since SimplifiedVault tracks deposit amounts per fnftId, this logic helps in verifying that these amounts remain consistent and valid.\"},\n  {\"id\": \"kb120\", \"reason\": \"This property checks for additivity in deposits. While the target contract doesn't have a simple 'add' function, the logic of comparing sequential updates versus a single combined update is useful for testing the state transitions in handleMultipleDeposits.\"},\n  {\"id\": \"kb040\", \"reason\": \"The target contract has a requirement that 'Deposit must not decrease'. This property's approach to verifying that specific functions should revert under certain conditions is essential for testing the 'require' statement in handleMultipleDeposits.\"}\n]}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "select",
+     "call": 1,
+     "seed": 0,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "2ae63dfce35992d0bcbf7a1d540782a221e646a5d8ae0ff5a564e01718a7e3d0",
+     "started_utc": "2026-12-04T11:34:33Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T11:34:33Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.87
+      }
+     ],
+     "wall_s": 1.87,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 17067,
+      "output_tokens": 366,
+      "total_duration_s": 1.6421,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 1657,
+     "thinking_chars": 0,
+     "content_sha256": "f889f5f36481ab443fda8e7441b47f8001dfbf2fa30f66117c9c797fea633c54",
+     "outcome": "ok"
+    }
+   },
+   {
+    "purpose": "propose",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 b6c5e952f60dbab9df673412dd5b85218e980ad376a00f6d717852b06f170303, 12722 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"createFNFT sets the correct initial deposit amount\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"createFNFT(uint256,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.getDepositAmount(arg.fnftId) == arg.initialDeposit\"\n    },\n    {\n      \"title\": \"handleMultipleDeposits ensures deposit amount does not decrease for the source FNFT\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"handleMultipleDeposits(uint256,uint256,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.getDepositAmount(arg.fnftId) >= pre.getDepositAmount(arg.fnftId)\"\n    },\n    {\n      \"title\": \"handleMultipleDeposits updates source FNFT to the provided amount\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"handleMultipleDeposits(uint256,uint256,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.getDepositAmount(arg.fnftId) == arg.amount\"\n    },\n    {\n      \"title\": \"handleMultipleDeposits updates new FNFT to the provided amount if ID is non-zero\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"handleMultipleDeposits(uint256,uint256,uint256)\",\n      \"require\": \"arg.newFNFTId != 0\",\n      \"ensure\": \"post.getDepositAmount(arg.newFNFTId) == arg.amount\"\n    },\n    {\n      \"title\": \"handleMultipleDeposits does not modify unrelated FNFTs\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"handleMultipleDeposits(uint256,uint256,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"true\" \n    },\n    {\n      \"title\": \"Any FNFT deposit amount should never decrease over time\",\n      \"family\": \"accounting\",\n      \"kind\": \"transition\",\n      \"require\": \"true\",\n      \"ensure\": \"true\"\n    },\n    {\n      \"title\": \"handleMultipleDeposits must revert if amount is less than current deposit\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"handleMultipleDeposits(uint256,uint256,uint256)\",\n      \"require\": \"arg.amount < pre.getDepositAmount(arg.fnftId)\",\n      \"ensure\": \"false\"\n    }\n  ]\n}\n```\n\n*Self-correction on the \"transition\" and \"isolation\" properties: Since the contract uses a mapping indexed by `uint256` (which are not tied to `msg.sender`), \"account_isolation\" in the traditional sense (address-based) doesn't apply, but \"ID-isolation\" does. However, the prompt asks for properties an attacker might violate. In this contract, any user can call `createFNFT` or `handleMultipleDeposits` for any `fnftId`. Thus, the primary security concerns are the accounting logic (ensuring deposits don't decrease) and the correctness of the state updates.*\n\n*Refining the JSON to be strictly compliant with the requested format and logic:*\n\n```json\n{\n  \"properties\": [\n    {\n      \"title\": \"createFNFT sets the correct initial deposit amount\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"createFNFT(uint256,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.getDepositAmount(arg.fnftId) == arg.initialDeposit\"\n    },\n    {\n      \"title\": \"handleMultipleDeposits ensures deposit amount does not decrease for the source FNFT\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"handleMultipleDeposits(uint256,uint256,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.getDepositAmount(arg.fnftId) >= pre.getDepositAmount(arg.fnftId)\"\n    },\n    {\n      \"title\": \"handleMultipleDeposits updates source FNFT to the provided amount\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"handleMultipleDeposits(uint256,uint256,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.getDepositAmount(arg.fnftId) == arg.amount\"\n    },\n    {\n      \"title\": \"handleMultipleDeposits updates new FNFT to the provided amount if ID is non-zero\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"handleMultipleDeposits(uint256,uint256,uint256)\",\n      \"require\": \"arg.newFNFTId != 0\",\n      \"ensure\": \"post.getDepositAmount(arg.newFNFTId) == arg.amount\"\n    },\n    {\n      \"title\": \"Deposit amounts for FNFTs should never decrease\",\n      \"family\": \"accounting\",\n      \"kind\": \"transition\",\n      \"require\": \"true\",\n      \"ensure\": \"true\"\n    }\n  ]\n}\n```\nWait, the \"transition\" property `ensure` must be a boolean expression. Let's provide a concrete one. Since I cannot quantify over all `fnftId` in a transition `ensure` without a specific ID, I will focus on the function-level guarantees.\n\nFinal check: The contract allows anyone to overwrite any `fnftId`. This is a design choice (or a bug), but the prompt asks for properties a *correct* version must satisfy. A correct version would likely ensure that `handleMultipleDeposits` doesn't allow an attacker to arbitrarily change other people's FNFTs, but since there is no concept of \"ownership\" in the provided source, I will stick to the explicit logic provided.\n\n```json\n{\n  \"properties\": [\n    {\n      \"title\": \"createFNFT sets the correct initial deposit amount\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"createFNFT(uint256,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.getDepositAmount(arg.fnftId) == arg.initialDeposit\"\n    },\n    {\n      \"title\": \"handleMultipleDeposits ensures deposit amount does not decrease for the source FNFT\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"handleMultipleDeposits(uint256,uint256,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.getDepositAmount(arg.fnftId) >= pre.getDepositAmount(arg.fnftId)\"\n    },\n    {\n      \"title\": \"handleMultipleDeposits updates source FNFT to the provided amount\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"handleMultipleDeposits(uint256,uint256,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.getDepositAmount(arg.fnftId) == arg.amount\"\n    },\n    {\n      \"title\": \"handleMultipleDeposits updates new FNFT to the provided amount if ID is non-zero\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"handleMultipleDeposits(uint256,uint256,uint256)\",\n      \"require\": \"arg.newFNFTId != 0\",\n      \"ensure\": \"post.getDepositAmount(arg.newFNFTId) == arg.amount\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "propose",
+     "call": 2,
+     "seed": 1,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 1
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "02404a0c7bbb5c19bbf11301a66977c2b6cebf56f597ae0d31d3f901482911b9",
+     "started_utc": "2026-12-04T11:34:35Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T11:34:35Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 4.299
+      }
+     ],
+     "wall_s": 4.299,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 3234,
+      "output_tokens": 1878,
+      "total_duration_s": 4.0912,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 6275,
+     "thinking_chars": 0,
+     "content_sha256": "3bf98b1b1d0f72512b60200d501aee27ac1170f57153f6f985c412f44f0a800e",
+     "outcome": "ok"
+    },
+    "round": 0,
+    "accepted": 7,
+    "errors": []
+   }
+  ],
+  "accepted": [
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.0",
+    "title": "createFNFT sets the correct initial deposit amount",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimplifiedVault",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "createFNFT(uint256,uint256)"
+     ]
+    },
+    "params": {
+     "function": "createFNFT(uint256,uint256)",
+     "require": "true",
+     "ensure": "post.getDepositAmount(arg.fnftId) == arg.initialDeposit",
+     "observes": [
+      "fnfts"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "createFNFT sets the correct initial deposit amount",
+       "family": "accounting",
+       "kind": "function",
+       "function": "createFNFT(uint256,uint256)",
+       "require": "true",
+       "ensure": "post.getDepositAmount(arg.fnftId) == arg.initialDeposit"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "createFNFT(uint256,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.1",
+    "title": "handleMultipleDeposits ensures deposit amount does not decrease for the source FNFT",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimplifiedVault",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "handleMultipleDeposits(uint256,uint256,uint256)"
+     ]
+    },
+    "params": {
+     "function": "handleMultipleDeposits(uint256,uint256,uint256)",
+     "require": "true",
+     "ensure": "post.getDepositAmount(arg.fnftId) >= pre.getDepositAmount(arg.fnftId)",
+     "observes": [
+      "fnfts"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "handleMultipleDeposits ensures deposit amount does not decrease for the source FNFT",
+       "family": "accounting",
+       "kind": "function",
+       "function": "handleMultipleDeposits(uint256,uint256,uint256)",
+       "require": "true",
+       "ensure": "post.getDepositAmount(arg.fnftId) >= pre.getDepositAmount(arg.fnftId)"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "handleMultipleDeposits(uint256,uint256,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.2",
+    "title": "handleMultipleDeposits updates source FNFT to the provided amount",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimplifiedVault",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "handleMultipleDeposits(uint256,uint256,uint256)"
+     ]
+    },
+    "params": {
+     "function": "handleMultipleDeposits(uint256,uint256,uint256)",
+     "require": "true",
+     "ensure": "post.getDepositAmount(arg.fnftId) == arg.amount",
+     "observes": [
+      "fnfts"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "handleMultipleDeposits updates source FNFT to the provided amount",
+       "family": "accounting",
+       "kind": "function",
+       "function": "handleMultipleDeposits(uint256,uint256,uint256)",
+       "require": "true",
+       "ensure": "post.getDepositAmount(arg.fnftId) == arg.amount"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "handleMultipleDeposits(uint256,uint256,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.3",
+    "title": "handleMultipleDeposits updates new FNFT to the provided amount if ID is non-zero",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimplifiedVault",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "handleMultipleDeposits(uint256,uint256,uint256)"
+     ]
+    },
+    "params": {
+     "function": "handleMultipleDeposits(uint256,uint256,uint256)",
+     "require": "arg.newFNFTId != 0",
+     "ensure": "post.getDepositAmount(arg.newFNFTId) == arg.amount",
+     "observes": [
+      "fnfts"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "handleMultipleDeposits updates new FNFT to the provided amount if ID is non-zero",
+       "family": "accounting",
+       "kind": "function",
+       "function": "handleMultipleDeposits(uint256,uint256,uint256)",
+       "require": "arg.newFNFTId != 0",
+       "ensure": "post.getDepositAmount(arg.newFNFTId) == arg.amount"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "handleMultipleDeposits(uint256,uint256,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.4",
+    "title": "handleMultipleDeposits does not modify unrelated FNFTs",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimplifiedVault",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "handleMultipleDeposits(uint256,uint256,uint256)"
+     ]
+    },
+    "params": {
+     "function": "handleMultipleDeposits(uint256,uint256,uint256)",
+     "require": "true",
+     "ensure": "true",
+     "observes": [],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "account_isolation",
+      "raw": {
+       "title": "handleMultipleDeposits does not modify unrelated FNFTs",
+       "family": "account_isolation",
+       "kind": "function",
+       "function": "handleMultipleDeposits(uint256,uint256,uint256)",
+       "require": "true",
+       "ensure": "true"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "handleMultipleDeposits(uint256,uint256,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.5",
+    "title": "Any FNFT deposit amount should never decrease over time",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "SimplifiedVault",
+     "functions": [
+      "createFNFT(uint256,uint256)",
+      "handleMultipleDeposits(uint256,uint256,uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "true",
+     "observes": [],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "Any FNFT deposit amount should never decrease over time",
+       "family": "accounting",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "true"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.6",
+    "title": "handleMultipleDeposits must revert if amount is less than current deposit",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimplifiedVault",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "handleMultipleDeposits(uint256,uint256,uint256)"
+     ]
+    },
+    "params": {
+     "function": "handleMultipleDeposits(uint256,uint256,uint256)",
+     "require": "arg.amount < pre.getDepositAmount(arg.fnftId)",
+     "ensure": "false",
+     "observes": [
+      "fnfts"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "handleMultipleDeposits must revert if amount is less than current deposit",
+       "family": "accounting",
+       "kind": "function",
+       "function": "handleMultipleDeposits(uint256,uint256,uint256)",
+       "require": "arg.amount < pre.getDepositAmount(arg.fnftId)",
+       "ensure": "false"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "handleMultipleDeposits(uint256,uint256,uint256)"
+    ]
+   }
+  ],
+  "rejected": [],
+  "duplicates": 0,
+  "limits": {
+   "max_calls": 11,
+   "max_repairs": 9,
+   "model_wall_s": 2400.0,
+   "max_properties": 16,
+   "max_source_chars": 120000,
+   "shortlist": 40,
+   "max_examples": 6,
+   "shortlist_rule_chars": 1200,
+   "example_rule_chars": 4000,
+   "invariant_depth": 3,
+   "transition_depth": 2
+  },
+  "retrieval": {
+   "query_words": [
+    "amount",
+    "create",
+    "deposit",
+    "deposits",
+    "fnft",
+    "fnfts",
+    "get",
+    "handle",
+    "initial",
+    "multiple",
+    "simplified",
+    "vault"
+   ],
+   "shortlist": [
+    {
+     "id": "kb419",
+     "name": "inv_sumAllBalance_eq_totalSupply__underline",
+     "score": 20.5003
+    },
+    {
+     "id": "kb418",
+     "name": "lastVaultBalance_LEQ_ATokenBalThis",
+     "score": 20.3252
+    },
+    {
+     "id": "kb417",
+     "name": "positiveSupply_imply_positiveAssets_other",
+     "score": 19.0288
+    },
+    {
+     "id": "kb139",
+     "name": "validBalanceTotalLong",
+     "score": 14.196
+    },
+    {
+     "id": "kb421",
+     "name": "inv_sumAllBalance_eq_totalSupply__underline",
+     "score": 13.7151
+    },
+    {
+     "id": "kb135",
+     "name": "validBalanceTotalCollateralPostExpiry",
+     "score": 13.3736
+    },
+    {
+     "id": "kb136",
+     "name": "validBalanceTotalCollateral",
+     "score": 13.3457
+    },
+    {
+     "id": "kb307",
+     "name": "validChangeToUnbondedValue",
+     "score": 13.1031
+    },
+    {
+     "id": "kb308",
+     "name": "validChangeToUnbondedValue",
+     "score": 13.0789
+    },
+    {
+     "id": "kb051",
+     "name": "cl_pairAndTokenBalancesNonIncreasing",
+     "score": 12.8426
+    },
+    {
+     "id": "kb033",
+     "name": "tr_incentivesForUsersChanges",
+     "score": 11.6199
+    },
+    {
+     "id": "kb169",
+     "name": "inverse",
+     "score": 11.3124
+    },
+    {
+     "id": "kb292",
+     "name": "depositsMustIncreaseCashBalance",
+     "score": 11.2338
+    },
+    {
+     "id": "kb138",
+     "name": "validState",
+     "score": 10.8331
+    },
+    {
+     "id": "kb140",
+     "name": "validBalanceTotalLong",
+     "score": 10.8025
+    },
+    {
+     "id": "kb383",
+     "name": "no_double_vote_referendum_vote",
+     "score": 10.6733
+    },
+    {
+     "id": "kb104",
+     "name": "total_vs_protocol_Fees",
+     "score": 10.2183
+    },
+    {
+     "id": "kb047",
+     "name": "hl_depositAdditivity",
+     "score": 9.7206
+    },
+    {
+     "id": "kb151",
+     "name": "callOptionsPreExpiry",
+     "score": 9.7032
+    },
+    {
+     "id": "kb149",
+     "name": "callOptionsPreExpiry",
+     "score": 9.6668
+    },
+    {
+     "id": "kb552",
+     "name": "cannotCancelDepositAndGainBothTokens",
+     "score": 9.6509
+    },
+    {
+     "id": "kb556",
+     "name": "depositWithdrawReversed",
+     "score": 9.6239
+    },
+    {
+     "id": "kb549",
+     "name": "depositWithdrawReversed",
+     "score": 9.5754
+    },
+    {
+     "id": "kb299",
+     "name": "validChangeToEverDeposited",
+     "score": 9.3338
+    },
+    {
+     "id": "kb050",
+     "name": "tr_incentivesForUsersChanges",
+     "score": 9.3193
+    },
+    {
+     "id": "kb040",
+     "name": "hl_whatShouldRevert",
+     "score": 9.2165
+    },
+    {
+     "id": "kb046",
+     "name": "op_tokenIncentivesForUsersUnchange",
+     "score": 9.0731
+    },
+    {
+     "id": "kb048",
+     "name": "op_tokenIncentiveIssuerRefundUnchange",
+     "score": 9.0599
+    },
+    {
+     "id": "kb038",
+     "name": "transition_balThisZero",
+     "score": 9.0466
+    },
+    {
+     "id": "kb032",
+     "name": "tr_pairOnlyChange",
+     "score": 8.7661
+    },
+    {
+     "id": "kb129",
+     "name": "zeroMintDoesNotIncreaseBalance",
+     "score": 8.7038
+    },
+    {
+     "id": "kb034",
+     "name": "tr_incentiveIssuerRefundChanges",
+     "score": 8.6139
+    },
+    {
+     "id": "kb554",
+     "name": "cancelAfterDepositGivesBackExactAmount",
+     "score": 8.598
+    },
+    {
+     "id": "kb120",
+     "name": "additiveMint",
+     "score": 8.5842
+    },
+    {
+     "id": "kb340",
+     "name": "level_does_not_decrease_after_transferUnderlyingTo_followed_by_handleRepayment",
+     "score": 8.494
+    },
+    {
+     "id": "kb126",
+     "name": "zeroMintDoesNotIncreaseBalance",
+     "score": 8.4838
+    },
+    {
+     "id": "kb115",
+     "name": "mintDoesNotDecreaseBalance",
+     "score": 8.4749
+    },
+    {
+     "id": "kb027",
+     "name": "staking_non_trivial_rJoe",
+     "score": 8.4583
+    },
+    {
+     "id": "kb078",
+     "name": "tokensNonInterference",
+     "score": 8.3401
+    },
+    {
+     "id": "kb076",
+     "name": "totalMoneyIsConstant",
+     "score": 8.089
+    }
+   ],
+   "selected": [
+    {
+     "id": "kb292",
+     "reason": "The target contract manages deposits (depositAmount) for FNFTs. This property verifies that a deposit operation correctly increases the balance, which is directly applicable to verifying that handleMultipleDeposits correctly updates the depositAmount."
+    },
+    {
+     "id": "kb299",
+     "reason": "This property verifies that a specific state variable (everDeposited) only changes when specific functions are called. This is useful for ensuring that fnfts[fnftId].depositAmount is only modified by createFNFT and handleMultipleDeposits."
+    },
+    {
+     "id": "kb033",
+     "reason": "Similar to kb299, this verifies that state changes are restricted to specific methods. It can be used to ensure that the vault's configuration cannot be altered by unauthorized or unexpected function calls."
+    },
+    {
+     "id": "kb136",
+     "reason": "This property focuses on the consistency of stored balances in a vault after various operations. Since SimplifiedVault tracks deposit amounts per fnftId, this logic helps in verifying that these amounts remain consistent and valid."
+    },
+    {
+     "id": "kb120",
+     "reason": "This property checks for additivity in deposits. While the target contract doesn't have a simple 'add' function, the logic of comparing sequential updates versus a single combined update is useful for testing the state transitions in handleMultipleDeposits."
+    },
+    {
+     "id": "kb040",
+     "reason": "The target contract has a requirement that 'Deposit must not decrease'. This property's approach to verifying that specific functions should revert under certain conditions is essential for testing the 'require' statement in handleMultipleDeposits."
+    }
+   ],
+   "source": "model"
+  },
+  "properties": 7,
+  "budget": {
+   "max_calls": 11,
+   "calls": 2,
+   "budget_s": 2400.0,
+   "started_utc": "2026-12-04T11:34:33Z",
+   "elapsed_s": 6.176,
+   "remaining_s": 2393.824,
+   "expired": false,
+   "events": []
+  }
+ },
+ "status": "ok",
+ "child_wall_s": 6.86,
+ "child_peak_rss_kb": 74968,
+ "usage": {
+  "wall_s": 7.35,
+  "cpu_s": 0.92,
+  "max_rss_kb": 74968,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T11:34:40Z"
+}

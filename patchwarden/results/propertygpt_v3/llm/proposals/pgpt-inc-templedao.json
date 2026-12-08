@@ -1,0 +1,615 @@
+{
+ "schema": "aegisns.pgpt_v3_proposal/1",
+ "protocol_sha256": "ffebbbc6f9c79cfe16a1c2615fb4a512a535e6395569d951c058d1bd16f036b4",
+ "tool": "aegisns_v3_llm.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+ "unit_id": "pgpt-inc-templedao",
+ "inputs_given": {
+  "blind_id": "in-11c19f476b7a",
+  "files": [
+   [
+    "Target.sol",
+    "cf02ec9688f12b53ff907e38717aea1701abc54288fb3357448900575b56e34e"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "SimpleStakeMigration"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T06:01:00Z",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "gemma4:31b",
+  "digest_listed": "221b330d11a8",
+  "modified_at_listed": "2026-04-02T09:00:00-08:00",
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 65536,
+   "num_predict": 4096
+  },
+  "seed": "0 for the first call of every arm on every case; attempt n uses seed n-1",
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties/1",
+  "unit": "pgpt-inc-templedao",
+  "contract": "SimpleStakeMigration",
+  "view": {
+   "contract": "SimpleStakeMigration",
+   "entry_points": [
+    {
+     "signature": "migrateStake(address,uint256)",
+     "params": [
+      "oldStaking",
+      "amount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "simulateOldStake(address,uint256)",
+     "params": [
+      "staker",
+      "amount"
+     ],
+     "payable": false
+    }
+   ],
+   "variables": [
+    {
+     "name": "balances",
+     "type": "mapping(address => uint256)"
+    },
+    {
+     "name": "oldBalances",
+     "type": "mapping(address => uint256)"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 e7d071572234f914d6bafe86b8201ae0ef5581bdc8cf0fc2be1d0d6c8e81e8d3, 3912 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Only the staker should be able to migrate their own stake\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"migrateStake(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"arg.oldStaking != caller implies post.balances[caller] == pre.balances[caller]\"\n    },\n    {\n      \"title\": \"simulateOldStake should be restricted to the deployer\",\n      \"family\": \"authorization\",\n      \"kind\": \"function\",\n      \"function\": \"simulateOldStake(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"caller != deployer implies post.oldBalances[arg.staker] == pre.oldBalances[arg.staker]\"\n    },\n    {\n      \"title\": \"Total stake across old and new balances must be conserved\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"true\" \n    },\n    {\n      \"title\": \"Migrating stake must decrease old balance by the exact amount\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"migrateStake(address,uint256)\",\n      \"require\": \"pre.oldBalances[arg.oldStaking] >= arg.amount\",\n      \"ensure\": \"post.oldBalances[arg.oldStaking] == pre.oldBalances[arg.oldStaking] - arg.amount\"\n    },\n    {\n      \"title\": \"Migrating stake must increase new balance by the exact amount\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"migrateStake(address,uint256)\",\n      \"require\": \"pre.oldBalances[arg.oldStaking] >= arg.amount\",\n      \"ensure\": \"post.balances[caller] == pre.balances[caller] + arg.amount\"\n    },\n    {\n      \"title\": \"An attacker cannot increase their balance without a corresponding decrease in oldBalances\",\n      \"family\": \"accounting\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"true\"\n    },\n    {\n      \"title\": \"simulateOldStake must increase the target staker's balance correctly\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"simulateOldStake(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.oldBalances[arg.staker] == pre.oldBalances[arg.staker] + arg.amount\"\n    },\n    {\n      \"title\": \"Balances cannot be migrated if insufficient old balance exists\",\n      \"family\": \"arithmetic\",\n      \"kind\": \"function\",\n      \"function\": \"migrateStake(address,uint256)\",\n      \"require\": \"pre.oldBalances[arg.oldStaking] < arg.amount\",\n      \"ensure\": \"post.balances[caller] == pre.balances[caller] && post.oldBalances[arg.oldStaking] == pre.oldBalances[arg.oldStaking]\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "propose",
+     "call": 1,
+     "seed": 0,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 65536,
+      "num_predict": 4096,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "d9c94a06fe06193b09a94e3f737c0a0d2d7ac261cdf2fa4d3359bc244f06d5e1",
+     "started_utc": "2026-12-04T06:00:57Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T06:00:57Z",
+       "timeout_s": 600.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.792
+      }
+     ],
+     "wall_s": 1.792,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 1006,
+      "output_tokens": 741,
+      "total_duration_s": 1.5795,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 2511,
+     "thinking_chars": 0,
+     "content_sha256": "5356dd263c885bc10bf53840a074aabe70f08849beca1b0b983d549b93202986",
+     "outcome": "ok"
+    },
+    "errors": [
+     "property 1 (Only the staker should be able to migrate their own stake): unknown identifier 'implies' in expression (compiled: 's0arg0 != caller implies o0 == o1')",
+     "property 2 (simulateOldStake should be restricted to the deployer): unknown identifier 'implies' in expression (compiled: 'caller != DEPLOYER implies o0 == o1')"
+    ]
+   },
+   {
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 e7d071572234f914d6bafe86b8201ae0ef5581bdc8cf0fc2be1d0d6c8e81e8d3, 3912 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 5356dd263c885bc10bf53840a074aabe70f08849beca1b0b983d549b93202986, 2511 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 129e5734d58e06fc913368cde385c4788e9eaf4a3723d3e43543292226ae3af6, 457 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Only the staker should be able to migrate their own stake\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"migrateStake(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"!(arg.oldStaking != caller) || (post.balances[caller] == pre.balances[caller])\"\n    },\n    {\n      \"title\": \"simulateOldStake should be restricted to the deployer\",\n      \"family\": \"authorization\",\n      \"kind\": \"function\",\n      \"function\": \"simulateOldStake(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"!(caller != deployer) || (post.oldBalances[arg.staker] == pre.oldBalances[arg.staker])\"\n    },\n    {\n      \"title\": \"Migrating stake must decrease old balance by the exact amount\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"migrateStake(address,uint256)\",\n      \"require\": \"pre.oldBalances[arg.oldStaking] >= arg.amount\",\n      \"ensure\": \"post.oldBalances[arg.oldStaking] == pre.oldBalances[arg.oldStaking] - arg.amount\"\n    },\n    {\n      \"title\": \"Migrating stake must increase new balance by the exact amount\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"migrateStake(address,uint256)\",\n      \"require\": \"pre.oldBalances[arg.oldStaking] >= arg.amount\",\n      \"ensure\": \"post.balances[caller] == pre.balances[caller] + arg.amount\"\n    },\n    {\n      \"title\": \"simulateOldStake must increase the target staker's balance correctly\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"simulateOldStake(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.oldBalances[arg.staker] == pre.oldBalances[arg.staker] + arg.amount\"\n    },\n    {\n      \"title\": \"Balances cannot be migrated if insufficient old balance exists\",\n      \"family\": \"arithmetic\",\n      \"kind\": \"function\",\n      \"function\": \"migrateStake(address,uint256)\",\n      \"require\": \"pre.oldBalances[arg.oldStaking] < arg.amount\",\n      \"ensure\": \"post.balances[caller] == pre.balances[caller] && post.oldBalances[arg.oldStaking] == pre.oldBalances[arg.oldStaking]\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "repair",
+     "call": 2,
+     "seed": 1,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 65536,
+      "num_predict": 4096,
+      "seed": 1
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "fd6c75770b77c767ac3eac3c9bc87fb776457e2cd6268fcde0b7ae9a3f57b7ca",
+     "started_utc": "2026-12-04T06:00:59Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T06:00:59Z",
+       "timeout_s": 600.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.535
+      }
+     ],
+     "wall_s": 1.535,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 1869,
+      "output_tokens": 649,
+      "total_duration_s": 1.3014,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 2126,
+     "thinking_chars": 0,
+     "content_sha256": "0a14969b98f751fa06bec862b44f34d720d2b75463aeca9e1cfe543693bb72b2",
+     "outcome": "ok"
+    },
+    "errors": []
+   }
+  ],
+  "accepted": [
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.0",
+    "title": "Only the staker should be able to migrate their own stake",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "migrateStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "migrateStake(address,uint256)",
+     "require": "true",
+     "ensure": "!(arg.oldStaking != caller) || (post.balances[caller] == pre.balances[caller])",
+     "observes": [
+      "balances"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "account_isolation",
+      "raw": {
+       "title": "Only the staker should be able to migrate their own stake",
+       "family": "account_isolation",
+       "kind": "function",
+       "function": "migrateStake(address,uint256)",
+       "require": "true",
+       "ensure": "!(arg.oldStaking != caller) || (post.balances[caller] == pre.balances[caller])"
+      }
+     }
+    },
+    "_functions": [
+     "migrateStake(address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.1",
+    "title": "simulateOldStake should be restricted to the deployer",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "simulateOldStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "simulateOldStake(address,uint256)",
+     "require": "true",
+     "ensure": "!(caller != deployer) || (post.oldBalances[arg.staker] == pre.oldBalances[arg.staker])",
+     "observes": [
+      "oldBalances"
+     ],
+     "declared_family": "authorization"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "authorization",
+      "raw": {
+       "title": "simulateOldStake should be restricted to the deployer",
+       "family": "authorization",
+       "kind": "function",
+       "function": "simulateOldStake(address,uint256)",
+       "require": "true",
+       "ensure": "!(caller != deployer) || (post.oldBalances[arg.staker] == pre.oldBalances[arg.staker])"
+      }
+     }
+    },
+    "_functions": [
+     "simulateOldStake(address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.2",
+    "title": "Migrating stake must decrease old balance by the exact amount",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "migrateStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "migrateStake(address,uint256)",
+     "require": "pre.oldBalances[arg.oldStaking] >= arg.amount",
+     "ensure": "post.oldBalances[arg.oldStaking] == pre.oldBalances[arg.oldStaking] - arg.amount",
+     "observes": [
+      "oldBalances"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "Migrating stake must decrease old balance by the exact amount",
+       "family": "accounting",
+       "kind": "function",
+       "function": "migrateStake(address,uint256)",
+       "require": "pre.oldBalances[arg.oldStaking] >= arg.amount",
+       "ensure": "post.oldBalances[arg.oldStaking] == pre.oldBalances[arg.oldStaking] - arg.amount"
+      }
+     }
+    },
+    "_functions": [
+     "migrateStake(address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.3",
+    "title": "Migrating stake must increase new balance by the exact amount",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "migrateStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "migrateStake(address,uint256)",
+     "require": "pre.oldBalances[arg.oldStaking] >= arg.amount",
+     "ensure": "post.balances[caller] == pre.balances[caller] + arg.amount",
+     "observes": [
+      "balances",
+      "oldBalances"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "Migrating stake must increase new balance by the exact amount",
+       "family": "accounting",
+       "kind": "function",
+       "function": "migrateStake(address,uint256)",
+       "require": "pre.oldBalances[arg.oldStaking] >= arg.amount",
+       "ensure": "post.balances[caller] == pre.balances[caller] + arg.amount"
+      }
+     }
+    },
+    "_functions": [
+     "migrateStake(address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.4",
+    "title": "simulateOldStake must increase the target staker's balance correctly",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "simulateOldStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "simulateOldStake(address,uint256)",
+     "require": "true",
+     "ensure": "post.oldBalances[arg.staker] == pre.oldBalances[arg.staker] + arg.amount",
+     "observes": [
+      "oldBalances"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "simulateOldStake must increase the target staker's balance correctly",
+       "family": "accounting",
+       "kind": "function",
+       "function": "simulateOldStake(address,uint256)",
+       "require": "true",
+       "ensure": "post.oldBalances[arg.staker] == pre.oldBalances[arg.staker] + arg.amount"
+      }
+     }
+    },
+    "_functions": [
+     "simulateOldStake(address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.5",
+    "title": "Balances cannot be migrated if insufficient old balance exists",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "migrateStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "migrateStake(address,uint256)",
+     "require": "pre.oldBalances[arg.oldStaking] < arg.amount",
+     "ensure": "post.balances[caller] == pre.balances[caller] && post.oldBalances[arg.oldStaking] == pre.oldBalances[arg.oldStaking]",
+     "observes": [
+      "balances",
+      "oldBalances"
+     ],
+     "declared_family": "arithmetic"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "arithmetic",
+      "raw": {
+       "title": "Balances cannot be migrated if insufficient old balance exists",
+       "family": "arithmetic",
+       "kind": "function",
+       "function": "migrateStake(address,uint256)",
+       "require": "pre.oldBalances[arg.oldStaking] < arg.amount",
+       "ensure": "post.balances[caller] == pre.balances[caller] && post.oldBalances[arg.oldStaking] == pre.oldBalances[arg.oldStaking]"
+      }
+     }
+    },
+    "_functions": [
+     "migrateStake(address,uint256)"
+    ]
+   }
+  ],
+  "rejected": [],
+  "limits": {
+   "max_calls": 2,
+   "model_wall_s": 900.0,
+   "max_properties": 8,
+   "max_source_chars": 120000
+  },
+  "properties": 6
+ },
+ "status": "ok",
+ "child_wall_s": 3.54,
+ "child_peak_rss_kb": 67156,
+ "usage": {
+  "wall_s": 4.15,
+  "cpu_s": 0.76,
+  "max_rss_kb": 67156,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T06:01:00Z"
+}

@@ -1,0 +1,754 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-d150edb6c2cc-ProofOfSMS",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-23a9d792addf",
+  "files": [
+   [
+    "Target.sol",
+    "5796e1d88e8c79ac92c7095870ec63a0fe6edb6a733a1ca45b9573f6cc041828"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "ProofOfSMS"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T10:03:37Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T10:03:38Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-23a9d792addf",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-23a9d792addf",
+  "findings": [
+   {
+    "id": "slither-0-events-access",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "events-access",
+    "confirmed": false,
+    "functions": [
+     "setDelegate"
+    ],
+    "sites": [
+     {
+      "line": 46,
+      "function": "setDelegate",
+      "role": "function"
+     },
+     {
+      "line": 46,
+      "function": "setDelegate",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "SimpleCertifier.setDelegate(address) (Target.sol#46) should emit an event for: \n\t- delegate = _new (Target.sol#46) \n"
+    }
+   },
+   {
+    "id": "slither-1-missing-zero-check",
+    "claim": "candidate",
+    "family": "authorization",
+    "requirement": "missing-zero-check",
+    "confirmed": false,
+    "functions": [
+     "setDelegate"
+    ],
+    "sites": [
+     {
+      "line": 46,
+      "function": "setDelegate",
+      "role": "variable"
+     },
+     {
+      "line": 46,
+      "function": "setDelegate",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "SimpleCertifier.setDelegate(address)._new (Target.sol#46) lacks a zero-check on :\n\t\t- delegate = _new (Target.sol#46)\n"
+    }
+   },
+   {
+    "id": "slither-2-missing-zero-check",
+    "claim": "candidate",
+    "family": "authorization",
+    "requirement": "missing-zero-check",
+    "confirmed": false,
+    "functions": [
+     "setOwner"
+    ],
+    "sites": [
+     {
+      "line": 11,
+      "function": "setOwner",
+      "role": "variable"
+     },
+     {
+      "line": 11,
+      "function": "setOwner",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Owned.setOwner(address)._new (Target.sol#11) lacks a zero-check on :\n\t\t- owner = _new (Target.sol#11)\n"
+    }
+   },
+   {
+    "id": "slither-3-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "drain"
+    ],
+    "sites": [
+     {
+      "line": 88,
+      "function": "drain",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#88):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-4-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "confirm"
+    ],
+    "sites": [
+     {
+      "line": 74,
+      "function": "confirm",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected puzzles[msg.sender] != sha3()(_code) (Target.sol#74):\n\t- Usage of \"sha3()\" should be replaced with \"keccak256()\"\n"
+    }
+   },
+   {
+    "id": "slither-5-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 4,
+      "function": null,
+      "role": "pragma"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Version constraint ^0.4.0 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow\n\t- privateCanBeOverridden\n\t"
+    }
+   },
+   {
+    "id": "slither-6-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.26 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-7-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "getAddress"
+    ],
+    "sites": [
+     {
+      "line": 44,
+      "function": "getAddress",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter SimpleCertifier.getAddress(address,string)._who (Target.sol#44) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-8-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "getAddress"
+    ],
+    "sites": [
+     {
+      "line": 44,
+      "function": "getAddress",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter SimpleCertifier.getAddress(address,string)._field (Target.sol#44) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-9-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "certified"
+    ],
+    "sites": [
+     {
+      "line": 42,
+      "function": "certified",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter SimpleCertifier.certified(address)._who (Target.sol#42) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-10-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setFee"
+    ],
+    "sites": [
+     {
+      "line": 82,
+      "function": "setFee",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter ProofOfSMS.setFee(uint256)._new (Target.sol#82) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-11-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setDelegate"
+    ],
+    "sites": [
+     {
+      "line": 46,
+      "function": "setDelegate",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter SimpleCertifier.setDelegate(address)._new (Target.sol#46) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-12-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "get"
+    ],
+    "sites": [
+     {
+      "line": 43,
+      "function": "get",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter SimpleCertifier.get(address,string)._field (Target.sol#43) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-13-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "only_certified"
+    ],
+    "sites": [
+     {
+      "line": 27,
+      "function": "only_certified",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Modifier SimpleCertifier.only_certified(address) (Target.sol#27) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-14-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "getUint"
+    ],
+    "sites": [
+     {
+      "line": 45,
+      "function": "getUint",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter SimpleCertifier.getUint(address,string)._field (Target.sol#45) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-15-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "confirm"
+    ],
+    "sites": [
+     {
+      "line": 73,
+      "function": "confirm",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter ProofOfSMS.confirm(bytes32)._code (Target.sol#73) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-16-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "puzzle"
+    ],
+    "sites": [
+     {
+      "line": 68,
+      "function": "puzzle",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter ProofOfSMS.puzzle(address,bytes32)._puzzle (Target.sol#68) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-17-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "revoke"
+    ],
+    "sites": [
+     {
+      "line": 38,
+      "function": "revoke",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter SimpleCertifier.revoke(address)._who (Target.sol#38) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-18-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "only_delegate"
+    ],
+    "sites": [
+     {
+      "line": 26,
+      "function": "only_delegate",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Modifier SimpleCertifier.only_delegate() (Target.sol#26) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-19-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "only_owner"
+    ],
+    "sites": [
+     {
+      "line": 7,
+      "function": "only_owner",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Modifier Owned.only_owner() (Target.sol#7) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-20-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "certified"
+    ],
+    "sites": [
+     {
+      "line": 91,
+      "function": "certified",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter ProofOfSMS.certified(address)._who (Target.sol#91) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-21-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "puzzle"
+    ],
+    "sites": [
+     {
+      "line": 68,
+      "function": "puzzle",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter ProofOfSMS.puzzle(address,bytes32)._who (Target.sol#68) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-22-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "get"
+    ],
+    "sites": [
+     {
+      "line": 43,
+      "function": "get",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter SimpleCertifier.get(address,string)._who (Target.sol#43) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-23-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "getUint"
+    ],
+    "sites": [
+     {
+      "line": 45,
+      "function": "getUint",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter SimpleCertifier.getUint(address,string)._who (Target.sol#45) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-24-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "certify"
+    ],
+    "sites": [
+     {
+      "line": 34,
+      "function": "certify",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter SimpleCertifier.certify(address)._who (Target.sol#34) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-25-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setOwner"
+    ],
+    "sites": [
+     {
+      "line": 11,
+      "function": "setOwner",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter Owned.setOwner(address)._new (Target.sol#11) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-26-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "when_fee_paid"
+    ],
+    "sites": [
+     {
+      "line": 57,
+      "function": "when_fee_paid",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Modifier ProofOfSMS.when_fee_paid() (Target.sol#57) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-27-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "get"
+    ],
+    "sites": [
+     {
+      "line": 20,
+      "function": "get",
+      "role": "function"
+     },
+     {
+      "line": 43,
+      "function": "get",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "get(address,string) should be declared external:\n\t- Certifier.get(address,string) (Target.sol#20)\n\t- SimpleCertifier.get(address,string) (Target.sol#43)\n"
+    }
+   },
+   {
+    "id": "slither-28-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "getAddress"
+    ],
+    "sites": [
+     {
+      "line": 21,
+      "function": "getAddress",
+      "role": "function"
+     },
+     {
+      "line": 44,
+      "function": "getAddress",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "getAddress(address,string) should be declared external:\n\t- Certifier.getAddress(address,string) (Target.sol#21)\n\t- SimpleCertifier.getAddress(address,string) (Target.sol#44)\n"
+    }
+   },
+   {
+    "id": "slither-29-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "getUint"
+    ],
+    "sites": [
+     {
+      "line": 22,
+      "function": "getUint",
+      "role": "function"
+     },
+     {
+      "line": 45,
+      "function": "getUint",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "getUint(address,string) should be declared external:\n\t- Certifier.getUint(address,string) (Target.sol#22)\n\t- SimpleCertifier.getUint(address,string) (Target.sol#45)\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.46,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.46,
+   "cpu_s": 0.46,
+   "max_rss_kb_children": 46352
+  },
+  "contract": "SimpleCertifier",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.72,
+  "cpu_s": 0.73,
+  "max_rss_kb": 46352,
+  "returncode": 0
+ }
+}

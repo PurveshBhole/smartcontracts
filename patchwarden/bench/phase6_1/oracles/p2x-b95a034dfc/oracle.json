@@ -1,0 +1,58 @@
+{
+ "schema": "aegisns.phase61_repair_oracle/1",
+ "case_id": "p2x-b95a034dfc",
+ "contract": "SharedWallet",
+ "vulnerability_class": "accounting",
+ "requirement": {
+  "id": "sharedwallet.own_balance_only",
+  "statement": "An account's balance can only be spent by that account: no caller may withdraw another account's credited ether.",
+  "formal": "for every account a with balances[a] = x and every caller c != a: after any call by c, balances[a] = x and no ether credited to a leaves the wallet",
+  "functions": [
+   "withdrawFor(address,uint256)",
+   "withdraw(uint256)"
+  ],
+  "variables": [
+   "balances"
+  ]
+ },
+ "justification": [
+  {
+   "kind": "documented_requirement",
+   "ref": "phase2-examples ground truth of p2x-b95a034dfc: intended_requirement and seeded_defect of the authored fixture (SharedWalletVulnerable.sol)"
+  },
+  {
+   "kind": "weakness_classification",
+   "ref": "CWE-639 Authorization Bypass Through User-Controlled Key; SWC-105 Unprotected Ether Withdrawal"
+  }
+ ],
+ "legitimate_behaviour": [
+  "deposit() and receive() credit the sender",
+  "an account withdraws its own balance with withdraw()",
+  "an account may withdraw its own balance with withdrawFor(itself, amount)",
+  "withdrawing more than the balance reverts",
+  "a zero-value deposit reverts"
+ ],
+ "observations": [],
+ "tests": {
+  "security": "Security.t.sol",
+  "preservation": "Preservation.t.sol"
+ },
+ "authoring": {
+  "author": "AegisNS Phase 6.1 maintainers",
+  "written_from": [
+   "the justification references listed",
+   "the original (vulnerable) source"
+  ],
+  "independent_of": [
+   "AegisNS findings, discovery records and repair tasks",
+   "every repair tool's patches",
+   "reference fixes and corrected twins"
+  ],
+  "frozen_before_patch_evaluation": true
+ },
+ "review": {
+  "required": 2,
+  "reviews": [],
+  "adjudications": []
+ }
+}

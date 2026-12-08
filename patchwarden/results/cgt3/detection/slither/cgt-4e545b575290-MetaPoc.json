@@ -1,0 +1,4883 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-4e545b575290-MetaPoc",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-9a03957ef9d4",
+  "files": [
+   [
+    "Target.sol",
+    "f89140637613effce740ec773787749a95a0f3c8d845bc2f022d96a28f9660f1"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "MetaPoc"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T10:06:31Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T10:06:32Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-9a03957ef9d4",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-9a03957ef9d4",
+  "findings": [
+   {
+    "id": "slither-0-shadowing-local",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "shadowing-local",
+    "confirmed": false,
+    "functions": [
+     "LastValidated"
+    ],
+    "sites": [
+     {
+      "line": 190,
+      "function": "LastValidated",
+      "role": "variable"
+     },
+     {
+      "line": 39,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "High",
+     "description": "MetaPoc.LastValidated().Validated (Target.sol#190) shadows:\n\t- MetaPoc.Validated(string,uint256) (Target.sol#39) (event)\n"
+    }
+   },
+   {
+    "id": "slither-1-missing-zero-check",
+    "claim": "candidate",
+    "family": "authorization",
+    "requirement": "missing-zero-check",
+    "confirmed": false,
+    "functions": [
+     "MetaPoc"
+    ],
+    "sites": [
+     {
+      "line": 48,
+      "function": "MetaPoc",
+      "role": "variable"
+     },
+     {
+      "line": 50,
+      "function": "MetaPoc",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "MetaPoc.MetaPoc(address).filiate (Target.sol#48) lacks a zero-check on :\n\t\t- _filiate = filiate (Target.sol#50)\n"
+    }
+   },
+   {
+    "id": "slither-2-timestamp",
+    "claim": "candidate",
+    "family": "environment_dependence",
+    "requirement": "timestamp",
+    "confirmed": false,
+    "functions": [
+     "map"
+    ],
+    "sites": [
+     {
+      "line": 54,
+      "function": "map",
+      "role": "function"
+     },
+     {
+      "line": 56,
+      "function": "map",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "MetaPoc.map(string) (Target.sol#54-58) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- ret >= executions.length || ! strEqual(executions[ret].hash,hash) (Target.sol#56)\n"
+    }
+   },
+   {
+    "id": "slither-3-timestamp",
+    "claim": "candidate",
+    "family": "environment_dependence",
+    "requirement": "timestamp",
+    "confirmed": false,
+    "functions": [
+     "MajListNotVal"
+    ],
+    "sites": [
+     {
+      "line": 218,
+      "function": "MajListNotVal",
+      "role": "function"
+     },
+     {
+      "line": 220,
+      "function": "MajListNotVal",
+      "role": "node"
+     },
+     {
+      "line": 221,
+      "function": "MajListNotVal",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "MetaPoc.MajListNotVal() (Target.sol#218-226) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- i < executions.length (Target.sol#220)\n\t- executions[i].dateCreated >= notVal_since && ! executions[i].validated (Target.sol#221)\n"
+    }
+   },
+   {
+    "id": "slither-4-timestamp",
+    "claim": "candidate",
+    "family": "environment_dependence",
+    "requirement": "timestamp",
+    "confirmed": false,
+    "functions": [
+     "strEqual"
+    ],
+    "sites": [
+     {
+      "line": 247,
+      "function": "strEqual",
+      "role": "function"
+     },
+     {
+      "line": 250,
+      "function": "strEqual",
+      "role": "node"
+     },
+     {
+      "line": 253,
+      "function": "strEqual",
+      "role": "node"
+     },
+     {
+      "line": 254,
+      "function": "strEqual",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "MetaPoc.strEqual(string,string) (Target.sol#247-257) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- a.length != b.length (Target.sol#250)\n\t- i < a.length (Target.sol#253)\n\t- a[i] != b[i] (Target.sol#254)\n"
+    }
+   },
+   {
+    "id": "slither-5-timestamp",
+    "claim": "candidate",
+    "family": "environment_dependence",
+    "requirement": "timestamp",
+    "confirmed": false,
+    "functions": [
+     "MajLastNotVal"
+    ],
+    "sites": [
+     {
+      "line": 228,
+      "function": "MajLastNotVal",
+      "role": "function"
+     },
+     {
+      "line": 231,
+      "function": "MajLastNotVal",
+      "role": "node"
+     },
+     {
+      "line": 236,
+      "function": "MajLastNotVal",
+      "role": "node"
+     },
+     {
+      "line": 237,
+      "function": "MajLastNotVal",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "MetaPoc.MajLastNotVal() (Target.sol#228-244) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- executions.length > 0 (Target.sol#231)\n\t- i > 0 (Target.sol#236)\n\t- ! executions[i].validated && executions[i].dateCreated > notVal_lastDateCreated (Target.sol#237)\n"
+    }
+   },
+   {
+    "id": "slither-6-timestamp",
+    "claim": "candidate",
+    "family": "environment_dependence",
+    "requirement": "timestamp",
+    "confirmed": false,
+    "functions": [
+     "MajListVal"
+    ],
+    "sites": [
+     {
+      "line": 208,
+      "function": "MajListVal",
+      "role": "function"
+     },
+     {
+      "line": 210,
+      "function": "MajListVal",
+      "role": "node"
+     },
+     {
+      "line": 211,
+      "function": "MajListVal",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "MetaPoc.MajListVal() (Target.sol#208-216) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- i < executions.length (Target.sol#210)\n\t- executions[i].dateCreated >= val_since && executions[i].validated (Target.sol#211)\n"
+    }
+   },
+   {
+    "id": "slither-7-dead-code",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "dead-code",
+    "confirmed": false,
+    "functions": [
+     "strConcat"
+    ],
+    "sites": [
+     {
+      "line": 284,
+      "function": "strConcat",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "MetaPoc.strConcat(string,string) (Target.sol#284-286) is never used and should be removed\n"
+    }
+   },
+   {
+    "id": "slither-8-dead-code",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "dead-code",
+    "confirmed": false,
+    "functions": [
+     "strConcat"
+    ],
+    "sites": [
+     {
+      "line": 276,
+      "function": "strConcat",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "MetaPoc.strConcat(string,string,string,string) (Target.sol#276-278) is never used and should be removed\n"
+    }
+   },
+   {
+    "id": "slither-9-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "notYetValidated"
+    ],
+    "sites": [
+     {
+      "line": 84,
+      "function": "notYetValidated",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#84):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-10-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "orderExist"
+    ],
+    "sites": [
+     {
+      "line": 90,
+      "function": "orderExist",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#90):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-11-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "kill"
+    ],
+    "sites": [
+     {
+      "line": 110,
+      "function": "kill",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected suicide(address)(_owner) (Target.sol#110):\n\t- Usage of \"suicide()\" should be replaced with \"selfdestruct()\"\n"
+    }
+   },
+   {
+    "id": "slither-12-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "notYetExist"
+    ],
+    "sites": [
+     {
+      "line": 78,
+      "function": "notYetExist",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#78):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-13-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "ownerAllowed"
+    ],
+    "sites": [
+     {
+      "line": 67,
+      "function": "ownerAllowed",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#67):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-14-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "filiateAllowed"
+    ],
+    "sites": [
+     {
+      "line": 72,
+      "function": "filiateAllowed",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#72):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-15-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "map"
+    ],
+    "sites": [
+     {
+      "line": 56,
+      "function": "map",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#56):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-16-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "bothAllowed"
+    ],
+    "sites": [
+     {
+      "line": 62,
+      "function": "bothAllowed",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#62):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-17-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "ChangeOwner"
+    ],
+    "sites": [
+     {
+      "line": 96,
+      "function": "ChangeOwner",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#96):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-18-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "ChangeFiliate"
+    ],
+    "sites": [
+     {
+      "line": 103,
+      "function": "ChangeFiliate",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#103):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-19-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 1,
+      "function": null,
+      "role": "pragma"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Version constraint ^0.4.6 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreatio"
+    }
+   },
+   {
+    "id": "slither-20-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.26 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-21-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "MajLastNotVal"
+    ],
+    "sites": [
+     {
+      "line": 228,
+      "function": "MajLastNotVal",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function MetaPoc.MajLastNotVal() (Target.sol#228-244) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-22-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 21,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable MetaPoc.nb_val (Target.sol#21) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-23-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "strConcat"
+    ],
+    "sites": [
+     {
+      "line": 284,
+      "function": "strConcat",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter MetaPoc.strConcat(string,string)._a (Target.sol#284) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-24-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "ListAllSince"
+    ],
+    "sites": [
+     {
+      "line": 160,
+      "function": "ListAllSince",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function MetaPoc.ListAllSince(uint256) (Target.sol#160-166) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-25-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "MajListAll"
+    ],
+    "sites": [
+     {
+      "line": 203,
+      "function": "MajListAll",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function MetaPoc.MajListAll() (Target.sol#203-206) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-26-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "CheckExec"
+    ],
+    "sites": [
+     {
+      "line": 150,
+      "function": "CheckExec",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter MetaPoc.CheckExec(string).Hash (Target.sol#150) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-27-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "MajListNotVal"
+    ],
+    "sites": [
+     {
+      "line": 218,
+      "function": "MajListNotVal",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function MetaPoc.MajListNotVal() (Target.sol#218-226) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-28-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "strConcat"
+    ],
+    "sites": [
+     {
+      "line": 280,
+      "function": "strConcat",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter MetaPoc.strConcat(string,string,string)._c (Target.sol#280) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-29-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 44,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event MetaPoc.Filiate_Changed(address) (Target.sol#44) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-30-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "strEqual"
+    ],
+    "sites": [
+     {
+      "line": 247,
+      "function": "strEqual",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter MetaPoc.strEqual(string,string)._b (Target.sol#247) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-31-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "ValidateExec"
+    ],
+    "sites": [
+     {
+      "line": 132,
+      "function": "ValidateExec",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function MetaPoc.ValidateExec(string) (Target.sol#132-148) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-32-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "strConcat"
+    ],
+    "sites": [
+     {
+      "line": 259,
+      "function": "strConcat",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter MetaPoc.strConcat(string,string,string,string,string)._d (Target.sol#259) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-33-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "ListValidated"
+    ],
+    "sites": [
+     {
+      "line": 198,
+      "function": "ListValidated",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function MetaPoc.ListValidated() (Target.sol#198-200) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-34-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "CountExecs"
+    ],
+    "sites": [
+     {
+      "line": 182,
+      "function": "CountExecs",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function MetaPoc.CountExecs() (Target.sol#182-184) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-35-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "strConcat"
+    ],
+    "sites": [
+     {
+      "line": 276,
+      "function": "strConcat",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter MetaPoc.strConcat(string,string,string,string)._a (Target.sol#276) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-36-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 32,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable MetaPoc.val_since (Target.sol#32) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-37-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "ChangeOwner"
+    ],
+    "sites": [
+     {
+      "line": 95,
+      "function": "ChangeOwner",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function MetaPoc.ChangeOwner(address) (Target.sol#95-100) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-38-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "strConcat"
+    ],
+    "sites": [
+     {
+      "line": 276,
+      "function": "strConcat",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter MetaPoc.strConcat(string,string,string,string)._c (Target.sol#276) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-39-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "strConcat"
+    ],
+    "sites": [
+     {
+      "line": 284,
+      "function": "strConcat",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter MetaPoc.strConcat(string,string)._b (Target.sol#284) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-40-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "LastExec"
+    ],
+    "sites": [
+     {
+      "line": 186,
+      "function": "LastExec",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function MetaPoc.LastExec() (Target.sol#186-188) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-41-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "CheckExec"
+    ],
+    "sites": [
+     {
+      "line": 150,
+      "function": "CheckExec",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function MetaPoc.CheckExec(string) (Target.sol#150-158) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-42-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "strConcat"
+    ],
+    "sites": [
+     {
+      "line": 259,
+      "function": "strConcat",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter MetaPoc.strConcat(string,string,string,string,string)._c (Target.sol#259) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-43-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "strConcat"
+    ],
+    "sites": [
+     {
+      "line": 276,
+      "function": "strConcat",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter MetaPoc.strConcat(string,string,string,string)._b (Target.sol#276) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-44-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "ValidateExec"
+    ],
+    "sites": [
+     {
+      "line": 132,
+      "function": "ValidateExec",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter MetaPoc.ValidateExec(string).Hash (Target.sol#132) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-45-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 41,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event MetaPoc.Listed_Validated(uint256,string) (Target.sol#41) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-46-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "strConcat"
+    ],
+    "sites": [
+     {
+      "line": 259,
+      "function": "strConcat",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter MetaPoc.strConcat(string,string,string,string,string)._b (Target.sol#259) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-47-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 20,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable MetaPoc.nb_notVal (Target.sol#20) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-48-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 34,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable MetaPoc.val_lastDateCreated (Target.sol#34) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-49-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 42,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event MetaPoc.Listed_NotValidated(uint256,string) (Target.sol#42) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-50-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 19,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable MetaPoc.nb_total (Target.sol#19) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-51-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "ListValSince"
+    ],
+    "sites": [
+     {
+      "line": 174,
+      "function": "ListValSince",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function MetaPoc.ListValSince(uint256) (Target.sol#174-178) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-52-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 6,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable MetaPoc._filiate (Target.sol#6) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-53-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "AddExec"
+    ],
+    "sites": [
+     {
+      "line": 114,
+      "function": "AddExec",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter MetaPoc.AddExec(string).Hash (Target.sol#114) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-54-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 33,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable MetaPoc.val_last (Target.sol#33) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-55-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "strConcat"
+    ],
+    "sites": [
+     {
+      "line": 259,
+      "function": "strConcat",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter MetaPoc.strConcat(string,string,string,string,string)._e (Target.sol#259) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-56-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "LastValidated"
+    ],
+    "sites": [
+     {
+      "line": 190,
+      "function": "LastValidated",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function MetaPoc.LastValidated() (Target.sol#190-192) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-57-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "strEqual"
+    ],
+    "sites": [
+     {
+      "line": 247,
+      "function": "strEqual",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter MetaPoc.strEqual(string,string)._a (Target.sol#247) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-58-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "AddExec"
+    ],
+    "sites": [
+     {
+      "line": 114,
+      "function": "AddExec",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function MetaPoc.AddExec(string) (Target.sol#114-130) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-59-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 23,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable MetaPoc.last_exec (Target.sol#23) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-60-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "strConcat"
+    ],
+    "sites": [
+     {
+      "line": 280,
+      "function": "strConcat",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter MetaPoc.strConcat(string,string,string)._b (Target.sol#280) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-61-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "ListNotValidated"
+    ],
+    "sites": [
+     {
+      "line": 194,
+      "function": "ListNotValidated",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function MetaPoc.ListNotValidated() (Target.sol#194-196) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-62-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 27,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable MetaPoc.notVal_since (Target.sol#27) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-63-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "strConcat"
+    ],
+    "sites": [
+     {
+      "line": 276,
+      "function": "strConcat",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter MetaPoc.strConcat(string,string,string,string)._d (Target.sol#276) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-64-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 28,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable MetaPoc.notVal_last (Target.sol#28) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-65-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "strConcat"
+    ],
+    "sites": [
+     {
+      "line": 280,
+      "function": "strConcat",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter MetaPoc.strConcat(string,string,string)._a (Target.sol#280) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-66-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "MajListVal"
+    ],
+    "sites": [
+     {
+      "line": 208,
+      "function": "MajListVal",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function MetaPoc.MajListVal() (Target.sol#208-216) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-67-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 29,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable MetaPoc.notVal_lastDateCreated (Target.sol#29) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-68-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 5,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable MetaPoc._owner (Target.sol#5) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-69-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 31,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable MetaPoc.val_list (Target.sol#31) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-70-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 26,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable MetaPoc.notVal_list (Target.sol#26) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-71-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 35,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable MetaPoc.val_lastDateValidated (Target.sol#35) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-72-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "strConcat"
+    ],
+    "sites": [
+     {
+      "line": 259,
+      "function": "strConcat",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter MetaPoc.strConcat(string,string,string,string,string)._a (Target.sol#259) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-73-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "ListNotValSince"
+    ],
+    "sites": [
+     {
+      "line": 168,
+      "function": "ListNotValSince",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function MetaPoc.ListNotValSince(uint256) (Target.sol#168-172) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-74-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "ChangeFiliate"
+    ],
+    "sites": [
+     {
+      "line": 102,
+      "function": "ChangeFiliate",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function MetaPoc.ChangeFiliate(address) (Target.sol#102-107) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-75-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 24,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable MetaPoc.last_execDateCreated (Target.sol#24) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-76-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 43,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event MetaPoc.Owner_Changed(address) (Target.sol#43) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-77-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 44,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event MetaPoc.Filiate_Changed(address) (Target.sol#44) has address parameters but no indexed parameters\n"
+    }
+   },
+   {
+    "id": "slither-78-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 43,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event MetaPoc.Owner_Changed(address) (Target.sol#43) has address parameters but no indexed parameters\n"
+    }
+   },
+   {
+    "id": "slither-79-unused-state",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unused-state",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 24,
+      "function": null,
+      "role": "variable"
+     },
+     {
+      "line": 3,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 4,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 5,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 6,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 7,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 8,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 9,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 10,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 11,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 12,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 13,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 14,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 15,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 16,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 17,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 18,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 19,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 20,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 21,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 22,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 23,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 24,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 25,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 26,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 27,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 28,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 29,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 30,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 31,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 32,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 33,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 34,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 35,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 36,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 37,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 38,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 39,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 40,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 41,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 42,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 43,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 44,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 45,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 46,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 47,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 48,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 49,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 50,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 51,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 52,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 53,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 54,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 55,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 56,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 57,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 58,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 59,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 60,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 61,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 62,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 63,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 64,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 65,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 66,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 67,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 68,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 69,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 70,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 71,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 72,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 73,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 74,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 75,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 76,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 77,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 78,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 79,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 80,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 81,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 82,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 83,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 84,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 85,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 86,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 87,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 88,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 89,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 90,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 91,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 92,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 93,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 94,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 95,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 96,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 97,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 98,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 99,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 100,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 101,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 102,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 103,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 104,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 105,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 106,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 107,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 108,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 109,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 110,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 111,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 112,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 113,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 114,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 115,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 116,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 117,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 118,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 119,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 120,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 121,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 122,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 123,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 124,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 125,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 126,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 127,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 128,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 129,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 130,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 131,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 132,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 133,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 134,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 135,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 136,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 137,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 138,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 139,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 140,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 141,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 142,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 143,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 144,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 145,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 146,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 147,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 148,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 149,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 150,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 151,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 152,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 153,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 154,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 155,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 156,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 157,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 158,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 159,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 160,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 161,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 162,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 163,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 164,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 165,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 166,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 167,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 168,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 169,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 170,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 171,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 172,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 173,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 174,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 175,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 176,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 177,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 178,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 179,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 180,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 181,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 182,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 183,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 184,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 185,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 186,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 187,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 188,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 189,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 190,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 191,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 192,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 193,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 194,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 195,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 196,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 197,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 198,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 199,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 200,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 201,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 202,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 203,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 204,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 205,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 206,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 207,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 208,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 209,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 210,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 211,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 212,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 213,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 214,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 215,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 216,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 217,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 218,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 219,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 220,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 221,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 222,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 223,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 224,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 225,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 226,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 227,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 228,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 229,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 230,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 231,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 232,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 233,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 234,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 235,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 236,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 237,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 238,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 239,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 240,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 241,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 242,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 243,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 244,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 245,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 246,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 247,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 248,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 249,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 250,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 251,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 252,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 253,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 254,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 255,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 256,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 257,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 258,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 259,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 260,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 261,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 262,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 263,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 264,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 265,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 266,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 267,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 268,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 269,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 270,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 271,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 272,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 273,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 274,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 275,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 276,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 277,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 278,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 279,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 280,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 281,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 282,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 283,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 284,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 285,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 286,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 287,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 288,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 289,
+      "function": null,
+      "role": "contract"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "MetaPoc.last_execDateCreated (Target.sol#24) is never used in MetaPoc (Target.sol#3-289)\n"
+    }
+   },
+   {
+    "id": "slither-80-unused-state",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unused-state",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 23,
+      "function": null,
+      "role": "variable"
+     },
+     {
+      "line": 3,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 4,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 5,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 6,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 7,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 8,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 9,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 10,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 11,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 12,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 13,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 14,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 15,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 16,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 17,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 18,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 19,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 20,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 21,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 22,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 23,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 24,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 25,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 26,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 27,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 28,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 29,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 30,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 31,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 32,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 33,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 34,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 35,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 36,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 37,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 38,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 39,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 40,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 41,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 42,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 43,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 44,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 45,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 46,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 47,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 48,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 49,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 50,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 51,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 52,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 53,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 54,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 55,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 56,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 57,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 58,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 59,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 60,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 61,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 62,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 63,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 64,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 65,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 66,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 67,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 68,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 69,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 70,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 71,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 72,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 73,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 74,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 75,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 76,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 77,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 78,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 79,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 80,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 81,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 82,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 83,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 84,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 85,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 86,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 87,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 88,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 89,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 90,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 91,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 92,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 93,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 94,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 95,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 96,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 97,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 98,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 99,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 100,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 101,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 102,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 103,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 104,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 105,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 106,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 107,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 108,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 109,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 110,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 111,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 112,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 113,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 114,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 115,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 116,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 117,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 118,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 119,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 120,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 121,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 122,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 123,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 124,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 125,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 126,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 127,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 128,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 129,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 130,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 131,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 132,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 133,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 134,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 135,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 136,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 137,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 138,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 139,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 140,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 141,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 142,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 143,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 144,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 145,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 146,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 147,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 148,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 149,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 150,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 151,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 152,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 153,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 154,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 155,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 156,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 157,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 158,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 159,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 160,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 161,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 162,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 163,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 164,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 165,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 166,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 167,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 168,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 169,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 170,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 171,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 172,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 173,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 174,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 175,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 176,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 177,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 178,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 179,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 180,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 181,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 182,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 183,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 184,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 185,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 186,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 187,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 188,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 189,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 190,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 191,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 192,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 193,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 194,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 195,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 196,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 197,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 198,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 199,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 200,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 201,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 202,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 203,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 204,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 205,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 206,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 207,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 208,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 209,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 210,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 211,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 212,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 213,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 214,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 215,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 216,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 217,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 218,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 219,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 220,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 221,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 222,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 223,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 224,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 225,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 226,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 227,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 228,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 229,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 230,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 231,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 232,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 233,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 234,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 235,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 236,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 237,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 238,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 239,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 240,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 241,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 242,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 243,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 244,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 245,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 246,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 247,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 248,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 249,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 250,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 251,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 252,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 253,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 254,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 255,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 256,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 257,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 258,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 259,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 260,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 261,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 262,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 263,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 264,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 265,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 266,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 267,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 268,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 269,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 270,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 271,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 272,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 273,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 274,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 275,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 276,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 277,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 278,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 279,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 280,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 281,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 282,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 283,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 284,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 285,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 286,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 287,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 288,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 289,
+      "function": null,
+      "role": "contract"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "MetaPoc.last_exec (Target.sol#23) is never used in MetaPoc (Target.sol#3-289)\n"
+    }
+   },
+   {
+    "id": "slither-81-cache-array-length",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "cache-array-length",
+    "confirmed": false,
+    "functions": [
+     "MajListNotVal"
+    ],
+    "sites": [
+     {
+      "line": 220,
+      "function": "MajListNotVal",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "Loop condition i < executions.length (Target.sol#220) should use cached array length instead of referencing `length` member of the storage array.\n "
+    }
+   },
+   {
+    "id": "slither-82-cache-array-length",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "cache-array-length",
+    "confirmed": false,
+    "functions": [
+     "MajListVal"
+    ],
+    "sites": [
+     {
+      "line": 210,
+      "function": "MajListVal",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "Loop condition i < executions.length (Target.sol#210) should use cached array length instead of referencing `length` member of the storage array.\n "
+    }
+   },
+   {
+    "id": "slither-83-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 24,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "MetaPoc.last_execDateCreated (Target.sol#24) should be constant \n"
+    }
+   },
+   {
+    "id": "slither-84-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 23,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "MetaPoc.last_exec (Target.sol#23) should be constant \n"
+    }
+   },
+   {
+    "id": "slither-85-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "CheckExec"
+    ],
+    "sites": [
+     {
+      "line": 150,
+      "function": "CheckExec",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "CheckExec(string) should be declared external:\n\t- MetaPoc.CheckExec(string) (Target.sol#150-158)\n"
+    }
+   },
+   {
+    "id": "slither-86-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "ValidateExec"
+    ],
+    "sites": [
+     {
+      "line": 132,
+      "function": "ValidateExec",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "ValidateExec(string) should be declared external:\n\t- MetaPoc.ValidateExec(string) (Target.sol#132-148)\n"
+    }
+   },
+   {
+    "id": "slither-87-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "AddExec"
+    ],
+    "sites": [
+     {
+      "line": 114,
+      "function": "AddExec",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "AddExec(string) should be declared external:\n\t- MetaPoc.AddExec(string) (Target.sol#114-130)\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.61,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.61,
+   "cpu_s": 0.6,
+   "max_rss_kb_children": 52048
+  },
+  "contract": "MetaPoc",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.86,
+  "cpu_s": 0.85,
+  "max_rss_kb": 52048,
+  "returncode": 0
+ }
+}

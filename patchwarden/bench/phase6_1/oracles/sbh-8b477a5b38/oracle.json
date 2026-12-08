@@ -1,0 +1,67 @@
+{
+ "schema": "aegisns.phase61_repair_oracle/1",
+ "case_id": "sbh-8b477a5b38",
+ "contract": "PoCGame",
+ "vulnerability_class": "unchecked_low_level_calls",
+ "requirement": {
+  "id": "pocgame.checked_whale_payment",
+  "statement": "A payment to the whale whose low-level call fails must not be recorded as donated: totalDonated counts only amounts actually transferred (the failure is handled or the call reverts).",
+  "formal": "if the call to whale fails, totalDonated' = totalDonated (for donate() and for a lost play())",
+  "functions": [
+   "donate()",
+   "play()"
+  ],
+  "variables": [
+   "totalDonated"
+  ]
+ },
+ "justification": [
+  {
+   "kind": "dataset_documentation",
+   "ref": "sb-heists@ac0fbc21196e smartbugs-curated/0.4.x/contracts/dataset/unchecked_low_level_calls/0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol: DASP category directory and @vulnerable_at_lines 201, 213"
+  },
+  {
+   "kind": "weakness_classification",
+   "ref": "SWC-104 Unchecked Call Return Value",
+   "url": "https://swcregistry.io/docs/SWC-104"
+  },
+  {
+   "kind": "dataset_exploit_test",
+   "ref": "sb-heists@ac0fbc21196e smartbugs-curated/0.4.x/test/unchecked_low_level_calls/0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e_test.js (a reverting whale; checks the totalDonated storage slot) (Hardhat): the documented exploit scenario the security tests reimplement in Foundry"
+  }
+ ],
+ "legitimate_behaviour": [
+  "a donation reaches an accepting whale and is counted",
+  "a lost wager pays half the bet to the whale",
+  "a wager must equal the bet limit",
+  "a closed game rejects donations"
+ ],
+ "observations": [
+  {
+   "contract": "PoCGame",
+   "variable": "totalDonated"
+  }
+ ],
+ "tests": {
+  "security": "Security.t.sol",
+  "preservation": "Preservation.t.sol"
+ },
+ "authoring": {
+  "author": "AegisNS Phase 6.1 maintainers",
+  "written_from": [
+   "the justification references listed",
+   "the original (vulnerable) source"
+  ],
+  "independent_of": [
+   "AegisNS findings, discovery records and repair tasks",
+   "every repair tool's patches",
+   "reference fixes and corrected twins"
+  ],
+  "frozen_before_patch_evaluation": true
+ },
+ "review": {
+  "required": 2,
+  "reviews": [],
+  "adjudications": []
+ }
+}

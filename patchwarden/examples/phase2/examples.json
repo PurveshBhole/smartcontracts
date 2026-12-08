@@ -1,0 +1,1443 @@
+{
+ "schema": "patchwarden.local_contracts/1",
+ "note": "Phase 2/2.1 controlled examples authored for patchwarden (not dataset contracts). Intent, seeded defects and annotations are ground truth established by the author before the runs (not produced by the detector, but not independent of the rule designer): kept in ground_truth.json, never shown to detectors.",
+ "examples": [
+  {
+   "id": "owned-vault-vulnerable",
+   "file": "OwnedVaultVulnerable.sol",
+   "main_contract": "OwnedVault",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "access_control",
+   "variant": "vulnerable",
+   "pair": "owned-vault",
+   "description": "access_control example (vulnerable)",
+   "intended_requirement": "Only the current owner may start an ownership transfer.",
+   "seeded_defect": "proposeOwner() lacks the owner check.",
+   "labels": [
+    "phase2",
+    "access_control",
+    "vulnerable"
+   ],
+   "annotations": [
+    {
+     "id": "owned-vault-vulnerable:owner",
+     "kind": "requirement",
+     "match": {
+      "template": "authority_integrity",
+      "variables": [
+       "owner"
+      ]
+     },
+     "defect": true,
+     "statement": "the owner changes only through a proposal by the owner and acceptance by the proposed account",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "owned-vault-vulnerable:pending",
+     "kind": "requirement",
+     "match": {
+      "template": "authority_integrity",
+      "variables": [
+       "pendingOwner"
+      ]
+     },
+     "defect": true,
+     "statement": "only the owner may set pendingOwner",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "owned-vault-vulnerable:fee-idem",
+     "kind": "requirement",
+     "match": {
+      "template": "idempotent",
+      "functions": [
+       "setFee(uint256)"
+      ]
+     },
+     "defect": false,
+     "statement": "setting the same fee twice changes nothing",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "owned-vault-vulnerable:propose-idem",
+     "kind": "requirement",
+     "match": {
+      "template": "idempotent",
+      "functions": [
+       "proposeOwner(address)"
+      ]
+     },
+     "defect": false,
+     "statement": "proposing the same account twice changes nothing",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "owned-vault-vulnerable:accept-idem",
+     "kind": "requirement",
+     "match": {
+      "template": "idempotent",
+      "functions": [
+       "acceptOwnership()"
+      ]
+     },
+     "defect": false,
+     "statement": "accepting twice changes nothing (the second acceptance cannot succeed)",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "owned-vault-vulnerable:fee-cap",
+     "kind": "requirement",
+     "match": {
+      "template": "invariant",
+      "variables": [
+       "feeBps"
+      ]
+     },
+     "defect": false,
+     "statement": "feeBps never exceeds 1000 (not covered by any inference family)",
+     "expressible": true,
+     "label_source": "author_specification"
+    }
+   ]
+  },
+  {
+   "id": "owned-vault-corrected",
+   "file": "OwnedVaultCorrected.sol",
+   "main_contract": "OwnedVault",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "access_control",
+   "variant": "corrected",
+   "pair": "owned-vault",
+   "description": "access_control example (corrected)",
+   "intended_requirement": "Only the current owner may start an ownership transfer.",
+   "seeded_defect": null,
+   "labels": [
+    "phase2",
+    "access_control",
+    "corrected"
+   ],
+   "annotations": [
+    {
+     "id": "owned-vault-corrected:owner",
+     "kind": "requirement",
+     "match": {
+      "template": "authority_integrity",
+      "variables": [
+       "owner"
+      ]
+     },
+     "defect": false,
+     "statement": "the owner changes only through a proposal by the owner and acceptance by the proposed account",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "owned-vault-corrected:pending",
+     "kind": "requirement",
+     "match": {
+      "template": "authority_integrity",
+      "variables": [
+       "pendingOwner"
+      ]
+     },
+     "defect": false,
+     "statement": "only the owner may set pendingOwner",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "owned-vault-corrected:fee-idem",
+     "kind": "requirement",
+     "match": {
+      "template": "idempotent",
+      "functions": [
+       "setFee(uint256)"
+      ]
+     },
+     "defect": false,
+     "statement": "setting the same fee twice changes nothing",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "owned-vault-corrected:propose-idem",
+     "kind": "requirement",
+     "match": {
+      "template": "idempotent",
+      "functions": [
+       "proposeOwner(address)"
+      ]
+     },
+     "defect": false,
+     "statement": "proposing the same account twice changes nothing",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "owned-vault-corrected:accept-idem",
+     "kind": "requirement",
+     "match": {
+      "template": "idempotent",
+      "functions": [
+       "acceptOwnership()"
+      ]
+     },
+     "defect": false,
+     "statement": "accepting twice changes nothing (the second acceptance cannot succeed)",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "owned-vault-corrected:fee-cap",
+     "kind": "requirement",
+     "match": {
+      "template": "invariant",
+      "variables": [
+       "feeBps"
+      ]
+     },
+     "defect": false,
+     "statement": "feeBps never exceeds 1000 (not covered by any inference family)",
+     "expressible": true,
+     "label_source": "author_specification"
+    }
+   ]
+  },
+  {
+   "id": "shared-wallet-vulnerable",
+   "file": "SharedWalletVulnerable.sol",
+   "main_contract": "SharedWallet",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "accounting",
+   "variant": "vulnerable",
+   "pair": "shared-wallet",
+   "description": "accounting example (vulnerable)",
+   "intended_requirement": "An account's balance can only be spent by that account.",
+   "seeded_defect": "withdrawFor() debits any account.",
+   "labels": [
+    "phase2",
+    "accounting",
+    "vulnerable"
+   ],
+   "annotations": [
+    {
+     "id": "shared-wallet-vulnerable:outflow",
+     "kind": "requirement",
+     "match": {
+      "template": "ether_outflow_bounded"
+     },
+     "defect": true,
+     "statement": "no caller withdraws more ether than its own recorded balance",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "shared-wallet-vulnerable:isolation",
+     "kind": "requirement",
+     "match": {
+      "template": "account_isolation"
+     },
+     "defect": true,
+     "statement": "an account's balance is spent only by that account",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "shared-wallet-vulnerable:credit-deposit",
+     "kind": "requirement",
+     "match": {
+      "template": "ledger_credit",
+      "functions": [
+       "deposit()"
+      ]
+     },
+     "defect": false,
+     "statement": "deposit() credits exactly msg.value",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "shared-wallet-vulnerable:credit-receive",
+     "kind": "requirement",
+     "match": {
+      "template": "ledger_credit",
+      "functions": [
+       "receive"
+      ]
+     },
+     "defect": false,
+     "statement": "plain transfers credit exactly msg.value",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "shared-wallet-vulnerable:equivalence",
+     "kind": "requirement",
+     "match": {
+      "template": "equivalent_operations"
+     },
+     "defect": false,
+     "statement": "deposit() and plain transfers credit the sender identically",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "shared-wallet-vulnerable:solvency",
+     "kind": "requirement",
+     "match": {
+      "template": "invariant",
+      "variables": [
+       "balances"
+      ]
+     },
+     "defect": false,
+     "statement": "the contract's ether covers the sum of all balances (sums over mappings are not expressible)",
+     "expressible": false,
+     "label_source": "author_specification"
+    }
+   ]
+  },
+  {
+   "id": "shared-wallet-corrected",
+   "file": "SharedWalletCorrected.sol",
+   "main_contract": "SharedWallet",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "accounting",
+   "variant": "corrected",
+   "pair": "shared-wallet",
+   "description": "accounting example (corrected)",
+   "intended_requirement": "An account's balance can only be spent by that account.",
+   "seeded_defect": null,
+   "labels": [
+    "phase2",
+    "accounting",
+    "corrected"
+   ],
+   "annotations": [
+    {
+     "id": "shared-wallet-corrected:outflow",
+     "kind": "requirement",
+     "match": {
+      "template": "ether_outflow_bounded"
+     },
+     "defect": false,
+     "statement": "no caller withdraws more ether than its own recorded balance",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "shared-wallet-corrected:isolation",
+     "kind": "requirement",
+     "match": {
+      "template": "account_isolation"
+     },
+     "defect": false,
+     "statement": "an account's balance is spent only by that account",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "shared-wallet-corrected:credit-deposit",
+     "kind": "requirement",
+     "match": {
+      "template": "ledger_credit",
+      "functions": [
+       "deposit()"
+      ]
+     },
+     "defect": false,
+     "statement": "deposit() credits exactly msg.value",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "shared-wallet-corrected:credit-receive",
+     "kind": "requirement",
+     "match": {
+      "template": "ledger_credit",
+      "functions": [
+       "receive"
+      ]
+     },
+     "defect": false,
+     "statement": "plain transfers credit exactly msg.value",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "shared-wallet-corrected:equivalence",
+     "kind": "requirement",
+     "match": {
+      "template": "equivalent_operations"
+     },
+     "defect": false,
+     "statement": "deposit() and plain transfers credit the sender identically",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "shared-wallet-corrected:solvency",
+     "kind": "requirement",
+     "match": {
+      "template": "invariant",
+      "variables": [
+       "balances"
+      ]
+     },
+     "defect": false,
+     "statement": "the contract's ether covers the sum of all balances (sums over mappings are not expressible)",
+     "expressible": false,
+     "label_source": "author_specification"
+    }
+   ]
+  },
+  {
+   "id": "staged-escrow-vulnerable",
+   "file": "StagedEscrowVulnerable.sol",
+   "main_contract": "StagedEscrow",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "state_transition",
+   "variant": "vulnerable",
+   "pair": "staged-escrow",
+   "description": "state_transition example (vulnerable)",
+   "intended_requirement": "Stages advance Open -> Locked -> Settled one at a time.",
+   "seeded_defect": "settle() lacks the stage check.",
+   "labels": [
+    "phase2",
+    "state_transition",
+    "vulnerable"
+   ],
+   "annotations": [
+    {
+     "id": "staged-escrow-vulnerable:stages",
+     "kind": "requirement",
+     "match": {
+      "template": "step_transitions",
+      "variables": [
+       "stage"
+      ]
+     },
+     "defect": true,
+     "statement": "stages advance Open -> Locked -> Settled, one at a time",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "staged-escrow-vulnerable:locked-terminal",
+     "kind": "invalid_property",
+     "match": {
+      "template": "terminal_absorbing",
+      "variables": [
+       "stage"
+      ]
+     },
+     "defect": false,
+     "statement": "with settle() unguarded, Locked is inferred terminal; Locked -> Settled is intended",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "staged-escrow-vulnerable:lock-idem",
+     "kind": "requirement",
+     "match": {
+      "template": "idempotent",
+      "functions": [
+       "lock()"
+      ]
+     },
+     "defect": false,
+     "statement": "locking twice changes nothing",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "staged-escrow-vulnerable:settle-idem",
+     "kind": "requirement",
+     "match": {
+      "template": "idempotent",
+      "functions": [
+       "settle()"
+      ]
+     },
+     "defect": false,
+     "statement": "settling twice changes nothing",
+     "expressible": true,
+     "label_source": "author_specification"
+    }
+   ]
+  },
+  {
+   "id": "staged-escrow-corrected",
+   "file": "StagedEscrowCorrected.sol",
+   "main_contract": "StagedEscrow",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "state_transition",
+   "variant": "corrected",
+   "pair": "staged-escrow",
+   "description": "state_transition example (corrected)",
+   "intended_requirement": "Stages advance Open -> Locked -> Settled one at a time.",
+   "seeded_defect": null,
+   "labels": [
+    "phase2",
+    "state_transition",
+    "corrected"
+   ],
+   "annotations": [
+    {
+     "id": "staged-escrow-corrected:stages",
+     "kind": "requirement",
+     "match": {
+      "template": "step_transitions",
+      "variables": [
+       "stage"
+      ]
+     },
+     "defect": false,
+     "statement": "stages advance Open -> Locked -> Settled, one at a time",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "staged-escrow-corrected:settled-terminal",
+     "kind": "requirement",
+     "match": {
+      "template": "terminal_absorbing",
+      "variables": [
+       "stage"
+      ]
+     },
+     "defect": false,
+     "statement": "Settled is final",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "staged-escrow-corrected:lock-idem",
+     "kind": "requirement",
+     "match": {
+      "template": "idempotent",
+      "functions": [
+       "lock()"
+      ]
+     },
+     "defect": false,
+     "statement": "locking twice changes nothing",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "staged-escrow-corrected:settle-idem",
+     "kind": "requirement",
+     "match": {
+      "template": "idempotent",
+      "functions": [
+       "settle()"
+      ]
+     },
+     "defect": false,
+     "statement": "settling twice changes nothing",
+     "expressible": true,
+     "label_source": "author_specification"
+    }
+   ]
+  },
+  {
+   "id": "airdrop-vulnerable",
+   "file": "AirdropVulnerable.sol",
+   "main_contract": "Airdrop",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "single_use",
+   "variant": "vulnerable",
+   "pair": "airdrop",
+   "description": "single_use example (vulnerable)",
+   "intended_requirement": "Each address may claim at most once.",
+   "seeded_defect": "claim() never checks the claimed marker.",
+   "labels": [
+    "phase2",
+    "single_use",
+    "vulnerable"
+   ],
+   "annotations": [
+    {
+     "id": "airdrop-vulnerable:once",
+     "kind": "requirement",
+     "match": {
+      "template": "single_use",
+      "functions": [
+       "claim()"
+      ]
+     },
+     "defect": true,
+     "statement": "each address may claim at most once",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "airdrop-vulnerable:claim-idem",
+     "kind": "requirement",
+     "match": {
+      "template": "idempotent",
+      "functions": [
+       "claim()"
+      ]
+     },
+     "defect": false,
+     "statement": "repeating a claim never unsets the claimed marker",
+     "expressible": true,
+     "label_source": "author_specification"
+    }
+   ]
+  },
+  {
+   "id": "airdrop-corrected",
+   "file": "AirdropCorrected.sol",
+   "main_contract": "Airdrop",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "single_use",
+   "variant": "corrected",
+   "pair": "airdrop",
+   "description": "single_use example (corrected)",
+   "intended_requirement": "Each address may claim at most once.",
+   "seeded_defect": null,
+   "labels": [
+    "phase2",
+    "single_use",
+    "corrected"
+   ],
+   "annotations": [
+    {
+     "id": "airdrop-corrected:once",
+     "kind": "requirement",
+     "match": {
+      "template": "single_use",
+      "functions": [
+       "claim()"
+      ]
+     },
+     "defect": false,
+     "statement": "each address may claim at most once",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "airdrop-corrected:claim-idem",
+     "kind": "requirement",
+     "match": {
+      "template": "idempotent",
+      "functions": [
+       "claim()"
+      ]
+     },
+     "defect": false,
+     "statement": "repeating a claim never unsets the claimed marker",
+     "expressible": true,
+     "label_source": "author_specification"
+    }
+   ]
+  },
+  {
+   "id": "check-in-registry",
+   "file": "CheckInRegistry.sol",
+   "main_contract": "CheckInRegistry",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "single_use",
+   "variant": "negative_control",
+   "pair": null,
+   "description": "single_use example (negative_control)",
+   "intended_requirement": "Members may check in repeatedly.",
+   "seeded_defect": null,
+   "labels": [
+    "phase2",
+    "single_use",
+    "negative_control"
+   ],
+   "annotations": [
+    {
+     "id": "check-in-registry:once",
+     "kind": "invalid_property",
+     "match": {
+      "template": "single_use",
+      "functions": [
+       "checkIn()"
+      ]
+     },
+     "defect": false,
+     "statement": "repeat check-ins are intended",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "check-in-registry:checkin-idem",
+     "kind": "requirement",
+     "match": {
+      "template": "idempotent",
+      "functions": [
+       "checkIn()"
+      ]
+     },
+     "defect": false,
+     "statement": "repeating a check-in never unsets the checked-in marker",
+     "expressible": true,
+     "label_source": "author_specification"
+    }
+   ]
+  },
+  {
+   "id": "round-game",
+   "file": "RoundGame.sol",
+   "main_contract": "RoundGame",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "state_transition",
+   "variant": "negative_control",
+   "pair": null,
+   "description": "state_transition example (negative_control)",
+   "intended_requirement": "Anyone may restart the game at any time.",
+   "seeded_defect": null,
+   "labels": [
+    "phase2",
+    "state_transition",
+    "negative_control"
+   ],
+   "annotations": [
+    {
+     "id": "round-game:closed-terminal",
+     "kind": "invalid_property",
+     "match": {
+      "template": "terminal_absorbing",
+      "variables": [
+       "phase"
+      ]
+     },
+     "defect": false,
+     "statement": "anyone may restart: Closed is not terminal",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "round-game:no-restart",
+     "kind": "invalid_property",
+     "match": {
+      "template": "step_transitions",
+      "variables": [
+       "phase"
+      ],
+      "params": {
+       "allowed": [
+        [
+         0,
+         1
+        ]
+       ]
+      }
+     },
+     "defect": false,
+     "statement": "transitions only Betting -> Closed (forbids the intended restart)",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "round-game:transitions",
+     "kind": "requirement",
+     "match": {
+      "template": "step_transitions",
+      "variables": [
+       "phase"
+      ],
+      "params": {
+       "allowed": [
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      }
+     },
+     "defect": false,
+     "statement": "Betting -> Closed via close(); any phase -> Betting via restart()",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "round-game:close-idem",
+     "kind": "requirement",
+     "match": {
+      "template": "idempotent",
+      "functions": [
+       "close()"
+      ]
+     },
+     "defect": false,
+     "statement": "closing twice changes nothing",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "round-game:restart-idem",
+     "kind": "requirement",
+     "match": {
+      "template": "idempotent",
+      "functions": [
+       "restart()"
+      ]
+     },
+     "defect": false,
+     "statement": "restarting twice leaves the phase at Betting",
+     "expressible": true,
+     "label_source": "author_specification"
+    }
+   ]
+  },
+  {
+   "id": "settings",
+   "file": "Settings.sol",
+   "main_contract": "Settings",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "relational",
+   "variant": "negative_control",
+   "pair": null,
+   "description": "relational example (negative_control)",
+   "intended_requirement": "togglePause flips; setFee counts updates; ping records the latest block.",
+   "seeded_defect": null,
+   "labels": [
+    "phase2",
+    "relational",
+    "negative_control"
+   ],
+   "annotations": [
+    {
+     "id": "settings:toggle-idem",
+     "kind": "invalid_property",
+     "match": {
+      "template": "idempotent",
+      "functions": [
+       "togglePause()"
+      ]
+     },
+     "defect": false,
+     "statement": "a toggle flips on every call",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "settings:ping-once",
+     "kind": "invalid_property",
+     "match": {
+      "template": "single_use",
+      "functions": [
+       "ping()"
+      ]
+     },
+     "defect": false,
+     "statement": "ping() may be called any number of times",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "settings:ping-idem",
+     "kind": "invalid_property",
+     "match": {
+      "template": "idempotent",
+      "functions": [
+       "ping()"
+      ]
+     },
+     "defect": false,
+     "statement": "ping() records the current block",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "settings:fee-idem",
+     "kind": "requirement",
+     "match": {
+      "template": "idempotent",
+      "functions": [
+       "setFee(uint256)"
+      ]
+     },
+     "defect": false,
+     "statement": "setting the same fee twice leaves the fee unchanged",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "settings:owner",
+     "kind": "requirement",
+     "match": {
+      "template": "authority_integrity",
+      "variables": [
+       "owner"
+      ]
+     },
+     "defect": false,
+     "statement": "the owner never changes",
+     "expressible": true,
+     "label_source": "author_specification"
+    }
+   ]
+  },
+  {
+   "id": "operator-wallet-vulnerable",
+   "file": "OperatorWalletVulnerable.sol",
+   "main_contract": "OperatorWallet",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "accounting",
+   "variant": "vulnerable",
+   "pair": "operator-wallet",
+   "description": "accounting example (vulnerable)",
+   "intended_requirement": "A balance is spent only by its account or the operator that account designated.",
+   "seeded_defect": "withdrawFrom() checks the operator the caller designated.",
+   "labels": [
+    "phase2.1",
+    "accounting",
+    "vulnerable"
+   ],
+   "phase": "2.1",
+   "annotations": [
+    {
+     "id": "operator-wallet-vulnerable:isolation",
+     "kind": "requirement",
+     "match": {
+      "template": "account_isolation"
+     },
+     "defect": true,
+     "statement": "a balance is spent only by its account or the operator that account designated",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "operator-wallet-vulnerable:outflow",
+     "kind": "requirement",
+     "match": {
+      "template": "ether_outflow_bounded"
+     },
+     "defect": true,
+     "statement": "a caller that is not the account's designated operator withdraws at most its own balance",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "operator-wallet-vulnerable:credit-deposit",
+     "kind": "requirement",
+     "match": {
+      "template": "ledger_credit",
+      "functions": [
+       "deposit()"
+      ]
+     },
+     "defect": false,
+     "statement": "deposit() credits exactly msg.value",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "operator-wallet-vulnerable:operator-idem",
+     "kind": "requirement",
+     "match": {
+      "template": "idempotent",
+      "functions": [
+       "setOperator(address)"
+      ]
+     },
+     "defect": false,
+     "statement": "setting the same operator twice changes nothing",
+     "expressible": true,
+     "label_source": "author_specification"
+    }
+   ]
+  },
+  {
+   "id": "operator-wallet-corrected",
+   "file": "OperatorWalletCorrected.sol",
+   "main_contract": "OperatorWallet",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "accounting",
+   "variant": "corrected",
+   "pair": "operator-wallet",
+   "description": "accounting example (corrected)",
+   "intended_requirement": "A balance is spent only by its account or the operator that account designated.",
+   "seeded_defect": null,
+   "labels": [
+    "phase2.1",
+    "accounting",
+    "corrected"
+   ],
+   "phase": "2.1",
+   "annotations": [
+    {
+     "id": "operator-wallet-corrected:isolation",
+     "kind": "requirement",
+     "match": {
+      "template": "account_isolation"
+     },
+     "defect": false,
+     "statement": "a balance is spent only by its account or the operator that account designated",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "operator-wallet-corrected:outflow",
+     "kind": "requirement",
+     "match": {
+      "template": "ether_outflow_bounded"
+     },
+     "defect": false,
+     "statement": "a caller that is not the account's designated operator withdraws at most its own balance",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "operator-wallet-corrected:credit-deposit",
+     "kind": "requirement",
+     "match": {
+      "template": "ledger_credit",
+      "functions": [
+       "deposit()"
+      ]
+     },
+     "defect": false,
+     "statement": "deposit() credits exactly msg.value",
+     "expressible": true,
+     "label_source": "author_specification"
+    },
+    {
+     "id": "operator-wallet-corrected:operator-idem",
+     "kind": "requirement",
+     "match": {
+      "template": "idempotent",
+      "functions": [
+       "setOperator(address)"
+      ]
+     },
+     "defect": false,
+     "statement": "setting the same operator twice changes nothing",
+     "expressible": true,
+     "label_source": "author_specification"
+    }
+   ]
+  },
+  {
+   "id": "token-ledger-vulnerable",
+   "file": "TokenLedgerVulnerable.sol",
+   "main_contract": "TokenLedger",
+   "solc": "0.4.25",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "istanbul",
+   "family": "asset_conservation",
+   "variant": "vulnerable",
+   "pair": "token-ledger",
+   "description": "ERC20-like transfer with an unchecked credit (solc 0.4.25 wraps).",
+   "intended_requirement": "transfer conserves the total of balances across sender and recipient",
+   "seeded_defect": "balances[_to] += _value can overflow in principle, but creating a near-max recipient balance is not reachable by an EOA within the bounds, so the conservation property holds in-model (out-of-model defect)",
+   "labels": [
+    {
+     "family": "asset_conservation",
+     "category": "arithmetic"
+    }
+   ],
+   "annotations": [
+    {
+     "id": "token-ledger-vulnerable:conserve",
+     "kind": "requirement",
+     "match": {
+      "template": "transfer_conservation",
+      "functions": [
+       "transfer(address,uint256)"
+      ]
+     },
+     "defect": false,
+     "expressible": true,
+     "statement": "transfer conserves balances across sender and recipient (the source overflow is not EOA-reachable within the bounds)",
+     "label_source": "author_specification",
+     "out_of_model_note": "the unchecked credit overflow needs a near-2**256 recipient balance, unreachable by an EOA in one transaction"
+    }
+   ]
+  },
+  {
+   "id": "token-ledger-corrected",
+   "file": "TokenLedgerCorrected.sol",
+   "main_contract": "TokenLedger",
+   "solc": "0.4.25",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "istanbul",
+   "family": "asset_conservation",
+   "variant": "corrected",
+   "pair": "token-ledger",
+   "description": "The transfer credit is overflow-checked.",
+   "intended_requirement": "transfer conserves the total of balances across sender and recipient",
+   "seeded_defect": null,
+   "labels": [
+    {
+     "family": "asset_conservation",
+     "category": "arithmetic"
+    }
+   ],
+   "annotations": [
+    {
+     "id": "token-ledger-corrected:conserve",
+     "kind": "requirement",
+     "match": {
+      "template": "transfer_conservation",
+      "functions": [
+       "transfer(address,uint256)"
+      ]
+     },
+     "defect": false,
+     "expressible": true,
+     "statement": "transfer conserves balances across sender and recipient",
+     "label_source": "author_specification"
+    }
+   ]
+  },
+  {
+   "id": "counter-overflow-vulnerable",
+   "file": "CounterOverflowVulnerable.sol",
+   "main_contract": "Counter",
+   "solc": "0.4.25",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "istanbul",
+   "family": "arithmetic",
+   "variant": "vulnerable",
+   "pair": "counter-overflow",
+   "description": "A running counter with an unchecked += (solc 0.4.25 wraps).",
+   "intended_requirement": "add(x) never decreases total",
+   "seeded_defect": "total += x overflows for large x, decreasing total",
+   "labels": [
+    {
+     "family": "arithmetic",
+     "category": "arithmetic"
+    }
+   ],
+   "annotations": [
+    {
+     "id": "counter-overflow-vulnerable:monotone",
+     "kind": "requirement",
+     "match": {
+      "template": "no_wraparound",
+      "functions": [
+       "add(uint256)"
+      ]
+     },
+     "defect": true,
+     "expressible": true,
+     "statement": "add keeps total monotonically non-decreasing",
+     "label_source": "author_specification",
+     "lines": [
+      14
+     ],
+     "category": "arithmetic"
+    }
+   ]
+  },
+  {
+   "id": "counter-overflow-corrected",
+   "file": "CounterOverflowCorrected.sol",
+   "main_contract": "Counter",
+   "solc": "0.4.25",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "istanbul",
+   "family": "arithmetic",
+   "variant": "corrected",
+   "pair": "counter-overflow",
+   "description": "The counter increment is overflow-checked.",
+   "intended_requirement": "add(x) never decreases total",
+   "seeded_defect": null,
+   "labels": [
+    {
+     "family": "arithmetic",
+     "category": "arithmetic"
+    }
+   ],
+   "annotations": [
+    {
+     "id": "counter-overflow-corrected:monotone",
+     "kind": "requirement",
+     "match": {
+      "template": "no_wraparound",
+      "functions": [
+       "add(uint256)"
+      ]
+     },
+     "defect": false,
+     "expressible": true,
+     "statement": "add keeps total monotonically non-decreasing",
+     "label_source": "author_specification"
+    }
+   ]
+  },
+  {
+   "id": "role-delegation-corrected",
+   "file": "RoleDelegationCorrected.sol",
+   "main_contract": "RoleDelegation",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "authorization",
+   "variant": "corrected",
+   "pair": "role-delegation",
+   "description": "Phase 3.1 DEV negative control: only an admin can grant or revoke another account's operator role; anyone may renounce their own",
+   "intended_requirement": "only an admin can grant or revoke another account's operator role; anyone may renounce their own",
+   "seeded_defect": null,
+   "labels": [
+    {
+     "family": "authorization",
+     "category": "access_control"
+    }
+   ],
+   "annotations": [
+    {
+     "id": "role-delegation-corrected:requirement",
+     "kind": "requirement",
+     "match": {
+      "template": "authority_integrity"
+     },
+     "defect": false,
+     "expressible": true,
+     "statement": "only an admin can grant or revoke another account's operator role; anyone may renounce their own",
+     "label_source": "author_specification"
+    }
+   ]
+  },
+  {
+   "id": "role-delegation-vulnerable",
+   "file": "RoleDelegationVulnerable.sol",
+   "main_contract": "RoleDelegation",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "authorization",
+   "variant": "vulnerable",
+   "pair": "role-delegation",
+   "description": "Phase 3.1 DEV seeded defect: grantOperator lets any caller make any account an operator (missing admin check)",
+   "intended_requirement": "only an admin can grant or revoke another account's operator role; anyone may renounce their own",
+   "seeded_defect": "grantOperator lets any caller make any account an operator (missing admin check)",
+   "labels": [
+    {
+     "family": "authorization",
+     "category": "access_control"
+    }
+   ],
+   "annotations": [
+    {
+     "id": "role-delegation-vulnerable:requirement",
+     "kind": "requirement",
+     "match": {
+      "template": "authority_integrity"
+     },
+     "defect": true,
+     "expressible": true,
+     "statement": "only an admin can grant or revoke another account's operator role; anyone may renounce their own",
+     "label_source": "author_specification",
+     "lines": [
+      22
+     ],
+     "category": "access_control"
+    }
+   ]
+  },
+  {
+   "id": "ledger-vault-corrected",
+   "file": "LedgerVaultCorrected.sol",
+   "main_contract": "LedgerVault",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "arithmetic",
+   "variant": "corrected",
+   "pair": "ledger-vault",
+   "description": "Phase 3.1 DEV negative control: a debit never exceeds the caller's balance; balances never wrap; transfers conserve the ledger",
+   "intended_requirement": "a debit never exceeds the caller's balance; balances never wrap; transfers conserve the ledger",
+   "seeded_defect": null,
+   "labels": [
+    {
+     "family": "arithmetic",
+     "category": "arithmetic"
+    }
+   ],
+   "annotations": [
+    {
+     "id": "ledger-vault-corrected:requirement",
+     "kind": "requirement",
+     "match": {
+      "template": "no_wraparound",
+      "functions": [
+       "transfer(address,uint256)"
+      ]
+     },
+     "defect": false,
+     "expressible": true,
+     "statement": "a debit never exceeds the caller's balance; balances never wrap; transfers conserve the ledger",
+     "label_source": "author_specification"
+    }
+   ]
+  },
+  {
+   "id": "ledger-vault-vulnerable",
+   "file": "LedgerVaultVulnerable.sol",
+   "main_contract": "LedgerVault",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "arithmetic",
+   "variant": "vulnerable",
+   "pair": "ledger-vault",
+   "description": "Phase 3.1 DEV seeded defect: transfer() debits inside an unchecked block without the sufficiency check: the balance wraps",
+   "intended_requirement": "a debit never exceeds the caller's balance; balances never wrap; transfers conserve the ledger",
+   "seeded_defect": "transfer() debits inside an unchecked block without the sufficiency check: the balance wraps",
+   "labels": [
+    {
+     "family": "arithmetic",
+     "category": "arithmetic"
+    }
+   ],
+   "annotations": [
+    {
+     "id": "ledger-vault-vulnerable:requirement",
+     "kind": "requirement",
+     "match": {
+      "template": "no_wraparound",
+      "functions": [
+       "transfer(address,uint256)"
+      ]
+     },
+     "defect": true,
+     "expressible": true,
+     "statement": "a debit never exceeds the caller's balance; balances never wrap; transfers conserve the ledger",
+     "label_source": "author_specification",
+     "lines": [
+      28
+     ],
+     "category": "arithmetic"
+    }
+   ]
+  },
+  {
+   "id": "escrow-stages-corrected",
+   "file": "EscrowStagesCorrected.sol",
+   "main_contract": "EscrowStages",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "state_transition",
+   "variant": "corrected",
+   "pair": "escrow-stages",
+   "description": "Phase 3.1 DEV negative control: Released and Refunded are terminal; refund and release require the Funded stage",
+   "intended_requirement": "Released and Refunded are terminal; refund and release require the Funded stage",
+   "seeded_defect": null,
+   "labels": [
+    {
+     "family": "state_transition",
+     "category": "state_transition"
+    }
+   ],
+   "annotations": [
+    {
+     "id": "escrow-stages-corrected:requirement",
+     "kind": "requirement",
+     "match": {
+      "template": "terminal_absorbing"
+     },
+     "defect": false,
+     "expressible": true,
+     "statement": "Released and Refunded are terminal; refund and release require the Funded stage",
+     "label_source": "author_specification"
+    }
+   ]
+  },
+  {
+   "id": "escrow-stages-vulnerable",
+   "file": "EscrowStagesVulnerable.sol",
+   "main_contract": "EscrowStages",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "state_transition",
+   "variant": "vulnerable",
+   "pair": "escrow-stages",
+   "description": "Phase 3.1 DEV seeded defect: refund() does not check the stage: a terminal stage can be left and a refund repeated",
+   "intended_requirement": "Released and Refunded are terminal; refund and release require the Funded stage",
+   "seeded_defect": "refund() does not check the stage: a terminal stage can be left and a refund repeated",
+   "labels": [
+    {
+     "family": "state_transition",
+     "category": "state_transition"
+    }
+   ],
+   "annotations": [
+    {
+     "id": "escrow-stages-vulnerable:requirement",
+     "kind": "requirement",
+     "match": {
+      "template": "terminal_absorbing"
+     },
+     "defect": true,
+     "expressible": true,
+     "statement": "Released and Refunded are terminal; refund and release require the Funded stage",
+     "label_source": "author_specification",
+     "lines": [
+      36
+     ],
+     "category": "state_transition"
+    }
+   ]
+  }
+ ]
+}

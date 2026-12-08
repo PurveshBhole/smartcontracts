@@ -1,0 +1,277 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-c7eee0a607a4-Investment",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-acb545fd25c9",
+  "files": [
+   [
+    "Target.sol",
+    "9b9722ad67d0b632a6adde7a67152118730795a71587a1c3657f6f0792e3a413"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "Investment"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-07T00:41:36Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-07T00:42:09Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-acb545fd25c9",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-acb545fd25c9",
+  "findings": [
+   {
+    "id": "asset_consistency.ether_outflow_bounded.82d62f3d",
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "requirement": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "buyTokens(uint256,uint256)"
+    ],
+    "observed": [
+     "balanceOf"
+    ],
+    "sites": [
+     {
+      "line": 51,
+      "function": "buyTokens(uint256,uint256)",
+      "step_function": "buyTokens(uint256,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "delete balanceOf[investors[i]]",
+      "variable": "balanceOf"
+     },
+     {
+      "line": 52,
+      "function": "buyTokens(uint256,uint256)",
+      "step_function": "buyTokens(uint256,uint256)",
+      "role": "direct",
+      "kind": "transfer",
+      "expression": "ico.invest.value(amount)(investors[i])",
+      "variable": null
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "buyTokens(uint256,uint256)",
+       "caller": "0x0000000000000000000000000000000000010000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "asset_consistency.account_isolation.82d62f3d",
+    "family": "account_isolation",
+    "template": "account_isolation",
+    "requirement": "transactions by other accounts never decrease balanceOf[@user1]",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "buyTokens(uint256,uint256)",
+     "buyTokens(uint256,uint256)"
+    ],
+    "observed": [
+     "balanceOf"
+    ],
+    "sites": [
+     {
+      "line": 51,
+      "function": "buyTokens(uint256,uint256)",
+      "step_function": "buyTokens(uint256,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "delete balanceOf[investors[i]]",
+      "variable": "balanceOf"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "buyTokens(uint256,uint256)",
+       "caller": "0x00000000000000000000000000000000000d0000"
+      },
+      {
+       "function": "buyTokens(uint256,uint256)",
+       "caller": "0x00000000000000000000000000000000000d0000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.82d62f3d",
+    "functions": [
+     "buyTokens(uint256,uint256)",
+     "withdraw()"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "account_isolation",
+    "template": "account_isolation",
+    "candidate_id": "asset_consistency.account_isolation.82d62f3d",
+    "functions": [
+     "buyTokens(uint256,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "accounting",
+    "template": "ledger_credit",
+    "candidate_id": "asset_consistency.ledger_credit.8cf471cc",
+    "functions": [
+     "fallback"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 31.95,
+   "error": null
+  },
+  "contract": "Investment",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.debbf11d",
+    "functions": [
+     "buyTokens(uint256,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balanceOf: delete; no_external_effects: sends ether / calls out"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v4/raw/cgt-c7eee0a607a4-Investment/discovery/discovery.json",
+  "process": {
+   "wall_s": 31.95,
+   "cpu_s": 54.18,
+   "max_rss_kb_children": 417004
+  },
+  "raw_sources_removed": [
+   {
+    "path": "discovery/replays/x0/replay_1/src/Target.sol",
+    "sha256": "9b9722ad67d0b632a6adde7a67152118730795a71587a1c3657f6f0792e3a413",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x1/replay_1/src/Target.sol",
+    "sha256": "9b9722ad67d0b632a6adde7a67152118730795a71587a1c3657f6f0792e3a413",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x2/replay_1/src/Target.sol",
+    "sha256": "9b9722ad67d0b632a6adde7a67152118730795a71587a1c3657f6f0792e3a413",
+    "is_the_input": true
+   }
+  ]
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "Investment",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [
+    "0x807a2d6a675e7196a3d9b1910700cae9795b72a"
+   ],
+   "attacker_stub_address": null,
+   "stub_selectors": 7,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ledger_credit.8cf471cc",
+    "template": "ledger_credit",
+    "family": "asset_consistency",
+    "title": "fallback credits exactly msg.value to balanceOf[msg.sender]",
+    "functions": [
+     "fallback"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "<fallback>"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: loop unrolling bound hit (1 incomplete loop(s)); warning:loop-bound",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 6.22
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt3/detection/aegisns_v4/raw/cgt-c7eee0a607a4-Investment/discovery"
+ ],
+ "usage": {
+  "wall_s": 32.66,
+  "cpu_s": 55.35,
+  "max_rss_kb": 417004,
+  "returncode": 0
+ }
+}

@@ -1,0 +1,296 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-2f08b4ce59fe-ReplayProtection",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-c0c0670b44fe",
+  "files": [
+   [
+    "Target.sol",
+    "2892a35ddc7d00c639a82b6547b3b33c05f874ce6962bb78a3bc41e12415973a"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "ReplayProtection"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T10:07:26Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T10:07:27Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-c0c0670b44fe",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-c0c0670b44fe",
+  "findings": [
+   {
+    "id": "slither-0-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "tokenSplit"
+    ],
+    "sites": [
+     {
+      "line": 28,
+      "function": "tokenSplit",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "ReplayProtection.tokenSplit(address,address,address,uint256) (Target.sol#28-39) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n"
+    }
+   },
+   {
+    "id": "slither-1-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "etherSplit"
+    ],
+    "sites": [
+     {
+      "line": 18,
+      "function": "etherSplit",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "ReplayProtection.etherSplit(address,address) (Target.sol#18-25) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n"
+    }
+   },
+   {
+    "id": "slither-2-incorrect-equality",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "incorrect-equality",
+    "confirmed": false,
+    "functions": [
+     "ReplayProtection"
+    ],
+    "sites": [
+     {
+      "line": 9,
+      "function": "ReplayProtection",
+      "role": "function"
+     },
+     {
+      "line": 13,
+      "function": "ReplayProtection",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "High",
+     "description": "ReplayProtection.ReplayProtection() (Target.sol#9-15) uses a dangerous strict equality:\n\t- blockHash == block.blockhash(block.number - i) (Target.sol#13)\n"
+    }
+   },
+   {
+    "id": "slither-3-costly-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "costly-loop",
+    "confirmed": false,
+    "functions": [
+     "ReplayProtection"
+    ],
+    "sites": [
+     {
+      "line": 9,
+      "function": "ReplayProtection",
+      "role": "function"
+     },
+     {
+      "line": 13,
+      "function": "ReplayProtection",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "ReplayProtection.ReplayProtection() (Target.sol#9-15) has costly operations inside a loop:\n\t- isMainChain = true (Target.sol#13)\n"
+    }
+   },
+   {
+    "id": "slither-4-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "etherSplit"
+    ],
+    "sites": [
+     {
+      "line": 24,
+      "function": "etherSplit",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#24):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-5-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "tokenSplit"
+    ],
+    "sites": [
+     {
+      "line": 29,
+      "function": "tokenSplit",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#29):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-6-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 42,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#42):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-7-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "ReplayProtection"
+    ],
+    "sites": [
+     {
+      "line": 13,
+      "function": "ReplayProtection",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected blockHash == block.blockhash(block.number - i) (Target.sol#13):\n\t- Usage of \"block.blockhash()\" should be replaced with \"blockhash()\"\n"
+    }
+   },
+   {
+    "id": "slither-8-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "tokenSplit"
+    ],
+    "sites": [
+     {
+      "line": 38,
+      "function": "tokenSplit",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#38):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-9-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.39,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.39,
+   "cpu_s": 0.38,
+   "max_rss_kb_children": 44120
+  },
+  "contract": "ReplayProtection",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.62,
+  "cpu_s": 0.62,
+  "max_rss_kb": 44120,
+  "returncode": 0
+ }
+}

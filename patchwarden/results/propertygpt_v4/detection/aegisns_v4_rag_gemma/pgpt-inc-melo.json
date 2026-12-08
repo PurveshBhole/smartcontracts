@@ -1,0 +1,665 @@
+{
+ "schema": "aegisns.propertygpt_v4_run/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4_rag_gemma",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-melo",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "in-a22b761aaf7e",
+  "files": [
+   [
+    "Target.sol",
+    "06bbbf88968e9912e8dd751fbc696cd5bd3b4f7e1cc06caccc72ad861ebcb257"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.5.11"
+  },
+  "contract_candidates": [
+   "cERC20"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T14:19:45Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-04T14:24:44Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "in-a22b761aaf7e",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-a22b761aaf7e",
+  "findings": [
+   {
+    "id": "llm4.pgpt-inc-melo.525af4c7.1",
+    "family": "accounting",
+    "template": "llm4_function",
+    "requirement": "Transfer decreases sender balance and increases recipient balance",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "mint(address,uint256,string)",
+     "transfer(address,uint256)"
+    ],
+    "observed": [
+     "_balances"
+    ],
+    "sites": [
+     {
+      "line": 331,
+      "function": "_mint(address,uint256)",
+      "step_function": "mint(address,uint256,string)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "_balances[account] = _balances[account].add(amount)",
+      "variable": "_balances"
+     },
+     {
+      "line": 309,
+      "function": "_transfer(address,address,uint256)",
+      "step_function": "transfer(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "_balances[sender] = _balances[sender].sub(amount,ERC20: transfer amount exceeds balance)",
+      "variable": "_balances"
+     },
+     {
+      "line": 313,
+      "function": "_transfer(address,address,uint256)",
+      "step_function": "transfer(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "_balances[recipient] = _balances[recipient].add(amount)",
+      "variable": "_balances"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "mint(address,uint256,string)",
+       "caller": "0x0000000000000000000000040000000000000000"
+      },
+      {
+       "function": "transfer(address,uint256)",
+       "caller": "0x0000000000000000000000040000000000000000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_function"
+   }
+  ],
+  "checks": [
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-melo.2dda7f5d.13",
+    "functions": [
+     "approve(address,uint256)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 4 of 43 sequences before the time limit; only 4 of 43 required sequence checks produced a result; 2 sequence check(s) inconclusive: transfer(address,uint256) -> transferFrom(address,address,uint256), transferFrom(address,address,uint256) -> transferFrom(address,address,uint256"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-melo.367cf25c.5",
+    "functions": [
+     "approve(address,uint256)",
+     "increaseAllowance(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 4 of 23 sequences before the time limit; only 4 of 23 required sequence checks produced a result; 1 sequence check(s) inconclusive: transferFrom(address,address,uint256) -> increaseAllowance(address,uint256)"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-melo.525af4c7.1",
+    "functions": [
+     "mint(address,uint256,string)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-melo.58bb62fa.7",
+    "functions": [
+     "mint(address,uint256,string)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 4 of 16 sequences before the time limit; only 4 of 16 required sequence checks produced a result; 1 sequence check(s) inconclusive: transferFrom(address,address,uint256) -> mint(address,uint256,string)"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-melo.6aec7391.4",
+    "functions": [
+     "approve(address,uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-melo.741d3327.2",
+    "functions": [
+     "approve(address,uint256)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 4 of 43 sequences before the time limit; only 4 of 43 required sequence checks produced a result; 3 sequence check(s) inconclusive: transfer(address,uint256) -> transferFrom(address,address,uint256), approve(address,uint256) -> transferFrom(address,address,uint256), transferFr"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-melo.d2a3d932.6",
+    "functions": [
+     "approve(address,uint256)",
+     "decreaseAllowance(address,uint256)",
+     "increaseAllowance(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 4 of 23 sequences before the time limit; only 4 of 23 required sequence checks produced a result; 1 sequence check(s) inconclusive: transferFrom(address,address,uint256) -> decreaseAllowance(address,uint256)"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "llm4_invariant",
+    "candidate_id": "llm4.pgpt-inc-melo.5993016d.0",
+    "functions": [
+     "mint(address,uint256,string)",
+     "transfer(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 2 of 16 sequences before the time limit; only 2 of 16 required sequence checks produced a result"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-melo.7068e7e2.3",
+    "functions": [
+     "approve(address,uint256)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 4 of 43 sequences before the time limit; only 4 of 43 required sequence checks produced a result; 2 sequence check(s) inconclusive: transfer(address,uint256) -> transferFrom(address,address,uint256), transferFrom(address,address,uint256) -> transferFrom(address,address,uint256"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-melo.d21addfa.14",
+    "functions": [
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 3 of 16 sequences before the time limit; only 3 of 16 required sequence checks produced a result; 1 sequence check(s) inconclusive: transferFrom(address,address,uint256) -> transfer(address,uint256)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "llm4_invariant",
+    "candidate_id": "llm4.pgpt-inc-melo.21c07878.12",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "account_isolation",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-melo.ee3041df.8",
+    "functions": [
+     "mint(address,uint256,string)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 3 of 16 sequences before the time limit; only 3 of 16 required sequence checks produced a result; 1 sequence check(s) inconclusive: transferFrom(address,address,uint256) -> mint(address,uint256,string)"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-melo.f0273f01.10",
+    "functions": [
+     "mint(address,uint256,string)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 1 of 4 sequences before the time limit; only 1 of 4 required sequence checks produced a result"
+   },
+   {
+    "family": "authorization",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-melo.fe8105ed.11",
+    "functions": [
+     "mint(address,uint256,string)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 3 of 16 sequences before the time limit; only 3 of 16 required sequence checks produced a result; 1 sequence check(s) inconclusive: transferFrom(address,address,uint256) -> mint(address,uint256,string)"
+   },
+   {
+    "family": "account_isolation",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-melo.c082ec9a.9",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 298.02,
+   "error": null
+  },
+  "contract": "cERC20",
+  "applicability_rejections": [],
+  "discovery_path": "results/propertygpt_v4/detection/aegisns_v4_rag_gemma/raw/pgpt-inc-melo/discovery/discovery.json",
+  "process": {
+   "wall_s": 298.02,
+   "cpu_s": 646.98,
+   "max_rss_kb_children": 367408
+  }
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "cERC20",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 12,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-melo.2dda7f5d.13",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "TransferFrom requires sufficient allowance",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transferFrom(address,address,uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-melo.367cf25c.5",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "IncreaseAllowance adds to the current allowance",
+    "functions": [
+     "increaseAllowance(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "increaseAllowance(address,uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-melo.58bb62fa.7",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "Mint increases account balance and total supply",
+    "functions": [
+     "mint(address,uint256,string)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "mint(address,uint256,string)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-melo.6aec7391.4",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "Approve sets the allowance correctly",
+    "functions": [
+     "approve(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "approve(address,uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-melo.741d3327.2",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "TransferFrom decreases sender balance and increases recipient balance",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transferFrom(address,address,uint256)"
+      ],
+      "status": "VIOLATED",
+      "reason": "a validated violating execution was found for the property",
+      "witness_steps": [
+       {
+        "function": "transferFrom(address,address,uint256)",
+        "args": [
+         {
+          "name": "sender",
+          "local": "s0arg0",
+          "abi_type": "address",
+          "value": "0x0000000000000000004000000000000000000000"
+         },
+         {
+          "name": "recipient",
+          "local": "s0arg1",
+          "abi_type": "address",
+          "value": "0x0000000000000000004000000000000000000000"
+         },
+         {
+          "name": "amount",
+          "local": "s0arg2",
+          "abi_type": "uint256",
+          "value": 1
+         }
+        ],
+        "caller": "0x0000000000000000000000000000000000010000"
+       }
+      ]
+     }
+    ],
+    "status": "VIOLATED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-melo.d2a3d932.6",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "DecreaseAllowance subtracts from the current allowance",
+    "functions": [
+     "decreaseAllowance(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "decreaseAllowance(address,uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-melo.5993016d.0",
+    "template": "llm4_invariant",
+    "family": "model_proposed.asset_conservation",
+    "title": "Total supply equals sum of all balances",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "mint(address,uint256,string)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-melo.7068e7e2.3",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "TransferFrom decreases allowance of the spender",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transferFrom(address,address,uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-melo.d21addfa.14",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "Transfer requires sufficient balance",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transfer(address,uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-melo.21c07878.12",
+    "template": "llm4_invariant",
+    "family": "model_proposed.arithmetic",
+    "title": "Balances cannot be negative",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-melo.ee3041df.8",
+    "template": "llm4_function",
+    "family": "model_proposed.account_isolation",
+    "title": "Mint does not change balances of other accounts",
+    "functions": [
+     "mint(address,uint256,string)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "mint(address,uint256,string)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-melo.f0273f01.10",
+    "template": "llm4_transition",
+    "family": "model_proposed.asset_conservation",
+    "title": "Total supply never decreases",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "mint(address,uint256,string)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-melo.fe8105ed.11",
+    "template": "llm4_function",
+    "family": "model_proposed.authorization",
+    "title": "Unauthorized minting is possible (Vulnerability Check)",
+    "functions": [
+     "mint(address,uint256,string)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "mint(address,uint256,string)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-melo.c082ec9a.9",
+    "template": "llm4_transition",
+    "family": "model_proposed.account_isolation",
+    "title": "Transfer does not change balances of accounts other than sender and recipient",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 57.96
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/propertygpt_v4/detection/aegisns_v4_rag_gemma/raw/pgpt-inc-melo/discovery"
+ ],
+ "usage": {
+  "wall_s": 299.35,
+  "cpu_s": 650.32,
+  "max_rss_kb": 367408,
+  "returncode": 0
+ }
+}

@@ -1,0 +1,258 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-57c45eb3bd77-EthToken",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-fc54f301c963",
+  "files": [
+   [
+    "Target.sol",
+    "a970105c31d5226caefd892ae5b669a73b916dec6ff8bde3e421a67724ba87a3"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "EthToken"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T15:08:11Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T15:12:39Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-fc54f301c963",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-fc54f301c963",
+  "findings": [],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "approve(address,uint256)",
+     "approveAndCall(address,uint256)",
+     "deposit()",
+     "fallback",
+     "redeem()",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)",
+     "withdraw(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 36 sequence check(s) inconclusive: redeem(), withdraw(uint256), transfer(address,uint256), transferFrom(address,address,uint256), approveAndCall(address,uint256) -> transferFrom(address,address,uint256), deposit() -> redeem()"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 266.37,
+   "error": null
+  },
+  "contract": "EthToken",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.2df2cef7",
+    "functions": [
+     "deposit()"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; _balanceOf: assigned expr"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.cef3c035",
+    "functions": [
+     "redeem()"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; _balanceOf: assigned expr; no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.47d5b2f1",
+    "functions": [
+     "withdraw(uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; _balanceOf: assigned expr; no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.3b88ef57",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; _balanceOf: assigned expr; _balanceOf: assigned expr; _balanceOf: assigned expr; no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.4b6685e7",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; _balanceOf: assigned expr; _balanceOf: assigned expr; _balanceOf: assigned expr; _allowance: assigned expr; _balanceOf: assigned expr; _balanceOf: assigned expr; _allowance: assigned expr; no_external_effects: sends ether / calls o"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.9f0bb8a9",
+    "functions": [
+     "approve(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; _allowance: assigned param:_value"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.5dd9ab24",
+    "functions": [
+     "approveAndCall(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; _allowance: assigned param:_value; no_external_effects: sends ether / calls out"
+   }
+  ],
+  "discovery_path": "results/cgt/detection/aegisns_v4/raw/cgt-57c45eb3bd77-EthToken/discovery/discovery.json",
+  "process": {
+   "wall_s": 266.37,
+   "cpu_s": 548.66,
+   "max_rss_kb_children": 425200
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "EthToken",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": "0xa77ac0de",
+   "stub_selectors": 15,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "redeem()",
+     "withdraw(uint256)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "redeem()"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:parsing-error: WARNING  Skipped tokenRecipient.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error); global warning:parsing-error: WARNING  Skipped Token.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error)",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "withdraw(uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:parsing-error: WARNING  Skipped tokenRecipient.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error); global warning:parsing-error: WARNING  Skipped Token.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error)",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "transfer(address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global warning:parsing-error: WARNING  Skipped tokenRecipient.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error); global warning:parsing-error: WARNING  Skipped Token.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error)",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "transferFrom(address,address,uint256)"
+      ],
+      "status": "VIOLATED",
+      "reason": "a validated violating execution was found for the property (note: the run also reported global warning:parsing-error: WARNING  Skipped tokenRecipient.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error); global warning:parsing-error: WARNING  Skipped Token.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error))",
+      "witness_steps": [
+       {
+        "function": "transferFrom(address,address,uint256)",
+        "args": [
+         {
+          "name": "_from",
+          "local": "s0arg0",
+          "abi_type": "address",
+          "value": "0x0000000000000000000000000000000000000000"
+         },
+         {
+          "name": "_to",
+          "local": "s0arg1",
+          "abi_type": "address",
+          "value": "0x0000000000000000000000000000000000000000"
+         },
+         {
+          "name": "_value",
+          "local": "s0arg2",
+          "abi_type": "uint256",
+          "value": 9999999999997378561
+         }
+        ],
+        "caller": "0x00000000000000000000000000000000a77ac0de"
+       }
+      ]
+     }
+    ],
+    "status": "VIOLATED",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 26.29
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt/detection/aegisns_v4/raw/cgt-57c45eb3bd77-EthToken/discovery"
+ ],
+ "usage": {
+  "wall_s": 267.67,
+  "cpu_s": 552.22,
+  "max_rss_kb": 425200,
+  "returncode": 0
+ }
+}

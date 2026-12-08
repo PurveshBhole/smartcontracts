@@ -1,0 +1,264 @@
+{
+ "schema": "aegisns.propertygpt_v3_run/1",
+ "protocol_sha256": "ffebbbc6f9c79cfe16a1c2615fb4a512a535e6395569d951c058d1bd16f036b4",
+ "tool": "aegisns_v3_llm",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+ "unit_id": "pgpt-inc-cartel",
+ "code_deviations": [
+  "D4"
+ ],
+ "inputs_given": {
+  "blind_id": "in-1b0581ac0f0a",
+  "files": [
+   [
+    "Target.sol",
+    "b27717e970a82e38634fa867d09372e29432088a3973fafb207463760bc08aeb"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "VulnerableERC20"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T08:50:24Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-04T08:54:25Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "in-1b0581ac0f0a",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-1b0581ac0f0a",
+  "findings": [
+   {
+    "id": "llm.pgpt-inc-cartel.b46cd3cd.0",
+    "family": "authorization",
+    "template": "llm_function",
+    "requirement": "transferFrom must check and decrease allowance of the sender",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "approve(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "observed": [
+     "_allowances"
+    ],
+    "sites": [
+     {
+      "line": 85,
+      "function": "_approve(address,address,uint256)",
+      "step_function": "approve(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "_allowances[owner][spender] = amount",
+      "variable": "_allowances"
+     },
+     {
+      "line": 85,
+      "function": "_approve(address,address,uint256)",
+      "step_function": "transferFrom(address,address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "_allowances[owner][spender] = amount",
+      "variable": "_allowances"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "approve(address,uint256)",
+       "caller": "0x0000400010000000000000000000000000000000"
+      },
+      {
+       "function": "transferFrom(address,address,uint256)",
+       "caller": "0x0000400010000000000000000000000000000000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm_function"
+   }
+  ],
+  "checks": [
+   {
+    "family": "account_isolation",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-cartel.5ebe0b71.3",
+    "functions": [
+     "approve(address,uint256)",
+     "increaseAllowance(address,uint256)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 5 of 31 sequences before the time limit; only 5 of 31 required sequence checks produced a result"
+   },
+   {
+    "family": "accounting",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-cartel.8e43c165.5",
+    "functions": [
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 3 of 10 sequences before the time limit; only 3 of 10 required sequence checks produced a result"
+   },
+   {
+    "family": "arithmetic",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-cartel.928748a9.4",
+    "functions": [
+     "approve(address,uint256)",
+     "decreaseAllowance(address,uint256)",
+     "increaseAllowance(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 5 of 22 sequences before the time limit; only 5 of 22 required sequence checks produced a result"
+   },
+   {
+    "family": "accounting",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-cartel.d0ac0a5b.6",
+    "functions": [
+     "approve(address,uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "authorization",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-cartel.6b5aa687.1",
+    "functions": [
+     "approve(address,uint256)",
+     "increaseAllowance(address,uint256)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 5 of 31 sequences before the time limit; only 5 of 31 required sequence checks produced a result; 1 sequence check(s) inconclusive: approve(address,uint256) -> transferFrom(address,address,uint256)"
+   },
+   {
+    "family": "accounting",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-cartel.a0dcd459.2",
+    "functions": [
+     "approve(address,uint256)",
+     "increaseAllowance(address,uint256)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 5 of 31 sequences before the time limit; only 5 of 31 required sequence checks produced a result; 1 sequence check(s) inconclusive: increaseAllowance(address,uint256) -> transferFrom(address,address,uint256)"
+   },
+   {
+    "family": "authorization",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-cartel.b46cd3cd.0",
+    "functions": [
+     "approve(address,uint256)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "llm_invariant",
+    "candidate_id": "llm.pgpt-inc-cartel.8f8151c5.7",
+    "functions": [
+     "approve(address,uint256)",
+     "decreaseAllowance(address,uint256)",
+     "increaseAllowance(address,uint256)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 240.13,
+   "error": null
+  },
+  "contract": "VulnerableERC20",
+  "applicability_rejections": [],
+  "discovery_path": "results/propertygpt_v3/detection/aegisns_v3_llm/raw/pgpt-inc-cartel/discovery/discovery.json",
+  "process": {
+   "wall_s": 240.13,
+   "cpu_s": 588.34,
+   "max_rss_kb_children": 371576
+  }
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "VulnerableERC20",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 11,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+ "raw": [
+  "results/propertygpt_v3/detection/aegisns_v3_llm/raw/pgpt-inc-cartel/discovery"
+ ],
+ "usage": {
+  "wall_s": 241.24,
+  "cpu_s": 591.75,
+  "max_rss_kb": 371576,
+  "returncode": 0
+ }
+}

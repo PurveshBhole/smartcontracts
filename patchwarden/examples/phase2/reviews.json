@@ -1,0 +1,88 @@
+{
+ "schema": "patchwarden.reviews/1",
+ "note": "Explicit validation decisions for inferred properties (requirement evidence, not vulnerability labels). Applied only when passed with --reviews.",
+ "reviews": [
+  {
+   "match": {
+    "contract": "Airdrop",
+    "template": "single_use",
+    "functions": [
+     "claim()"
+    ]
+   },
+   "validation": {
+    "status": "independently_established",
+    "evidence": [
+     {
+      "kind": "design_document",
+      "reference": "examples/phase2/examples.json airdrop-*.intended_requirement",
+      "statement": "Each address may claim at most once.",
+      "reviewer": "patchwarden fixture author"
+     }
+    ]
+   }
+  },
+  {
+   "match": {
+    "contract": "OwnedVault",
+    "template": "authority_integrity",
+    "variables": [
+     "owner"
+    ]
+   },
+   "validation": {
+    "status": "independently_established",
+    "evidence": [
+     {
+      "kind": "design_document",
+      "reference": "examples/phase2/examples.json owned-vault-*.intended_requirement",
+      "statement": "Only the current owner may start an ownership transfer.",
+      "reviewer": "patchwarden fixture author"
+     }
+    ]
+   }
+  },
+  {
+   "match": {
+    "contract": "CheckInRegistry",
+    "template": "single_use",
+    "functions": [
+     "checkIn()"
+    ]
+   },
+   "validation": {
+    "status": "rejected",
+    "reason": "Repeat check-ins are intended: every check-in counts a visit (design)."
+   }
+  },
+  {
+   "match": {
+    "contract": "RoundGame",
+    "template": "terminal_absorbing"
+   },
+   "validation": {
+    "status": "rejected",
+    "reason": "Anyone may restart the game; Closed is not terminal."
+   }
+  },
+  {
+   "match": {
+    "contract": "RoundGame",
+    "template": "step_transitions",
+    "params": {
+     "allowed": [
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   "validation": {
+    "status": "rejected",
+    "reason": "restart() is a valid Closed -> Betting transition."
+   },
+   "note": "targets the Phase 2 property that forbids restarts; it must not attach to the restart-aware Phase 2.1 property, so the match includes the exact allowed transitions"
+  }
+ ]
+}

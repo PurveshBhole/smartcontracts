@@ -1,0 +1,57 @@
+{
+ "schema": "aegisns.phase61_repair_oracle/1",
+ "case_id": "p2x-8d2fdb5677",
+ "contract": "EscrowStages",
+ "vulnerability_class": "state_transition",
+ "requirement": {
+  "id": "escrow.refund_only_from_funded",
+  "statement": "The escrow moves Created -> Funded -> Released or Refunded; Released and Refunded are terminal, so refund() is only possible from Funded and pays the buyer at most once.",
+  "formal": "refund() succeeds => stage was Funded; after Released or Refunded no call changes the stage or pays the buyer again",
+  "functions": [
+   "refund()"
+  ],
+  "variables": [
+   "stage"
+  ]
+ },
+ "justification": [
+  {
+   "kind": "documented_requirement",
+   "ref": "phase2-examples ground truth of p2x-8d2fdb5677: intended_requirement and seeded_defect of the authored fixture (EscrowStagesVulnerable.sol)"
+  },
+  {
+   "kind": "weakness_classification",
+   "ref": "CWE-372 Incomplete Internal State Distinction; CWE-841 Improper Enforcement of Behavioral Workflow"
+  }
+ ],
+ "legitimate_behaviour": [
+  "the buyer funds the escrow (Funded)",
+  "the buyer or the arbiter releases to the seller (Released)",
+  "the seller or the arbiter refunds the buyer from Funded (Refunded)",
+  "an unauthorized refund reverts",
+  "only the buyer can fund"
+ ],
+ "observations": [],
+ "tests": {
+  "security": "Security.t.sol",
+  "preservation": "Preservation.t.sol"
+ },
+ "authoring": {
+  "author": "AegisNS Phase 6.1 maintainers",
+  "written_from": [
+   "the justification references listed",
+   "the original (vulnerable) source"
+  ],
+  "independent_of": [
+   "AegisNS findings, discovery records and repair tasks",
+   "every repair tool's patches",
+   "reference fixes and corrected twins"
+  ],
+  "frozen_before_patch_evaluation": true
+ },
+ "review": {
+  "required": 2,
+  "reviews": [],
+  "adjudications": []
+ }
+}

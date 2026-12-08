@@ -1,0 +1,1588 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-28c6c43a8b56-PPBC_Ether_Claim",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-d36a23c9fbe4",
+  "files": [
+   [
+    "Target.sol",
+    "92cc5f7160a137fc70266bf4df7eea182344d130e53d7b9dfdbe3f22e6627895"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "PPBC_Ether_Claim"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T10:08:01Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T10:08:02Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-d36a23c9fbe4",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-d36a23c9fbe4",
+  "findings": [
+   {
+    "id": "slither-0-arbitrary-send-eth",
+    "claim": "finding",
+    "family": "asset_outflow",
+    "requirement": "arbitrary-send-eth",
+    "confirmed": false,
+    "functions": [
+     "refund_deposits"
+    ],
+    "sites": [
+     {
+      "line": 62,
+      "function": "refund_deposits",
+      "role": "function"
+     },
+     {
+      "line": 72,
+      "function": "refund_deposits",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "Medium",
+     "description": "PPBC_Ether_Claim.refund_deposits(string) (Target.sol#62-79) sends eth to arbitrary user\n\tDangerous calls:\n\t- ! receiver.send(50000000000000000000) (Target.sol#72)\n"
+    }
+   },
+   {
+    "id": "slither-1-arbitrary-send-eth",
+    "claim": "finding",
+    "family": "asset_outflow",
+    "requirement": "arbitrary-send-eth",
+    "confirmed": false,
+    "functions": [
+     "refund_claims"
+    ],
+    "sites": [
+     {
+      "line": 83,
+      "function": "refund_claims",
+      "role": "function"
+     },
+     {
+      "line": 95,
+      "function": "refund_claims",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "Medium",
+     "description": "PPBC_Ether_Claim.refund_claims(string) (Target.sol#83-100) sends eth to arbitrary user\n\tDangerous calls:\n\t- ! receiver.send(refund_amount) (Target.sol#95)\n"
+    }
+   },
+   {
+    "id": "slither-2-suicidal",
+    "claim": "finding",
+    "family": "authorization",
+    "requirement": "suicidal",
+    "confirmed": false,
+    "functions": [
+     "end_redeem_period"
+    ],
+    "sites": [
+     {
+      "line": 105,
+      "function": "end_redeem_period",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "PPBC_Ether_Claim.end_redeem_period() (Target.sol#105-108) allows anyone to destruct the contract\n"
+    }
+   },
+   {
+    "id": "slither-3-calls-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "calls-loop",
+    "confirmed": false,
+    "functions": [
+     "refund_claims"
+    ],
+    "sites": [
+     {
+      "line": 83,
+      "function": "refund_claims",
+      "role": "function"
+     },
+     {
+      "line": 95,
+      "function": "refund_claims",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "PPBC_Ether_Claim.refund_claims(string) (Target.sol#83-100) has external calls inside a loop: ! receiver.send(refund_amount) (Target.sol#95)\n"
+    }
+   },
+   {
+    "id": "slither-4-calls-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "calls-loop",
+    "confirmed": false,
+    "functions": [
+     "refund_deposits"
+    ],
+    "sites": [
+     {
+      "line": 62,
+      "function": "refund_deposits",
+      "role": "function"
+     },
+     {
+      "line": 72,
+      "function": "refund_deposits",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "PPBC_Ether_Claim.refund_deposits(string) (Target.sol#62-79) has external calls inside a loop: ! receiver.send(50000000000000000000) (Target.sol#72)\n"
+    }
+   },
+   {
+    "id": "slither-5-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "refund_deposits"
+    ],
+    "sites": [
+     {
+      "line": 64,
+      "function": "refund_deposits",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#64):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-6-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "check_redeemed"
+    ],
+    "sites": [
+     {
+      "line": 111,
+      "function": "check_redeemed",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected valid_voucher_code[sha3()(password)] == 0 (Target.sol#111):\n\t- Usage of \"sha3()\" should be replaced with \"keccak256()\"\n"
+    }
+   },
+   {
+    "id": "slither-7-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "refund_deposits"
+    ],
+    "sites": [
+     {
+      "line": 63,
+      "function": "refund_deposits",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#63):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-8-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "register_claim"
+    ],
+    "sites": [
+     {
+      "line": 49,
+      "function": "register_claim",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#49):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-9-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "refund_claims"
+    ],
+    "sites": [
+     {
+      "line": 95,
+      "function": "refund_claims",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#95):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-10-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "register_claim"
+    ],
+    "sites": [
+     {
+      "line": 55,
+      "function": "register_claim",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected valid_voucher_code[sha3()(password)] += 50000000000000000000 (Target.sol#55):\n\t- Usage of \"sha3()\" should be replaced with \"keccak256()\"\n"
+    }
+   },
+   {
+    "id": "slither-11-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "register_claim"
+    ],
+    "sites": [
+     {
+      "line": 53,
+      "function": "register_claim",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected redeemed[sha3()(password)] = true (Target.sol#53):\n\t- Usage of \"sha3()\" should be replaced with \"keccak256()\"\n"
+    }
+   },
+   {
+    "id": "slither-12-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "refund_claims"
+    ],
+    "sites": [
+     {
+      "line": 84,
+      "function": "refund_claims",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#84):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-13-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "refund_deposits"
+    ],
+    "sites": [
+     {
+      "line": 64,
+      "function": "refund_deposits",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected valid_voucher_code[sha3()(password)] == 0 (Target.sol#64):\n\t- Usage of \"sha3()\" should be replaced with \"keccak256()\"\n"
+    }
+   },
+   {
+    "id": "slither-14-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "register_claim"
+    ],
+    "sites": [
+     {
+      "line": 46,
+      "function": "register_claim",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected msg.value != 50000000000000000000 || valid_voucher_code[sha3()(password)] == 0 (Target.sol#46):\n\t- Usage of \"sha3()\" should be replaced with \"keccak256()\"\n"
+    }
+   },
+   {
+    "id": "slither-15-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "register_claim"
+    ],
+    "sites": [
+     {
+      "line": 49,
+      "function": "register_claim",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected redeemed[sha3()(password)] || deposits_refunded (Target.sol#49):\n\t- Usage of \"sha3()\" should be replaced with \"keccak256()\"\n"
+    }
+   },
+   {
+    "id": "slither-16-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "refund_deposits"
+    ],
+    "sites": [
+     {
+      "line": 77,
+      "function": "refund_deposits",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#77):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-17-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "register_claim"
+    ],
+    "sites": [
+     {
+      "line": 54,
+      "function": "register_claim",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected who_claimed[sha3()(password)] = msg.sender (Target.sol#54):\n\t- Usage of \"sha3()\" should be replaced with \"keccak256()\"\n"
+    }
+   },
+   {
+    "id": "slither-18-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "check_redeemed"
+    ],
+    "sites": [
+     {
+      "line": 113,
+      "function": "check_redeemed",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected redeemed[sha3()(password)] (Target.sol#113):\n\t- Usage of \"sha3()\" should be replaced with \"keccak256()\"\n"
+    }
+   },
+   {
+    "id": "slither-19-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "refund_deposits"
+    ],
+    "sites": [
+     {
+      "line": 72,
+      "function": "refund_deposits",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#72):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-20-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "register_claim"
+    ],
+    "sites": [
+     {
+      "line": 56,
+      "function": "register_claim",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected claimers[num_claimed] = sha3()(password) (Target.sol#56):\n\t- Usage of \"sha3()\" should be replaced with \"keccak256()\"\n"
+    }
+   },
+   {
+    "id": "slither-21-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "refund_claims"
+    ],
+    "sites": [
+     {
+      "line": 85,
+      "function": "refund_claims",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected valid_voucher_code[sha3()(password)] == 0 (Target.sol#85):\n\t- Usage of \"sha3()\" should be replaced with \"keccak256()\"\n"
+    }
+   },
+   {
+    "id": "slither-22-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "refund_claims"
+    ],
+    "sites": [
+     {
+      "line": 85,
+      "function": "refund_claims",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#85):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-23-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 1,
+      "function": null,
+      "role": "pragma"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Version constraint ^0.4.6 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreatio"
+    }
+   },
+   {
+    "id": "slither-24-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.26 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-25-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "check_redeemed"
+    ],
+    "sites": [
+     {
+      "line": 110,
+      "function": "check_redeemed",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function PPBC_Ether_Claim.check_redeemed(string) (Target.sol#110-114) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-26-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "register_claim"
+    ],
+    "sites": [
+     {
+      "line": 44,
+      "function": "register_claim",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function PPBC_Ether_Claim.register_claim(string) (Target.sol#44-57) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-27-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "refund_deposits"
+    ],
+    "sites": [
+     {
+      "line": 62,
+      "function": "refund_deposits",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function PPBC_Ether_Claim.refund_deposits(string) (Target.sol#62-79) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-28-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 20,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable PPBC_Ether_Claim.deposits_refunded (Target.sol#20) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-29-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 19,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable PPBC_Ether_Claim.total_claim_codes (Target.sol#19) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-30-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 10,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 11,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 12,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 13,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 14,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 15,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 16,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 17,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 18,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 19,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 20,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 21,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 22,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 23,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 24,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 25,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 26,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 27,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 28,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 29,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 30,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 31,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 32,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 33,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 34,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 35,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 36,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 37,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 38,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 39,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 40,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 41,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 42,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 43,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 44,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 45,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 46,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 47,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 48,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 49,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 50,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 51,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 52,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 53,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 54,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 55,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 56,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 57,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 58,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 59,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 60,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 61,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 62,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 63,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 64,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 65,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 66,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 67,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 68,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 69,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 70,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 71,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 72,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 73,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 74,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 75,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 76,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 77,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 78,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 79,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 80,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 81,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 82,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 83,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 84,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 85,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 86,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 87,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 88,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 89,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 90,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 91,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 92,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 93,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 94,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 95,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 96,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 97,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 98,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 99,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 100,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 101,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 102,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 103,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 104,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 105,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 106,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 107,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 108,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 109,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 110,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 111,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 112,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 113,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 114,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 115,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 116,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 117,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 118,
+      "function": null,
+      "role": "contract"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Contract PPBC_Ether_Claim (Target.sol#10-118) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-31-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 18,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable PPBC_Ether_Claim.num_claimed (Target.sol#18) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-32-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "refund_claims"
+    ],
+    "sites": [
+     {
+      "line": 83,
+      "function": "refund_claims",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function PPBC_Ether_Claim.refund_claims(string) (Target.sol#83-100) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-33-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 16,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable PPBC_Ether_Claim.who_claimed (Target.sol#16) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-34-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "end_redeem_period"
+    ],
+    "sites": [
+     {
+      "line": 105,
+      "function": "end_redeem_period",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function PPBC_Ether_Claim.end_redeem_period() (Target.sol#105-108) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-35-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 14,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable PPBC_Ether_Claim.valid_voucher_code (Target.sol#14) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-36-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "refund_claims"
+    ],
+    "sites": [
+     {
+      "line": 83,
+      "function": "refund_claims",
+      "role": "function"
+     },
+     {
+      "line": 95,
+      "function": "refund_claims",
+      "role": "node"
+     },
+     {
+      "line": 96,
+      "function": "refund_claims",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in PPBC_Ether_Claim.refund_claims(string) (Target.sol#83-100):\n\tExternal calls:\n\t- ! receiver.send(refund_amount) (Target.sol#95)\n\tState variables written after the call(s):\n\t- valid_voucher_code[claimcode] = 0 (Target.sol#96)\n"
+    }
+   },
+   {
+    "id": "slither-37-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "refund_deposits"
+    ],
+    "sites": [
+     {
+      "line": 62,
+      "function": "refund_deposits",
+      "role": "function"
+     },
+     {
+      "line": 72,
+      "function": "refund_deposits",
+      "role": "node"
+     },
+     {
+      "line": 75,
+      "function": "refund_deposits",
+      "role": "node"
+     },
+     {
+      "line": 73,
+      "function": "refund_deposits",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in PPBC_Ether_Claim.refund_deposits(string) (Target.sol#62-79):\n\tExternal calls:\n\t- ! receiver.send(50000000000000000000) (Target.sol#72)\n\tState variables written after the call(s):\n\t- deposits_refunded = true (Target.sol#75)\n\t- valid_voucher_code[claimcode] -= 50000000000000000000 (Targe"
+    }
+   },
+   {
+    "id": "slither-38-too-many-digits",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "too-many-digits",
+    "confirmed": false,
+    "functions": [
+     "end_redeem_period"
+    ],
+    "sites": [
+     {
+      "line": 105,
+      "function": "end_redeem_period",
+      "role": "function"
+     },
+     {
+      "line": 106,
+      "function": "end_redeem_period",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "PPBC_Ether_Claim.end_redeem_period() (Target.sol#105-108) uses literals with too many digits:\n\t- block.number >= 2900000 || num_claimed == 0 (Target.sol#106)\n"
+    }
+   },
+   {
+    "id": "slither-39-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "refund_deposits"
+    ],
+    "sites": [
+     {
+      "line": 62,
+      "function": "refund_deposits",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "refund_deposits(string) should be declared external:\n\t- PPBC_Ether_Claim.refund_deposits(string) (Target.sol#62-79)\n"
+    }
+   },
+   {
+    "id": "slither-40-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "refund_claims"
+    ],
+    "sites": [
+     {
+      "line": 83,
+      "function": "refund_claims",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "refund_claims(string) should be declared external:\n\t- PPBC_Ether_Claim.refund_claims(string) (Target.sol#83-100)\n"
+    }
+   },
+   {
+    "id": "slither-41-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "register_claim"
+    ],
+    "sites": [
+     {
+      "line": 44,
+      "function": "register_claim",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "register_claim(string) should be declared external:\n\t- PPBC_Ether_Claim.register_claim(string) (Target.sol#44-57)\n"
+    }
+   },
+   {
+    "id": "slither-42-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "check_redeemed"
+    ],
+    "sites": [
+     {
+      "line": 110,
+      "function": "check_redeemed",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "check_redeemed(string) should be declared external:\n\t- PPBC_Ether_Claim.check_redeemed(string) (Target.sol#110-114)\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.43,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.43,
+   "cpu_s": 0.43,
+   "max_rss_kb_children": 46452
+  },
+  "contract": "PPBC_Ether_Claim",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.69,
+  "cpu_s": 0.7,
+  "max_rss_kb": 46452,
+  "returncode": 0
+ }
+}

@@ -1,0 +1,1635 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-4d326e34683d-RaffleTokenExchange",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-4e53f2f9e1df",
+  "files": [
+   [
+    "Target.sol",
+    "33052e99a945681bee17d103c75bbc24a5d9b979ea34051a9b9f3c04ebecfaf2"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.5.17"
+  },
+  "contract_candidates": [
+   "RaffleTokenExchange"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T10:04:54Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T10:04:55Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-4e53f2f9e1df",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-4e53f2f9e1df",
+  "findings": [
+   {
+    "id": "slither-0-arbitrary-send-erc20",
+    "claim": "finding",
+    "family": "asset_outflow",
+    "requirement": "arbitrary-send-erc20",
+    "confirmed": false,
+    "functions": [
+     "buyRaffle"
+    ],
+    "sites": [
+     {
+      "line": 320,
+      "function": "buyRaffle",
+      "role": "function"
+     },
+     {
+      "line": 336,
+      "function": "buyRaffle",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "RaffleTokenExchange.buyRaffle(uint256[],uint256[]) (Target.sol#320-345) uses arbitrary from in transferFrom: require(bool,string)(raffleContract.transferFrom(listing.seller,msg.sender,amount),Token transfer failed!) (Target.sol#336)\n"
+    }
+   },
+   {
+    "id": "slither-1-reentrancy-eth",
+    "claim": "finding",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-eth",
+    "confirmed": false,
+    "functions": [
+     "buyRaffle"
+    ],
+    "sites": [
+     {
+      "line": 320,
+      "function": "buyRaffle",
+      "role": "function"
+     },
+     {
+      "line": 336,
+      "function": "buyRaffle",
+      "role": "node"
+     },
+     {
+      "line": 333,
+      "function": "buyRaffle",
+      "role": "node"
+     },
+     {
+      "line": 329,
+      "function": "buyRaffle",
+      "role": "node"
+     },
+     {
+      "line": 331,
+      "function": "buyRaffle",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "Medium",
+     "description": "Reentrancy in RaffleTokenExchange.buyRaffle(uint256[],uint256[]) (Target.sol#320-345):\n\tExternal calls:\n\t- require(bool,string)(raffleContract.transferFrom(listing.seller,msg.sender,amount),Token transfer failed!) (Target.sol#336)\n\tExternal calls sending eth:\n\t- listing.seller.transfer(amountToPay) "
+    }
+   },
+   {
+    "id": "slither-2-tautology",
+    "claim": "finding",
+    "family": "arithmetic",
+    "requirement": "tautology",
+    "confirmed": false,
+    "functions": [
+     "transfer_intou26"
+    ],
+    "sites": [
+     {
+      "line": 169,
+      "function": "transfer_intou26",
+      "role": "function"
+     },
+     {
+      "line": 170,
+      "function": "transfer_intou26",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "High",
+     "description": "RaffleTokenExchange.transfer_intou26(address,uint256) (Target.sol#169-174) contains a tautology or contradiction:\n\t- require(bool)(balances_intou26[msg.sender] - _value >= 0) (Target.sol#170)\n"
+    }
+   },
+   {
+    "id": "slither-3-tautology",
+    "claim": "finding",
+    "family": "arithmetic",
+    "requirement": "tautology",
+    "confirmed": false,
+    "functions": [
+     "transfer_intou30"
+    ],
+    "sites": [
+     {
+      "line": 309,
+      "function": "transfer_intou30",
+      "role": "function"
+     },
+     {
+      "line": 310,
+      "function": "transfer_intou30",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "High",
+     "description": "RaffleTokenExchange.transfer_intou30(address,uint256) (Target.sol#309-314) contains a tautology or contradiction:\n\t- require(bool)(balances_intou30[msg.sender] - _value >= 0) (Target.sol#310)\n"
+    }
+   },
+   {
+    "id": "slither-4-tautology",
+    "claim": "finding",
+    "family": "arithmetic",
+    "requirement": "tautology",
+    "confirmed": false,
+    "functions": [
+     "buyRaffle"
+    ],
+    "sites": [
+     {
+      "line": 320,
+      "function": "buyRaffle",
+      "role": "function"
+     },
+     {
+      "line": 330,
+      "function": "buyRaffle",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "High",
+     "description": "RaffleTokenExchange.buyRaffle(uint256[],uint256[]) (Target.sol#320-345) contains a tautology or contradiction:\n\t- require(bool,string)(listing.amountLeft >= 0,Amount left needs to be higher than 0.) (Target.sol#330)\n"
+    }
+   },
+   {
+    "id": "slither-5-tautology",
+    "claim": "finding",
+    "family": "arithmetic",
+    "requirement": "tautology",
+    "confirmed": false,
+    "functions": [
+     "transfer_intou14"
+    ],
+    "sites": [
+     {
+      "line": 32,
+      "function": "transfer_intou14",
+      "role": "function"
+     },
+     {
+      "line": 33,
+      "function": "transfer_intou14",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "High",
+     "description": "IERC20Interface.transfer_intou14(address,uint256) (Target.sol#32-37) contains a tautology or contradiction:\n\t- require(bool)(balances_intou14[msg.sender] - _value >= 0) (Target.sol#33)\n"
+    }
+   },
+   {
+    "id": "slither-6-tautology",
+    "claim": "finding",
+    "family": "arithmetic",
+    "requirement": "tautology",
+    "confirmed": false,
+    "functions": [
+     "transfer_intou38"
+    ],
+    "sites": [
+     {
+      "line": 197,
+      "function": "transfer_intou38",
+      "role": "function"
+     },
+     {
+      "line": 198,
+      "function": "transfer_intou38",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "High",
+     "description": "RaffleTokenExchange.transfer_intou38(address,uint256) (Target.sol#197-202) contains a tautology or contradiction:\n\t- require(bool)(balances_intou38[msg.sender] - _value >= 0) (Target.sol#198)\n"
+    }
+   },
+   {
+    "id": "slither-7-uninitialized-local",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "uninitialized-local",
+    "confirmed": false,
+    "functions": [
+     "buyRaffle"
+    ],
+    "sites": [
+     {
+      "line": 322,
+      "function": "buyRaffle",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "RaffleTokenExchange.buyRaffle(uint256[],uint256[]).totalAmount (Target.sol#322) is a local variable never initialized\n"
+    }
+   },
+   {
+    "id": "slither-8-uninitialized-local",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "uninitialized-local",
+    "confirmed": false,
+    "functions": [
+     "buyRaffle"
+    ],
+    "sites": [
+     {
+      "line": 323,
+      "function": "buyRaffle",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "RaffleTokenExchange.buyRaffle(uint256[],uint256[]).totalAmountPayed (Target.sol#323) is a local variable never initialized\n"
+    }
+   },
+   {
+    "id": "slither-9-calls-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "calls-loop",
+    "confirmed": false,
+    "functions": [
+     "buyRaffle"
+    ],
+    "sites": [
+     {
+      "line": 320,
+      "function": "buyRaffle",
+      "role": "function"
+     },
+     {
+      "line": 333,
+      "function": "buyRaffle",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "RaffleTokenExchange.buyRaffle(uint256[],uint256[]) (Target.sol#320-345) has external calls inside a loop: listing.seller.transfer(amountToPay) (Target.sol#333)\n"
+    }
+   },
+   {
+    "id": "slither-10-calls-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "calls-loop",
+    "confirmed": false,
+    "functions": [
+     "buyRaffle"
+    ],
+    "sites": [
+     {
+      "line": 320,
+      "function": "buyRaffle",
+      "role": "function"
+     },
+     {
+      "line": 336,
+      "function": "buyRaffle",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "RaffleTokenExchange.buyRaffle(uint256[],uint256[]) (Target.sol#320-345) has external calls inside a loop: require(bool,string)(raffleContract.transferFrom(listing.seller,msg.sender,amount),Token transfer failed!) (Target.sol#336)\n"
+    }
+   },
+   {
+    "id": "slither-11-reentrancy-benign",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-benign",
+    "confirmed": false,
+    "functions": [
+     "buyRaffle"
+    ],
+    "sites": [
+     {
+      "line": 320,
+      "function": "buyRaffle",
+      "role": "function"
+     },
+     {
+      "line": 336,
+      "function": "buyRaffle",
+      "role": "node"
+     },
+     {
+      "line": 336,
+      "function": "buyRaffle",
+      "role": "node"
+     },
+     {
+      "line": 339,
+      "function": "buyRaffle",
+      "role": "node"
+     },
+     {
+      "line": 341,
+      "function": "buyRaffle",
+      "role": "node"
+     },
+     {
+      "line": 342,
+      "function": "buyRaffle",
+      "role": "node"
+     },
+     {
+      "line": 343,
+      "function": "buyRaffle",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Reentrancy in RaffleTokenExchange.buyRaffle(uint256[],uint256[]) (Target.sol#320-345):\n\tExternal calls:\n\t- require(bool,string)(raffleContract.transferFrom(listing.seller,msg.sender,amount),Token transfer failed!) (Target.sol#336)\n\tExternal calls sending eth:\n\t- listing.seller.transfer(amountToPay) "
+    }
+   },
+   {
+    "id": "slither-12-reentrancy-events",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-events",
+    "confirmed": false,
+    "functions": [
+     "buyRaffle"
+    ],
+    "sites": [
+     {
+      "line": 320,
+      "function": "buyRaffle",
+      "role": "function"
+     },
+     {
+      "line": 336,
+      "function": "buyRaffle",
+      "role": "node"
+     },
+     {
+      "line": 333,
+      "function": "buyRaffle",
+      "role": "node"
+     },
+     {
+      "line": 344,
+      "function": "buyRaffle",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Reentrancy in RaffleTokenExchange.buyRaffle(uint256[],uint256[]) (Target.sol#320-345):\n\tExternal calls:\n\t- require(bool,string)(raffleContract.transferFrom(listing.seller,msg.sender,amount),Token transfer failed!) (Target.sol#336)\n\tExternal calls sending eth:\n\t- listing.seller.transfer(amountToPay) "
+    }
+   },
+   {
+    "id": "slither-13-timestamp",
+    "claim": "candidate",
+    "family": "environment_dependence",
+    "requirement": "timestamp",
+    "confirmed": false,
+    "functions": [
+     "withdraw_intou33"
+    ],
+    "sites": [
+     {
+      "line": 415,
+      "function": "withdraw_intou33",
+      "role": "function"
+     },
+     {
+      "line": 416,
+      "function": "withdraw_intou33",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "RaffleTokenExchange.withdraw_intou33() (Target.sol#415-419) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool)(now > lockTime_intou33[msg.sender]) (Target.sol#416)\n"
+    }
+   },
+   {
+    "id": "slither-14-timestamp",
+    "claim": "candidate",
+    "family": "environment_dependence",
+    "requirement": "timestamp",
+    "confirmed": false,
+    "functions": [
+     "withdraw_intou13"
+    ],
+    "sites": [
+     {
+      "line": 277,
+      "function": "withdraw_intou13",
+      "role": "function"
+     },
+     {
+      "line": 278,
+      "function": "withdraw_intou13",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "RaffleTokenExchange.withdraw_intou13() (Target.sol#277-281) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool)(now > lockTime_intou13[msg.sender]) (Target.sol#278)\n"
+    }
+   },
+   {
+    "id": "slither-15-boolean-equal",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "boolean-equal",
+    "confirmed": false,
+    "functions": [
+     "onlyUnpaused"
+    ],
+    "sites": [
+     {
+      "line": 295,
+      "function": "onlyUnpaused",
+      "role": "function"
+     },
+     {
+      "line": 296,
+      "function": "onlyUnpaused",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "RaffleTokenExchange.onlyUnpaused() (Target.sol#295-298) compares to a boolean constant:\n\t-require(bool,string)(paused == false,Exchange is paused.) (Target.sol#296)\n"
+    }
+   },
+   {
+    "id": "slither-16-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 5,
+      "function": null,
+      "role": "pragma"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Version constraint >=0.5.11 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- AbiReencodingHeadOverflowWithStaticArrayCleanup\n\t- DirtyBytesArrayToStorage\n\t- NestedCalldataArrayAbiReencodingSizeValidation\n\t- ABIDecodeTwoDimensionalArrayMemory\n\t- KeccakCaching\n\t- Em"
+    }
+   },
+   {
+    "id": "slither-17-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.5.17 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-18-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transfer_intou38"
+    ],
+    "sites": [
+     {
+      "line": 197,
+      "function": "transfer_intou38",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function RaffleTokenExchange.transfer_intou38(address,uint256) (Target.sol#197-202) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-19-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "increaseLockTime_intou13"
+    ],
+    "sites": [
+     {
+      "line": 274,
+      "function": "increaseLockTime_intou13",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter RaffleTokenExchange.increaseLockTime_intou13(uint256)._secondsToIncrease (Target.sol#274) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-20-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "bug_intou8"
+    ],
+    "sites": [
+     {
+      "line": 346,
+      "function": "bug_intou8",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter RaffleTokenExchange.bug_intou8(uint8).p_intou8 (Target.sol#346) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-21-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "increaseLockTime_intou33"
+    ],
+    "sites": [
+     {
+      "line": 412,
+      "function": "increaseLockTime_intou33",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter RaffleTokenExchange.increaseLockTime_intou33(uint256)._secondsToIncrease (Target.sol#412) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-22-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "withdraw_intou13"
+    ],
+    "sites": [
+     {
+      "line": 277,
+      "function": "withdraw_intou13",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function RaffleTokenExchange.withdraw_intou13() (Target.sol#277-281) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-23-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transfer_intou30"
+    ],
+    "sites": [
+     {
+      "line": 309,
+      "function": "transfer_intou30",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter RaffleTokenExchange.transfer_intou30(address,uint256)._value (Target.sol#309) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-24-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 30,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable IERC20Interface.balances_intou14 (Target.sol#30) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-25-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 272,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable RaffleTokenExchange.lockTime_intou13 (Target.sol#272) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-26-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "withdraw_intou33"
+    ],
+    "sites": [
+     {
+      "line": 415,
+      "function": "withdraw_intou33",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function RaffleTokenExchange.withdraw_intou33() (Target.sol#415-419) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-27-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transfer_intou30"
+    ],
+    "sites": [
+     {
+      "line": 309,
+      "function": "transfer_intou30",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter RaffleTokenExchange.transfer_intou30(address,uint256)._to (Target.sol#309) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-28-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transfer_intou38"
+    ],
+    "sites": [
+     {
+      "line": 197,
+      "function": "transfer_intou38",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter RaffleTokenExchange.transfer_intou38(address,uint256)._value (Target.sol#197) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-29-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "bug_intou20"
+    ],
+    "sites": [
+     {
+      "line": 179,
+      "function": "bug_intou20",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter RaffleTokenExchange.bug_intou20(uint8).p_intou20 (Target.sol#179) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-30-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "bug_intou40"
+    ],
+    "sites": [
+     {
+      "line": 399,
+      "function": "bug_intou40",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function RaffleTokenExchange.bug_intou40(uint8) (Target.sol#399-402) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-31-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "bug_intou7"
+    ],
+    "sites": [
+     {
+      "line": 17,
+      "function": "bug_intou7",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function ERC20Interface.bug_intou7() (Target.sol#17-20) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-32-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "bug_intou36"
+    ],
+    "sites": [
+     {
+      "line": 379,
+      "function": "bug_intou36",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter RaffleTokenExchange.bug_intou36(uint8).p_intou36 (Target.sol#379) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-33-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "bug_intou32"
+    ],
+    "sites": [
+     {
+      "line": 187,
+      "function": "bug_intou32",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter RaffleTokenExchange.bug_intou32(uint8).p_intou32 (Target.sol#187) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-34-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transfer_intou30"
+    ],
+    "sites": [
+     {
+      "line": 309,
+      "function": "transfer_intou30",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function RaffleTokenExchange.transfer_intou30(address,uint256) (Target.sol#309-314) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-35-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "bug_intou4"
+    ],
+    "sites": [
+     {
+      "line": 207,
+      "function": "bug_intou4",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter RaffleTokenExchange.bug_intou4(uint8).p_intou4 (Target.sol#207) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-36-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "bug_intou35"
+    ],
+    "sites": [
+     {
+      "line": 389,
+      "function": "bug_intou35",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function RaffleTokenExchange.bug_intou35() (Target.sol#389-392) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-37-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "bug_intou32"
+    ],
+    "sites": [
+     {
+      "line": 187,
+      "function": "bug_intou32",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function RaffleTokenExchange.bug_intou32(uint8) (Target.sol#187-190) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-38-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transfer_intou26"
+    ],
+    "sites": [
+     {
+      "line": 169,
+      "function": "transfer_intou26",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function RaffleTokenExchange.transfer_intou26(address,uint256) (Target.sol#169-174) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-39-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 307,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable RaffleTokenExchange.balances_intou30 (Target.sol#307) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-40-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "bug_intou4"
+    ],
+    "sites": [
+     {
+      "line": 207,
+      "function": "bug_intou4",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function RaffleTokenExchange.bug_intou4(uint8) (Target.sol#207-210) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-41-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 410,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable RaffleTokenExchange.lockTime_intou33 (Target.sol#410) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-42-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transfer_intou38"
+    ],
+    "sites": [
+     {
+      "line": 197,
+      "function": "transfer_intou38",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter RaffleTokenExchange.transfer_intou38(address,uint256)._to (Target.sol#197) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-43-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "bug_intou40"
+    ],
+    "sites": [
+     {
+      "line": 399,
+      "function": "bug_intou40",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter RaffleTokenExchange.bug_intou40(uint8).p_intou40 (Target.sol#399) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-44-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transfer_intou14"
+    ],
+    "sites": [
+     {
+      "line": 32,
+      "function": "transfer_intou14",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter IERC20Interface.transfer_intou14(address,uint256)._value (Target.sol#32) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-45-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "bug_intou36"
+    ],
+    "sites": [
+     {
+      "line": 379,
+      "function": "bug_intou36",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function RaffleTokenExchange.bug_intou36(uint8) (Target.sol#379-382) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-46-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "bug_intou19"
+    ],
+    "sites": [
+     {
+      "line": 159,
+      "function": "bug_intou19",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function RaffleTokenExchange.bug_intou19() (Target.sol#159-162) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-47-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "bug_intou31"
+    ],
+    "sites": [
+     {
+      "line": 267,
+      "function": "bug_intou31",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function RaffleTokenExchange.bug_intou31() (Target.sol#267-270) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-48-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 195,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable RaffleTokenExchange.balances_intou38 (Target.sol#195) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-49-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "bug_intou23"
+    ],
+    "sites": [
+     {
+      "line": 25,
+      "function": "bug_intou23",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function IERC20Interface.bug_intou23() (Target.sol#25-28) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-50-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "bug_intou20"
+    ],
+    "sites": [
+     {
+      "line": 179,
+      "function": "bug_intou20",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function RaffleTokenExchange.bug_intou20(uint8) (Target.sol#179-182) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-51-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transfer_intou26"
+    ],
+    "sites": [
+     {
+      "line": 169,
+      "function": "transfer_intou26",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter RaffleTokenExchange.transfer_intou26(address,uint256)._value (Target.sol#169) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-52-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transfer_intou26"
+    ],
+    "sites": [
+     {
+      "line": 169,
+      "function": "transfer_intou26",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter RaffleTokenExchange.transfer_intou26(address,uint256)._to (Target.sol#169) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-53-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transfer_intou14"
+    ],
+    "sites": [
+     {
+      "line": 32,
+      "function": "transfer_intou14",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter IERC20Interface.transfer_intou14(address,uint256)._to (Target.sol#32) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-54-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 167,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable RaffleTokenExchange.balances_intou26 (Target.sol#167) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-55-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "bug_intou39"
+    ],
+    "sites": [
+     {
+      "line": 365,
+      "function": "bug_intou39",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function RaffleTokenExchange.bug_intou39() (Target.sol#365-368) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-56-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "bug_intou27"
+    ],
+    "sites": [
+     {
+      "line": 262,
+      "function": "bug_intou27",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function RaffleTokenExchange.bug_intou27() (Target.sol#262-265) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-57-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "increaseLockTime_intou13"
+    ],
+    "sites": [
+     {
+      "line": 274,
+      "function": "increaseLockTime_intou13",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function RaffleTokenExchange.increaseLockTime_intou13(uint256) (Target.sol#274-276) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-58-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "increaseLockTime_intou33"
+    ],
+    "sites": [
+     {
+      "line": 412,
+      "function": "increaseLockTime_intou33",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function RaffleTokenExchange.increaseLockTime_intou33(uint256) (Target.sol#412-414) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-59-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "bug_intou8"
+    ],
+    "sites": [
+     {
+      "line": 346,
+      "function": "bug_intou8",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function RaffleTokenExchange.bug_intou8(uint8) (Target.sol#346-349) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-60-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transfer_intou14"
+    ],
+    "sites": [
+     {
+      "line": 32,
+      "function": "transfer_intou14",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function IERC20Interface.transfer_intou14(address,uint256) (Target.sol#32-37) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-61-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "buyRaffle"
+    ],
+    "sites": [
+     {
+      "line": 320,
+      "function": "buyRaffle",
+      "role": "function"
+     },
+     {
+      "line": 333,
+      "function": "buyRaffle",
+      "role": "node"
+     },
+     {
+      "line": 329,
+      "function": "buyRaffle",
+      "role": "node"
+     },
+     {
+      "line": 331,
+      "function": "buyRaffle",
+      "role": "node"
+     },
+     {
+      "line": 339,
+      "function": "buyRaffle",
+      "role": "node"
+     },
+     {
+      "line": 341,
+      "function": "buyRaffle",
+      "role": "node"
+     },
+     {
+      "line": 342,
+      "function": "buyRaffle",
+      "role": "node"
+     },
+     {
+      "line": 343,
+      "function": "buyRaffle",
+      "role": "node"
+     },
+     {
+      "line": 344,
+      "function": "buyRaffle",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in RaffleTokenExchange.buyRaffle(uint256[],uint256[]) (Target.sol#320-345):\n\tExternal calls:\n\t- listing.seller.transfer(amountToPay) (Target.sol#333)\n\tState variables written after the call(s):\n\t- listing.amountLeft = listing.amountLeft.sub(amount) (Target.sol#329)\n\t- listing.active = fal"
+    }
+   },
+   {
+    "id": "slither-62-unimplemented-functions",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unimplemented-functions",
+    "confirmed": false,
+    "functions": [
+     "allowance",
+     "balanceOf",
+     "transferFrom"
+    ],
+    "sites": [
+     {
+      "line": 40,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 24,
+      "function": "allowance",
+      "role": "function"
+     },
+     {
+      "line": 29,
+      "function": "balanceOf",
+      "role": "function"
+     },
+     {
+      "line": 16,
+      "function": "transferFrom",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "RaffleToken (Target.sol#40) does not implement functions:\n\t- IERC20Interface.allowance(address,address) (Target.sol#24)\n\t- IERC20Interface.balanceOf(address) (Target.sol#29)\n\t- ERC20Interface.transferFrom(address,address,uint256) (Target.sol#16)\n"
+    }
+   },
+   {
+    "id": "slither-63-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 266,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event RaffleTokenExchange.Listed(uint256,uint256,uint256,address) (Target.sol#266) has address parameters but no indexed parameters\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.7,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.7,
+   "cpu_s": 0.7,
+   "max_rss_kb_children": 50460
+  },
+  "contract": "RaffleTokenExchange",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.96,
+  "cpu_s": 0.95,
+  "max_rss_kb": 50460,
+  "returncode": 0
+ }
+}

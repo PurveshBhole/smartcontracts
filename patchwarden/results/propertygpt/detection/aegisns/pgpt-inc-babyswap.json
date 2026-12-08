@@ -1,0 +1,126 @@
+{
+  "schema": "aegisns.propertygpt_tool_run/1",
+  "protocol_sha256": "ed212005738e6068928085e60a82d8496ec615da7d7d6f4d8d80605d1ba2a7f5",
+  "tool": "aegisns",
+  "tool_info": {
+    "name": "aegisns",
+    "kind": "detection",
+    "repository": "this repository",
+    "pinned": "rules hash f0acc0e40298cddf (frozen at Phase 3.1)",
+    "license": "-",
+    "documented_inputs": "the blind task view (sanitized sources, compiler)",
+    "documented_requirements": "Slither, Halmos/Z3, Foundry",
+    "scope": [
+      "access_control",
+      "arithmetic",
+      "state_transition",
+      "accounting",
+      "multi_transaction"
+    ],
+    "inspected": "frozen detector; Phase 3.1 protocol (hard per-contract limit)",
+    "notes": []
+  },
+  "unit_id": "pgpt-inc-babyswap",
+  "inputs_given": {
+    "blind_id": "in-71d2a6916943",
+    "files": [
+      [
+        "Target.sol",
+        "d9085682a91cae12ed1e542afcb1370b371a02333d83ff43052e4987869d838c"
+      ]
+    ],
+    "entry_file": "Target.sol",
+    "compiler": {
+      "evm_version": null,
+      "optimizer": false,
+      "optimizer_runs": 200,
+      "version": "0.8.0"
+    },
+    "contract_candidates": [
+      "VulnerableTokenSwap"
+    ]
+  },
+  "constraints": {
+    "sequential": true,
+    "cpus": "0,1",
+    "address_space_limit_bytes": 8589934592,
+    "budget_s": 240.0
+  },
+  "started_utc": "2026-12-03T14:58:02Z",
+  "status": "EXECUTED",
+  "finished_utc": "2026-12-03T14:58:04Z",
+  "findings_record": {
+    "schema": "aegisns.findings/1",
+    "tool": {
+      "name": "aegisns",
+      "version": "rules f0acc0e40298cddf",
+      "config": {
+        "time_limit_s": 240.0,
+        "mode": "blind"
+      }
+    },
+    "case_id": "in-71d2a6916943",
+    "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-71d2a6916943",
+    "findings": [],
+    "checks": [],
+    "run": {
+      "status": "completed",
+      "wall_s": 0.72,
+      "error": null
+    },
+    "contract": "VulnerableTokenSwap",
+    "applicability_rejections": [
+      {
+        "family": "idempotency",
+        "template": "idempotent",
+        "candidate_id": "idempotency.idempotent.0e394334",
+        "functions": [
+          "swapExactTokensForTokens(uint256,uint256,address[],address[])"
+        ],
+        "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balances: read-modify-write (- param:amountIn) accumulates on every call; balances: read-modify-write (+ param:amountIn) accumulates on every call"
+      },
+      {
+        "family": "idempotency",
+        "template": "idempotent",
+        "candidate_id": "idempotency.idempotent.83d474bc",
+        "functions": [
+          "setFactoryTokenPair(address,address,address)"
+        ],
+        "reason": "assigns_from_inputs: no observable assignment from inputs/constants; tokenPairs: assigned expr"
+      },
+      {
+        "family": "idempotency",
+        "template": "idempotent",
+        "candidate_id": "idempotency.idempotent.172c80c9",
+        "functions": [
+          "deposit(address,uint256)"
+        ],
+        "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balances: read-modify-write (+ param:amount) accumulates on every call"
+      },
+      {
+        "family": "idempotency",
+        "template": "idempotent",
+        "candidate_id": "idempotency.idempotent.48e4db13",
+        "functions": [
+          "withdraw(address,uint256)"
+        ],
+        "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balances: read-modify-write (- param:amount) accumulates on every call"
+      }
+    ],
+    "discovery_path": "results/propertygpt/detection/aegisns/raw/pgpt-inc-babyswap/discovery/discovery.json",
+    "process": {
+      "wall_s": 0.72,
+      "cpu_s": 0.54,
+      "max_rss_kb_children": 67484
+    }
+  },
+  "raw": [
+    "results/propertygpt/detection/aegisns/raw/pgpt-inc-babyswap/discovery"
+  ],
+  "usage": {
+    "wall_s": 1.32,
+    "cpu_s": 1.32,
+    "max_rss_kb": 67484,
+    "returncode": 0
+  }
+}

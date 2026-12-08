@@ -1,0 +1,20 @@
+{
+ "schema": "aegisns.pgpt_v4_explore_amendment/1",
+ "written_utc": "2026-12-04T20:01:11Z",
+ "amends": {
+  "plan": "results/propertygpt_v4_explore/plan.json",
+  "plan_sha256": "4e27d301178df9d95a89bc17f636a64ad3657e5760cb9d78826967a6df6b2fda"
+ },
+ "setting": "B",
+ "nature": "exploratory, NOT pre-registered (as the plan)",
+ "what_was_wrong": "Setting B is described as 'once a third of the budget is left, postponed checks run before new first-pass checks', but the first version changed only the queue choice in next_batch. v4's loop gives each worker up to six checks at a time (BATCH = 6, its build batching) and runs them one after another, so a batch taken just before the reserve point (160 s of 240 s) kept running first-pass checks to the end of the budget, and setting B barely differed from v4.",
+ "found_from": "the timeline of the first setting-B run, the only setting-B record made (pgpt-cve-2021-34273-orig, rules arm): its only second-pass check started at 237 s; the batches taken at 137 s and 154 s held enough first-pass checks to fill the budget. Seen before this change: that timeline and that run's detection outcome (detected, as in v4). The run of the second unit was stopped before it finished; no setting-A record existed.",
+ "change": "Before a first-pass check starts, if a third of the budget or less is left and postponed checks are waiting, that check and the rest of its batch are handed back to their queues and the worker takes a new batch, which then begins with postponed checks. Handed-back first-pass checks keep their place at the head of the first-pass queue (handed-back postponed checks at the head of the postponed queue). The queue choice is otherwise as in the first version. Settings, caps, units, order and setting A are unchanged.",
+ "script": {
+  "path": "scripts/pgpt_v4_explore_budget.py",
+  "sha256_before": "7730229388c128371ae21c6bbb187589d2ec5a75cc169d1a87cdd87f2157eabf",
+  "sha256_after": "cc7d0c0a7a37d72bdf0597059b1fc4fefc8c13f2ba716963460d400e0fa5e8d9"
+ },
+ "records_set_aside": "results/propertygpt_v4_explore/superseded/B-before-amendment-1/ (kept, not scored); setting B runs again from its first unit",
+ "test": "a simulation outside the repository with stand-in checks that only sleep (no solver), on a 24 s budget with the caps scaled the same way (first pass 2 s, second pass 6 s) and 40 checks of which every third needs 4 s: v4's loop started second-pass checks at 17.0 s and first-pass checks until 19.8 s; setting B after this change started second-pass checks at 16.2 s (both workers) and no first-pass check after 16 s."
+}

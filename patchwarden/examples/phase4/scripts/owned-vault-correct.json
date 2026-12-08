@@ -1,0 +1,20 @@
+{
+ "schema": "patchwarden.scripted_proposals/1",
+ "note": "Pre-written patch proposals for the deterministic demonstration (NOT produced by a language model).",
+ "proposals": [
+  {
+   "requirement_id": "authority_integrity:owner",
+   "summary": "Only the current owner may propose a new owner.",
+   "edits": [
+    {
+     "file": "Target.sol",
+     "location_id": "L1",
+     "anchor": {"contract": "OwnedVault", "function": "proposeOwner(address)", "start_line": 21, "end_line": 23},
+     "original": "        pendingOwner = next;",
+     "replacement": "        require(msg.sender == owner, \"not owner\");\n        pendingOwner = next;",
+     "explanation": "proposeOwner wrote pendingOwner for any caller; the witness's attacker proposed itself and then accepted."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "schema": "aegisns.propertygpt_v2_run/1",
+ "protocol_sha256": "9583c455a83bb5ad31a357a6c08f60dd020e11464527dfdb7a8751a792b91875",
+ "tool": "aegisns",
+ "rules": "f0acc0e40298cddf+v2.b71272265959",
+ "unit_id": "pgpt-inc-sushiswap",
+ "inputs_given": {
+  "blind_id": "in-b33a9ebb3778",
+  "files": [
+   [
+    "Target.sol",
+    "52db2d9afd4c0d63a153c0cdec7bc0038fdb0378604e7c78c70303a4d03cc78c"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "VulnerableBatchAuction"
+  ]
+ },
+ "constraints": {
+  "sequential": true,
+  "cpus": "0,1",
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-03T19:18:47Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-03T19:18:57Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "in-b33a9ebb3778",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-b33a9ebb3778",
+  "findings": [],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.d535808e",
+    "functions": [
+     "withdrawTokens()"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: entry points not modeled: batch(bytes[]) (parameter type(s) ['bytes[]'] not supported by fixed-sequence harnesses); rules v2: 1 sequence(s) pruned (last call cannot change the observed state)"
+   },
+   {
+    "family": "accounting",
+    "template": "ledger_credit",
+    "candidate_id": "asset_consistency.ledger_credit.d9e46262",
+    "functions": [
+     "commitEth()"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 9.2,
+   "error": null
+  },
+  "contract": "VulnerableBatchAuction",
+  "applicability_rejections": [
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.c82e5329",
+    "functions": [
+     "withdrawTokens()"
+    ],
+    "reason": "boolean_marker: value type uint256; marker_set_to_true: assigned constant:0"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.3863035a",
+    "functions": [
+     "commitEth()"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; commitments: read-modify-write (+ msg.value) accumulates on every call; totalCommitments: read-modify-write (+ msg.value) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.4a41be4b",
+    "functions": [
+     "withdrawTokens()"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   }
+  ],
+  "discovery_path": "results/propertygpt_v2/detection/aegisns/raw/pgpt-inc-sushiswap/discovery/discovery.json",
+  "process": {
+   "wall_s": 9.2,
+   "cpu_s": 9.31,
+   "max_rss_kb_children": 315976
+  }
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959",
+ "raw": [
+  "results/propertygpt_v2/detection/aegisns/raw/pgpt-inc-sushiswap/discovery"
+ ],
+ "usage": {
+  "wall_s": 9.67,
+  "cpu_s": 9.94,
+  "max_rss_kb": 315976,
+  "returncode": 0
+ }
+}

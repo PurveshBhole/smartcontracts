@@ -1,0 +1,678 @@
+{
+ "schema": "aegisns.pgpt_v3_proposal/1",
+ "protocol_sha256": "ffebbbc6f9c79cfe16a1c2615fb4a512a535e6395569d951c058d1bd16f036b4",
+ "tool": "aegisns_v3_llm.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+ "unit_id": "pgpt-inc-elasticswap",
+ "inputs_given": {
+  "blind_id": "in-cdbe7d0922ae",
+  "files": [
+   [
+    "Target.sol",
+    "032e6be8b2b66a3d48d0f6e0a925c30042068709c76b27ca440f150d7af3bbbe"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "ElasticTokenSwap"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T06:00:15Z",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "gemma4:31b",
+  "digest_listed": "221b330d11a8",
+  "modified_at_listed": "2026-04-02T09:00:00-08:00",
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 65536,
+   "num_predict": 4096
+  },
+  "seed": "0 for the first call of every arm on every case; attempt n uses seed n-1",
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties/1",
+  "unit": "pgpt-inc-elasticswap",
+  "contract": "ElasticTokenSwap",
+  "view": {
+   "contract": "ElasticTokenSwap",
+   "entry_points": [
+    {
+     "signature": "rebase(uint256)",
+     "params": [
+      "newSupply"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "addLiquidity(uint256,uint256)",
+     "params": [
+      "baseAmount",
+      "quoteAmount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "removeLiquidity(uint256)",
+     "params": [
+      "liquidity"
+     ],
+     "payable": false
+    }
+   ],
+   "variables": [
+    {
+     "name": "baseTokenReserve",
+     "type": "uint256"
+    },
+    {
+     "name": "quoteTokenReserve",
+     "type": "uint256"
+    },
+    {
+     "name": "totalLiquidity",
+     "type": "uint256"
+    },
+    {
+     "name": "baseTokenTotalSupply",
+     "type": "uint256"
+    },
+    {
+     "name": "liquidityBalance",
+     "type": "mapping(address => uint256)"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 2da60add195cf692fc24a45950a26ece3c1d14cb8d42e7026973a6089f842464, 5437 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Only authorized accounts should be able to rebase the token supply\",\n      \"family\": \"authorization\",\n      \"kind\": \"function\",\n      \"function\": \"rebase(uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.baseTokenTotalSupply == pre.baseTokenTotalSupply\"\n    },\n    {\n      \"title\": \"Total liquidity must equal the sum of all liquidity balances\",\n      \"family\": \"accounting\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post.totalLiquidity >= 0\"\n    },\n    {\n      \"title\": \"Liquidity removal should not allow withdrawing more than the proportional reserve\",\n      \"family\": \"asset_outflow\",\n      \"kind\": \"function\",\n      \"function\": \"removeLiquidity(uint256)\",\n      \"require\": \"pre.liquidityBalance[caller] >= arg.liquidity\",\n      \"ensure\": \"post.baseTokenReserve <= pre.baseTokenReserve && post.quoteTokenReserve <= pre.quoteTokenReserve\"\n    },\n    {\n      \"title\": \"Adding liquidity should increase the total liquidity supply\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"addLiquidity(uint256,uint256)\",\n      \"require\": \"arg.baseAmount > 0 && arg.quoteAmount > 0\",\n      \"ensure\": \"post.totalLiquidity >= pre.totalLiquidity\"\n    },\n    {\n      \"title\": \"User liquidity balance should be updated correctly upon adding liquidity\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"addLiquidity(uint256,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.liquidityBalance[caller] >= pre.liquidityBalance[caller]\"\n    },\n    {\n      \"title\": \"User liquidity balance should be updated correctly upon removing liquidity\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"removeLiquidity(uint256)\",\n      \"require\": \"pre.liquidityBalance[caller] >= arg.liquidity\",\n      \"ensure\": \"post.liquidityBalance[caller] == pre.liquidityBalance[caller] - arg.liquidity\"\n    },\n    {\n      \"title\": \"Reserves must never underflow\",\n      \"family\": \"arithmetic\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post.baseTokenReserve >= 0 && post.quoteTokenReserve >= 0\"\n    },\n    {\n      \"title\": \"Liquidity removal should not affect other users' balances\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"removeLiquidity(uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.liquidityBalance[deployer] == pre.liquidityBalance[deployer]\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "propose",
+     "call": 1,
+     "seed": 0,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 65536,
+      "num_predict": 4096,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "9facd218e6f1d0591c2b5068caa962823a2e0620223d4dc835e8ae8d343108cf",
+     "started_utc": "2026-12-04T06:00:13Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T06:00:13Z",
+       "timeout_s": 600.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.814
+      }
+     ],
+     "wall_s": 1.814,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 1422,
+      "output_tokens": 703,
+      "total_duration_s": 1.5967,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 2431,
+     "thinking_chars": 0,
+     "content_sha256": "482412f3c1efe8e7cacb1048d077cd30bf4ffb9240455a76ca182f3987efd158",
+     "outcome": "ok"
+    },
+    "errors": []
+   }
+  ],
+  "accepted": [
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.0",
+    "title": "Only authorized accounts should be able to rebase the token supply",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "ElasticTokenSwap",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "rebase(uint256)"
+     ]
+    },
+    "params": {
+     "function": "rebase(uint256)",
+     "require": "true",
+     "ensure": "post.baseTokenTotalSupply == pre.baseTokenTotalSupply",
+     "observes": [
+      "baseTokenTotalSupply"
+     ],
+     "declared_family": "authorization"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "authorization",
+      "raw": {
+       "title": "Only authorized accounts should be able to rebase the token supply",
+       "family": "authorization",
+       "kind": "function",
+       "function": "rebase(uint256)",
+       "require": "true",
+       "ensure": "post.baseTokenTotalSupply == pre.baseTokenTotalSupply"
+      }
+     }
+    },
+    "_functions": [
+     "rebase(uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.1",
+    "title": "Total liquidity must equal the sum of all liquidity balances",
+    "kind": "state_invariant",
+    "template": "llm_invariant",
+    "target": {
+     "contract": "ElasticTokenSwap",
+     "functions": [
+      "addLiquidity(uint256,uint256)",
+      "rebase(uint256)",
+      "removeLiquidity(uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "post.totalLiquidity >= 0",
+     "observes": [
+      "totalLiquidity"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "Total liquidity must equal the sum of all liquidity balances",
+       "family": "accounting",
+       "kind": "invariant",
+       "invariant": "post.totalLiquidity >= 0"
+      }
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.2",
+    "title": "Liquidity removal should not allow withdrawing more than the proportional reserve",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "ElasticTokenSwap",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "removeLiquidity(uint256)"
+     ]
+    },
+    "params": {
+     "function": "removeLiquidity(uint256)",
+     "require": "pre.liquidityBalance[caller] >= arg.liquidity",
+     "ensure": "post.baseTokenReserve <= pre.baseTokenReserve && post.quoteTokenReserve <= pre.quoteTokenReserve",
+     "observes": [
+      "baseTokenReserve",
+      "liquidityBalance",
+      "quoteTokenReserve"
+     ],
+     "declared_family": "asset_outflow"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "asset_outflow",
+      "raw": {
+       "title": "Liquidity removal should not allow withdrawing more than the proportional reserve",
+       "family": "asset_outflow",
+       "kind": "function",
+       "function": "removeLiquidity(uint256)",
+       "require": "pre.liquidityBalance[caller] >= arg.liquidity",
+       "ensure": "post.baseTokenReserve <= pre.baseTokenReserve && post.quoteTokenReserve <= pre.quoteTokenReserve"
+      }
+     }
+    },
+    "_functions": [
+     "removeLiquidity(uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.3",
+    "title": "Adding liquidity should increase the total liquidity supply",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "ElasticTokenSwap",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "addLiquidity(uint256,uint256)"
+     ]
+    },
+    "params": {
+     "function": "addLiquidity(uint256,uint256)",
+     "require": "arg.baseAmount > 0 && arg.quoteAmount > 0",
+     "ensure": "post.totalLiquidity >= pre.totalLiquidity",
+     "observes": [
+      "totalLiquidity"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "Adding liquidity should increase the total liquidity supply",
+       "family": "accounting",
+       "kind": "function",
+       "function": "addLiquidity(uint256,uint256)",
+       "require": "arg.baseAmount > 0 && arg.quoteAmount > 0",
+       "ensure": "post.totalLiquidity >= pre.totalLiquidity"
+      }
+     }
+    },
+    "_functions": [
+     "addLiquidity(uint256,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.4",
+    "title": "User liquidity balance should be updated correctly upon adding liquidity",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "ElasticTokenSwap",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "addLiquidity(uint256,uint256)"
+     ]
+    },
+    "params": {
+     "function": "addLiquidity(uint256,uint256)",
+     "require": "true",
+     "ensure": "post.liquidityBalance[caller] >= pre.liquidityBalance[caller]",
+     "observes": [
+      "liquidityBalance"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "User liquidity balance should be updated correctly upon adding liquidity",
+       "family": "accounting",
+       "kind": "function",
+       "function": "addLiquidity(uint256,uint256)",
+       "require": "true",
+       "ensure": "post.liquidityBalance[caller] >= pre.liquidityBalance[caller]"
+      }
+     }
+    },
+    "_functions": [
+     "addLiquidity(uint256,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.5",
+    "title": "User liquidity balance should be updated correctly upon removing liquidity",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "ElasticTokenSwap",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "removeLiquidity(uint256)"
+     ]
+    },
+    "params": {
+     "function": "removeLiquidity(uint256)",
+     "require": "pre.liquidityBalance[caller] >= arg.liquidity",
+     "ensure": "post.liquidityBalance[caller] == pre.liquidityBalance[caller] - arg.liquidity",
+     "observes": [
+      "liquidityBalance"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "User liquidity balance should be updated correctly upon removing liquidity",
+       "family": "accounting",
+       "kind": "function",
+       "function": "removeLiquidity(uint256)",
+       "require": "pre.liquidityBalance[caller] >= arg.liquidity",
+       "ensure": "post.liquidityBalance[caller] == pre.liquidityBalance[caller] - arg.liquidity"
+      }
+     }
+    },
+    "_functions": [
+     "removeLiquidity(uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.6",
+    "title": "Reserves must never underflow",
+    "kind": "state_invariant",
+    "template": "llm_invariant",
+    "target": {
+     "contract": "ElasticTokenSwap",
+     "functions": [
+      "addLiquidity(uint256,uint256)",
+      "rebase(uint256)",
+      "removeLiquidity(uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "post.baseTokenReserve >= 0 && post.quoteTokenReserve >= 0",
+     "observes": [
+      "baseTokenReserve",
+      "quoteTokenReserve"
+     ],
+     "declared_family": "arithmetic"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "arithmetic",
+      "raw": {
+       "title": "Reserves must never underflow",
+       "family": "arithmetic",
+       "kind": "invariant",
+       "invariant": "post.baseTokenReserve >= 0 && post.quoteTokenReserve >= 0"
+      }
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.7",
+    "title": "Liquidity removal should not affect other users' balances",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "ElasticTokenSwap",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "removeLiquidity(uint256)"
+     ]
+    },
+    "params": {
+     "function": "removeLiquidity(uint256)",
+     "require": "true",
+     "ensure": "post.liquidityBalance[deployer] == pre.liquidityBalance[deployer]",
+     "observes": [
+      "liquidityBalance"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "account_isolation",
+      "raw": {
+       "title": "Liquidity removal should not affect other users' balances",
+       "family": "account_isolation",
+       "kind": "function",
+       "function": "removeLiquidity(uint256)",
+       "require": "true",
+       "ensure": "post.liquidityBalance[deployer] == pre.liquidityBalance[deployer]"
+      }
+     }
+    },
+    "_functions": [
+     "removeLiquidity(uint256)"
+    ]
+   }
+  ],
+  "rejected": [],
+  "limits": {
+   "max_calls": 2,
+   "model_wall_s": 900.0,
+   "max_properties": 8,
+   "max_source_chars": 120000
+  },
+  "properties": 8
+ },
+ "status": "ok",
+ "child_wall_s": 2.09,
+ "child_peak_rss_kb": 68284,
+ "usage": {
+  "wall_s": 2.56,
+  "cpu_s": 0.68,
+  "max_rss_kb": 68284,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T06:00:15Z"
+}

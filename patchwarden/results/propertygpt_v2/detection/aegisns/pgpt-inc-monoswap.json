@@ -1,0 +1,194 @@
+{
+ "schema": "aegisns.propertygpt_v2_run/1",
+ "protocol_sha256": "9583c455a83bb5ad31a357a6c08f60dd020e11464527dfdb7a8751a792b91875",
+ "tool": "aegisns",
+ "rules": "f0acc0e40298cddf+v2.b71272265959",
+ "unit_id": "pgpt-inc-monoswap",
+ "inputs_given": {
+  "blind_id": "in-8418dd89f6fa",
+  "files": [
+   [
+    "Target.sol",
+    "936fe310017a422c499ffb5a06f782a7654391a01b36778cc3efe245587d1a21"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "SimplifiedLiquidityPool"
+  ]
+ },
+ "constraints": {
+  "sequential": true,
+  "cpus": "0,1",
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-03T19:10:15Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-03T19:10:39Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "in-8418dd89f6fa",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-8418dd89f6fa",
+  "findings": [
+   {
+    "id": "asset_consistency.account_isolation.91437276",
+    "family": "account_isolation",
+    "template": "account_isolation",
+    "requirement": "transactions by other accounts never decrease liquidityBalance[@user3][@user1]",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "removeLiquidity(address,address,uint256)"
+    ],
+    "observed": [
+     "liquidityBalance"
+    ],
+    "sites": [
+     {
+      "line": 17,
+      "function": "removeLiquidity(address,address,uint256)",
+      "step_function": "removeLiquidity(address,address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "liquidityBalance[token][to] -= amount",
+      "variable": "liquidityBalance"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "removeLiquidity(address,address,uint256)",
+       "caller": "0x0000000000000000000000000000800000000000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "asset_consistency.no_free_credit.1a852d1a",
+    "family": "accounting",
+    "template": "no_free_credit",
+    "requirement": "addLiquidity(address,uint256) cannot increase recorded balances without payment",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "addLiquidity(address,uint256)"
+    ],
+    "observed": [
+     "liquidityBalance"
+    ],
+    "sites": [
+     {
+      "line": 11,
+      "function": "addLiquidity(address,uint256)",
+      "step_function": "addLiquidity(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "liquidityBalance[token][msg.sender] += amount",
+      "variable": "liquidityBalance"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "addLiquidity(address,uint256)",
+       "caller": "0x0000000000000000000000000000000080000005"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "account_isolation",
+    "template": "account_isolation",
+    "candidate_id": "asset_consistency.account_isolation.91437276",
+    "functions": [
+     "removeLiquidity(address,address,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.1a852d1a",
+    "functions": [
+     "addLiquidity(address,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 24.23,
+   "error": null
+  },
+  "contract": "SimplifiedLiquidityPool",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.1a852d1a",
+    "functions": [
+     "addLiquidity(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; liquidityBalance: read-modify-write (+ param:amount) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.fa9f8089",
+    "functions": [
+     "removeLiquidity(address,address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; liquidityBalance: read-modify-write (- param:amount) accumulates on every call"
+   }
+  ],
+  "discovery_path": "results/propertygpt_v2/detection/aegisns/raw/pgpt-inc-monoswap/discovery/discovery.json",
+  "process": {
+   "wall_s": 24.23,
+   "cpu_s": 25.11,
+   "max_rss_kb_children": 421068
+  }
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959",
+ "raw": [
+  "results/propertygpt_v2/detection/aegisns/raw/pgpt-inc-monoswap/discovery"
+ ],
+ "usage": {
+  "wall_s": 24.65,
+  "cpu_s": 25.76,
+  "max_rss_kb": 421068,
+  "returncode": 0
+ }
+}

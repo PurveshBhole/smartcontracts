@@ -1,0 +1,453 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-49a5e5d19298-MultiplyX10",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-94a7793426e4",
+  "files": [
+   [
+    "Target.sol",
+    "fa25fd05d8a17e8d7b5a6c92c7a4742e3204b75ea44cfdb81428f5d2b9be8c30"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "MultiplyX10"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T10:06:23Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T10:06:24Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-94a7793426e4",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-94a7793426e4",
+  "findings": [
+   {
+    "id": "slither-0-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "enter",
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 35,
+      "function": "enter",
+      "role": "function"
+     },
+     {
+      "line": 31,
+      "function": "fallback",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "MultiplyX10.enter() (Target.sol#35-64) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n\t- MultiplyX10.fallback() (Target.sol#31)\n"
+    }
+   },
+   {
+    "id": "slither-1-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "enter"
+    ],
+    "sites": [
+     {
+      "line": 35,
+      "function": "enter",
+      "role": "function"
+     },
+     {
+      "line": 54,
+      "function": "enter",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "MultiplyX10.enter() (Target.sol#35-64) ignores return value by depositors[index].EtherAddress.send(payment) (Target.sol#54)\n"
+    }
+   },
+   {
+    "id": "slither-2-calls-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "calls-loop",
+    "confirmed": false,
+    "functions": [
+     "enter"
+    ],
+    "sites": [
+     {
+      "line": 35,
+      "function": "enter",
+      "role": "function"
+     },
+     {
+      "line": 54,
+      "function": "enter",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "MultiplyX10.enter() (Target.sol#35-64) has external calls inside a loop: depositors[index].EtherAddress.send(payment) (Target.sol#54)\n"
+    }
+   },
+   {
+    "id": "slither-3-calls-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "calls-loop",
+    "confirmed": false,
+    "functions": [
+     "enter"
+    ],
+    "sites": [
+     {
+      "line": 35,
+      "function": "enter",
+      "role": "function"
+     },
+     {
+      "line": 54,
+      "function": "enter",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "MultiplyX10.enter() (Target.sol#35-64) has external calls inside a loop: depositors[index].EtherAddress.send(payment) (Target.sol#54)\n\tCalls stack containing the loop:\n\t\tMultiplyX10.fallback()\n"
+    }
+   },
+   {
+    "id": "slither-4-costly-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "costly-loop",
+    "confirmed": false,
+    "functions": [
+     "enter"
+    ],
+    "sites": [
+     {
+      "line": 35,
+      "function": "enter",
+      "role": "function"
+     },
+     {
+      "line": 55,
+      "function": "enter",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "MultiplyX10.enter() (Target.sol#35-64) has costly operations inside a loop:\n\t- Balance -= depositors[index].Amount * Multiplier (Target.sol#55)\n"
+    }
+   },
+   {
+    "id": "slither-5-costly-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "costly-loop",
+    "confirmed": false,
+    "functions": [
+     "enter"
+    ],
+    "sites": [
+     {
+      "line": 35,
+      "function": "enter",
+      "role": "function"
+     },
+     {
+      "line": 56,
+      "function": "enter",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "MultiplyX10.enter() (Target.sol#35-64) has costly operations inside a loop:\n\t- Total_Paid_Out += depositors[index].Amount * Multiplier (Target.sol#56)\n"
+    }
+   },
+   {
+    "id": "slither-6-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-7-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 22,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable MultiplyX10.Total_Investors (Target.sol#22) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-8-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 25,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable MultiplyX10.Total_Paid_Out (Target.sol#25) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-9-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 27,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable MultiplyX10.Message (Target.sol#27) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-10-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 26,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable MultiplyX10.Multiplier (Target.sol#26) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-11-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 24,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable MultiplyX10.Total_Deposited (Target.sol#24) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-12-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 23,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable MultiplyX10.Balance (Target.sol#23) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-13-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "enter"
+    ],
+    "sites": [
+     {
+      "line": 35,
+      "function": "enter",
+      "role": "function"
+     },
+     {
+      "line": 54,
+      "function": "enter",
+      "role": "node"
+     },
+     {
+      "line": 55,
+      "function": "enter",
+      "role": "node"
+     },
+     {
+      "line": 56,
+      "function": "enter",
+      "role": "node"
+     },
+     {
+      "line": 57,
+      "function": "enter",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in MultiplyX10.enter() (Target.sol#35-64):\n\tExternal calls:\n\t- depositors[index].EtherAddress.send(payment) (Target.sol#54)\n\tState variables written after the call(s):\n\t- Balance -= depositors[index].Amount * Multiplier (Target.sol#55)\n\t- Total_Paid_Out += depositors[index].Amount * Multi"
+    }
+   },
+   {
+    "id": "slither-14-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 27,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "MultiplyX10.Message (Target.sol#27) should be constant \n"
+    }
+   },
+   {
+    "id": "slither-15-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 26,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "MultiplyX10.Multiplier (Target.sol#26) should be constant \n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.6,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.6,
+   "cpu_s": 0.48,
+   "max_rss_kb_children": 44460
+  },
+  "contract": "MultiplyX10",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.85,
+  "cpu_s": 0.74,
+  "max_rss_kb": 44460,
+  "returncode": 0
+ }
+}

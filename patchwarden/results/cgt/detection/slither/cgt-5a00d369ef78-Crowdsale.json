@@ -1,0 +1,740 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-5a00d369ef78-Crowdsale",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-cadfbeec0840",
+  "files": [
+   [
+    "Target.sol",
+    "de265353507c1130a7f965ca6eaa231f43daff3e1d025cdec3d6a77435f9eef4"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "Crowdsale"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T08:15:25Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T08:15:26Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-cadfbeec0840",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-cadfbeec0840",
+  "findings": [
+   {
+    "id": "slither-0-arbitrary-send-erc20",
+    "claim": "finding",
+    "family": "asset_outflow",
+    "requirement": "arbitrary-send-erc20",
+    "confirmed": false,
+    "functions": [
+     "invest"
+    ],
+    "sites": [
+     {
+      "line": 63,
+      "function": "invest",
+      "role": "function"
+     },
+     {
+      "line": 71,
+      "function": "invest",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "Crowdsale.invest(address) (Target.sol#63-73) uses arbitrary from in transferFrom: ! tokenReward.transferFrom(beneficiary,receiver,numTokens) (Target.sol#71)\n"
+    }
+   },
+   {
+    "id": "slither-1-incorrect-modifier",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "incorrect-modifier",
+    "confirmed": false,
+    "functions": [
+     "afterDeadline"
+    ],
+    "sites": [
+     {
+      "line": 83,
+      "function": "afterDeadline",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "High",
+     "description": "Modifier Crowdsale.afterDeadline() (Target.sol#83) does not always execute _; or revert\n"
+    }
+   },
+   {
+    "id": "slither-2-reentrancy-benign",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-benign",
+    "confirmed": false,
+    "functions": [
+     "checkGoalReached"
+    ],
+    "sites": [
+     {
+      "line": 86,
+      "function": "checkGoalReached",
+      "role": "function"
+     },
+     {
+      "line": 89,
+      "function": "checkGoalReached",
+      "role": "node"
+     },
+     {
+      "line": 89,
+      "function": "checkGoalReached",
+      "role": "node"
+     },
+     {
+      "line": 92,
+      "function": "checkGoalReached",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Reentrancy in Crowdsale.checkGoalReached() (Target.sol#86-93):\n\tExternal calls:\n\t- tokenReward.burn() (Target.sol#89)\n\tState variables written after the call(s):\n\t- crowdsaleClosed = true (Target.sol#92)\n"
+    }
+   },
+   {
+    "id": "slither-3-reentrancy-events",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-events",
+    "confirmed": false,
+    "functions": [
+     "checkGoalReached"
+    ],
+    "sites": [
+     {
+      "line": 86,
+      "function": "checkGoalReached",
+      "role": "function"
+     },
+     {
+      "line": 89,
+      "function": "checkGoalReached",
+      "role": "node"
+     },
+     {
+      "line": 90,
+      "function": "checkGoalReached",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Reentrancy in Crowdsale.checkGoalReached() (Target.sol#86-93):\n\tExternal calls:\n\t- tokenReward.burn() (Target.sol#89)\n\tEvent emitted after the call(s):\n\t- GoalReached(beneficiary,amountRaised) (Target.sol#90)\n"
+    }
+   },
+   {
+    "id": "slither-4-reentrancy-events",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-events",
+    "confirmed": false,
+    "functions": [
+     "invest"
+    ],
+    "sites": [
+     {
+      "line": 63,
+      "function": "invest",
+      "role": "function"
+     },
+     {
+      "line": 71,
+      "function": "invest",
+      "role": "node"
+     },
+     {
+      "line": 67,
+      "function": "invest",
+      "role": "node"
+     },
+     {
+      "line": 72,
+      "function": "invest",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Reentrancy in Crowdsale.invest(address) (Target.sol#63-73):\n\tExternal calls:\n\t- ! tokenReward.transferFrom(beneficiary,receiver,numTokens) (Target.sol#71)\n\tExternal calls sending eth:\n\t- ! msWallet.send(amount) (Target.sol#67)\n\tEvent emitted after the call(s):\n\t- FundTransfer(receiver,amount,true,am"
+    }
+   },
+   {
+    "id": "slither-5-timestamp",
+    "claim": "candidate",
+    "family": "environment_dependence",
+    "requirement": "timestamp",
+    "confirmed": false,
+    "functions": [
+     "getPrice"
+    ],
+    "sites": [
+     {
+      "line": 76,
+      "function": "getPrice",
+      "role": "function"
+     },
+     {
+      "line": 78,
+      "function": "getPrice",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Crowdsale.getPrice() (Target.sol#76-81) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- now < deadlines[i] (Target.sol#78)\n"
+    }
+   },
+   {
+    "id": "slither-6-timestamp",
+    "claim": "candidate",
+    "family": "environment_dependence",
+    "requirement": "timestamp",
+    "confirmed": false,
+    "functions": [
+     "invest"
+    ],
+    "sites": [
+     {
+      "line": 63,
+      "function": "invest",
+      "role": "function"
+     },
+     {
+      "line": 66,
+      "function": "invest",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Crowdsale.invest(address) (Target.sol#63-73) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- crowdsaleClosed || now < start || tokensSold + numTokens > maxGoal (Target.sol#66)\n"
+    }
+   },
+   {
+    "id": "slither-7-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "invest"
+    ],
+    "sites": [
+     {
+      "line": 66,
+      "function": "invest",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#66):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-8-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "invest"
+    ],
+    "sites": [
+     {
+      "line": 67,
+      "function": "invest",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#67):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-9-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "invest"
+    ],
+    "sites": [
+     {
+      "line": 71,
+      "function": "invest",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#71):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-10-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.26 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-11-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 8,
+      "function": null,
+      "role": "pragma"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Version constraint ^0.4.6 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreatio"
+    }
+   },
+   {
+    "id": "slither-12-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 10,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 11,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 12,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 13,
+      "function": null,
+      "role": "contract"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Contract token (Target.sol#10-13) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-13-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "invest"
+    ],
+    "sites": [
+     {
+      "line": 63,
+      "function": "invest",
+      "role": "function"
+     },
+     {
+      "line": 67,
+      "function": "invest",
+      "role": "node"
+     },
+     {
+      "line": 69,
+      "function": "invest",
+      "role": "node"
+     },
+     {
+      "line": 68,
+      "function": "invest",
+      "role": "node"
+     },
+     {
+      "line": 70,
+      "function": "invest",
+      "role": "node"
+     },
+     {
+      "line": 72,
+      "function": "invest",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in Crowdsale.invest(address) (Target.sol#63-73):\n\tExternal calls:\n\t- ! msWallet.send(amount) (Target.sol#67)\n\tState variables written after the call(s):\n\t- amountRaised += amount (Target.sol#69)\n\t- balanceOf[receiver] += amount (Target.sol#68)\n\t- tokensSold += numTokens (Target.sol#70)\n\tE"
+    }
+   },
+   {
+    "id": "slither-14-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "safeWithdrawal"
+    ],
+    "sites": [
+     {
+      "line": 97,
+      "function": "safeWithdrawal",
+      "role": "function"
+     },
+     {
+      "line": 102,
+      "function": "safeWithdrawal",
+      "role": "node"
+     },
+     {
+      "line": 103,
+      "function": "safeWithdrawal",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in Crowdsale.safeWithdrawal() (Target.sol#97-109):\n\tExternal calls:\n\t- msg.sender.send(amount) (Target.sol#102)\n\tEvent emitted after the call(s):\n\t- FundTransfer(msg.sender,amount,false,amountRaised) (Target.sol#103)\n"
+    }
+   },
+   {
+    "id": "slither-15-too-many-digits",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "too-many-digits",
+    "confirmed": false,
+    "functions": [
+     "slitherConstructorVariables"
+    ],
+    "sites": [
+     {
+      "line": 15,
+      "function": "slitherConstructorVariables",
+      "role": "function"
+     },
+     {
+      "line": 21,
+      "function": "slitherConstructorVariables",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Crowdsale.slitherConstructorVariables() (Target.sol#15-112) uses literals with too many digits:\n\t- maxGoal = 440000000 (Target.sol#21)\n"
+    }
+   },
+   {
+    "id": "slither-16-too-many-digits",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "too-many-digits",
+    "confirmed": false,
+    "functions": [
+     "slitherConstructorVariables"
+    ],
+    "sites": [
+     {
+      "line": 15,
+      "function": "slitherConstructorVariables",
+      "role": "function"
+     },
+     {
+      "line": 19,
+      "function": "slitherConstructorVariables",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Crowdsale.slitherConstructorVariables() (Target.sol#15-112) uses literals with too many digits:\n\t- fundingGoal = 50000000 (Target.sol#19)\n"
+    }
+   },
+   {
+    "id": "slither-17-too-many-digits",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "too-many-digits",
+    "confirmed": false,
+    "functions": [
+     "slitherConstructorVariables"
+    ],
+    "sites": [
+     {
+      "line": 15,
+      "function": "slitherConstructorVariables",
+      "role": "function"
+     },
+     {
+      "line": 30,
+      "function": "slitherConstructorVariables",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Crowdsale.slitherConstructorVariables() (Target.sol#15-112) uses literals with too many digits:\n\t- prices = (833333333333333,909090909090909,952380952380952,1000000000000000) (Target.sol#30)\n"
+    }
+   },
+   {
+    "id": "slither-18-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 43,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event Crowdsale.FundTransfer(address,uint256,bool,uint256) (Target.sol#43) has address parameters but no indexed parameters\n"
+    }
+   },
+   {
+    "id": "slither-19-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 42,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event Crowdsale.GoalReached(address,uint256) (Target.sol#42) has address parameters but no indexed parameters\n"
+    }
+   },
+   {
+    "id": "slither-20-cache-array-length",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "cache-array-length",
+    "confirmed": false,
+    "functions": [
+     "getPrice"
+    ],
+    "sites": [
+     {
+      "line": 77,
+      "function": "getPrice",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "Loop condition i < deadlines.length (Target.sol#77) should use cached array length instead of referencing `length` member of the storage array.\n "
+    }
+   },
+   {
+    "id": "slither-21-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 25,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "Crowdsale.start (Target.sol#25) should be constant \n"
+    }
+   },
+   {
+    "id": "slither-22-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 40,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "Crowdsale.msWallet (Target.sol#40) should be constant \n"
+    }
+   },
+   {
+    "id": "slither-23-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 17,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "Crowdsale.beneficiary (Target.sol#17) should be constant \n"
+    }
+   },
+   {
+    "id": "slither-24-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 19,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "Crowdsale.fundingGoal (Target.sol#19) should be constant \n"
+    }
+   },
+   {
+    "id": "slither-25-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 21,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "Crowdsale.maxGoal (Target.sol#21) should be constant \n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.4,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.4,
+   "cpu_s": 0.4,
+   "max_rss_kb_children": 45488
+  },
+  "contract": "Crowdsale",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.64,
+  "cpu_s": 0.64,
+  "max_rss_kb": 45488,
+  "returncode": 0
+ }
+}

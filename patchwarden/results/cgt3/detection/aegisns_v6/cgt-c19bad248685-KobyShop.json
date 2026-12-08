@@ -1,0 +1,233 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v6",
+ "role": "sample",
+ "unit_id": "cgt-c19bad248685-KobyShop",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd+v6.455e7f70fbe3",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-d17f4a88f75b",
+  "files": [
+   [
+    "Target.sol",
+    "dfe164a8c21d60ec42764f7aeae6bc268c993a2cf98ae571246b0bbe5e4060eb"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "KobyShop"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-07T05:00:36Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-07T05:02:12Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd+v6.455e7f70fbe3",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-d17f4a88f75b",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-d17f4a88f75b",
+  "findings": [],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "buy(bytes32)",
+     "sell(string,uint256)",
+     "withdraw()"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (after Phase 2 per-function non-vacuity refinement); PROVED_BOUNDED for every sequence of up to 2 transaction(s); 2 sequence(s) cannot execute any step and hold in the unchanged post-setup state; effective depth 2"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.778744f3",
+    "functions": [
+     "buy(bytes32)",
+     "sell(string,uint256)",
+     "withdraw()"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 10 sequence check(s) inconclusive: buy(bytes32), buy(bytes32) -> sell(string,uint256) -> buy(bytes32), buy(bytes32) -> buy(bytes32) -> buy(bytes32), buy(bytes32) -> buy(bytes32), withdraw() -> buy(bytes32) -> buy(bytes32), withdraw() -> buy(bytes32)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 95.1,
+   "error": null
+  },
+  "contract": "KobyShop",
+  "applicability_rejections": [
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.be8d3537",
+    "functions": [
+     "withdraw()"
+    ],
+    "reason": "boolean_marker: value type uint256; marker_set_to_true: assigned constant:0; marker_not_reset_by_same_function: the function writes the marker more than once"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.fe6771cc",
+    "functions": [
+     "sell(string,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; items: assigned param:_price; items: assigned constant:true; items: assigned expr; fixed_size_arguments: dynamic-size argument"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.778744f3",
+    "functions": [
+     "buy(bytes32)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; pendingWithdrawals: read-modify-write (+ other) accumulates on every call; no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.dfea82f3",
+    "functions": [
+     "withdraw()"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v6/raw/cgt-c19bad248685-KobyShop/discovery/discovery.json",
+  "process": {
+   "wall_s": 95.1,
+   "cpu_s": 257.18,
+   "max_rss_kb_children": 371588
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "KobyShop",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 4,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 2.36,
+  "rules_v5": {
+   "new_candidates": [],
+   "dropped_as_v4_duplicates": 0,
+   "rule_errors": [],
+   "tail": null,
+   "modular_tier": "v4's candidates only"
+  },
+  "rules_v6": {
+   "schema": "aegisns.rules_v6_tiers/1",
+   "probe_candidates": {
+    "probe_candidates": [
+     {
+      "id": "arithmetic.no_wrap_probe.778744f3",
+      "function": "buy(bytes32)",
+      "sites": 2
+     }
+    ],
+    "sites": 2,
+    "skipped_sites": 0,
+    "facts_error": null,
+    "rule_errors": []
+   },
+   "probe_phase": {
+    "cap_s": 120.0,
+    "candidates": 1,
+    "units": 13,
+    "copy": {
+     "sites": 2,
+     "skipped_sites": 0,
+     "facts_error": null,
+     "built": true,
+     "stripped_mutability": true,
+     "possible_sites": 2,
+     "sites_in_copy": 2,
+     "build_s": 0.07
+    },
+    "started_s": 0.28,
+    "ended_s": 73.07,
+    "units_checked": 15,
+    "first_confirmed_s": null
+   },
+   "possible_wrap": {
+    "budget_s": 60.0,
+    "unit_cap_s": 15.0,
+    "replay_budget_s": 30.0,
+    "functions": [
+     {
+      "function": "buy(bytes32)",
+      "sites": [
+       0,
+       1
+      ],
+      "seeds": [],
+      "status": "UNKNOWN",
+      "seeded": [],
+      "reason": "property held but required non-vacuity cover(s) not satisfied (all_steps_success=UNREACHABLE); the proof may be vacuous"
+     }
+    ],
+    "confirmed": false,
+    "eligible_functions": 1,
+    "wall_s": 2.36
+   },
+   "possible_site_ids": [
+    0,
+    1
+   ],
+   "modular_tier": "not run in v6 (its slot runs the possible-wrap tier)"
+  }
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd+v6.455e7f70fbe3",
+ "raw": [
+  "results/cgt3/detection/aegisns_v6/raw/cgt-c19bad248685-KobyShop/discovery"
+ ],
+ "usage": {
+  "wall_s": 95.78,
+  "cpu_s": 258.22,
+  "max_rss_kb": 371588,
+  "returncode": 0
+ }
+}

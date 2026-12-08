@@ -1,0 +1,745 @@
+{
+ "schema": "aegisns.propertygpt_v4_run/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4_rag_glm",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-sushiswap",
+ "code_deviations": [
+  "V4-D2"
+ ],
+ "inputs_given": {
+  "blind_id": "in-b33a9ebb3778",
+  "files": [
+   [
+    "Target.sol",
+    "52db2d9afd4c0d63a153c0cdec7bc0038fdb0378604e7c78c70303a4d03cc78c"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "VulnerableBatchAuction"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T22:43:52Z",
+ "exploratory": {
+  "setting": "B",
+  "name": "reserved second pass",
+  "budget_s": 240.0,
+  "pass1_cap_s": 20.0,
+  "full_cap_s": 60.0,
+  "reserve_share": 0.3333333333333333,
+  "plan": "results/propertygpt_v4_explore/plan.json",
+  "amendments": [
+   "results/propertygpt_v4_explore/plan_amendment_1.json"
+  ]
+ },
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-04T22:48:52Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "in-b33a9ebb3778",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-b33a9ebb3778",
+  "findings": [
+   {
+    "id": "llm4.pgpt-inc-sushiswap.25ecfb4c.13",
+    "family": "accounting",
+    "template": "llm4_function",
+    "requirement": "Withdrawal reduces totalCommitments by the refunded commitment so the total stays consistent with outstanding records.",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "commitEth()",
+     "withdrawTokens()"
+    ],
+    "observed": [
+     "commitments",
+     "totalCommitments"
+    ],
+    "sites": [
+     {
+      "line": 17,
+      "function": "commitEth()",
+      "step_function": "commitEth()",
+      "role": "direct",
+      "kind": "write",
+      "expression": "commitments[msg.sender] += msg.value",
+      "variable": "commitments"
+     },
+     {
+      "line": 18,
+      "function": "commitEth()",
+      "step_function": "commitEth()",
+      "role": "direct",
+      "kind": "write",
+      "expression": "totalCommitments += msg.value",
+      "variable": "totalCommitments"
+     },
+     {
+      "line": 33,
+      "function": "withdrawTokens()",
+      "step_function": "withdrawTokens()",
+      "role": "direct",
+      "kind": "write",
+      "expression": "commitments[msg.sender] = 0",
+      "variable": "commitments"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "commitEth()",
+       "caller": "0x0000000000000000000000000000000000010000"
+      },
+      {
+       "function": "withdrawTokens()",
+       "caller": "0x0000000000000000000000000000000000010000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_function"
+   },
+   {
+    "id": "llm4.pgpt-inc-sushiswap.86ca5383.0",
+    "family": "asset_conservation",
+    "template": "llm4_invariant",
+    "requirement": "The contract's ether balance is always at least the recorded total commitments.",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "commitEth()",
+     "withdrawTokens()"
+    ],
+    "observed": [
+     "totalCommitments"
+    ],
+    "sites": [
+     {
+      "line": 18,
+      "function": "commitEth()",
+      "step_function": "commitEth()",
+      "role": "direct",
+      "kind": "write",
+      "expression": "totalCommitments += msg.value",
+      "variable": "totalCommitments"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "commitEth()",
+       "caller": "0x0000000000000000000000200000000000000000"
+      },
+      {
+       "function": "withdrawTokens()",
+       "caller": "0x0000000000000000000000200000000000000000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_invariant"
+   },
+   {
+    "id": "llm4.pgpt-inc-sushiswap.9679bf8a.14",
+    "family": "unchecked_call",
+    "template": "llm4_transition",
+    "requirement": "No call by the attacker, including batch's delegatecall loop, may let ether leave the contract unless the recorded totalCommitments decreases in the same call, since a refund must shrink the outstanding total.",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "commitEth()",
+     "withdrawTokens()"
+    ],
+    "observed": [
+     "totalCommitments"
+    ],
+    "sites": [
+     {
+      "line": 18,
+      "function": "commitEth()",
+      "step_function": "commitEth()",
+      "role": "direct",
+      "kind": "write",
+      "expression": "totalCommitments += msg.value",
+      "variable": "totalCommitments"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "commitEth()",
+       "caller": "0x0000000000000000000000000000000020000000"
+      },
+      {
+       "function": "withdrawTokens()",
+       "caller": "0x0000000000000000000000000000000020000000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_transition"
+   }
+  ],
+  "checks": [
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.25ecfb4c.13",
+    "functions": [
+     "commitEth()",
+     "withdrawTokens()"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.fd3eab19.10",
+    "functions": [
+     "commitEth()",
+     "withdrawTokens()"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: batch(bytes[]); explored 4 of 7 sequences before the time limit; only 4 of 7 required sequence checks produced a result; 1 sequence check(s) inconclusive: withdrawTokens() -> commitEth()"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.45ca7d92.5",
+    "functions": [
+     "commitEth()",
+     "withdrawTokens()"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: entry points not modeled: batch(bytes[])"
+   },
+   {
+    "family": "single_use",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.51056a00.11",
+    "functions": [
+     "commitEth()",
+     "withdrawTokens()"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: batch(bytes[]); explored 6 of 7 sequences before the time limit; only 6 of 7 required sequence checks produced a result; 4 sequence check(s) inconclusive: withdrawTokens(), withdrawTokens() -> withdrawTokens(), commitEth() -> withdrawTokens() -> withdrawTokens"
+   },
+   {
+    "family": "asset_outflow",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.8f07d9d9.12",
+    "functions": [
+     "commitEth()",
+     "withdrawTokens()"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: batch(bytes[]); explored 6 of 7 sequences before the time limit; only 6 of 7 required sequence checks produced a result; 4 sequence check(s) inconclusive: withdrawTokens(), withdrawTokens() -> withdrawTokens(), commitEth() -> withdrawTokens() -> withdrawTokens"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_invariant",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.6bbec213.2",
+    "functions": [
+     "commitEth()",
+     "withdrawTokens()"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: batch(bytes[]); explored 8 of 14 sequences before the time limit; only 8 of 14 required sequence checks produced a result; 1 sequence check(s) inconclusive: commitEth() -> withdrawTokens() -> commitEth()"
+   },
+   {
+    "family": "asset_outflow",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.5cdbdffe.6",
+    "functions": [
+     "commitEth()",
+     "withdrawTokens()"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: entry points not modeled: batch(bytes[])"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.c8a072fc.4",
+    "functions": [
+     "commitEth()",
+     "withdrawTokens()"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: entry points not modeled: batch(bytes[])"
+   },
+   {
+    "family": "account_isolation",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.d48d1c92.8",
+    "functions": [
+     "commitEth()",
+     "withdrawTokens()"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: entry points not modeled: batch(bytes[])"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "llm4_invariant",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.d7e0dd2a.1",
+    "functions": [
+     "commitEth()",
+     "withdrawTokens()"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: batch(bytes[]); explored 7 of 14 sequences before the time limit; only 7 of 14 required sequence checks produced a result"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.5d629852.7",
+    "functions": [
+     "commitEth()",
+     "withdrawTokens()"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: entry points not modeled: batch(bytes[])"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.f47b45e4.9",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "llm4_invariant",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.86ca5383.0",
+    "functions": [
+     "commitEth()",
+     "withdrawTokens()"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "unchecked_call",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.9679bf8a.14",
+    "functions": [
+     "commitEth()",
+     "withdrawTokens()"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.dbee304f.15",
+    "functions": [
+     "commitEth()",
+     "withdrawTokens()"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: entry points not modeled: batch(bytes[])"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.e69bab79.3",
+    "functions": [
+     "commitEth()",
+     "withdrawTokens()"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: entry points not modeled: batch(bytes[])"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 299.13,
+   "error": null
+  },
+  "contract": "VulnerableBatchAuction",
+  "applicability_rejections": [],
+  "discovery_path": "results/propertygpt_v4_explore/B/detection/aegisns_v4_rag_glm/raw/pgpt-inc-sushiswap/discovery/discovery.json",
+  "process": {
+   "wall_s": 299.13,
+   "cpu_s": 569.78,
+   "max_rss_kb_children": 3016336
+  }
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "VulnerableBatchAuction",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 5,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.fd3eab19.10",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "commitEth credits exactly msg.value to the caller and updates totalCommitments and the contract balance consistently.",
+    "functions": [
+     "commitEth()"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "commitEth()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.45ca7d92.5",
+    "template": "llm4_transition",
+    "family": "model_proposed.asset_conservation",
+    "title": "Any increase in the caller's commitment must be backed by an increase of the contract's ether balance.",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "commitEth()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "withdrawTokens()"
+      ],
+      "status": "UNKNOWN",
+      "reason": "not run: hard per-contract time limit reached",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.51056a00.11",
+    "template": "llm4_function",
+    "family": "model_proposed.single_use",
+    "title": "A successful withdrawal zeroes the caller's commitment so it cannot be reused or withdrawn twice.",
+    "functions": [
+     "withdrawTokens()"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "withdrawTokens()"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.8f07d9d9.12",
+    "template": "llm4_function",
+    "family": "model_proposed.asset_outflow",
+    "title": "Withdrawal pays the caller exactly their committed ether and the contract balance drops by exactly that amount.",
+    "functions": [
+     "withdrawTokens()"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "withdrawTokens()"
+      ],
+      "status": "VIOLATED",
+      "reason": "a validated violating execution was found for the property",
+      "witness_steps": [
+       {
+        "function": "withdrawTokens()",
+        "args": [],
+        "caller": "0x0000000000000000000000000000000000010000"
+       }
+      ]
+     }
+    ],
+    "status": "VIOLATED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.6bbec213.2",
+    "template": "llm4_invariant",
+    "family": "model_proposed.accounting",
+    "title": "No single account's commitment can exceed totalCommitments.",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "commitEth()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.5cdbdffe.6",
+    "template": "llm4_transition",
+    "family": "model_proposed.asset_outflow",
+    "title": "Ether can leave the contract only when the caller's own commitment decreases by at least as much (refund bound).",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "commitEth()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.c8a072fc.4",
+    "template": "llm4_transition",
+    "family": "model_proposed.accounting",
+    "title": "A single call increases the caller's own commitment by at most the ether attached to that call.",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "commitEth()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.d48d1c92.8",
+    "template": "llm4_transition",
+    "family": "model_proposed.account_isolation",
+    "title": "The attacker can never alter another account's (the deployer's) commitment record.",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "commitEth()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.d7e0dd2a.1",
+    "template": "llm4_invariant",
+    "family": "model_proposed.asset_conservation",
+    "title": "The caller's recorded commitment never exceeds the ether actually held by the contract.",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "commitEth()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.5d629852.7",
+    "template": "llm4_transition",
+    "family": "model_proposed.asset_conservation",
+    "title": "The contract's ether balance never grows by more than the ether sent with the call.",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "commitEth()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.f47b45e4.9",
+    "template": "llm4_transition",
+    "family": "model_proposed.accounting",
+    "title": "totalTokens is immutable and cannot be changed by any call.",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.dbee304f.15",
+    "template": "llm4_transition",
+    "family": "model_proposed.accounting",
+    "title": "Any single call by the attacker that increases totalCommitments must also increase the contract's ether balance, blocking msg.value replay through batch's delegatecalls (e.g. an inner commitEth paired with an inner withdrawTokens).",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "commitEth()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-sushiswap.e69bab79.3",
+    "template": "llm4_transition",
+    "family": "model_proposed.accounting",
+    "title": "A single call increases totalCommitments by at most the ether attached to that call, so delegated calls cannot replay msg.value.",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "commitEth()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 59.05
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/propertygpt_v4_explore/B/detection/aegisns_v4_rag_glm/raw/pgpt-inc-sushiswap/discovery"
+ ],
+ "usage": {
+  "wall_s": 300.11,
+  "cpu_s": 571.28,
+  "max_rss_kb": 3016336,
+  "returncode": 0
+ }
+}

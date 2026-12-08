@@ -1,0 +1,68 @@
+{
+ "schema": "aegisns.phase61_repair_oracle/1",
+ "case_id": "sbh-18c0257da0",
+ "contract": "Overflow",
+ "vulnerability_class": "arithmetic",
+ "requirement": {
+  "id": "integer_overflow_1.add_no_wraparound",
+  "statement": "add(value) must not let sellerBalance wrap around: a successful add increases sellerBalance by exactly value; an addition that does not fit must revert.",
+  "formal": "for every state and value: add(value) succeeds => sellerBalance' = sellerBalance + value (integers)",
+  "functions": [
+   "add(uint256)"
+  ],
+  "variables": [
+   "sellerBalance"
+  ]
+ },
+ "justification": [
+  {
+   "kind": "dataset_documentation",
+   "ref": "sb-heists@ac0fbc21196e smartbugs-curated/0.4.x/contracts/dataset/arithmetic/integer_overflow_1.sol: DASP category directory and @vulnerable_at_lines 14"
+  },
+  {
+   "kind": "weakness_classification",
+   "ref": "SWC-101 Integer Overflow and Underflow",
+   "url": "https://swcregistry.io/docs/SWC-101"
+  },
+  {
+   "kind": "dataset_exploit_test",
+   "ref": "sb-heists@ac0fbc21196e smartbugs-curated/0.4.x/test/arithmetic/integer_overflow_1_test.js (reads sellerBalance from storage) (Hardhat): the documented exploit scenario the security tests reimplement in Foundry"
+  },
+  {
+   "kind": "origin",
+   "ref": "trailofbits/not-so-smart-contracts integer_overflow_1.sol"
+  }
+ ],
+ "legitimate_behaviour": [
+  "additions accumulate in sellerBalance",
+  "an addition reaching the maximum succeeds"
+ ],
+ "observations": [
+  {
+   "contract": "Overflow",
+   "variable": "sellerBalance"
+  }
+ ],
+ "tests": {
+  "security": "Security.t.sol",
+  "preservation": "Preservation.t.sol"
+ },
+ "authoring": {
+  "author": "AegisNS Phase 6.1 maintainers",
+  "written_from": [
+   "the justification references listed",
+   "the original (vulnerable) source"
+  ],
+  "independent_of": [
+   "AegisNS findings, discovery records and repair tasks",
+   "every repair tool's patches",
+   "reference fixes and corrected twins"
+  ],
+  "frozen_before_patch_evaluation": true
+ },
+ "review": {
+  "required": 2,
+  "reviews": [],
+  "adjudications": []
+ }
+}

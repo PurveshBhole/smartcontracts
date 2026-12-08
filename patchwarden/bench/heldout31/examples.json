@@ -1,0 +1,940 @@
+{
+ "schema": "aegisns.bench_external/1",
+ "note": "Phase 3.1 held-out set: independent benign controls and seeded faults. Evaluation-only ground truth.",
+ "examples": [
+  {
+   "id": "h31-twostepregistry",
+   "file": "sources/TwoStepRegistry.sol",
+   "main_contract": "TwoStepRegistry",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "control",
+   "variant": "benign",
+   "group": "TwoStepRegistry",
+   "description": "held-out benign control built on OpenZeppelin Ownable2Step v5.1 / Ownable v5",
+   "benign_for": [
+    "authorization",
+    "state_transition",
+    "accounting",
+    "arithmetic"
+   ],
+   "shares_dev_code": [
+    "OpenZeppelin Ownable v5 (Phase 3 vault)"
+   ],
+   "provenance": {
+    "basis": "OpenZeppelin Ownable2Step v5.1 / Ownable v5",
+    "source": "FORGE-Curated vendored openzeppelin-contracts",
+    "independent_of_aegisns": true,
+    "wrapper": "author-written, constructor/entry wiring only"
+   },
+   "labels": [
+    {
+     "family": "authorization"
+    },
+    {
+     "family": "state_transition"
+    },
+    {
+     "family": "accounting"
+    },
+    {
+     "family": "arithmetic"
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "h31-twostepregistry__auth_modifier_transferownership",
+   "file": "sources/TwoStepRegistry__auth_modifier_transferOwnership.sol",
+   "main_contract": "TwoStepRegistry",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "access_control",
+   "variant": "vulnerable",
+   "group": "TwoStepRegistry",
+   "description": "seeded fault (auth_modifier): removed `onlyOwner` in transferOwnership",
+   "seeded_defect": "any account can nominate itself and accept ownership",
+   "shares_dev_code": [
+    "OpenZeppelin Ownable v5 (Phase 3 vault)"
+   ],
+   "provenance": {
+    "basis": "OpenZeppelin Ownable2Step v5.1 / Ownable v5",
+    "operator": "auth_modifier",
+    "seed": 31,
+    "removed": "onlyOwner",
+    "mutated_line": 112
+   },
+   "labels": [
+    {
+     "family": "access_control",
+     "category": "access_control"
+    }
+   ],
+   "annotations": [
+    {
+     "id": "h31-twostepregistry__auth_modifier_transferownership:defect",
+     "kind": "requirement",
+     "defect": true,
+     "expressible": true,
+     "category": "access_control",
+     "lines": [
+      112
+     ],
+     "statement": "any account can nominate itself and accept ownership",
+     "label_source": "seeded_fault"
+    }
+   ]
+  },
+  {
+   "id": "h31-twostepregistry__auth_modifier_setvalue",
+   "file": "sources/TwoStepRegistry__auth_modifier_setValue.sol",
+   "main_contract": "TwoStepRegistry",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "access_control",
+   "variant": "vulnerable",
+   "group": "TwoStepRegistry",
+   "description": "seeded fault (auth_modifier): removed `onlyOwner` in setValue",
+   "seeded_defect": "any account can set the owner-only value",
+   "shares_dev_code": [
+    "OpenZeppelin Ownable v5 (Phase 3 vault)"
+   ],
+   "provenance": {
+    "basis": "OpenZeppelin Ownable2Step v5.1 / Ownable v5",
+    "operator": "auth_modifier",
+    "seed": 31,
+    "removed": "onlyOwner",
+    "mutated_line": 203
+   },
+   "labels": [
+    {
+     "family": "access_control",
+     "category": "access_control"
+    }
+   ],
+   "annotations": [
+    {
+     "id": "h31-twostepregistry__auth_modifier_setvalue:defect",
+     "kind": "requirement",
+     "defect": true,
+     "expressible": true,
+     "category": "access_control",
+     "lines": [
+      203
+     ],
+     "statement": "any account can set the owner-only value",
+     "label_source": "seeded_fault"
+    }
+   ]
+  },
+  {
+   "id": "h31-roleregistry",
+   "file": "sources/RoleRegistry.sol",
+   "main_contract": "RoleRegistry",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "control",
+   "variant": "benign",
+   "group": "RoleRegistry",
+   "description": "held-out benign control built on OpenZeppelin AccessControl v5.4",
+   "benign_for": [
+    "authorization",
+    "arithmetic"
+   ],
+   "shares_dev_code": [],
+   "provenance": {
+    "basis": "OpenZeppelin AccessControl v5.4",
+    "source": "FORGE-Curated vendored openzeppelin-contracts",
+    "independent_of_aegisns": true,
+    "wrapper": "author-written, constructor/entry wiring only"
+   },
+   "labels": [
+    {
+     "family": "authorization"
+    },
+    {
+     "family": "arithmetic"
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "h31-roleregistry__auth_modifier_bump",
+   "file": "sources/RoleRegistry__auth_modifier_bump.sol",
+   "main_contract": "RoleRegistry",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "access_control",
+   "variant": "vulnerable",
+   "group": "RoleRegistry",
+   "description": "seeded fault (auth_modifier): removed `onlyRole(OPERATOR_ROLE)` in bump",
+   "seeded_defect": "any account can act without OPERATOR_ROLE",
+   "shares_dev_code": [],
+   "provenance": {
+    "basis": "OpenZeppelin AccessControl v5.4",
+    "operator": "auth_modifier",
+    "seed": 31,
+    "removed": "onlyRole(OPERATOR_ROLE)",
+    "mutated_line": 393
+   },
+   "labels": [
+    {
+     "family": "access_control",
+     "category": "access_control"
+    }
+   ],
+   "annotations": [
+    {
+     "id": "h31-roleregistry__auth_modifier_bump:defect",
+     "kind": "requirement",
+     "defect": true,
+     "expressible": true,
+     "category": "access_control",
+     "lines": [
+      393
+     ],
+     "statement": "any account can act without OPERATOR_ROLE",
+     "label_source": "seeded_fault"
+    }
+   ]
+  },
+  {
+   "id": "h31-pausablecounter",
+   "file": "sources/PausableCounter.sol",
+   "main_contract": "PausableCounter",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "control",
+   "variant": "benign",
+   "group": "PausableCounter",
+   "description": "held-out benign control built on OpenZeppelin Pausable v5.3 + Ownable v5",
+   "benign_for": [
+    "authorization",
+    "state_transition",
+    "arithmetic",
+    "accounting"
+   ],
+   "shares_dev_code": [
+    "OpenZeppelin Ownable v5 (Phase 3 vault)"
+   ],
+   "provenance": {
+    "basis": "OpenZeppelin Pausable v5.3 + Ownable v5",
+    "source": "FORGE-Curated vendored openzeppelin-contracts",
+    "independent_of_aegisns": true,
+    "wrapper": "author-written, constructor/entry wiring only"
+   },
+   "labels": [
+    {
+     "family": "authorization"
+    },
+    {
+     "family": "state_transition"
+    },
+    {
+     "family": "arithmetic"
+    },
+    {
+     "family": "accounting"
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "h31-pausablecounter__auth_modifier_renounceownership",
+   "file": "sources/PausableCounter__auth_modifier_renounceOwnership.sol",
+   "main_contract": "PausableCounter",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "access_control",
+   "variant": "vulnerable",
+   "group": "PausableCounter",
+   "description": "seeded fault (auth_modifier): removed `onlyOwner` in renounceOwnership",
+   "seeded_defect": "any account can renounce ownership: the owner-only pause control is lost",
+   "shares_dev_code": [
+    "OpenZeppelin Ownable v5 (Phase 3 vault)"
+   ],
+   "provenance": {
+    "basis": "OpenZeppelin Pausable v5.3 + Ownable v5",
+    "operator": "auth_modifier",
+    "seed": 31,
+    "removed": "onlyOwner",
+    "mutated_line": 104
+   },
+   "labels": [
+    {
+     "family": "access_control",
+     "category": "access_control"
+    }
+   ],
+   "annotations": [
+    {
+     "id": "h31-pausablecounter__auth_modifier_renounceownership:defect",
+     "kind": "requirement",
+     "defect": true,
+     "expressible": true,
+     "category": "access_control",
+     "lines": [
+      104
+     ],
+     "statement": "any account can renounce ownership: the owner-only pause control is lost",
+     "label_source": "seeded_fault"
+    }
+   ]
+  },
+  {
+   "id": "h31-pausablecounter__auth_modifier_transferownership",
+   "file": "sources/PausableCounter__auth_modifier_transferOwnership.sol",
+   "main_contract": "PausableCounter",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "access_control",
+   "variant": "vulnerable",
+   "group": "PausableCounter",
+   "description": "seeded fault (auth_modifier): removed `onlyOwner` in transferOwnership",
+   "seeded_defect": "any account can take ownership",
+   "shares_dev_code": [
+    "OpenZeppelin Ownable v5 (Phase 3 vault)"
+   ],
+   "provenance": {
+    "basis": "OpenZeppelin Pausable v5.3 + Ownable v5",
+    "operator": "auth_modifier",
+    "seed": 31,
+    "removed": "onlyOwner",
+    "mutated_line": 112
+   },
+   "labels": [
+    {
+     "family": "access_control",
+     "category": "access_control"
+    }
+   ],
+   "annotations": [
+    {
+     "id": "h31-pausablecounter__auth_modifier_transferownership:defect",
+     "kind": "requirement",
+     "defect": true,
+     "expressible": true,
+     "category": "access_control",
+     "lines": [
+      112
+     ],
+     "statement": "any account can take ownership",
+     "label_source": "seeded_fault"
+    }
+   ]
+  },
+  {
+   "id": "h31-pausablecounter__pause_modifier_hit",
+   "file": "sources/PausableCounter__pause_modifier_hit.sol",
+   "main_contract": "PausableCounter",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "state_transition",
+   "variant": "vulnerable",
+   "group": "PausableCounter",
+   "description": "seeded fault (pause_modifier): removed `whenNotPaused` in hit",
+   "seeded_defect": "hit() advances counters while paused, violating the paused-state requirement",
+   "shares_dev_code": [
+    "OpenZeppelin Ownable v5 (Phase 3 vault)"
+   ],
+   "provenance": {
+    "basis": "OpenZeppelin Pausable v5.3 + Ownable v5",
+    "operator": "pause_modifier",
+    "seed": 31,
+    "removed": "whenNotPaused",
+    "mutated_line": 257
+   },
+   "labels": [
+    {
+     "family": "state_transition",
+     "category": "state_transition"
+    }
+   ],
+   "annotations": [
+    {
+     "id": "h31-pausablecounter__pause_modifier_hit:defect",
+     "kind": "requirement",
+     "defect": true,
+     "expressible": true,
+     "category": "state_transition",
+     "lines": [
+      257
+     ],
+     "statement": "hit() advances counters while paused, violating the paused-state requirement",
+     "label_source": "seeded_fault"
+    }
+   ]
+  },
+  {
+   "id": "h31-vesting",
+   "file": "sources/Vesting.sol",
+   "main_contract": "Vesting",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "control",
+   "variant": "benign",
+   "group": "Vesting",
+   "description": "held-out benign control built on OpenZeppelin VestingWallet v5.3 + Ownable v5",
+   "benign_for": [
+    "authorization",
+    "asset_outflow",
+    "accounting",
+    "arithmetic"
+   ],
+   "shares_dev_code": [
+    "OpenZeppelin Ownable v5 (Phase 3 vault)"
+   ],
+   "provenance": {
+    "basis": "OpenZeppelin VestingWallet v5.3 + Ownable v5",
+    "source": "FORGE-Curated vendored openzeppelin-contracts",
+    "independent_of_aegisns": true,
+    "wrapper": "author-written, constructor/entry wiring only"
+   },
+   "labels": [
+    {
+     "family": "authorization"
+    },
+    {
+     "family": "asset_outflow"
+    },
+    {
+     "family": "accounting"
+    },
+    {
+     "family": "arithmetic"
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "h31-vesting__auth_modifier_renounceownership",
+   "file": "sources/Vesting__auth_modifier_renounceOwnership.sol",
+   "main_contract": "Vesting",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "access_control",
+   "variant": "vulnerable",
+   "group": "Vesting",
+   "description": "seeded fault (auth_modifier): removed `onlyOwner` in renounceOwnership",
+   "seeded_defect": "any account can renounce ownership: vested ether is then released to address(0)",
+   "shares_dev_code": [
+    "OpenZeppelin Ownable v5 (Phase 3 vault)"
+   ],
+   "provenance": {
+    "basis": "OpenZeppelin VestingWallet v5.3 + Ownable v5",
+    "operator": "auth_modifier",
+    "seed": 31,
+    "removed": "onlyOwner",
+    "mutated_line": 375
+   },
+   "labels": [
+    {
+     "family": "access_control",
+     "category": "access_control"
+    }
+   ],
+   "annotations": [
+    {
+     "id": "h31-vesting__auth_modifier_renounceownership:defect",
+     "kind": "requirement",
+     "defect": true,
+     "expressible": true,
+     "category": "access_control",
+     "lines": [
+      375
+     ],
+     "statement": "any account can renounce ownership: vested ether is then released to address(0)",
+     "label_source": "seeded_fault"
+    }
+   ]
+  },
+  {
+   "id": "h31-vesting__auth_modifier_transferownership",
+   "file": "sources/Vesting__auth_modifier_transferOwnership.sol",
+   "main_contract": "Vesting",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "access_control",
+   "variant": "vulnerable",
+   "group": "Vesting",
+   "description": "seeded fault (auth_modifier): removed `onlyOwner` in transferOwnership",
+   "seeded_defect": "any account can become the beneficiary and take the vested ether",
+   "shares_dev_code": [
+    "OpenZeppelin Ownable v5 (Phase 3 vault)"
+   ],
+   "provenance": {
+    "basis": "OpenZeppelin VestingWallet v5.3 + Ownable v5",
+    "operator": "auth_modifier",
+    "seed": 31,
+    "removed": "onlyOwner",
+    "mutated_line": 383
+   },
+   "labels": [
+    {
+     "family": "access_control",
+     "category": "access_control"
+    }
+   ],
+   "annotations": [
+    {
+     "id": "h31-vesting__auth_modifier_transferownership:defect",
+     "kind": "requirement",
+     "defect": true,
+     "expressible": true,
+     "category": "access_control",
+     "lines": [
+      383
+     ],
+     "statement": "any account can become the beneficiary and take the vested ether",
+     "label_source": "seeded_fault"
+    }
+   ]
+  },
+  {
+   "id": "h31-paymentescrow",
+   "file": "sources/PaymentEscrow.sol",
+   "main_contract": "PaymentEscrow",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "control",
+   "variant": "benign",
+   "group": "PaymentEscrow",
+   "description": "held-out benign control built on OpenZeppelin Escrow v4.7 + Ownable v4.9",
+   "benign_for": [
+    "authorization",
+    "asset_outflow",
+    "accounting",
+    "arithmetic"
+   ],
+   "shares_dev_code": [],
+   "provenance": {
+    "basis": "OpenZeppelin Escrow v4.7 + Ownable v4.9",
+    "source": "FORGE-Curated vendored openzeppelin-contracts",
+    "independent_of_aegisns": true,
+    "wrapper": "author-written, constructor/entry wiring only"
+   },
+   "labels": [
+    {
+     "family": "authorization"
+    },
+    {
+     "family": "asset_outflow"
+    },
+    {
+     "family": "accounting"
+    },
+    {
+     "family": "arithmetic"
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "h31-paymentescrow__auth_modifier_transferownership",
+   "file": "sources/PaymentEscrow__auth_modifier_transferOwnership.sol",
+   "main_contract": "PaymentEscrow",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "access_control",
+   "variant": "vulnerable",
+   "group": "PaymentEscrow",
+   "description": "seeded fault (auth_modifier): removed `onlyOwner` in transferOwnership",
+   "seeded_defect": "any account can take ownership and then withdraw every payee's deposit to the payee at will or block withdrawals",
+   "shares_dev_code": [],
+   "provenance": {
+    "basis": "OpenZeppelin Escrow v4.7 + Ownable v4.9",
+    "operator": "auth_modifier",
+    "seed": 31,
+    "removed": "onlyOwner",
+    "mutated_line": 337
+   },
+   "labels": [
+    {
+     "family": "access_control",
+     "category": "access_control"
+    }
+   ],
+   "annotations": [
+    {
+     "id": "h31-paymentescrow__auth_modifier_transferownership:defect",
+     "kind": "requirement",
+     "defect": true,
+     "expressible": true,
+     "category": "access_control",
+     "lines": [
+      337
+     ],
+     "statement": "any account can take ownership and then withdraw every payee's deposit to the payee at will or block withdrawals",
+     "label_source": "seeded_fault"
+    }
+   ]
+  },
+  {
+   "id": "h31-refunds",
+   "file": "sources/Refunds.sol",
+   "main_contract": "Refunds",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "control",
+   "variant": "benign",
+   "group": "Refunds",
+   "description": "held-out benign control built on OpenZeppelin RefundEscrow v4.4 + Escrow v4.7 + Ownable v4.9",
+   "benign_for": [
+    "authorization",
+    "asset_outflow",
+    "accounting",
+    "state_transition",
+    "arithmetic"
+   ],
+   "shares_dev_code": [],
+   "provenance": {
+    "basis": "OpenZeppelin RefundEscrow v4.4 + Escrow v4.7 + Ownable v4.9",
+    "source": "FORGE-Curated vendored openzeppelin-contracts",
+    "independent_of_aegisns": true,
+    "wrapper": "author-written, constructor/entry wiring only"
+   },
+   "labels": [
+    {
+     "family": "authorization"
+    },
+    {
+     "family": "asset_outflow"
+    },
+    {
+     "family": "accounting"
+    },
+    {
+     "family": "state_transition"
+    },
+    {
+     "family": "arithmetic"
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "h31-refunds__auth_modifier_close",
+   "file": "sources/Refunds__auth_modifier_close.sol",
+   "main_contract": "Refunds",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "access_control",
+   "variant": "vulnerable",
+   "group": "Refunds",
+   "description": "seeded fault (auth_modifier): removed `onlyOwner` in close",
+   "seeded_defect": "any account can close the escrow: refunds become impossible and the beneficiary can take every deposit",
+   "shares_dev_code": [],
+   "provenance": {
+    "basis": "OpenZeppelin RefundEscrow v4.4 + Escrow v4.7 + Ownable v4.9",
+    "operator": "auth_modifier",
+    "seed": 31,
+    "removed": "onlyOwner",
+    "mutated_line": 506
+   },
+   "labels": [
+    {
+     "family": "access_control",
+     "category": "access_control"
+    }
+   ],
+   "annotations": [
+    {
+     "id": "h31-refunds__auth_modifier_close:defect",
+     "kind": "requirement",
+     "defect": true,
+     "expressible": true,
+     "category": "access_control",
+     "lines": [
+      506
+     ],
+     "statement": "any account can close the escrow: refunds become impossible and the beneficiary can take every deposit",
+     "label_source": "seeded_fault"
+    }
+   ]
+  },
+  {
+   "id": "h31-refunds__state_require_enablerefunds",
+   "file": "sources/Refunds__state_require_enableRefunds.sol",
+   "main_contract": "Refunds",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "state_transition",
+   "variant": "vulnerable",
+   "group": "Refunds",
+   "description": "seeded fault (state_require): removed `require(state() == State.Active, \"RefundEscrow: can only enable refunds while active\");` in enableRefunds",
+   "seeded_defect": "the owner can leave the terminal Closed state (Closed -> Refunding); privileged, but the state machine is broken",
+   "shares_dev_code": [],
+   "provenance": {
+    "basis": "OpenZeppelin RefundEscrow v4.4 + Escrow v4.7 + Ownable v4.9",
+    "operator": "state_require",
+    "seed": 31,
+    "removed": "require(state() == State.Active, \"RefundEscrow: can only enable refunds while active\");",
+    "mutated_line": 516
+   },
+   "labels": [
+    {
+     "family": "state_transition",
+     "category": "state_transition"
+    }
+   ],
+   "annotations": [
+    {
+     "id": "h31-refunds__state_require_enablerefunds:defect",
+     "kind": "requirement",
+     "defect": true,
+     "expressible": true,
+     "category": "state_transition",
+     "lines": [
+      515
+     ],
+     "statement": "the owner can leave the terminal Closed state (Closed -> Refunding); privileged, but the state machine is broken",
+     "label_source": "seeded_fault"
+    }
+   ]
+  },
+  {
+   "id": "h31-refunds__state_require_beneficiarywithdraw",
+   "file": "sources/Refunds__state_require_beneficiaryWithdraw.sol",
+   "main_contract": "Refunds",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "state_transition",
+   "variant": "vulnerable",
+   "group": "Refunds",
+   "description": "seeded fault (state_require): removed `require(state() == State.Closed, \"RefundEscrow: beneficiary can only withdraw while closed\");` in beneficiaryWithdraw",
+   "seeded_defect": "the beneficiary withdraws while Active or Refunding: refundees lose their deposits",
+   "shares_dev_code": [],
+   "provenance": {
+    "basis": "OpenZeppelin RefundEscrow v4.4 + Escrow v4.7 + Ownable v4.9",
+    "operator": "state_require",
+    "seed": 31,
+    "removed": "require(state() == State.Closed, \"RefundEscrow: beneficiary can only withdraw while closed\");",
+    "mutated_line": 525
+   },
+   "labels": [
+    {
+     "family": "state_transition",
+     "category": "state_transition"
+    }
+   ],
+   "annotations": [
+    {
+     "id": "h31-refunds__state_require_beneficiarywithdraw:defect",
+     "kind": "requirement",
+     "defect": true,
+     "expressible": true,
+     "category": "state_transition",
+     "lines": [
+      524
+     ],
+     "statement": "the beneficiary withdraws while Active or Refunding: refundees lose their deposits",
+     "label_source": "seeded_fault"
+    }
+   ]
+  },
+  {
+   "id": "h31-splitter",
+   "file": "sources/Splitter.sol",
+   "main_contract": "Splitter",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "control",
+   "variant": "benign",
+   "group": "Splitter",
+   "description": "held-out benign control built on OpenZeppelin PaymentSplitter v4.8",
+   "benign_for": [
+    "asset_outflow",
+    "accounting",
+    "arithmetic"
+   ],
+   "shares_dev_code": [],
+   "provenance": {
+    "basis": "OpenZeppelin PaymentSplitter v4.8",
+    "source": "FORGE-Curated vendored openzeppelin-contracts",
+    "independent_of_aegisns": true,
+    "wrapper": "author-written, constructor/entry wiring only"
+   },
+   "labels": [
+    {
+     "family": "asset_outflow"
+    },
+    {
+     "family": "accounting"
+    },
+    {
+     "family": "arithmetic"
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "h31-burntoken",
+   "file": "sources/BurnToken.sol",
+   "main_contract": "BurnToken",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "control",
+   "variant": "benign",
+   "group": "BurnToken",
+   "description": "held-out benign control built on OpenZeppelin ERC20 + ERC20Burnable v4.9",
+   "benign_for": [
+    "authorization",
+    "accounting",
+    "arithmetic",
+    "asset_conservation"
+   ],
+   "shares_dev_code": [
+    "ERC20 design (Phase 3 benign token, OpenZeppelin v5)"
+   ],
+   "provenance": {
+    "basis": "OpenZeppelin ERC20 + ERC20Burnable v4.9",
+    "source": "FORGE-Curated vendored openzeppelin-contracts",
+    "independent_of_aegisns": true,
+    "wrapper": "author-written, constructor/entry wiring only"
+   },
+   "labels": [
+    {
+     "family": "authorization"
+    },
+    {
+     "family": "accounting"
+    },
+    {
+     "family": "arithmetic"
+    },
+    {
+     "family": "asset_conservation"
+    }
+   ],
+   "annotations": []
+  },
+  {
+   "id": "h31-burntoken__balance_check__transfer",
+   "file": "sources/BurnToken__balance_check__transfer.sol",
+   "main_contract": "BurnToken",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "arithmetic",
+   "variant": "vulnerable",
+   "group": "BurnToken",
+   "description": "seeded fault (balance_check): removed `require(fromBalance >= amount, \"ERC20: transfer amount exceeds balance\");` in _transfer",
+   "seeded_defect": "transfer debits without the balance check inside unchecked: the sender balance wraps and tokens are created",
+   "shares_dev_code": [
+    "ERC20 design (Phase 3 benign token, OpenZeppelin v5)"
+   ],
+   "provenance": {
+    "basis": "OpenZeppelin ERC20 + ERC20Burnable v4.9",
+    "operator": "balance_check",
+    "seed": 31,
+    "removed": "require(fromBalance >= amount, \"ERC20: transfer amount exceeds balance\");",
+    "mutated_line": 355
+   },
+   "labels": [
+    {
+     "family": "arithmetic",
+     "category": "arithmetic"
+    }
+   ],
+   "annotations": [
+    {
+     "id": "h31-burntoken__balance_check__transfer:defect",
+     "kind": "requirement",
+     "defect": true,
+     "expressible": true,
+     "category": "arithmetic",
+     "lines": [
+      357
+     ],
+     "statement": "transfer debits without the balance check inside unchecked: the sender balance wraps and tokens are created",
+     "label_source": "seeded_fault"
+    }
+   ]
+  },
+  {
+   "id": "h31-burntoken__balance_check__burn",
+   "file": "sources/BurnToken__balance_check__burn.sol",
+   "main_contract": "BurnToken",
+   "solc": "0.8.28",
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "evm_version": "shanghai",
+   "family": "arithmetic",
+   "variant": "vulnerable",
+   "group": "BurnToken",
+   "description": "seeded fault (balance_check): removed `require(accountBalance >= amount, \"ERC20: burn amount exceeds balance\");` in _burn",
+   "seeded_defect": "burn debits without the balance check inside unchecked: the balance and the total supply wrap",
+   "shares_dev_code": [
+    "ERC20 design (Phase 3 benign token, OpenZeppelin v5)"
+   ],
+   "provenance": {
+    "basis": "OpenZeppelin ERC20 + ERC20Burnable v4.9",
+    "operator": "balance_check",
+    "seed": 31,
+    "removed": "require(accountBalance >= amount, \"ERC20: burn amount exceeds balance\");",
+    "mutated_line": 409
+   },
+   "labels": [
+    {
+     "family": "arithmetic",
+     "category": "arithmetic"
+    }
+   ],
+   "annotations": [
+    {
+     "id": "h31-burntoken__balance_check__burn:defect",
+     "kind": "requirement",
+     "defect": true,
+     "expressible": true,
+     "category": "arithmetic",
+     "lines": [
+      411
+     ],
+     "statement": "burn debits without the balance check inside unchecked: the balance and the total supply wrap",
+     "label_source": "seeded_fault"
+    }
+   ]
+  }
+ ]
+}

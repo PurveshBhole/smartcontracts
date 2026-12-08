@@ -1,0 +1,1142 @@
+{
+ "schema": "aegisns.pgpt_v4_proposal/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4_rag_gemma.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-templedao",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "in-11c19f476b7a",
+  "files": [
+   [
+    "Target.sol",
+    "cf02ec9688f12b53ff907e38717aea1701abc54288fb3357448900575b56e34e"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "SimpleStakeMigration"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T11:35:10Z",
+ "arm": "aegisns_v4_rag_gemma",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "gemma4:31b",
+  "digest_listed": "221b330d11a8",
+  "modified_at_listed": "2026-04-02T09:00:00-08:00",
+  "parameters_listed": "32682372656 (BF16)",
+  "context_length_listed": 262144,
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 131072,
+   "num_predict": 65536
+  },
+  "seed": "0 for the first call of every arm on every unit; call n uses seed n-1",
+  "request_timeout_s": 1200.0,
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "retrieval": true,
+ "knowledge_base": {
+  "commit": "24a80982a6d3d69ad70a114490847d4cccc0609e",
+  "files": {
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality.csv": "ca068d2c90203400788b5a6fe54923acbfab5dc11b60b78a79df96045775beae",
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality_responses.csv": "ca09bd3764eb7607d685f430c197633df27be55082f1f16f8962e21318b6bce8"
+  }
+ },
+ "served_listing": {
+  "digest": "221b330d11a8",
+  "modified_at": "2026-04-02T09:00:00-08:00",
+  "matches_preregistered": true
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties_v4/1",
+  "unit": "pgpt-inc-templedao",
+  "contract": "SimpleStakeMigration",
+  "view": {
+   "contract": "SimpleStakeMigration",
+   "entry_points": [
+    {
+     "signature": "migrateStake(address,uint256)",
+     "params": [
+      "oldStaking",
+      "amount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "simulateOldStake(address,uint256)",
+     "params": [
+      "staker",
+      "amount"
+     ],
+     "payable": false
+    }
+   ],
+   "variables": [
+    {
+     "name": "balances",
+     "type": "mapping(address => uint256)"
+    },
+    {
+     "name": "oldBalances",
+     "type": "mapping(address => uint256)"
+    }
+   ],
+   "views": [
+    "balances(address key0) returns uint256 [public variable]",
+    "oldBalances(address key0) returns uint256 [public variable]"
+   ]
+  },
+  "calls": [
+   {
+    "purpose": "select",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 0eb68841d30aa2911e55affc6c9e12958798d0946ef54a50649f98b7ceb2d9e9, 53814 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\"selected\": [\n    {\n        \"id\": \"kb557\",\n        \"reason\": \"The contract manages a migration of balances from an 'old' state to a 'new' state. The idea of ensuring that all issued balances (shares/new balances) are backed by the source (old balances) is directly applicable to verifying the solvency of the migration.\"\n    },\n    {\n        \"id\": \"kb030\",\n        \"reason\": \"The migrateStake function allows users to migrate amounts. Verifying the additivity of these migrations (migrating x then y is the same as migrating x+y) is a standard way to check for rounding errors or state update bugs.\"\n    },\n    {\n        \"id\": \"kb201\",\n        \"reason\": \"This rule verifies that balances are correctly updated after a deposit-like operation. In SimpleStakeMigration, migrateStake acts as a transfer from oldBalances to balances, and this pattern helps verify the correctness of the balance updates.\"\n    },\n    {\n        \"id\": \"kb224\",\n        \"reason\": \"This rule checks that the reduction in balance is proportional to the amount processed. This is useful for verifying that migrateStake correctly deducts exactly the 'amount' from oldBalances and adds exactly the 'amount' to balances.\"\n    },\n    {\n        \"id\": \"kb095\",\n        \"reason\": \"The 'zero characteristic' check (verifying that zero input leads to zero state change) is a fundamental edge-case test for functions like migrateStake.\"\n    }\n]}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "select",
+     "call": 1,
+     "seed": 0,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "fb6d62100329f426f19fdb13341ebdb2c45466842c43bbf9228a225068d396b8",
+     "started_utc": "2026-12-04T11:35:05Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T11:35:05Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.945
+      }
+     ],
+     "wall_s": 1.945,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 13870,
+      "output_tokens": 347,
+      "total_duration_s": 1.7326,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 1419,
+     "thinking_chars": 0,
+     "content_sha256": "9781b923abce71e49d669609479ba993d035b623edfee62d13b4ee7b40744a4d",
+     "outcome": "ok"
+    }
+   },
+   {
+    "purpose": "propose",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 94c0771ab77610d497fed2c70da56f41dc8d11c2090f9f802725defff9fbfdfc, 11758 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Total balance conservation\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"true\" \n    },\n    {\n      \"title\": \"Migrate stake updates balances correctly\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"migrateStake(address,uint256)\",\n      \"require\": \"pre.oldBalances[arg.oldStaking] >= arg.amount\",\n      \"ensure\": \"post.balances[caller] == pre.balances[caller] + arg.amount && post.oldBalances[arg.oldStaking] == pre.oldBalances[arg.oldStaking] - arg.amount\"\n    },\n    {\n      \"title\": \"Simulate old stake updates balances correctly\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"simulateOldStake(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.oldBalances[arg.staker] == pre.oldBalances[arg.staker] + arg.amount\"\n    },\n    {\n      \"title\": \"Migrate stake does not affect other users' balances\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"migrateStake(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"forall address user. (user != caller) => (post.balances[user] == pre.balances[user])\"\n    },\n    {\n      \"title\": \"Simulate old stake does not affect other users' balances\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"simulateOldStake(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"forall address user. (user != arg.staker) => (post.oldBalances[user] == pre.oldBalances[user])\"\n    },\n    {\n      \"title\": \"Old balances cannot be migrated without sufficient funds\",\n      \"family\": \"arithmetic\",\n      \"kind\": \"function\",\n      \"function\": \"migrateStake(address,uint256)\",\n      \"require\": \"pre.oldBalances[arg.oldStaking] < arg.amount\",\n      \"ensure\": \"post.balances[caller] == pre.balances[caller] && post.oldBalances[arg.oldStaking] == pre.oldBalances[arg.oldStaking]\"\n    },\n    {\n      \"title\": \"Sum of balances is conserved during migration\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"transition\",\n      \"require\": \"true\",\n      \"ensure\": \"post.balances[caller] + post.oldBalances[arg.oldStaking] == pre.balances[caller] + pre.oldBalances[arg.oldStaking]\"\n    },\n    {\n      \"title\": \"Balances only increase via migrateStake\",\n      \"family\": \"accounting\",\n      \"kind\": \"transition\",\n      \"require\": \"true\",\n      \"ensure\": \"post.balances[caller] >= pre.balances[caller]\"\n    },\n    {\n      \"title\": \"Old balances only decrease via migrateStake\",\n      \"family\": \"accounting\",\n      \"kind\": \"transition\",\n      \"require\": \"true\",\n      \"ensure\": \"post.oldBalances[arg.oldStaking] <= pre.oldBalances[arg.oldStaking] || (post.oldBalances[arg.staker] >= pre.oldBalances[arg.staker])\"\n    },\n    {\n      \"title\": \"No unauthorized balance creation\",\n      \"family\": \"accounting\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"true\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "propose",
+     "call": 2,
+     "seed": 1,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 1
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "d3a168fa0edd4a98a2fccde3afb59004067a45366c6f9f1662e62efb4b35659e",
+     "started_utc": "2026-12-04T11:35:07Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T11:35:07Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 2.28
+      }
+     ],
+     "wall_s": 2.281,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 2976,
+      "output_tokens": 886,
+      "total_duration_s": 2.0878,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 2935,
+     "thinking_chars": 0,
+     "content_sha256": "f963c56df6a8c463e4b72da423706fbbcdba44326049bfa96b42c50f211571a0",
+     "outcome": "ok"
+    },
+    "round": 0,
+    "accepted": 5,
+    "errors": [
+     "Migrate stake does not affect other users' balances: assignment is not allowed in expressions: 'forall address user. (user != caller) => (post.balances[user] == at0.balances[user])'",
+     "Simulate old stake does not affect other users' balances: assignment is not allowed in expressions: 'forall address user. (user != s0.staker) => (post.oldBalances[user] == at0.oldBalances[user])'",
+     "Sum of balances is conserved during migration: a transition holds for every entry point: it may not reference arguments (arg.*)",
+     "Old balances only decrease via migrateStake: a transition holds for every entry point: it may not reference arguments (arg.*)"
+    ]
+   },
+   {
+    "purpose": "repair",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 94c0771ab77610d497fed2c70da56f41dc8d11c2090f9f802725defff9fbfdfc, 11758 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 f963c56df6a8c463e4b72da423706fbbcdba44326049bfa96b42c50f211571a0, 2935 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 a7b3d31a201707da9d161cabf36703507c0f080673b3664302f1dc383aea0a38, 2059 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Migrate stake does not affect other users' balances\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"migrateStake(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.balances[deployer] == pre.balances[deployer]\"\n    },\n    {\n      \"title\": \"Simulate old stake does not affect other users' balances\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"simulateOldStake(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.balances[deployer] == pre.balances[deployer]\"\n    },\n    {\n      \"title\": \"Sum of balances is conserved during migration\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"function\",\n      \"function\": \"migrateStake(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.balances[caller] + post.oldBalances[arg.oldStaking] == pre.balances[caller] + pre.oldBalances[arg.oldStaking]\"\n    },\n    {\n      \"title\": \"Old balances only decrease via migrateStake\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"migrateStake(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.oldBalances[arg.oldStaking] <= pre.oldBalances[arg.oldStaking]\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "repair",
+     "call": 3,
+     "seed": 2,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 2
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "34793336b28932c21e691768238ff6f66a01993dd5e03b40d4754d023fac47f8",
+     "started_utc": "2026-12-04T11:35:09Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T11:35:09Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.156
+      }
+     ],
+     "wall_s": 1.156,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 4416,
+      "output_tokens": 386,
+      "total_duration_s": 0.9413,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 1268,
+     "thinking_chars": 0,
+     "content_sha256": "a933d7c83783d592172df2bcc52985bd8caba3b0678245d04251164c40865c03",
+     "outcome": "ok"
+    },
+    "round": 1,
+    "accepted": 9,
+    "errors": []
+   }
+  ],
+  "accepted": [
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.0",
+    "title": "Total balance conservation",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "migrateStake(address,uint256)",
+      "simulateOldStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "true",
+     "observes": [],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "Total balance conservation",
+       "family": "asset_conservation",
+       "kind": "invariant",
+       "invariant": "true"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.1",
+    "title": "Migrate stake updates balances correctly",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "migrateStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "migrateStake(address,uint256)",
+     "require": "pre.oldBalances[arg.oldStaking] >= arg.amount",
+     "ensure": "post.balances[caller] == pre.balances[caller] + arg.amount && post.oldBalances[arg.oldStaking] == pre.oldBalances[arg.oldStaking] - arg.amount",
+     "observes": [
+      "balances",
+      "oldBalances"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "Migrate stake updates balances correctly",
+       "family": "accounting",
+       "kind": "function",
+       "function": "migrateStake(address,uint256)",
+       "require": "pre.oldBalances[arg.oldStaking] >= arg.amount",
+       "ensure": "post.balances[caller] == pre.balances[caller] + arg.amount && post.oldBalances[arg.oldStaking] == pre.oldBalances[arg.oldStaking] - arg.amount"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "migrateStake(address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.2",
+    "title": "Simulate old stake updates balances correctly",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "simulateOldStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "simulateOldStake(address,uint256)",
+     "require": "true",
+     "ensure": "post.oldBalances[arg.staker] == pre.oldBalances[arg.staker] + arg.amount",
+     "observes": [
+      "oldBalances"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "Simulate old stake updates balances correctly",
+       "family": "accounting",
+       "kind": "function",
+       "function": "simulateOldStake(address,uint256)",
+       "require": "true",
+       "ensure": "post.oldBalances[arg.staker] == pre.oldBalances[arg.staker] + arg.amount"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "simulateOldStake(address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.5",
+    "title": "Old balances cannot be migrated without sufficient funds",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "migrateStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "migrateStake(address,uint256)",
+     "require": "pre.oldBalances[arg.oldStaking] < arg.amount",
+     "ensure": "post.balances[caller] == pre.balances[caller] && post.oldBalances[arg.oldStaking] == pre.oldBalances[arg.oldStaking]",
+     "observes": [
+      "balances",
+      "oldBalances"
+     ],
+     "declared_family": "arithmetic"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "arithmetic",
+      "raw": {
+       "title": "Old balances cannot be migrated without sufficient funds",
+       "family": "arithmetic",
+       "kind": "function",
+       "function": "migrateStake(address,uint256)",
+       "require": "pre.oldBalances[arg.oldStaking] < arg.amount",
+       "ensure": "post.balances[caller] == pre.balances[caller] && post.oldBalances[arg.oldStaking] == pre.oldBalances[arg.oldStaking]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "migrateStake(address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.7",
+    "title": "Balances only increase via migrateStake",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "migrateStake(address,uint256)",
+      "simulateOldStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.balances[caller] >= pre.balances[caller]",
+     "observes": [
+      "balances"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "Balances only increase via migrateStake",
+       "family": "accounting",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.balances[caller] >= pre.balances[caller]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.10",
+    "title": "Migrate stake does not affect other users' balances",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "migrateStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "migrateStake(address,uint256)",
+     "require": "true",
+     "ensure": "post.balances[deployer] == pre.balances[deployer]",
+     "observes": [
+      "balances"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "account_isolation",
+      "raw": {
+       "title": "Migrate stake does not affect other users' balances",
+       "family": "account_isolation",
+       "kind": "function",
+       "function": "migrateStake(address,uint256)",
+       "require": "true",
+       "ensure": "post.balances[deployer] == pre.balances[deployer]"
+      },
+      "round": 1
+     }
+    },
+    "_functions": [
+     "migrateStake(address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.11",
+    "title": "Simulate old stake does not affect other users' balances",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "simulateOldStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "simulateOldStake(address,uint256)",
+     "require": "true",
+     "ensure": "post.balances[deployer] == pre.balances[deployer]",
+     "observes": [
+      "balances"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "account_isolation",
+      "raw": {
+       "title": "Simulate old stake does not affect other users' balances",
+       "family": "account_isolation",
+       "kind": "function",
+       "function": "simulateOldStake(address,uint256)",
+       "require": "true",
+       "ensure": "post.balances[deployer] == pre.balances[deployer]"
+      },
+      "round": 1
+     }
+    },
+    "_functions": [
+     "simulateOldStake(address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.12",
+    "title": "Sum of balances is conserved during migration",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "migrateStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "migrateStake(address,uint256)",
+     "require": "true",
+     "ensure": "post.balances[caller] + post.oldBalances[arg.oldStaking] == pre.balances[caller] + pre.oldBalances[arg.oldStaking]",
+     "observes": [
+      "balances",
+      "oldBalances"
+     ],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "Sum of balances is conserved during migration",
+       "family": "asset_conservation",
+       "kind": "function",
+       "function": "migrateStake(address,uint256)",
+       "require": "true",
+       "ensure": "post.balances[caller] + post.oldBalances[arg.oldStaking] == pre.balances[caller] + pre.oldBalances[arg.oldStaking]"
+      },
+      "round": 1
+     }
+    },
+    "_functions": [
+     "migrateStake(address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.13",
+    "title": "Old balances only decrease via migrateStake",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimpleStakeMigration",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "migrateStake(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "migrateStake(address,uint256)",
+     "require": "true",
+     "ensure": "post.oldBalances[arg.oldStaking] <= pre.oldBalances[arg.oldStaking]",
+     "observes": [
+      "oldBalances"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "Old balances only decrease via migrateStake",
+       "family": "accounting",
+       "kind": "function",
+       "function": "migrateStake(address,uint256)",
+       "require": "true",
+       "ensure": "post.oldBalances[arg.oldStaking] <= pre.oldBalances[arg.oldStaking]"
+      },
+      "round": 1
+     }
+    },
+    "_functions": [
+     "migrateStake(address,uint256)"
+    ]
+   }
+  ],
+  "rejected": [],
+  "duplicates": 1,
+  "limits": {
+   "max_calls": 11,
+   "max_repairs": 9,
+   "model_wall_s": 2400.0,
+   "max_properties": 16,
+   "max_source_chars": 120000,
+   "shortlist": 40,
+   "max_examples": 6,
+   "shortlist_rule_chars": 1200,
+   "example_rule_chars": 4000,
+   "invariant_depth": 3,
+   "transition_depth": 2
+  },
+  "retrieval": {
+   "query_words": [
+    "amount",
+    "balances",
+    "migrate",
+    "migration",
+    "old",
+    "simple",
+    "simulate",
+    "stake",
+    "staker",
+    "staking"
+   ],
+   "shortlist": [
+    {
+     "id": "kb027",
+     "name": "staking_non_trivial_rJoe",
+     "score": 16.2971
+    },
+    {
+     "id": "kb557",
+     "name": "allSharesAreBacked",
+     "score": 10.987
+    },
+    {
+     "id": "kb030",
+     "name": "additivity_withdraw",
+     "score": 9.2754
+    },
+    {
+     "id": "kb565",
+     "name": "airdropNotMutualized",
+     "score": 8.6048
+    },
+    {
+     "id": "kb196",
+     "name": "unique_checkpoints_rule",
+     "score": 8.3421
+    },
+    {
+     "id": "kb210",
+     "name": "unique_checkpoints_rule",
+     "score": 7.3061
+    },
+    {
+     "id": "kb195",
+     "name": "unique_checkpoints_rule",
+     "score": 7.2447
+    },
+    {
+     "id": "kb208",
+     "name": "fromBlock_greaterThanEq_pos",
+     "score": 7.2296
+    },
+    {
+     "id": "kb212",
+     "name": "delegate_no_frontrunning",
+     "score": 7.2296
+    },
+    {
+     "id": "kb211",
+     "name": "delegate_no_frontrunning",
+     "score": 7.2145
+    },
+    {
+     "id": "kb194",
+     "name": "delegate_no_frontrunning",
+     "score": 7.1995
+    },
+    {
+     "id": "kb028",
+     "name": "updatePool_increases_accRJoePerShare",
+     "score": 6.2334
+    },
+    {
+     "id": "kb480",
+     "name": "setSupplyCapIntegrity",
+     "score": 6.2046
+    },
+    {
+     "id": "kb198",
+     "name": "unique_checkpoints_rule",
+     "score": 6.1643
+    },
+    {
+     "id": "kb207",
+     "name": "unique_checkpoints_rule",
+     "score": 6.0122
+    },
+    {
+     "id": "kb349",
+     "name": "integrityOfTreasurySet",
+     "score": 5.9961
+    },
+    {
+     "id": "kb077",
+     "name": "ideas",
+     "score": 5.933
+    },
+    {
+     "id": "kb343",
+     "name": "integrityOfFeeSet",
+     "score": 5.8048
+    },
+    {
+     "id": "kb346",
+     "name": "integrityOfTreasurySet",
+     "score": 5.7254
+    },
+    {
+     "id": "kb476",
+     "name": "setDebtCeilingIntegrity",
+     "score": 5.6332
+    },
+    {
+     "id": "kb336",
+     "name": "facilitator_in_list_after_setFacilitatorBucketCapacity",
+     "score": 5.6104
+    },
+    {
+     "id": "kb474",
+     "name": "setBorrowCapIntegrity",
+     "score": 5.4374
+    },
+    {
+     "id": "kb475",
+     "name": "setUnbackedMintCapIntegrity",
+     "score": 5.385
+    },
+    {
+     "id": "kb197",
+     "name": "delegates_safe",
+     "score": 5.3591
+    },
+    {
+     "id": "kb206",
+     "name": "delegates_safe",
+     "score": 5.3335
+    },
+    {
+     "id": "kb334",
+     "name": "getFacilitatorBucketCapacity_after_setFacilitatorBucketCapacity",
+     "score": 5.084
+    },
+    {
+     "id": "kb473",
+     "name": "setSiloedBorrowingIntegrity",
+     "score": 4.8627
+    },
+    {
+     "id": "kb482",
+     "name": "setLiquidationProtocolFeeIntegrity",
+     "score": 4.8311
+    },
+    {
+     "id": "kb481",
+     "name": "setReserveFactorIntegrity",
+     "score": 4.8103
+    },
+    {
+     "id": "kb477",
+     "name": "setLtvIntegrity",
+     "score": 4.2065
+    },
+    {
+     "id": "kb095",
+     "name": "zeroCharacteristicOfWithdraw",
+     "score": 3.6525
+    },
+    {
+     "id": "kb101",
+     "name": "more_shares_more_amounts_to_withdraw",
+     "score": 3.6236
+    },
+    {
+     "id": "kb209",
+     "name": "votes_solvency",
+     "score": 3.4719
+    },
+    {
+     "id": "kb201",
+     "name": "depositForSpecWrapper",
+     "score": 3.4713
+    },
+    {
+     "id": "kb104",
+     "name": "total_vs_protocol_Fees",
+     "score": 3.3969
+    },
+    {
+     "id": "kb224",
+     "name": "burnAmountProportionalToBalanceReduction",
+     "score": 3.3969
+    },
+    {
+     "id": "kb103",
+     "name": "zeroBalancesAfterRebalance",
+     "score": 3.3741
+    },
+    {
+     "id": "kb530",
+     "name": "reward_balance_stable_after_collectAndUpdateRewards",
+     "score": 3.3737
+    },
+    {
+     "id": "kb106",
+     "name": "total_vs_protocol_Fees",
+     "score": 3.3723
+    },
+    {
+     "id": "kb105",
+     "name": "zeroBalancesAfterRebalance",
+     "score": 3.2644
+    }
+   ],
+   "selected": [
+    {
+     "id": "kb557",
+     "reason": "The contract manages a migration of balances from an 'old' state to a 'new' state. The idea of ensuring that all issued balances (shares/new balances) are backed by the source (old balances) is directly applicable to verifying the solvency of the migration."
+    },
+    {
+     "id": "kb030",
+     "reason": "The migrateStake function allows users to migrate amounts. Verifying the additivity of these migrations (migrating x then y is the same as migrating x+y) is a standard way to check for rounding errors or state update bugs."
+    },
+    {
+     "id": "kb201",
+     "reason": "This rule verifies that balances are correctly updated after a deposit-like operation. In SimpleStakeMigration, migrateStake acts as a transfer from oldBalances to balances, and this pattern helps verify the correctness of the balance updates."
+    },
+    {
+     "id": "kb224",
+     "reason": "This rule checks that the reduction in balance is proportional to the amount processed. This is useful for verifying that migrateStake correctly deducts exactly the 'amount' from oldBalances and adds exactly the 'amount' to balances."
+    },
+    {
+     "id": "kb095",
+     "reason": "The 'zero characteristic' check (verifying that zero input leads to zero state change) is a fundamental edge-case test for functions like migrateStake."
+    }
+   ],
+   "source": "model"
+  },
+  "properties": 9,
+  "budget": {
+   "max_calls": 11,
+   "calls": 3,
+   "budget_s": 2400.0,
+   "started_utc": "2026-12-04T11:35:05Z",
+   "elapsed_s": 5.394,
+   "remaining_s": 2394.606,
+   "expired": false,
+   "events": []
+  }
+ },
+ "status": "ok",
+ "child_wall_s": 5.92,
+ "child_peak_rss_kb": 74652,
+ "usage": {
+  "wall_s": 6.41,
+  "cpu_s": 0.8,
+  "max_rss_kb": 74652,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T11:35:10Z"
+}

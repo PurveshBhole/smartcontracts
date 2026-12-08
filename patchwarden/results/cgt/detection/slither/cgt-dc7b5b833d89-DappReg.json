@@ -1,0 +1,791 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-dc7b5b833d89-DappReg",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-e5575a7f0d3a",
+  "files": [
+   [
+    "Target.sol",
+    "ca55a1b5b6ad1b467efe5275291edc20e63977985373e340df0f831dc4c4fbc3"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "DappReg"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T08:15:51Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T08:15:52Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-e5575a7f0d3a",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-e5575a7f0d3a",
+  "findings": [
+   {
+    "id": "slither-0-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "register"
+    ],
+    "sites": [
+     {
+      "line": 83,
+      "function": "register",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "DappReg.register(bytes32) (Target.sol#83-87) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n"
+    }
+   },
+   {
+    "id": "slither-1-mapping-deletion",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "mapping-deletion",
+    "confirmed": false,
+    "functions": [
+     "unregister"
+    ],
+    "sites": [
+     {
+      "line": 90,
+      "function": "unregister",
+      "role": "function"
+     },
+     {
+      "line": 27,
+      "function": null,
+      "role": "struct"
+     },
+     {
+      "line": 28,
+      "function": null,
+      "role": "struct"
+     },
+     {
+      "line": 29,
+      "function": null,
+      "role": "struct"
+     },
+     {
+      "line": 30,
+      "function": null,
+      "role": "struct"
+     },
+     {
+      "line": 31,
+      "function": null,
+      "role": "struct"
+     },
+     {
+      "line": 91,
+      "function": "unregister",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "High",
+     "description": "DappReg.unregister(bytes32) (Target.sol#90-93) deletes DappReg.Dapp (Target.sol#27-31) which contains a mapping:\n\t-delete dapps[_id] (Target.sol#91)\n"
+    }
+   },
+   {
+    "id": "slither-2-shadowing-local",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "shadowing-local",
+    "confirmed": false,
+    "functions": [
+     "at"
+    ],
+    "sites": [
+     {
+      "line": 69,
+      "function": "at",
+      "role": "variable"
+     },
+     {
+      "line": 15,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "High",
+     "description": "DappReg.at(uint256).owner (Target.sol#69) shadows:\n\t- Owned.owner (Target.sol#15) (state variable)\n"
+    }
+   },
+   {
+    "id": "slither-3-shadowing-local",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "shadowing-local",
+    "confirmed": false,
+    "functions": [
+     "get"
+    ],
+    "sites": [
+     {
+      "line": 76,
+      "function": "get",
+      "role": "variable"
+     },
+     {
+      "line": 15,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "High",
+     "description": "DappReg.get(bytes32).owner (Target.sol#76) shadows:\n\t- Owned.owner (Target.sol#15) (state variable)\n"
+    }
+   },
+   {
+    "id": "slither-4-missing-zero-check",
+    "claim": "candidate",
+    "family": "authorization",
+    "requirement": "missing-zero-check",
+    "confirmed": false,
+    "functions": [
+     "setOwner"
+    ],
+    "sites": [
+     {
+      "line": 17,
+      "function": "setOwner",
+      "role": "variable"
+     },
+     {
+      "line": 19,
+      "function": "setOwner",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Owned.setOwner(address)._new (Target.sol#17) lacks a zero-check on :\n\t\t- owner = _new (Target.sol#19)\n"
+    }
+   },
+   {
+    "id": "slither-5-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "when_id_free"
+    ],
+    "sites": [
+     {
+      "line": 49,
+      "function": "when_id_free",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#49):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-6-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "only_owner"
+    ],
+    "sites": [
+     {
+      "line": 11,
+      "function": "only_owner",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#11):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-7-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "drain"
+    ],
+    "sites": [
+     {
+      "line": 120,
+      "function": "drain",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#120):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-8-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "either_owner"
+    ],
+    "sites": [
+     {
+      "line": 44,
+      "function": "either_owner",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#44):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-9-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "only_dapp_owner"
+    ],
+    "sites": [
+     {
+      "line": 39,
+      "function": "only_dapp_owner",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#39):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-10-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "when_fee_paid"
+    ],
+    "sites": [
+     {
+      "line": 34,
+      "function": "when_fee_paid",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#34):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-11-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 5,
+      "function": null,
+      "role": "pragma"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Version constraint ^0.4.1 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow\n\t- privateCanBeOverridden\n\t"
+    }
+   },
+   {
+    "id": "slither-12-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.26 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-13-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "register"
+    ],
+    "sites": [
+     {
+      "line": 83,
+      "function": "register",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter DappReg.register(bytes32)._id (Target.sol#83) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-14-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setDappOwner"
+    ],
+    "sites": [
+     {
+      "line": 107,
+      "function": "setDappOwner",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter DappReg.setDappOwner(bytes32,address)._owner (Target.sol#107) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-15-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setMeta"
+    ],
+    "sites": [
+     {
+      "line": 101,
+      "function": "setMeta",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter DappReg.setMeta(bytes32,bytes32,bytes32)._value (Target.sol#101) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-16-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setMeta"
+    ],
+    "sites": [
+     {
+      "line": 101,
+      "function": "setMeta",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter DappReg.setMeta(bytes32,bytes32,bytes32)._key (Target.sol#101) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-17-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "meta"
+    ],
+    "sites": [
+     {
+      "line": 96,
+      "function": "meta",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter DappReg.meta(bytes32,bytes32)._id (Target.sol#96) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-18-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "when_id_free"
+    ],
+    "sites": [
+     {
+      "line": 48,
+      "function": "when_id_free",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Modifier DappReg.when_id_free(bytes32) (Target.sol#48-51) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-19-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "either_owner"
+    ],
+    "sites": [
+     {
+      "line": 43,
+      "function": "either_owner",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Modifier DappReg.either_owner(bytes32) (Target.sol#43-46) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-20-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "at"
+    ],
+    "sites": [
+     {
+      "line": 69,
+      "function": "at",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter DappReg.at(uint256)._index (Target.sol#69) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-21-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "meta"
+    ],
+    "sites": [
+     {
+      "line": 96,
+      "function": "meta",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter DappReg.meta(bytes32,bytes32)._key (Target.sol#96) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-22-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setFee"
+    ],
+    "sites": [
+     {
+      "line": 113,
+      "function": "setFee",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter DappReg.setFee(uint256)._fee (Target.sol#113) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-23-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "only_dapp_owner"
+    ],
+    "sites": [
+     {
+      "line": 38,
+      "function": "only_dapp_owner",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Modifier DappReg.only_dapp_owner(bytes32) (Target.sol#38-41) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-24-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "get"
+    ],
+    "sites": [
+     {
+      "line": 76,
+      "function": "get",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter DappReg.get(bytes32)._id (Target.sol#76) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-25-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "only_owner"
+    ],
+    "sites": [
+     {
+      "line": 10,
+      "function": "only_owner",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Modifier Owned.only_owner() (Target.sol#10-13) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-26-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "unregister"
+    ],
+    "sites": [
+     {
+      "line": 90,
+      "function": "unregister",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter DappReg.unregister(bytes32)._id (Target.sol#90) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-27-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setDappOwner"
+    ],
+    "sites": [
+     {
+      "line": 107,
+      "function": "setDappOwner",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter DappReg.setDappOwner(bytes32,address)._id (Target.sol#107) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-28-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setOwner"
+    ],
+    "sites": [
+     {
+      "line": 17,
+      "function": "setOwner",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter Owned.setOwner(address)._new (Target.sol#17) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-29-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "when_fee_paid"
+    ],
+    "sites": [
+     {
+      "line": 33,
+      "function": "when_fee_paid",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Modifier DappReg.when_fee_paid() (Target.sol#33-36) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-30-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setMeta"
+    ],
+    "sites": [
+     {
+      "line": 101,
+      "function": "setMeta",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter DappReg.setMeta(bytes32,bytes32,bytes32)._id (Target.sol#101) is not in mixedCase\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.41,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.41,
+   "cpu_s": 0.41,
+   "max_rss_kb_children": 45460
+  },
+  "contract": "DappReg",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.65,
+  "cpu_s": 0.65,
+  "max_rss_kb": 45460,
+  "returncode": 0
+ }
+}

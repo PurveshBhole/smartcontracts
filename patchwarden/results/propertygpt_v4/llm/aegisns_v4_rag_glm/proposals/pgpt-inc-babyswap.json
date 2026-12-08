@@ -1,0 +1,1253 @@
+{
+ "schema": "aegisns.pgpt_v4_proposal/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4_rag_glm.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-babyswap",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "in-71d2a6916943",
+  "files": [
+   [
+    "Target.sol",
+    "d9085682a91cae12ed1e542afcb1370b371a02333d83ff43052e4987869d838c"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "VulnerableTokenSwap"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T17:23:33Z",
+ "arm": "aegisns_v4_rag_glm",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "glm-5.3-flash",
+  "digest_listed": "0c238824336d",
+  "modified_at_listed": "2026-08-26T07:00:00-07:00",
+  "parameters_listed": "321323031390 (FP8)",
+  "context_length_listed": 1048576,
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 131072,
+   "num_predict": 65536
+  },
+  "seed": "0 for the first call of every arm on every unit; call n uses seed n-1",
+  "request_timeout_s": 1200.0,
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "retrieval": true,
+ "knowledge_base": {
+  "commit": "24a80982a6d3d69ad70a114490847d4cccc0609e",
+  "files": {
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality.csv": "ca068d2c90203400788b5a6fe54923acbfab5dc11b60b78a79df96045775beae",
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality_responses.csv": "ca09bd3764eb7607d685f430c197633df27be55082f1f16f8962e21318b6bce8"
+  }
+ },
+ "served_listing": {
+  "digest": "0c238824336d",
+  "modified_at": "2026-08-26T07:00:00-07:00",
+  "matches_preregistered": true
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties_v4/1",
+  "unit": "pgpt-inc-babyswap",
+  "contract": "VulnerableTokenSwap",
+  "view": {
+   "contract": "VulnerableTokenSwap",
+   "entry_points": [
+    {
+     "signature": "swapExactTokensForTokens(uint256,uint256,address[],address[])",
+     "params": [
+      "amountIn",
+      "amountOutMin",
+      "path",
+      "factories"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "setFactoryTokenPair(address,address,address)",
+     "params": [
+      "factory",
+      "token1",
+      "token2"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "deposit(address,uint256)",
+     "params": [
+      "token",
+      "amount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "withdraw(address,uint256)",
+     "params": [
+      "token",
+      "amount"
+     ],
+     "payable": false
+    }
+   ],
+   "variables": [
+    {
+     "name": "balances",
+     "type": "mapping(address => mapping(address => uint256))"
+    }
+   ],
+   "views": [
+    "balances(address key0, address key1) returns uint256 [public variable]"
+   ]
+  },
+  "calls": [
+   {
+    "purpose": "select",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 15bad88324d705a931920d91761423ad0ec126350e0c16a5a8698f41c23fdd16, 66024 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"selected\": [\n    {\n      \"id\": \"kb306\",\n      \"reason\": \"Solvency-style invariant idea: total accounted value must not exceed real holdings. VulnerableTokenSwap keeps a purely internal balances ledger (deposit/withdraw never move ERC20 tokens), so an invariant like 'sum of internal balances of a token <= actual contract token balance' (here the contract holds no tokens) directly exposes unbacked/virtual credit created by deposit and swap.\"\n    },\n    {\n      \"id\": \"kb556\",\n      \"reason\": \"Round-trip integrity of deposit/withdraw: depositing then withdrawing an amount must restore the user's prior balance state. Adapting this to the internal balances mapping checks that deposit and withdraw are exact inverses and that swap does not leak or mint extra credit, catching accounting corruption in the swap loop.\"\n    },\n    {\n      \"id\": \"kb297\",\n      \"reason\": \"Additivity of withdrawals: withdrawing x then y must behave exactly like withdrawing x+y, and withdrawal must be inverse to deposit. Useful to verify the withdraw entry point's balance checks and arithmetic are order-independent and cannot be exploited via the swap path credits.\"\n    },\n    {\n      \"id\": \"kb032\",\n      \"reason\": \"Only-change transition rule idea: a key state variable may change only via its designated method. Here tokenPairs[factory] must only change through setFactoryTokenPair, and a user's balances only through deposit/withdraw/swap; such a rule highlights that setFactoryTokenPair is unpermissioned and that swaps mutate multiple balance entries per hop.\"\n    },\n    {\n      \"id\": \"kb040\",\n      \"reason\": \"What-should-revert rule: enumerates functions that must revert under given preconditions. Directly applicable: swapExactTokensForTokens must revert when the sender lacks balance of any path token, and withdraw must revert when balance < amount; it would catch underflow/overdraw bugs and the meaningless final balance check.\"\n    },\n    {\n      \"id\": \"kb433\",\n      \"reason\": \"Expected-vs-actual output amount check: the amount actually delivered must match (or meet) the amount promised by the interface. Adapted to swaps: the swap's output for the last path token must satisfy amountOutMin based on the swap's own output, not on the user's total post-credit balance — this targets the broken slippage protection where amountOut is hardcoded to amountIn and the check includes pre-existing balance.\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 14810,
+    "record": {
+     "purpose": "select",
+     "call": 1,
+     "seed": 0,
+     "model": "glm-5.3-flash",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "41e168e8459d1b178a1f96e213fdb2bf454111d3b7773c3ba4b5f04d1323934d",
+     "started_utc": "2026-12-04T17:18:20Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T17:18:20Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 25.363
+      }
+     ],
+     "wall_s": 25.363,
+     "server_model": "glm-5.3-flash",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 14711,
+      "output_tokens": 3937,
+      "total_duration_s": 25.1099,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 2432,
+     "thinking_chars": 14810,
+     "content_sha256": "f4344e89ef984958d44230a01001cce8516c97dba11acb21094c5583c21287f6",
+     "outcome": "ok"
+    }
+   },
+   {
+    "purpose": "propose",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 647c42abcc7074187ad62acf0fbbd377f703236c3848f5a52d5aa0aa44c5a12e, 17741 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "{\n  \"properties\": [\n    {\n      \"title\": \"Only privileged accounts may configure factory token pairs, so any setFactoryTokenPair call by a non-deployer account must not succeed\",\n      \"family\": \"authorization\",\n      \"kind\": \"function\",\n      \"function\": \"setFactoryTokenPair(address,address,address)\",\n      \"require\": \"caller != deployer\",\n      \"ensure\": \"0 == 1\"\n    },\n    {\n      \"title\": \"A successful swap must deliver at least amountOutMin as genuine swap output, so the slippage check cannot be satisfied by the caller's pre-existing balance alone\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"swapExactTokensForTokens(uint256,uint256,address[],address[])\",\n      \"require\": \"arg.path.length == 2 && arg.factories.length == 1 && arg.amountOutMin > arg.amountIn && pre.balances(caller, arg.path[0]) >= arg.amountIn && pre.balances(caller, arg.path[1]) >= arg.amountOutMin\",\n      \"ensure\": \"post.balances(caller, arg.path[1]) - pre.balances(caller, arg.path[1]) >= arg.amountOutMin\"\n    },\n    {\n      \"title\": \"A successful swap must debit exactly amountIn from the caller's source token balance\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"swapExactTokensForTokens(uint256,uint256,address[],address[])\",\n      \"require\": \"arg.path.length >= 2 && arg.path[0] != arg.path[arg.path.length - 1] && pre.balances(caller, arg.path[0]) >= arg.amountIn\",\n      \"ensure\": \"pre.balances(caller, arg.path[0]) - post.balances(caller, arg.path[0]) == arg.amountIn\"\n    },\n    {\n      \"title\": \"A successful multi-hop swap must leave the caller's intermediate token balance unchanged at the end of the call\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"swapExactTokensForTokens(uint256,uint256,address[],address[])\",\n      \"require\": \"arg.path.length == 3 && arg.path[0] != arg.path[1] && arg.path[1] != arg.path[2] && pre.balances(caller, arg.path[0]) >= arg.amountIn\",\n      \"ensure\": \"post.balances(caller, arg.path[1]) == pre.balances(caller, arg.path[1])\"\n    },\n    {\n      \"title\": \"A single-hop swap whose input and output token are identical must never increase the caller's balance of that token\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"swapExactTokensForTokens(uint256,uint256,address[],address[])\",\n      \"require\": \"arg.path.length == 2 && arg.path[0] == arg.path[1] && pre.balances(caller, arg.path[0]) >= arg.amountIn\",\n      \"ensure\": \"post.balances(caller, arg.path[0]) <= pre.balances(caller, arg.path[0])\"\n    },\n    {\n      \"title\": \"A successful deposit must credit exactly the given amount to the caller's own balance for the deposited token\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"deposit(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.balances(caller, arg.token) == pre.balances(caller, arg.token) + arg.amount\"\n    },\n    {\n      \"title\": \"A successful withdraw must debit exactly the given amount from the caller's own balance for the token and no more\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"withdraw(address,uint256)\",\n      \"require\": \"pre.balances(caller, arg.token) >= arg.amount\",\n      \"ensure\": \"post.balances(caller, arg.token) == pre.balances(caller, arg.token) - arg.amount\"\n    },\n    {\n      \"title\": \"A swap call with zero factories, meaning no exchange hop takes place, must not succeed\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"swapExactTokensForTokens(uint256,uint256,address[],address[])\",\n      \"require\": \"arg.factories.length == 0 && arg.path.length == 1\",\n      \"ensure\": \"0 == 1\"\n    },\n    {\n      \"title\": \"Attacker calls must never modify the ledger balances of any other account, such as the deployer or the contract itself\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"transition\",\n      \"require\": \"true\",\n      \"ensure\": \"pre.balances(deployer, 0) == post.balances(deployer, 0) && pre.balances(deployer, caller) == post.balances(deployer, caller) && pre.balances(deployer, target) == post.balances(deployer, target) && pre.balances(target, 0) == post.balances(target, 0) && pre.balances(target, caller) == post.balances(target, caller) && pre.balances(target, target) == post.balances(target, target)\"\n    },\n    {\n      \"title\": \"No entry point may move ether, so the ether balances of the attacker and of the contract must be unchanged by any call\",\n      \"family\": \"asset_outflow\",\n      \"kind\": \"transition\",\n      \"require\": \"true\",\n      \"ensure\": \"post.eth(caller) == pre.eth(caller) && post.eth(target) == pre.eth(target)\"\n    },\n    {\n      \"title\": \"The attacker can never create non-zero ledger balance entries for the deployer or for the contract itself\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post.balances(deployer, 0) == 0 && post.balances(deployer, deployer) == 0 && post.balances(deployer, caller) == 0 && post.balances(deployer, target) == 0 && post.balances(target, 0) == 0 && post.balances(target, deployer) == 0 && post.balances(target, caller) == 0 && post.balances(target, target) == 0\"\n    },\n    {\n      \"title\": \"The contract never accepts or holds ether, so no ether can be trapped in or stolen from it\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post.eth(target) == 0\"\n    }\n  ]\n}",
+    "thinking_chars": 164131,
+    "record": {
+     "purpose": "propose",
+     "call": 2,
+     "seed": 1,
+     "model": "glm-5.3-flash",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 1
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "0a69347567f53ea9469479c2a97d2d94b7aad4307be9ebb66a4a0b57c6fdbe48",
+     "started_utc": "2026-12-04T17:18:45Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T17:18:45Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 287.3
+      }
+     ],
+     "wall_s": 287.3,
+     "server_model": "glm-5.3-flash",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 4065,
+      "output_tokens": 42233,
+      "total_duration_s": 286.9748,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 5416,
+     "thinking_chars": 164131,
+     "content_sha256": "4d8e598926b12ae29ad79470b4ca4762e43b67bab4c60eeed7c8a28950602d8c",
+     "outcome": "ok"
+    },
+    "round": 0,
+    "accepted": 12,
+    "errors": []
+   }
+  ],
+  "accepted": [
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.0",
+    "title": "Only privileged accounts may configure factory token pairs, so any setFactoryTokenPair call by a non-deployer account must not succeed",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableTokenSwap",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "setFactoryTokenPair(address,address,address)"
+     ]
+    },
+    "params": {
+     "function": "setFactoryTokenPair(address,address,address)",
+     "require": "caller != deployer",
+     "ensure": "0 == 1",
+     "observes": [],
+     "declared_family": "authorization"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "authorization",
+      "raw": {
+       "title": "Only privileged accounts may configure factory token pairs, so any setFactoryTokenPair call by a non-deployer account must not succeed",
+       "family": "authorization",
+       "kind": "function",
+       "function": "setFactoryTokenPair(address,address,address)",
+       "require": "caller != deployer",
+       "ensure": "0 == 1"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "setFactoryTokenPair(address,address,address)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.1",
+    "title": "A successful swap must deliver at least amountOutMin as genuine swap output, so the slippage check cannot be satisfied by the caller's pre-existing balance alone",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableTokenSwap",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "swapExactTokensForTokens(uint256,uint256,address[],address[])"
+     ]
+    },
+    "params": {
+     "function": "swapExactTokensForTokens(uint256,uint256,address[],address[])",
+     "require": "arg.path.length == 2 && arg.factories.length == 1 && arg.amountOutMin > arg.amountIn && pre.balances(caller, arg.path[0]) >= arg.amountIn && pre.balances(caller, arg.path[1]) >= arg.amountOutMin",
+     "ensure": "post.balances(caller, arg.path[1]) - pre.balances(caller, arg.path[1]) >= arg.amountOutMin",
+     "observes": [],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "A successful swap must deliver at least amountOutMin as genuine swap output, so the slippage check cannot be satisfied by the caller's pre-existing balance alone",
+       "family": "accounting",
+       "kind": "function",
+       "function": "swapExactTokensForTokens(uint256,uint256,address[],address[])",
+       "require": "arg.path.length == 2 && arg.factories.length == 1 && arg.amountOutMin > arg.amountIn && pre.balances(caller, arg.path[0]) >= arg.amountIn && pre.balances(caller, arg.path[1]) >= arg.amountOutMin",
+       "ensure": "post.balances(caller, arg.path[1]) - pre.balances(caller, arg.path[1]) >= arg.amountOutMin"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "swapExactTokensForTokens(uint256,uint256,address[],address[])"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.2",
+    "title": "A successful swap must debit exactly amountIn from the caller's source token balance",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableTokenSwap",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "swapExactTokensForTokens(uint256,uint256,address[],address[])"
+     ]
+    },
+    "params": {
+     "function": "swapExactTokensForTokens(uint256,uint256,address[],address[])",
+     "require": "arg.path.length >= 2 && arg.path[0] != arg.path[arg.path.length - 1] && pre.balances(caller, arg.path[0]) >= arg.amountIn",
+     "ensure": "pre.balances(caller, arg.path[0]) - post.balances(caller, arg.path[0]) == arg.amountIn",
+     "observes": [],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "A successful swap must debit exactly amountIn from the caller's source token balance",
+       "family": "accounting",
+       "kind": "function",
+       "function": "swapExactTokensForTokens(uint256,uint256,address[],address[])",
+       "require": "arg.path.length >= 2 && arg.path[0] != arg.path[arg.path.length - 1] && pre.balances(caller, arg.path[0]) >= arg.amountIn",
+       "ensure": "pre.balances(caller, arg.path[0]) - post.balances(caller, arg.path[0]) == arg.amountIn"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "swapExactTokensForTokens(uint256,uint256,address[],address[])"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.3",
+    "title": "A successful multi-hop swap must leave the caller's intermediate token balance unchanged at the end of the call",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableTokenSwap",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "swapExactTokensForTokens(uint256,uint256,address[],address[])"
+     ]
+    },
+    "params": {
+     "function": "swapExactTokensForTokens(uint256,uint256,address[],address[])",
+     "require": "arg.path.length == 3 && arg.path[0] != arg.path[1] && arg.path[1] != arg.path[2] && pre.balances(caller, arg.path[0]) >= arg.amountIn",
+     "ensure": "post.balances(caller, arg.path[1]) == pre.balances(caller, arg.path[1])",
+     "observes": [],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "A successful multi-hop swap must leave the caller's intermediate token balance unchanged at the end of the call",
+       "family": "accounting",
+       "kind": "function",
+       "function": "swapExactTokensForTokens(uint256,uint256,address[],address[])",
+       "require": "arg.path.length == 3 && arg.path[0] != arg.path[1] && arg.path[1] != arg.path[2] && pre.balances(caller, arg.path[0]) >= arg.amountIn",
+       "ensure": "post.balances(caller, arg.path[1]) == pre.balances(caller, arg.path[1])"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "swapExactTokensForTokens(uint256,uint256,address[],address[])"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.4",
+    "title": "A single-hop swap whose input and output token are identical must never increase the caller's balance of that token",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableTokenSwap",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "swapExactTokensForTokens(uint256,uint256,address[],address[])"
+     ]
+    },
+    "params": {
+     "function": "swapExactTokensForTokens(uint256,uint256,address[],address[])",
+     "require": "arg.path.length == 2 && arg.path[0] == arg.path[1] && pre.balances(caller, arg.path[0]) >= arg.amountIn",
+     "ensure": "post.balances(caller, arg.path[0]) <= pre.balances(caller, arg.path[0])",
+     "observes": [],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "A single-hop swap whose input and output token are identical must never increase the caller's balance of that token",
+       "family": "accounting",
+       "kind": "function",
+       "function": "swapExactTokensForTokens(uint256,uint256,address[],address[])",
+       "require": "arg.path.length == 2 && arg.path[0] == arg.path[1] && pre.balances(caller, arg.path[0]) >= arg.amountIn",
+       "ensure": "post.balances(caller, arg.path[0]) <= pre.balances(caller, arg.path[0])"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "swapExactTokensForTokens(uint256,uint256,address[],address[])"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.5",
+    "title": "A successful deposit must credit exactly the given amount to the caller's own balance for the deposited token",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableTokenSwap",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "deposit(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "deposit(address,uint256)",
+     "require": "true",
+     "ensure": "post.balances(caller, arg.token) == pre.balances(caller, arg.token) + arg.amount",
+     "observes": [],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "A successful deposit must credit exactly the given amount to the caller's own balance for the deposited token",
+       "family": "accounting",
+       "kind": "function",
+       "function": "deposit(address,uint256)",
+       "require": "true",
+       "ensure": "post.balances(caller, arg.token) == pre.balances(caller, arg.token) + arg.amount"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "deposit(address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.6",
+    "title": "A successful withdraw must debit exactly the given amount from the caller's own balance for the token and no more",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableTokenSwap",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "withdraw(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "withdraw(address,uint256)",
+     "require": "pre.balances(caller, arg.token) >= arg.amount",
+     "ensure": "post.balances(caller, arg.token) == pre.balances(caller, arg.token) - arg.amount",
+     "observes": [],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "A successful withdraw must debit exactly the given amount from the caller's own balance for the token and no more",
+       "family": "accounting",
+       "kind": "function",
+       "function": "withdraw(address,uint256)",
+       "require": "pre.balances(caller, arg.token) >= arg.amount",
+       "ensure": "post.balances(caller, arg.token) == pre.balances(caller, arg.token) - arg.amount"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "withdraw(address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.7",
+    "title": "A swap call with zero factories, meaning no exchange hop takes place, must not succeed",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableTokenSwap",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "swapExactTokensForTokens(uint256,uint256,address[],address[])"
+     ]
+    },
+    "params": {
+     "function": "swapExactTokensForTokens(uint256,uint256,address[],address[])",
+     "require": "arg.factories.length == 0 && arg.path.length == 1",
+     "ensure": "0 == 1",
+     "observes": [],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "A swap call with zero factories, meaning no exchange hop takes place, must not succeed",
+       "family": "accounting",
+       "kind": "function",
+       "function": "swapExactTokensForTokens(uint256,uint256,address[],address[])",
+       "require": "arg.factories.length == 0 && arg.path.length == 1",
+       "ensure": "0 == 1"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "swapExactTokensForTokens(uint256,uint256,address[],address[])"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.8",
+    "title": "Attacker calls must never modify the ledger balances of any other account, such as the deployer or the contract itself",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "VulnerableTokenSwap",
+     "functions": [
+      "deposit(address,uint256)",
+      "setFactoryTokenPair(address,address,address)",
+      "swapExactTokensForTokens(uint256,uint256,address[],address[])",
+      "withdraw(address,uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "pre.balances(deployer, 0) == post.balances(deployer, 0) && pre.balances(deployer, caller) == post.balances(deployer, caller) && pre.balances(deployer, target) == post.balances(deployer, target) && pre.balances(target, 0) == post.balances(target, 0) && pre.balances(target, caller) == post.balances(target, caller) && pre.balances(target, target) == post.balances(target, target)",
+     "observes": [],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "account_isolation",
+      "raw": {
+       "title": "Attacker calls must never modify the ledger balances of any other account, such as the deployer or the contract itself",
+       "family": "account_isolation",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "pre.balances(deployer, 0) == post.balances(deployer, 0) && pre.balances(deployer, caller) == post.balances(deployer, caller) && pre.balances(deployer, target) == post.balances(deployer, target) && pre.balances(target, 0) == post.balances(target, 0) && pre.balances(target, caller) == post.balances(target, caller) && pre.balances(target, target) == post.balances(target, target)"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.9",
+    "title": "No entry point may move ether, so the ether balances of the attacker and of the contract must be unchanged by any call",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "VulnerableTokenSwap",
+     "functions": [
+      "deposit(address,uint256)",
+      "setFactoryTokenPair(address,address,address)",
+      "swapExactTokensForTokens(uint256,uint256,address[],address[])",
+      "withdraw(address,uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.eth(caller) == pre.eth(caller) && post.eth(target) == pre.eth(target)",
+     "observes": [],
+     "declared_family": "asset_outflow"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_outflow",
+      "raw": {
+       "title": "No entry point may move ether, so the ether balances of the attacker and of the contract must be unchanged by any call",
+       "family": "asset_outflow",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.eth(caller) == pre.eth(caller) && post.eth(target) == pre.eth(target)"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.10",
+    "title": "The attacker can never create non-zero ledger balance entries for the deployer or for the contract itself",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "VulnerableTokenSwap",
+     "functions": [
+      "deposit(address,uint256)",
+      "setFactoryTokenPair(address,address,address)",
+      "swapExactTokensForTokens(uint256,uint256,address[],address[])",
+      "withdraw(address,uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "post.balances(deployer, 0) == 0 && post.balances(deployer, deployer) == 0 && post.balances(deployer, caller) == 0 && post.balances(deployer, target) == 0 && post.balances(target, 0) == 0 && post.balances(target, deployer) == 0 && post.balances(target, caller) == 0 && post.balances(target, target) == 0",
+     "observes": [],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "account_isolation",
+      "raw": {
+       "title": "The attacker can never create non-zero ledger balance entries for the deployer or for the contract itself",
+       "family": "account_isolation",
+       "kind": "invariant",
+       "invariant": "post.balances(deployer, 0) == 0 && post.balances(deployer, deployer) == 0 && post.balances(deployer, caller) == 0 && post.balances(deployer, target) == 0 && post.balances(target, 0) == 0 && post.balances(target, deployer) == 0 && post.balances(target, caller) == 0 && post.balances(target, target) == 0"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.11",
+    "title": "The contract never accepts or holds ether, so no ether can be trapped in or stolen from it",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "VulnerableTokenSwap",
+     "functions": [
+      "deposit(address,uint256)",
+      "setFactoryTokenPair(address,address,address)",
+      "swapExactTokensForTokens(uint256,uint256,address[],address[])",
+      "withdraw(address,uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "post.eth(target) == 0",
+     "observes": [],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "The contract never accepts or holds ether, so no ether can be trapped in or stolen from it",
+       "family": "asset_conservation",
+       "kind": "invariant",
+       "invariant": "post.eth(target) == 0"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   }
+  ],
+  "rejected": [],
+  "duplicates": 0,
+  "limits": {
+   "max_calls": 11,
+   "max_repairs": 9,
+   "model_wall_s": 2400.0,
+   "max_properties": 16,
+   "max_source_chars": 120000,
+   "shortlist": 40,
+   "max_examples": 6,
+   "shortlist_rule_chars": 1200,
+   "example_rule_chars": 4000,
+   "invariant_depth": 3,
+   "transition_depth": 2
+  },
+  "retrieval": {
+   "query_words": [
+    "amount",
+    "balances",
+    "deposit",
+    "exact",
+    "factories",
+    "factory",
+    "out",
+    "pair",
+    "pairs",
+    "path",
+    "set",
+    "swap",
+    "token",
+    "tokens",
+    "vulnerable",
+    "withdraw"
+   ],
+   "shortlist": [
+    {
+     "id": "kb049",
+     "name": "cl_nonzero_user_pair_bal",
+     "score": 27.6223
+    },
+    {
+     "id": "kb044",
+     "name": "cl_token_bal_eq_res_token",
+     "score": 26.429
+    },
+    {
+     "id": "kb041",
+     "name": "cl_unchangingPair",
+     "score": 25.3639
+    },
+    {
+     "id": "kb046",
+     "name": "op_tokenIncentivesForUsersUnchange",
+     "score": 24.1297
+    },
+    {
+     "id": "kb051",
+     "name": "cl_pairAndTokenBalancesNonIncreasing",
+     "score": 24.0448
+    },
+    {
+     "id": "kb048",
+     "name": "op_tokenIncentiveIssuerRefundUnchange",
+     "score": 22.9739
+    },
+    {
+     "id": "kb040",
+     "name": "hl_whatShouldRevert",
+     "score": 22.7928
+    },
+    {
+     "id": "kb032",
+     "name": "tr_pairOnlyChange",
+     "score": 22.7585
+    },
+    {
+     "id": "kb050",
+     "name": "tr_incentivesForUsersChanges",
+     "score": 22.1717
+    },
+    {
+     "id": "kb098",
+     "name": "withdraw_amount",
+     "score": 20.3464
+    },
+    {
+     "id": "kb033",
+     "name": "tr_incentivesForUsersChanges",
+     "score": 20.1505
+    },
+    {
+     "id": "kb038",
+     "name": "transition_balThisZero",
+     "score": 19.392
+    },
+    {
+     "id": "kb034",
+     "name": "tr_incentiveIssuerRefundChanges",
+     "score": 18.7501
+    },
+    {
+     "id": "kb043",
+     "name": "op_token_res_fixed",
+     "score": 18.3533
+    },
+    {
+     "id": "kb100",
+     "name": "balance_vs_protocol_Liquidity",
+     "score": 18.1507
+    },
+    {
+     "id": "kb099",
+     "name": "balance_contract_GE_protocolFees",
+     "score": 17.9161
+    },
+    {
+     "id": "kb102",
+     "name": "protocolFees_state",
+     "score": 17.7399
+    },
+    {
+     "id": "kb105",
+     "name": "zeroBalancesAfterRebalance",
+     "score": 16.7667
+    },
+    {
+     "id": "kb042",
+     "name": "cl_tokenIncentivesBalanceCanBeZero",
+     "score": 16.3251
+    },
+    {
+     "id": "kb103",
+     "name": "zeroBalancesAfterRebalance",
+     "score": 15.517
+    },
+    {
+     "id": "kb433",
+     "name": "previewDeposit_amount_check",
+     "score": 14.0216
+    },
+    {
+     "id": "kb432",
+     "name": "previewDeposit_amount_check",
+     "score": 13.9888
+    },
+    {
+     "id": "kb078",
+     "name": "tokensNonInterference",
+     "score": 13.7969
+    },
+    {
+     "id": "kb079",
+     "name": "tokensNonInterference",
+     "score": 13.0203
+    },
+    {
+     "id": "kb116",
+     "name": "changesRebaseState",
+     "score": 13.0161
+    },
+    {
+     "id": "kb117",
+     "name": "reverseOptInThenOut",
+     "score": 12.6962
+    },
+    {
+     "id": "kb045",
+     "name": "al_balance_less_than_allocation",
+     "score": 12.6387
+    },
+    {
+     "id": "kb554",
+     "name": "cancelAfterDepositGivesBackExactAmount",
+     "score": 12.3697
+    },
+    {
+     "id": "kb556",
+     "name": "depositWithdrawReversed",
+     "score": 12.1585
+    },
+    {
+     "id": "kb107",
+     "name": "checkBurnExactLiquidity",
+     "score": 12.132
+    },
+    {
+     "id": "kb076",
+     "name": "totalMoneyIsConstant",
+     "score": 11.9999
+    },
+    {
+     "id": "kb555",
+     "name": "depositWithdrawReversed",
+     "score": 11.7795
+    },
+    {
+     "id": "kb031",
+     "name": "cl_hasWithdrawnPair_pairBalance_OnlyChangeIssuer",
+     "score": 11.6863
+    },
+    {
+     "id": "kb422",
+     "name": "getCLMFees_LEQ_ATokenBAL_DM_other",
+     "score": 11.4107
+    },
+    {
+     "id": "kb077",
+     "name": "ideas",
+     "score": 11.1189
+    },
+    {
+     "id": "kb306",
+     "name": "noBankruptcy",
+     "score": 11.1119
+    },
+    {
+     "id": "kb549",
+     "name": "depositWithdrawReversed",
+     "score": 10.6086
+    },
+    {
+     "id": "kb297",
+     "name": "inverseOfDepositAndWithdraw",
+     "score": 10.5496
+    },
+    {
+     "id": "kb548",
+     "name": "alwaysUnSent",
+     "score": 10.3118
+    },
+    {
+     "id": "kb136",
+     "name": "validBalanceTotalCollateral",
+     "score": 9.8252
+    }
+   ],
+   "selected": [
+    {
+     "id": "kb306",
+     "reason": "Solvency-style invariant idea: total accounted value must not exceed real holdings. VulnerableTokenSwap keeps a purely internal balances ledger (deposit/withdraw never move ERC20 tokens), so an invariant like 'sum of internal balances of a token <= actual contract token balance' (here the contract h"
+    },
+    {
+     "id": "kb556",
+     "reason": "Round-trip integrity of deposit/withdraw: depositing then withdrawing an amount must restore the user's prior balance state. Adapting this to the internal balances mapping checks that deposit and withdraw are exact inverses and that swap does not leak or mint extra credit, catching accounting corrup"
+    },
+    {
+     "id": "kb297",
+     "reason": "Additivity of withdrawals: withdrawing x then y must behave exactly like withdrawing x+y, and withdrawal must be inverse to deposit. Useful to verify the withdraw entry point's balance checks and arithmetic are order-independent and cannot be exploited via the swap path credits."
+    },
+    {
+     "id": "kb032",
+     "reason": "Only-change transition rule idea: a key state variable may change only via its designated method. Here tokenPairs[factory] must only change through setFactoryTokenPair, and a user's balances only through deposit/withdraw/swap; such a rule highlights that setFactoryTokenPair is unpermissioned and tha"
+    },
+    {
+     "id": "kb040",
+     "reason": "What-should-revert rule: enumerates functions that must revert under given preconditions. Directly applicable: swapExactTokensForTokens must revert when the sender lacks balance of any path token, and withdraw must revert when balance < amount; it would catch underflow/overdraw bugs and the meaningl"
+    },
+    {
+     "id": "kb433",
+     "reason": "Expected-vs-actual output amount check: the amount actually delivered must match (or meet) the amount promised by the interface. Adapted to swaps: the swap's output for the last path token must satisfy amountOutMin based on the swap's own output, not on the user's total post-credit balance — this ta"
+    }
+   ],
+   "source": "model"
+  },
+  "properties": 12,
+  "budget": {
+   "max_calls": 11,
+   "calls": 2,
+   "budget_s": 2400.0,
+   "started_utc": "2026-12-04T17:18:20Z",
+   "elapsed_s": 312.679,
+   "remaining_s": 2087.321,
+   "expired": false,
+   "events": []
+  }
+ },
+ "status": "ok",
+ "child_wall_s": 313.49,
+ "child_peak_rss_kb": 76204,
+ "usage": {
+  "wall_s": 314.14,
+  "cpu_s": 0.92,
+  "max_rss_kb": 76204,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T17:23:33Z"
+}

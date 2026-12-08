@@ -1,0 +1,310 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-ecfe4459532b-Conference",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-f400ad89a9a9",
+  "files": [
+   [
+    "Target.sol",
+    "f6a7ac83e651abc717b4e2fbdbaaea928512de9760b618c0fb81a76751b5bcaf"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "Conference"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T10:08:42Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T10:08:42Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-f400ad89a9a9",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-f400ad89a9a9",
+  "findings": [
+   {
+    "id": "slither-0-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "buyTicket"
+    ],
+    "sites": [
+     {
+      "line": 19,
+      "function": "buyTicket",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "Conference.buyTicket() (Target.sol#19-26) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n"
+    }
+   },
+   {
+    "id": "slither-1-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "refundTicket"
+    ],
+    "sites": [
+     {
+      "line": 33,
+      "function": "refundTicket",
+      "role": "function"
+     },
+     {
+      "line": 38,
+      "function": "refundTicket",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "Conference.refundTicket(address,uint256) (Target.sol#33-45) ignores return value by (recipient.send(amount)) (Target.sol#38)\n"
+    }
+   },
+   {
+    "id": "slither-2-events-maths",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "events-maths",
+    "confirmed": false,
+    "functions": [
+     "changeQuota"
+    ],
+    "sites": [
+     {
+      "line": 28,
+      "function": "changeQuota",
+      "role": "function"
+     },
+     {
+      "line": 30,
+      "function": "changeQuota",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Conference.changeQuota(uint256) (Target.sol#28-31) should emit an event for: \n\t- quota = newquota (Target.sol#30) \n"
+    }
+   },
+   {
+    "id": "slither-3-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "destroy"
+    ],
+    "sites": [
+     {
+      "line": 49,
+      "function": "destroy",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected suicide(address)(organizer) (Target.sol#49):\n\t- Usage of \"suicide()\" should be replaced with \"selfdestruct()\"\n"
+    }
+   },
+   {
+    "id": "slither-4-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "buyTicket"
+    ],
+    "sites": [
+     {
+      "line": 21,
+      "function": "buyTicket",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#21):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-5-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 1,
+      "function": null,
+      "role": "pragma"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Version constraint ^0.4.6 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreatio"
+    }
+   },
+   {
+    "id": "slither-6-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.26 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-7-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "refundTicket"
+    ],
+    "sites": [
+     {
+      "line": 33,
+      "function": "refundTicket",
+      "role": "function"
+     },
+     {
+      "line": 38,
+      "function": "refundTicket",
+      "role": "node"
+     },
+     {
+      "line": 41,
+      "function": "refundTicket",
+      "role": "node"
+     },
+     {
+      "line": 40,
+      "function": "refundTicket",
+      "role": "node"
+     },
+     {
+      "line": 39,
+      "function": "refundTicket",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in Conference.refundTicket(address,uint256) (Target.sol#33-45):\n\tExternal calls:\n\t- (recipient.send(amount)) (Target.sol#38)\n\tState variables written after the call(s):\n\t- numRegistrants -- (Target.sol#41)\n\t- registrantsPaid[recipient] = 0 (Target.sol#40)\n\tEvent emitted after the call(s):"
+    }
+   },
+   {
+    "id": "slither-8-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 10,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event Conference.Deposit(address,uint256) (Target.sol#10) has address parameters but no indexed parameters\n"
+    }
+   },
+   {
+    "id": "slither-9-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 11,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event Conference.Refund(address,uint256) (Target.sol#11) has address parameters but no indexed parameters\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.39,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.39,
+   "cpu_s": 0.39,
+   "max_rss_kb_children": 44152
+  },
+  "contract": "Conference",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.66,
+  "cpu_s": 0.65,
+  "max_rss_kb": 44152,
+  "returncode": 0
+ }
+}

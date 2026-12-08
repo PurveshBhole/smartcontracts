@@ -1,0 +1,1040 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-ab0e2ea9e145-Etheramid2",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-18120552a73a",
+  "files": [
+   [
+    "Target.sol",
+    "43b35c2a29d951bc383839cbc50f72a520fc3040094fd18cad1786da688d7d9a"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "Etheramid2"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T10:03:23Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T10:03:24Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-18120552a73a",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-18120552a73a",
+  "findings": [
+   {
+    "id": "slither-0-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "enter"
+    ],
+    "sites": [
+     {
+      "line": 66,
+      "function": "enter",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "Etheramid2.enter(address) (Target.sol#66-87) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n"
+    }
+   },
+   {
+    "id": "slither-1-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "enter"
+    ],
+    "sites": [
+     {
+      "line": 66,
+      "function": "enter",
+      "role": "function"
+     },
+     {
+      "line": 69,
+      "function": "enter",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "Etheramid2.enter(address) (Target.sol#66-87) ignores return value by msg.sender.send(msg.value) (Target.sol#69)\n"
+    }
+   },
+   {
+    "id": "slither-2-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "enter"
+    ],
+    "sites": [
+     {
+      "line": 66,
+      "function": "enter",
+      "role": "function"
+     },
+     {
+      "line": 79,
+      "function": "enter",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "Etheramid2.enter(address) (Target.sol#66-87) ignores return value by next.send(toSend) (Target.sol#79)\n"
+    }
+   },
+   {
+    "id": "slither-3-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "enter"
+    ],
+    "sites": [
+     {
+      "line": 66,
+      "function": "enter",
+      "role": "function"
+     },
+     {
+      "line": 85,
+      "function": "enter",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "Etheramid2.enter(address) (Target.sol#66-87) ignores return value by next.send(rest) (Target.sol#85)\n"
+    }
+   },
+   {
+    "id": "slither-4-calls-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "calls-loop",
+    "confirmed": false,
+    "functions": [
+     "enter"
+    ],
+    "sites": [
+     {
+      "line": 66,
+      "function": "enter",
+      "role": "function"
+     },
+     {
+      "line": 79,
+      "function": "enter",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Etheramid2.enter(address) (Target.sol#66-87) has external calls inside a loop: next.send(toSend) (Target.sol#79)\n"
+    }
+   },
+   {
+    "id": "slither-5-reentrancy-benign",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-benign",
+    "confirmed": false,
+    "functions": [
+     "moveOldUser",
+     "addParticipant"
+    ],
+    "sites": [
+     {
+      "line": 32,
+      "function": "moveOldUser",
+      "role": "function"
+     },
+     {
+      "line": 36,
+      "function": "moveOldUser",
+      "role": "node"
+     },
+     {
+      "line": 36,
+      "function": "moveOldUser",
+      "role": "node"
+     },
+     {
+      "line": 38,
+      "function": "moveOldUser",
+      "role": "node"
+     },
+     {
+      "line": 59,
+      "function": "addParticipant",
+      "role": "node"
+     },
+     {
+      "line": 38,
+      "function": "moveOldUser",
+      "role": "node"
+     },
+     {
+      "line": 57,
+      "function": "addParticipant",
+      "role": "node"
+     },
+     {
+      "line": 38,
+      "function": "moveOldUser",
+      "role": "node"
+     },
+     {
+      "line": 58,
+      "function": "addParticipant",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Reentrancy in Etheramid2.moveOldUser(uint256) (Target.sol#32-39):\n\tExternal calls:\n\t- (inviter,itself,totalPayout) = eth1.getParticipantById(id) (Target.sol#36)\n\tState variables written after the call(s):\n\t- addParticipant(inviter,itself,totalPayout) (Target.sol#38)\n\t\t- Count += 1 (Target.sol#59)\n\t-"
+    }
+   },
+   {
+    "id": "slither-6-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "moveOldUser"
+    ],
+    "sites": [
+     {
+      "line": 37,
+      "function": "moveOldUser",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#37):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-7-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "enter"
+    ],
+    "sites": [
+     {
+      "line": 70,
+      "function": "enter",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#70):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-8-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 29,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#29):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-9-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "getParticipantById"
+    ],
+    "sites": [
+     {
+      "line": 42,
+      "function": "getParticipantById",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#42):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-10-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "getParticipantByAddress"
+    ],
+    "sites": [
+     {
+      "line": 50,
+      "function": "getParticipantByAddress",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#50):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-11-function-init-state",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "function-init-state",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 21,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Etheramid2.oldUserCount (Target.sol#21) is set pre-construction with a non-constant function or state variable:\n\t- eth1.getParticipantCount()\n"
+    }
+   },
+   {
+    "id": "slither-12-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-13-missing-inheritance",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "missing-inheritance",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 5,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 6,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 7,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 8,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 9,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 10,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 11,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 12,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 13,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 14,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 15,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 16,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 17,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 18,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 19,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 20,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 21,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 22,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 23,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 24,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 25,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 26,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 27,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 28,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 29,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 30,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 31,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 32,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 33,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 34,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 35,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 36,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 37,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 38,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 39,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 40,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 41,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 42,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 43,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 44,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 45,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 46,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 47,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 48,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 49,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 50,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 51,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 52,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 53,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 54,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 55,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 56,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 57,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 58,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 59,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 60,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 61,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 62,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 63,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 64,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 65,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 66,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 67,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 68,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 69,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 70,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 71,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 72,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 73,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 74,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 75,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 76,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 77,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 78,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 79,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 80,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 81,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 82,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 83,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 84,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 85,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 86,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 87,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 88,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 89,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 1,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 2,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 3,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 4,
+      "function": null,
+      "role": "contract"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Etheramid2 (Target.sol#5-89) should inherit from Etheramid1 (Target.sol#1-4)\n"
+    }
+   },
+   {
+    "id": "slither-14-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 18,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Constant Etheramid2.contribution (Target.sol#18) is not in UPPER_CASE_WITH_UNDERSCORES\n"
+    }
+   },
+   {
+    "id": "slither-15-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 14,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable Etheramid2.Index (Target.sol#14) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-16-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 16,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable Etheramid2.Count (Target.sol#16) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-17-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 13,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable Etheramid2.Tree (Target.sol#13) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-18-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "enter"
+    ],
+    "sites": [
+     {
+      "line": 66,
+      "function": "enter",
+      "role": "function"
+     },
+     {
+      "line": 79,
+      "function": "enter",
+      "role": "node"
+     },
+     {
+      "line": 85,
+      "function": "enter",
+      "role": "node"
+     },
+     {
+      "line": 86,
+      "function": "enter",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in Etheramid2.enter(address) (Target.sol#66-87):\n\tExternal calls:\n\t- next.send(toSend) (Target.sol#79)\n\t- next.send(rest) (Target.sol#85)\n\tState variables written after the call(s):\n\t- Tree[next].totalPayout += rest (Target.sol#86)\n"
+    }
+   },
+   {
+    "id": "slither-19-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "enter"
+    ],
+    "sites": [
+     {
+      "line": 66,
+      "function": "enter",
+      "role": "function"
+     },
+     {
+      "line": 79,
+      "function": "enter",
+      "role": "node"
+     },
+     {
+      "line": 80,
+      "function": "enter",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in Etheramid2.enter(address) (Target.sol#66-87):\n\tExternal calls:\n\t- next.send(toSend) (Target.sol#79)\n\tState variables written after the call(s):\n\t- Tree[next].totalPayout += toSend (Target.sol#80)\n"
+    }
+   },
+   {
+    "id": "slither-20-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 20,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "Etheramid2.eth1 (Target.sol#20) should be constant \n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.41,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.41,
+   "cpu_s": 0.4,
+   "max_rss_kb_children": 45772
+  },
+  "contract": "Etheramid2",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.67,
+  "cpu_s": 0.68,
+  "max_rss_kb": 45772,
+  "returncode": 0
+ }
+}

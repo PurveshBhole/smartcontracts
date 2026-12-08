@@ -1,0 +1,210 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-28c6c43a8b56-PPBC_Ether_Claim",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-d36a23c9fbe4",
+  "files": [
+   [
+    "Target.sol",
+    "92cc5f7160a137fc70266bf4df7eea182344d130e53d7b9dfdbe3f22e6627895"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "PPBC_Ether_Claim"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-07T05:21:57Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-07T05:22:51Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-d36a23c9fbe4",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-d36a23c9fbe4",
+  "findings": [],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "check_redeemed(string)",
+     "end_redeem_period()",
+     "fallback",
+     "refund_claims(string)",
+     "refund_deposits(string)",
+     "register_claim(string)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 11 sequence check(s) inconclusive: refund_claims(string), end_redeem_period(), refund_claims(string) -> refund_claims(string), register_claim(string) -> end_redeem_period(), end_redeem_period() -> refund_deposits(string), end_redeem_period() -> refund_claims(string)"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.a77de170",
+    "functions": [
+     "refund_deposits(string)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof); PROVED_BOUNDED for sequences up to 2 transaction(s), but no checked sequence longer than 0 executes completely under the property assumptions (effective depth)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 53.53,
+   "error": null
+  },
+  "contract": "PPBC_Ether_Claim",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.c0c4973a",
+    "functions": [
+     "register_claim(string)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; num_claimed: read-modify-write (+ constant:1) accumulates on every call; redeemed: assigned constant:true; who_claimed: assigned msg.sender; valid_voucher_code: read-modify-write (+ constant:50000000000000000000) accumulates on eve"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.659b3810",
+    "functions": [
+     "refund_deposits(string)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out; fixed_size_arguments: dynamic-size argument"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.e84c482b",
+    "functions": [
+     "refund_claims(string)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; valid_voucher_code: assigned constant:0; no_external_effects: sends ether / calls out; fixed_size_arguments: dynamic-size argument"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v4/raw/cgt-28c6c43a8b56-PPBC_Ether_Claim/discovery/discovery.json",
+  "process": {
+   "wall_s": 53.53,
+   "cpu_s": 99.29,
+   "max_rss_kb_children": 368020
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "PPBC_Ether_Claim",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 8,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "refund_deposits(string)",
+     "refund_claims(string)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "refund_deposits(string)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "refund_claims(string)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held but required non-vacuity cover(s) not satisfied (function_reachable=UNREACHABLE); the proof may be vacuous",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "end_redeem_period()"
+      ],
+      "status": "UNKNOWN",
+      "reason": "halmos reported STUCK; result inconclusive",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "single_use.single_use.a77de170",
+    "template": "single_use",
+    "family": "single_use",
+    "title": "refund_deposits(string) succeeds at most once per contract",
+    "functions": [
+     "refund_deposits(string)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 11.52
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt3/detection/aegisns_v4/raw/cgt-28c6c43a8b56-PPBC_Ether_Claim/discovery"
+ ],
+ "usage": {
+  "wall_s": 54.24,
+  "cpu_s": 100.31,
+  "max_rss_kb": 368020,
+  "returncode": 0
+ }
+}

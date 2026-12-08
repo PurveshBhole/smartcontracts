@@ -1,0 +1,744 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v6",
+ "role": "sample",
+ "unit_id": "cgt-e0c5c5092207-EthMultiplier",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd+v6.455e7f70fbe3",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-e50afb2916a1",
+  "files": [
+   [
+    "Target.sol",
+    "0a578c4de18e1c33ba56713ab1b0a15a2ff4cd10b54b8e70379e9b234a095b87"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "EthMultiplier"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-07T06:54:37Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-07T06:59:30Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd+v6.455e7f70fbe3",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-e50afb2916a1",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-e50afb2916a1",
+  "findings": [
+   {
+    "id": "authorization_integrity.authority_integrity.4c102969",
+    "family": "authorization",
+    "template": "authority_integrity",
+    "requirement": "owner cannot be changed by an unauthorized caller",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "buySmartContract()"
+    ],
+    "observed": [
+     "owner"
+    ],
+    "sites": [
+     {
+      "line": 155,
+      "function": "buySmartContract()",
+      "step_function": "buySmartContract()",
+      "role": "direct",
+      "kind": "write",
+      "expression": "owner = msg.sender",
+      "variable": "owner"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "buySmartContract()",
+       "caller": "0x0000000000000000000000000000000000010000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "arithmetic.no_wrap_probe.cb5627fc",
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "requirement": "a successful call to checkInvestmentRequired(uint16,bool) wraps no unchecked arithmetic operation",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "checkInvestmentRequired(uint16,bool)"
+    ],
+    "observed": [
+     "feePercentage",
+     "investors"
+    ],
+    "sites": [],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "checkInvestmentRequired(uint16,bool)",
+       "caller": "0x0046850000040001118001000090000000000002"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "functions": [
+     "buySmartContract()",
+     "fallback"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "buySmartContract()",
+     "checkInvestmentRequired(uint16,bool)",
+     "fallback",
+     "invest()",
+     "putSmartContractOnSale(bool)",
+     "setFeePercentage(uint8)",
+     "setPayOutPercentage(uint8)",
+     "setSmartContractPrice(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 14 of 27 sequences before the time limit; only 14 of 27 required sequence checks produced a result; 9 sequence check(s) inconclusive: invest(), invest() -> invest(), <fallback>, invest() -> buySmartContract(), buySmartContract() -> invest(), checkInvestmentRequired(uint16,bool"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_overflow_expr",
+    "candidate_id": "arithmetic.no_overflow_expr.5926187a.probe",
+    "functions": [
+     "buySmartContract()",
+     "invest()",
+     "setFeePercentage(uint8)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 4 of 35 sequences before the time limit; only 4 of 35 required sequence checks produced a result; 4 sequence check(s) inconclusive: invest(), buySmartContract() -> invest(), invest() -> invest(), setFeePercentage(uint8) -> invest()"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_overflow_expr",
+    "candidate_id": "arithmetic.no_overflow_expr.5926187a",
+    "functions": [
+     "buySmartContract()",
+     "invest()",
+     "setFeePercentage(uint8)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 4 of 35 sequences before the time limit; only 4 of 35 required sequence checks produced a result; 4 sequence check(s) inconclusive: invest(), buySmartContract() -> invest(), invest() -> invest(), setFeePercentage(uint8) -> invest()"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.146a9023",
+    "functions": [
+     "setPayOutPercentage(uint8)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.537a68ae",
+    "functions": [
+     "putSmartContractOnSale(bool)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.7ce3cc69",
+    "functions": [
+     "setSmartContractPrice(uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.88653b5f",
+    "functions": [
+     "setFeePercentage(uint8)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.f1ddbc13",
+    "functions": [
+     "fallback"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.f4fd3714",
+    "functions": [
+     "fallback"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.d504a65b",
+    "functions": [
+     "invest()"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.e057e87c",
+    "functions": [
+     "invest()"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.5c7ee207",
+    "functions": [
+     "fallback"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 1 of 57 sequences before the time limit; only 1 of 57 required sequence checks produced a result; 1 sequence check(s) inconclusive: <fallback>"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.f6c1dab0",
+    "functions": [
+     "invest()"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 1 of 35 sequences before the time limit; only 1 of 35 required sequence checks produced a result; 1 sequence check(s) inconclusive: invest() -> invest()"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.1809f24e",
+    "functions": [
+     "buySmartContract()"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 1 of 35 sequences before the time limit; only 1 of 35 required sequence checks produced a result; 1 sequence check(s) inconclusive: buySmartContract() -> buySmartContract()"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.cb5627fc",
+    "functions": [
+     "checkInvestmentRequired(uint16,bool)",
+     "setFeePercentage(uint8)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 291.85,
+   "error": null
+  },
+  "contract": "EthMultiplier",
+  "applicability_rejections": [
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.116a8b7c",
+    "functions": [
+     "fallback"
+    ],
+    "reason": "marker_set_to_true: assigned constant:false"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.ee178dfa",
+    "functions": [
+     "buySmartContract()"
+    ],
+    "reason": "marker_set_to_true: assigned constant:false"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.fcfd45af",
+    "functions": [
+     "putSmartContractOnSale(bool)"
+    ],
+    "reason": "marker_set_to_true: assigned param:_sell"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.f6c1dab0",
+    "functions": [
+     "invest()"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; investors: assigned msg.sender; investors: assigned expr; payoutIdx: read-modify-write (+ constant:1) accumulates on every call; investors: assigned constant:true; id: read-modify-write (+ constant:1) accumulates on every call; no_"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.1809f24e",
+    "functions": [
+     "buySmartContract()"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v6/raw/cgt-e0c5c5092207-EthMultiplier/discovery/discovery.json",
+  "process": {
+   "wall_s": 291.85,
+   "cpu_s": 595.69,
+   "max_rss_kb_children": 2978944
+  },
+  "raw_sources_removed": [
+   {
+    "path": "discovery/replays/x0/probe_replay_1/src/Target.sol",
+    "sha256": "cf56a2b274d329a7692852e8dbeef3d9f6b71fa21da86b3b13722b133727e13d",
+    "is_the_input": false
+   },
+   {
+    "path": "discovery/replays/x0/probe_replay_1_original/src/Target.sol",
+    "sha256": "0a578c4de18e1c33ba56713ab1b0a15a2ff4cd10b54b8e70379e9b234a095b87",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x1/replay_1/src/Target.sol",
+    "sha256": "0a578c4de18e1c33ba56713ab1b0a15a2ff4cd10b54b8e70379e9b234a095b87",
+    "is_the_input": true
+   }
+  ]
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "EthMultiplier",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 11,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 51.82,
+  "rules_v5": {
+   "new_candidates": [
+    {
+     "id": "arithmetic.no_wraparound.f1ddbc13",
+     "template": "no_wraparound",
+     "rule": "A1+A2",
+     "status": "proposed",
+     "functions": [
+      "fallback"
+     ]
+    },
+    {
+     "id": "arithmetic.no_wraparound.f4fd3714",
+     "template": "no_wraparound",
+     "rule": "A1+A2",
+     "status": "proposed",
+     "functions": [
+      "fallback"
+     ]
+    },
+    {
+     "id": "arithmetic.no_wraparound.d504a65b",
+     "template": "no_wraparound",
+     "rule": "A1+A2",
+     "status": "proposed",
+     "functions": [
+      "invest()"
+     ]
+    },
+    {
+     "id": "arithmetic.no_wraparound.e057e87c",
+     "template": "no_wraparound",
+     "rule": "A1+A2",
+     "status": "proposed",
+     "functions": [
+      "invest()"
+     ]
+    }
+   ],
+   "dropped_as_v4_duplicates": 0,
+   "rule_errors": [],
+   "tail": {
+    "tail_candidates": 4,
+    "tail_units": 184,
+    "tail_started_s": 240.0,
+    "tail_units_checked": 0,
+    "head_units_checked": 27,
+    "tail_first_confirmed_s": null
+   },
+   "modular_tier": "v4's candidates only"
+  },
+  "rules_v6": {
+   "schema": "aegisns.rules_v6_tiers/1",
+   "probe_candidates": {
+    "probe_candidates": [
+     {
+      "id": "arithmetic.no_wrap_probe.5c7ee207",
+      "function": "fallback",
+      "sites": 10
+     },
+     {
+      "id": "arithmetic.no_wrap_probe.f6c1dab0",
+      "function": "invest()",
+      "sites": 9
+     },
+     {
+      "id": "arithmetic.no_wrap_probe.cb5627fc",
+      "function": "checkInvestmentRequired(uint16,bool)",
+      "sites": 5
+     },
+     {
+      "id": "arithmetic.no_wrap_probe.1809f24e",
+      "function": "buySmartContract()",
+      "sites": 1
+     }
+    ],
+    "sites": 10,
+    "skipped_sites": 2,
+    "facts_error": null,
+    "rule_errors": []
+   },
+   "probe_phase": {
+    "cap_s": 120.0,
+    "candidates": 4,
+    "units": 147,
+    "copy": {
+     "sites": 10,
+     "skipped_sites": 2,
+     "facts_error": null,
+     "built": true,
+     "stripped_mutability": true,
+     "possible_sites": 10,
+     "sites_in_copy": 10,
+     "build_s": 0.09
+    },
+    "started_s": 0.36,
+    "ended_at_first_confirmed": true,
+    "ended_s": 49.7,
+    "units_checked": 5,
+    "first_confirmed_s": 37.87
+   },
+   "possible_wrap": {
+    "budget_s": 60.0,
+    "unit_cap_s": 15.0,
+    "replay_budget_s": 30.0,
+    "functions": [
+     {
+      "function": "fallback",
+      "sites": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "seeds": [
+       {
+        "var": "priceOfSmartContract",
+        "keys": []
+       },
+       {
+        "var": "feePercentage",
+        "keys": []
+       },
+       {
+        "var": "id",
+        "keys": []
+       },
+       {
+        "var": "payOutPercentage",
+        "keys": []
+       },
+       {
+        "var": "payoutIdx",
+        "keys": []
+       }
+      ],
+      "status": "UNKNOWN",
+      "seeded": [
+       {
+        "var": "priceOfSmartContract",
+        "keys": [],
+        "leaf": "seed0"
+       },
+       {
+        "var": "feePercentage",
+        "keys": [],
+        "leaf": "seed1"
+       },
+       {
+        "var": "id",
+        "keys": [],
+        "leaf": "seed2"
+       },
+       {
+        "var": "payOutPercentage",
+        "keys": [],
+        "leaf": "seed3"
+       },
+       {
+        "var": "payoutIdx",
+        "keys": [],
+        "leaf": "seed4"
+       }
+      ],
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s)"
+     },
+     {
+      "function": "invest()",
+      "sites": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "seeds": [
+       {
+        "var": "feePercentage",
+        "keys": []
+       },
+       {
+        "var": "id",
+        "keys": []
+       },
+       {
+        "var": "payOutPercentage",
+        "keys": []
+       },
+       {
+        "var": "payoutIdx",
+        "keys": []
+       }
+      ],
+      "status": "UNKNOWN",
+      "seeded": [
+       {
+        "var": "feePercentage",
+        "keys": [],
+        "leaf": "seed0"
+       },
+       {
+        "var": "id",
+        "keys": [],
+        "leaf": "seed1"
+       },
+       {
+        "var": "payOutPercentage",
+        "keys": [],
+        "leaf": "seed2"
+       },
+       {
+        "var": "payoutIdx",
+        "keys": [],
+        "leaf": "seed3"
+       }
+      ],
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s)"
+     },
+     {
+      "function": "checkInvestmentRequired(uint16,bool)",
+      "sites": [
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "seeds": [
+       {
+        "var": "feePercentage",
+        "keys": []
+       },
+       {
+        "var": "payoutIdx",
+        "keys": []
+       },
+       {
+        "var": "id",
+        "keys": []
+       }
+      ],
+      "status": "UNKNOWN",
+      "seeded": [
+       {
+        "var": "feePercentage",
+        "keys": [],
+        "leaf": "seed0"
+       },
+       {
+        "var": "payoutIdx",
+        "keys": [],
+        "leaf": "seed1"
+       },
+       {
+        "var": "id",
+        "keys": [],
+        "leaf": "seed2"
+       }
+      ],
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s)"
+     },
+     {
+      "function": "buySmartContract()",
+      "sites": [
+       0
+      ],
+      "seeds": [
+       {
+        "var": "priceOfSmartContract",
+        "keys": []
+       }
+      ],
+      "status": "PROVED_BOUNDED",
+      "seeded": [
+       {
+        "var": "priceOfSmartContract",
+        "keys": [],
+        "leaf": "seed0"
+       }
+      ],
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable"
+     }
+    ],
+    "confirmed": false,
+    "eligible_functions": 4,
+    "wall_s": 51.82
+   },
+   "possible_site_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "modular_tier": "not run in v6 (its slot runs the possible-wrap tier)"
+  }
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd+v6.455e7f70fbe3",
+ "raw": [
+  "results/cgt3/detection/aegisns_v6/raw/cgt-e0c5c5092207-EthMultiplier/discovery"
+ ],
+ "usage": {
+  "wall_s": 292.8,
+  "cpu_s": 597.07,
+  "max_rss_kb": 2978944,
+  "returncode": 0
+ }
+}

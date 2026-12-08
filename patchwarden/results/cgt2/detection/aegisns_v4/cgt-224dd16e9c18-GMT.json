@@ -1,0 +1,648 @@
+{
+ "schema": "aegisns.cgt2_run/1",
+ "protocol_sha256": "b599052261617bafb6d962d6bfc75da64c72bd053225b3299b2da22598018765",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-224dd16e9c18-GMT",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-87c159745eac",
+  "files": [
+   [
+    "Target.sol",
+    "eec974d40a65d07ede84354b9b6b7c377fcb5f5a13cdb7e05da3c454be60e7cb"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "GMT"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T21:20:20Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T21:24:41Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-87c159745eac",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt2_mat/cg-87c159745eac",
+  "findings": [
+   {
+    "id": "arithmetic.no_wraparound.8728c42c",
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "requirement": "mint(uint256) does not wrap totalSupply around (addition)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "initGame(address)",
+     "mint(uint256)"
+    ],
+    "observed": [
+     "totalSupply"
+    ],
+    "sites": [
+     {
+      "line": 90,
+      "function": "initGame(address)",
+      "step_function": "initGame(address)",
+      "role": "enabling",
+      "kind": "write",
+      "expression": "game_address = game_contract_address",
+      "variable": "game_address"
+     },
+     {
+      "line": 91,
+      "function": "initGame(address)",
+      "step_function": "initGame(address)",
+      "role": "enabling",
+      "kind": "write",
+      "expression": "game = Game(game_address)",
+      "variable": "game"
+     },
+     {
+      "line": 46,
+      "function": "mint(uint256)",
+      "step_function": "mint(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "totalSupply += amount",
+      "variable": "totalSupply"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "initGame(address)",
+       "caller": "0x00000000000000000000000000000000000de910"
+      },
+      {
+       "function": "mint(uint256)",
+       "caller": "0x00000000000000000000000000000000000de910"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "asset_consistency.supply_consistency.2b4b7cf7",
+    "family": "asset_conservation",
+    "template": "supply_consistency",
+    "requirement": "startCrowdsale(address) changes the total of balanceOf exactly as it changes nothing (no supply update)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "startCrowdsale(address)"
+    ],
+    "observed": [
+     "balanceOf"
+    ],
+    "sites": [
+     {
+      "line": 82,
+      "function": "startCrowdsale(address)",
+      "step_function": "startCrowdsale(address)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balanceOf[crowdsale_address] = CROWDSALE_AMOUNT",
+      "variable": "balanceOf"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "startCrowdsale(address)",
+       "caller": "0x00000000000000000000000000000000000de910"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "asset_conservation",
+    "template": "supply_consistency",
+    "candidate_id": "asset_consistency.supply_consistency.836655d5",
+    "functions": [
+     "initGame(address)",
+     "mint(uint256)",
+     "sendToGame(uint256)",
+     "startCrowdsale(address)",
+     "transfer(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 17 of 31 sequences before the time limit; only 17 of 31 required sequence checks produced a result; 17 sequence check(s) inconclusive: sendToGame(uint256), mint(uint256) -> sendToGame(uint256), sendToGame(uint256) -> sendToGame(uint256), transfer(address,uint256) -> sendToGame"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "supply_consistency",
+    "candidate_id": "asset_consistency.supply_consistency.30b0fd1a",
+    "functions": [
+     "initGame(address)",
+     "mint(uint256)",
+     "sendToGame(uint256)",
+     "startCrowdsale(address)",
+     "transfer(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 16 of 31 sequences before the time limit; only 16 of 31 required sequence checks produced a result; 15 sequence check(s) inconclusive: mint(uint256), mint(uint256) -> mint(uint256), sendToGame(uint256) -> mint(uint256), transfer(address,uint256) -> mint(uint256), startCrowdsal"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "transfer_conservation",
+    "candidate_id": "asset_consistency.transfer_conservation.5fd803e5",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.5aefceca",
+    "functions": [
+     "mint(uint256)",
+     "sendToGame(uint256)",
+     "startCrowdsale(address)",
+     "transfer(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 15 of 23 sequences before the time limit; only 15 of 23 required sequence checks produced a result; 12 sequence check(s) inconclusive: mint(uint256) -> transfer(address,uint256), sendToGame(uint256) -> transfer(address,uint256), mint(uint256) -> mint(uint256) -> transfer(addre"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.ae9a0621",
+    "functions": [
+     "initGame(address)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof); PROVED_BOUNDED for sequences up to 1 transaction(s), but no checked sequence longer than 0 executes completely under the property assumptions (effective depth)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.9a80fa86",
+    "functions": [
+     "mint(uint256)",
+     "sendToGame(uint256)",
+     "startCrowdsale(address)",
+     "transfer(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 14 of 23 sequences before the time limit; only 14 of 23 required sequence checks produced a result; 11 sequence check(s) inconclusive: mint(uint256) -> transfer(address,uint256), sendToGame(uint256) -> transfer(address,uint256), mint(uint256) -> mint(uint256) -> transfer(addre"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.8728c42c",
+    "functions": [
+     "initGame(address)",
+     "mint(uint256)",
+     "sendToGame(uint256)",
+     "startCrowdsale(address)",
+     "transfer(address,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "supply_consistency",
+    "candidate_id": "asset_consistency.supply_consistency.2b4b7cf7",
+    "functions": [
+     "startCrowdsale(address)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.ba11a429",
+    "functions": [
+     "initGame(address)",
+     "mint(uint256)",
+     "sendToGame(uint256)",
+     "startCrowdsale(address)",
+     "transfer(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 15 of 31 sequences before the time limit; only 15 of 31 required sequence checks produced a result; 14 sequence check(s) inconclusive: mint(uint256), mint(uint256) -> mint(uint256), sendToGame(uint256) -> mint(uint256), startCrowdsale(address) -> mint(uint256), transfer(addres"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.2ec06e85",
+    "functions": [
+     "startCrowdsale(address)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.992c6baf",
+    "functions": [
+     "initGame(address)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound_deep",
+    "candidate_id": "arithmetic.no_wraparound_deep.667fc167",
+    "functions": [
+     "mint(uint256)",
+     "transfer(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: mint(uint256) -> mint(uint256) -> transfer(address,uint256)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound_deep",
+    "candidate_id": "arithmetic.no_wraparound_deep.b0dea036",
+    "functions": [
+     "startCrowdsale(address)",
+     "transfer(address,uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 260.39,
+   "error": null
+  },
+  "contract": "GMT",
+  "applicability_rejections": [
+   {
+    "family": "account_isolation",
+    "template": "account_isolation",
+    "candidate_id": "asset_consistency.account_isolation.82d62f3d",
+    "functions": [
+     "sendToGame(uint256)",
+     "transfer(address,uint256)"
+    ],
+    "reason": "victim_can_be_funded: no parameter-less payable credit function to fund a second account in the initial state"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.fcf4f6e4",
+    "functions": [
+     "mint(uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; minted: read-modify-write (+ param:amount) accumulates on every call; totalSupply: read-modify-write (+ param:amount) accumulates on every call; balanceOf: read-modify-write (+ param:amount) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.86455448",
+    "functions": [
+     "sendToGame(uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balanceOf: read-modify-write (- param:amount) accumulates on every call; balanceOf: read-modify-write (+ param:amount) accumulates on every call; no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.3b88ef57",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balanceOf: read-modify-write (- param:amount) accumulates on every call; balanceOf: read-modify-write (+ param:amount) accumulates on every call"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.fcf4f6e4",
+    "functions": [
+     "mint(uint256)"
+    ],
+    "reason": "unguarded_entry: guarded by an authorization predicate (privileged issuance)"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.3b88ef57",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "reason": "credits_a_single_entry_of_a_ledger: every credited ledger has several entries written (a transfer between accounts)"
+   }
+  ],
+  "discovery_path": "results/cgt2/detection/aegisns_v4/raw/cgt-224dd16e9c18-GMT/discovery/discovery.json",
+  "process": {
+   "wall_s": 260.39,
+   "cpu_s": 563.77,
+   "max_rss_kb_children": 383832
+  },
+  "raw_sources_removed": [
+   {
+    "path": "discovery/replays/x0/replay_1/src/Target.sol",
+    "sha256": "eec974d40a65d07ede84354b9b6b7c377fcb5f5a13cdb7e05da3c454be60e7cb",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x1/replay_1/src/Target.sol",
+    "sha256": "eec974d40a65d07ede84354b9b6b7c377fcb5f5a13cdb7e05da3c454be60e7cb",
+    "is_the_input": true
+   }
+  ]
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "GMT",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 16,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.supply_consistency.836655d5",
+    "template": "supply_consistency",
+    "family": "asset_consistency",
+    "title": "sendToGame(uint256) changes the total of balanceOf exactly as it changes nothing (no supply update)",
+    "functions": [
+     "sendToGame(uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "sendToGame(uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: unmodeled behaviour: sendToGame(uint256): external call game.deposit (callee contract code is not deployed in the harness)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.supply_consistency.30b0fd1a",
+    "template": "supply_consistency",
+    "family": "asset_consistency",
+    "title": "mint(uint256) changes the total of balanceOf exactly as it changes minted",
+    "functions": [
+     "mint(uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "mint(uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held but required non-vacuity cover(s) not satisfied (all_steps_success=UNREACHABLE); the proof may be vacuous",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.transfer_conservation.5fd803e5",
+    "template": "transfer_conservation",
+    "family": "asset_consistency",
+    "title": "transfer(address,uint256) conserves the total of balanceOf across sender and recipient",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transfer(address,uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_wraparound.5aefceca",
+    "template": "no_wraparound",
+    "family": "arithmetic",
+    "title": "transfer(address,uint256) does not wrap balanceOf[to] around (addition)",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.ae9a0621",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "game_address cannot be changed by an unauthorized caller",
+    "functions": [
+     "initGame(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "initGame(address)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_wraparound.9a80fa86",
+    "template": "no_wraparound",
+    "family": "arithmetic",
+    "title": "transfer(address,uint256) does not wrap balanceOf[msg.sender] around (subtraction)",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "owner cannot be changed by an unauthorized caller",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_wraparound.ba11a429",
+    "template": "no_wraparound",
+    "family": "arithmetic",
+    "title": "mint(uint256) does not wrap minted around (addition)",
+    "functions": [
+     "mint(uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.2ec06e85",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating startCrowdsale(address) with the same inputs changes nothing",
+    "functions": [
+     "startCrowdsale(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.992c6baf",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating initGame(address) with the same inputs changes nothing",
+    "functions": [
+     "initGame(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_wraparound_deep.667fc167",
+    "template": "no_wraparound_deep",
+    "family": "arithmetic",
+    "title": "transfer(address,uint256) does not wrap balanceOf[to] around (addition), after two calls to mint(uint256)",
+    "functions": [
+     "transfer(address,uint256)",
+     "mint(uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_wraparound_deep.b0dea036",
+    "template": "no_wraparound_deep",
+    "family": "arithmetic",
+    "title": "transfer(address,uint256) does not wrap balanceOf[to] around (addition), after two calls to startCrowdsale(address)",
+    "functions": [
+     "transfer(address,uint256)",
+     "startCrowdsale(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 20.31
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt2/detection/aegisns_v4/raw/cgt-224dd16e9c18-GMT/discovery"
+ ],
+ "usage": {
+  "wall_s": 261.45,
+  "cpu_s": 566.21,
+  "max_rss_kb": 383832,
+  "returncode": 0
+ }
+}

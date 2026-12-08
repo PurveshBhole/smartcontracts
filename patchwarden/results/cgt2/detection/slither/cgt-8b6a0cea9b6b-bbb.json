@@ -1,0 +1,480 @@
+{
+ "schema": "aegisns.cgt2_run/1",
+ "protocol_sha256": "b599052261617bafb6d962d6bfc75da64c72bd053225b3299b2da22598018765",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-8b6a0cea9b6b-bbb",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-9bfa79c69f62",
+  "files": [
+   [
+    "Target.sol",
+    "90007deac2f6fa739b6f0607311cc98f9a55d7f5a8d62dc910c38e3e13cd0f19"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "bbb"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T16:48:21Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T16:48:21Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-9bfa79c69f62",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt2_mat/cg-9bfa79c69f62",
+  "findings": [
+   {
+    "id": "slither-0-arbitrary-send-eth",
+    "claim": "finding",
+    "family": "asset_outflow",
+    "requirement": "arbitrary-send-eth",
+    "confirmed": false,
+    "functions": [
+     "Withdraw"
+    ],
+    "sites": [
+     {
+      "line": 14,
+      "function": "Withdraw",
+      "role": "function"
+     },
+     {
+      "line": 15,
+      "function": "Withdraw",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "Medium",
+     "description": "bbb.Withdraw(uint256) (Target.sol#14-16) sends eth to arbitrary user\n\tDangerous calls:\n\t- owner.send(AmountToWithdraw) (Target.sol#15)\n"
+    }
+   },
+   {
+    "id": "slither-1-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "SendEmail"
+    ],
+    "sites": [
+     {
+      "line": 17,
+      "function": "SendEmail",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "bbb.SendEmail(string,string) (Target.sol#17-19) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n"
+    }
+   },
+   {
+    "id": "slither-2-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "Withdraw"
+    ],
+    "sites": [
+     {
+      "line": 14,
+      "function": "Withdraw",
+      "role": "function"
+     },
+     {
+      "line": 15,
+      "function": "Withdraw",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "bbb.Withdraw(uint256) (Target.sol#14-16) ignores return value by owner.send(AmountToWithdraw) (Target.sol#15)\n"
+    }
+   },
+   {
+    "id": "slither-3-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "Kill"
+    ],
+    "sites": [
+     {
+      "line": 11,
+      "function": "Kill",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected suicide(address)(owner) (Target.sol#11):\n\t- Usage of \"suicide()\" should be replaced with \"selfdestruct()\"\n"
+    }
+   },
+   {
+    "id": "slither-4-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-5-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "SendEmail"
+    ],
+    "sites": [
+     {
+      "line": 17,
+      "function": "SendEmail",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function bbb.SendEmail(string,string) (Target.sol#17-19) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-6-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "SendEmail"
+    ],
+    "sites": [
+     {
+      "line": 17,
+      "function": "SendEmail",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter bbb.SendEmail(string,string).EmailAddress (Target.sol#17) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-7-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "Withdraw"
+    ],
+    "sites": [
+     {
+      "line": 14,
+      "function": "Withdraw",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter bbb.Withdraw(uint256).AmountToWithdraw (Target.sol#14) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-8-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "Kill"
+    ],
+    "sites": [
+     {
+      "line": 9,
+      "function": "Kill",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function bbb.Kill() (Target.sol#9-13) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-9-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "SendEmail"
+    ],
+    "sites": [
+     {
+      "line": 17,
+      "function": "SendEmail",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter bbb.SendEmail(string,string).Message (Target.sol#17) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-10-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "Withdraw"
+    ],
+    "sites": [
+     {
+      "line": 14,
+      "function": "Withdraw",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function bbb.Withdraw(uint256) (Target.sol#14-16) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-11-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 1,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 2,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 3,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 4,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 5,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 6,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 7,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 8,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 9,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 10,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 11,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 12,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 13,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 14,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 15,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 16,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 17,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 18,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 19,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 20,
+      "function": null,
+      "role": "contract"
+     },
+     {
+      "line": 21,
+      "function": null,
+      "role": "contract"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Contract bbb (Target.sol#1-21) is not in CapWords\n"
+    }
+   },
+   {
+    "id": "slither-12-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 4,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event bbb.EmailSent(address,uint256,string,string) (Target.sol#4) has address parameters but no indexed parameters\n"
+    }
+   },
+   {
+    "id": "slither-13-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "SendEmail"
+    ],
+    "sites": [
+     {
+      "line": 17,
+      "function": "SendEmail",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "SendEmail(string,string) should be declared external:\n\t- bbb.SendEmail(string,string) (Target.sol#17-19)\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.39,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.39,
+   "cpu_s": 0.38,
+   "max_rss_kb_children": 43508
+  },
+  "contract": "bbb",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.64,
+  "cpu_s": 0.63,
+  "max_rss_kb": 43508,
+  "returncode": 0
+ }
+}

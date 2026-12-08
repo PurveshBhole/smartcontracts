@@ -1,0 +1,409 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-da70f9fd627a-SocialNetwork",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-62af4a5a389b",
+  "files": [
+   [
+    "Target.sol",
+    "cecbde181082220fae8a2c9a40aceaa42bab583c650e5003f6c80369f26da5e7"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "SocialNetwork"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T10:05:21Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T10:05:21Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-62af4a5a389b",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-62af4a5a389b",
+  "findings": [
+   {
+    "id": "slither-0-arbitrary-send-eth",
+    "claim": "finding",
+    "family": "asset_outflow",
+    "requirement": "arbitrary-send-eth",
+    "confirmed": false,
+    "functions": [
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 82,
+      "function": "withdraw",
+      "role": "function"
+     },
+     {
+      "line": 90,
+      "function": "withdraw",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "Medium",
+     "description": "SocialNetwork.withdraw(uint256,address,string) (Target.sol#82-101) sends eth to arbitrary user\n\tDangerous calls:\n\t- msg.sender.send(amount) (Target.sol#90)\n"
+    }
+   },
+   {
+    "id": "slither-1-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "deposit"
+    ],
+    "sites": [
+     {
+      "line": 69,
+      "function": "deposit",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "SocialNetwork.deposit(address,string) (Target.sol#69-80) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n"
+    }
+   },
+   {
+    "id": "slither-2-shadowing-local",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "shadowing-local",
+    "confirmed": false,
+    "functions": [
+     "post"
+    ],
+    "sites": [
+     {
+      "line": 56,
+      "function": "post",
+      "role": "variable"
+     },
+     {
+      "line": 56,
+      "function": "post",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "High",
+     "description": "SocialNetwork.post(string,address,string).post (Target.sol#56) shadows:\n\t- SocialNetwork.post(string,address,string) (Target.sol#56-67) (function)\n"
+    }
+   },
+   {
+    "id": "slither-3-boolean-equal",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "boolean-equal",
+    "confirmed": false,
+    "functions": [
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 82,
+      "function": "withdraw",
+      "role": "function"
+     },
+     {
+      "line": 83,
+      "function": "withdraw",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "SocialNetwork.withdraw(uint256,address,string) (Target.sol#82-101) compares to a boolean constant:\n\t-loginState[userAddress] == true && userSecurity[userAddress] == sha256()(password) (Target.sol#83)\n"
+    }
+   },
+   {
+    "id": "slither-4-boolean-equal",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "boolean-equal",
+    "confirmed": false,
+    "functions": [
+     "post"
+    ],
+    "sites": [
+     {
+      "line": 56,
+      "function": "post",
+      "role": "function"
+     },
+     {
+      "line": 57,
+      "function": "post",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "SocialNetwork.post(string,address,string) (Target.sol#56-67) compares to a boolean constant:\n\t-loginState[userAddress] == true && userSecurity[userAddress] == sha256()(password) (Target.sol#57)\n"
+    }
+   },
+   {
+    "id": "slither-5-boolean-equal",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "boolean-equal",
+    "confirmed": false,
+    "functions": [
+     "deposit"
+    ],
+    "sites": [
+     {
+      "line": 69,
+      "function": "deposit",
+      "role": "function"
+     },
+     {
+      "line": 70,
+      "function": "deposit",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "SocialNetwork.deposit(address,string) (Target.sol#69-80) compares to a boolean constant:\n\t-loginState[userAddress] == true && userSecurity[userAddress] == sha256()(password) (Target.sol#70)\n"
+    }
+   },
+   {
+    "id": "slither-6-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-7-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 82,
+      "function": "withdraw",
+      "role": "function"
+     },
+     {
+      "line": 90,
+      "function": "withdraw",
+      "role": "node"
+     },
+     {
+      "line": 91,
+      "function": "withdraw",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in SocialNetwork.withdraw(uint256,address,string) (Target.sol#82-101):\n\tExternal calls:\n\t- msg.sender.send(amount) (Target.sol#90)\n\tState variables written after the call(s):\n\t- balances[userAddress] -= amount (Target.sol#91)\n"
+    }
+   },
+   {
+    "id": "slither-8-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "register"
+    ],
+    "sites": [
+     {
+      "line": 23,
+      "function": "register",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "register(string,string) should be declared external:\n\t- SocialNetwork.register(string,string) (Target.sol#23-29)\n"
+    }
+   },
+   {
+    "id": "slither-9-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "post"
+    ],
+    "sites": [
+     {
+      "line": 56,
+      "function": "post",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "post(string,address,string) should be declared external:\n\t- SocialNetwork.post(string,address,string) (Target.sol#56-67)\n"
+    }
+   },
+   {
+    "id": "slither-10-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "login"
+    ],
+    "sites": [
+     {
+      "line": 31,
+      "function": "login",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "login(string) should be declared external:\n\t- SocialNetwork.login(string) (Target.sol#31-42)\n"
+    }
+   },
+   {
+    "id": "slither-11-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "logout"
+    ],
+    "sites": [
+     {
+      "line": 44,
+      "function": "logout",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "logout(string) should be declared external:\n\t- SocialNetwork.logout(string) (Target.sol#44-54)\n"
+    }
+   },
+   {
+    "id": "slither-12-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "withdraw"
+    ],
+    "sites": [
+     {
+      "line": 82,
+      "function": "withdraw",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "withdraw(uint256,address,string) should be declared external:\n\t- SocialNetwork.withdraw(uint256,address,string) (Target.sol#82-101)\n"
+    }
+   },
+   {
+    "id": "slither-13-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "deposit"
+    ],
+    "sites": [
+     {
+      "line": 69,
+      "function": "deposit",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "deposit(address,string) should be declared external:\n\t- SocialNetwork.deposit(address,string) (Target.sol#69-80)\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.46,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.46,
+   "cpu_s": 0.44,
+   "max_rss_kb_children": 44944
+  },
+  "contract": "SocialNetwork",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.71,
+  "cpu_s": 0.68,
+  "max_rss_kb": 44944,
+  "returncode": 0
+ }
+}

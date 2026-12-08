@@ -1,0 +1,240 @@
+{
+ "schema": "aegisns.propertygpt_v3_run/1",
+ "protocol_sha256": "ffebbbc6f9c79cfe16a1c2615fb4a512a535e6395569d951c058d1bd16f036b4",
+ "tool": "aegisns_v3_llm",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+ "unit_id": "pgpt-inc-elasticswap",
+ "code_deviations": [
+  "D4"
+ ],
+ "inputs_given": {
+  "blind_id": "in-cdbe7d0922ae",
+  "files": [
+   [
+    "Target.sol",
+    "032e6be8b2b66a3d48d0f6e0a925c30042068709c76b27ca440f150d7af3bbbe"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "ElasticTokenSwap"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T08:28:56Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-04T08:32:57Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "in-cdbe7d0922ae",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-cdbe7d0922ae",
+  "findings": [
+   {
+    "id": "llm.pgpt-inc-elasticswap.1d206a18.0",
+    "family": "authorization",
+    "template": "llm_function",
+    "requirement": "Only authorized accounts should be able to rebase the token supply",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "rebase(uint256)"
+    ],
+    "observed": [
+     "baseTokenTotalSupply"
+    ],
+    "sites": [
+     {
+      "line": 27,
+      "function": "rebase(uint256)",
+      "step_function": "rebase(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "baseTokenTotalSupply = newSupply",
+      "variable": "baseTokenTotalSupply"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "rebase(uint256)",
+       "caller": "0x0046850000040001118001000090000000000002"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm_function"
+   }
+  ],
+  "checks": [
+   {
+    "family": "accounting",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-elasticswap.0a07458b.5",
+    "functions": [
+     "addLiquidity(uint256,uint256)",
+     "removeLiquidity(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 3 of 7 sequences before the time limit; only 3 of 7 required sequence checks produced a result; 3 sequence check(s) inconclusive: removeLiquidity(uint256), addLiquidity(uint256,uint256) -> removeLiquidity(uint256), removeLiquidity(uint256) -> removeLiquidity(uint256)"
+   },
+   {
+    "family": "accounting",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-elasticswap.82999a0b.3",
+    "functions": [
+     "addLiquidity(uint256,uint256)",
+     "removeLiquidity(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 3 of 7 sequences before the time limit; only 3 of 7 required sequence checks produced a result; 2 sequence check(s) inconclusive: addLiquidity(uint256,uint256) -> addLiquidity(uint256,uint256), removeLiquidity(uint256) -> addLiquidity(uint256,uint256)"
+   },
+   {
+    "family": "accounting",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-elasticswap.ea4a8201.4",
+    "functions": [
+     "addLiquidity(uint256,uint256)",
+     "removeLiquidity(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 3 of 7 sequences before the time limit; only 3 of 7 required sequence checks produced a result; 2 sequence check(s) inconclusive: addLiquidity(uint256,uint256) -> addLiquidity(uint256,uint256), removeLiquidity(uint256) -> addLiquidity(uint256,uint256)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "llm_invariant",
+    "candidate_id": "llm.pgpt-inc-elasticswap.b8fd1f4f.6",
+    "functions": [
+     "addLiquidity(uint256,uint256)",
+     "rebase(uint256)",
+     "removeLiquidity(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 5 of 15 sequences before the time limit; only 5 of 15 required sequence checks produced a result; 2 sequence check(s) inconclusive: addLiquidity(uint256,uint256) -> addLiquidity(uint256,uint256), addLiquidity(uint256,uint256) -> removeLiquidity(uint256)"
+   },
+   {
+    "family": "accounting",
+    "template": "llm_invariant",
+    "candidate_id": "llm.pgpt-inc-elasticswap.efb70edd.1",
+    "functions": [
+     "addLiquidity(uint256,uint256)",
+     "rebase(uint256)",
+     "removeLiquidity(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 4 of 15 sequences before the time limit; only 4 of 15 required sequence checks produced a result; 1 sequence check(s) inconclusive: addLiquidity(uint256,uint256) -> addLiquidity(uint256,uint256)"
+   },
+   {
+    "family": "asset_outflow",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-elasticswap.82928d30.2",
+    "functions": [
+     "addLiquidity(uint256,uint256)",
+     "removeLiquidity(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 3 of 7 sequences before the time limit; only 3 of 7 required sequence checks produced a result; 3 sequence check(s) inconclusive: removeLiquidity(uint256), addLiquidity(uint256,uint256) -> removeLiquidity(uint256), removeLiquidity(uint256) -> removeLiquidity(uint256)"
+   },
+   {
+    "family": "authorization",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-elasticswap.1d206a18.0",
+    "functions": [
+     "rebase(uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "account_isolation",
+    "template": "llm_function",
+    "candidate_id": "llm.pgpt-inc-elasticswap.4982fb33.7",
+    "functions": [
+     "addLiquidity(uint256,uint256)",
+     "removeLiquidity(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 3 of 7 sequences before the time limit; only 3 of 7 required sequence checks produced a result; 3 sequence check(s) inconclusive: removeLiquidity(uint256), addLiquidity(uint256,uint256) -> removeLiquidity(uint256), removeLiquidity(uint256) -> removeLiquidity(uint256)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 240.25,
+   "error": null
+  },
+  "contract": "ElasticTokenSwap",
+  "applicability_rejections": [],
+  "discovery_path": "results/propertygpt_v3/detection/aegisns_v3_llm/raw/pgpt-inc-elasticswap/discovery/discovery.json",
+  "process": {
+   "wall_s": 240.25,
+   "cpu_s": 286.36,
+   "max_rss_kb_children": 6431820
+  }
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "ElasticTokenSwap",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 7,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+ "raw": [
+  "results/propertygpt_v3/detection/aegisns_v3_llm/raw/pgpt-inc-elasticswap/discovery"
+ ],
+ "usage": {
+  "wall_s": 241.07,
+  "cpu_s": 287.44,
+  "max_rss_kb": 6431820,
+  "returncode": 0
+ }
+}

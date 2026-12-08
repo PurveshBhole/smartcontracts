@@ -1,0 +1,124 @@
+{
+ "schema": "patchwarden.repair_demo_cases/1",
+ "reviews": "examples/phase4/reviews.json",
+ "note": "Authorized local examples (examples/phase2, authored fixtures). Selection is by template/variables of a replay-confirmed violation; benchmark labels and the corrected twins are never read by the repair pipeline.",
+ "cases": [
+  {
+   "id": "missing-access-control",
+   "title": "Missing access-control guard (two-transaction attack)",
+   "task": "phase2-examples:owned-vault-vulnerable",
+   "select": {
+    "template": "authority_integrity",
+    "variables": [
+     "owner"
+    ]
+   },
+   "tests": [
+    "examples/phase4/tests/OwnedVaultRegression.t.sol"
+   ],
+   "script": "examples/phase4/scripts/owned-vault-correct.json",
+   "demonstrates": "proposeOwner() lacks the owner check; the attacker proposes itself and accepts"
+  },
+  {
+   "id": "disabling-patch-rejected",
+   "title": "A candidate that removes the counterexample by disabling functionality",
+   "task": "phase2-examples:owned-vault-vulnerable",
+   "select": {
+    "template": "authority_integrity",
+    "variables": [
+     "owner"
+    ]
+   },
+   "tests": [
+    "examples/phase4/tests/OwnedVaultRegression.t.sol"
+   ],
+   "script": "examples/phase4/scripts/owned-vault-disabling-then-correct.json",
+   "demonstrates": "attempt 1 makes proposeOwner() always revert: the replay no longer violates the property, but the legitimate-functionality tests reject it; attempt 2 is the minimal guard"
+  },
+  {
+   "id": "disabling-patch-no-tests",
+   "title": "The same disabling candidate with no regression tests available",
+   "task": "phase2-examples:owned-vault-vulnerable",
+   "select": {
+    "template": "authority_integrity",
+    "variables": [
+     "owner"
+    ]
+   },
+   "tests": [],
+   "script": "examples/phase4/scripts/owned-vault-disabling-then-correct.json",
+   "demonstrates": "without any test, the symbolic functionality stage rejects the disabling candidate: proposeOwner() could return successfully before and provably cannot after; attempt 2 is the minimal guard"
+  },
+  {
+   "id": "incorrect-accounting",
+   "title": "Incorrect accounting update",
+   "task": "phase2-examples:shared-wallet-vulnerable",
+   "select": {
+    "template": "account_isolation"
+   },
+   "tests": [
+    "examples/phase4/tests/SharedWalletRegression.t.sol"
+   ],
+   "script": "examples/phase4/scripts/shared-wallet-correct.json",
+   "demonstrates": "withdrawFor() debits any account's balance and pays the caller"
+  },
+  {
+   "id": "arithmetic-wraparound",
+   "title": "Arithmetic error (solc 0.4.25 wraparound)",
+   "task": "phase2-examples:counter-overflow-vulnerable",
+   "select": {
+    "template": "no_wraparound",
+    "variables": [
+     "total"
+    ]
+   },
+   "tests": [
+    "examples/phase4/tests/CounterRegression.t.sol"
+   ],
+   "script": "examples/phase4/scripts/counter-correct.json",
+   "demonstrates": "total += x wraps; the two-step witness decreases total"
+  },
+  {
+   "id": "multi-transaction-state",
+   "title": "Multi-transaction, state-dependent violation",
+   "task": "phase2-examples:airdrop-vulnerable",
+   "select": {
+    "template": "single_use"
+   },
+   "tests": [
+    "examples/phase4/tests/AirdropRegression.t.sol"
+   ],
+   "script": "examples/phase4/scripts/airdrop-correct.json",
+   "demonstrates": "claim() never checks the claimed marker: the second claim of the two-transaction witness succeeds because of state left by the first"
+  },
+  {
+   "id": "invalid-inferred-property",
+   "title": "Benign contract whose inferred property is invalid (unreviewed)",
+   "task": "phase2-examples:check-in-registry",
+   "select": {
+    "template": "single_use"
+   },
+   "reviews": null,
+   "tests": [
+    "examples/phase4/tests/CheckInRegistryRegression.t.sol"
+   ],
+   "expect_ineligible": true,
+   "research_script": "examples/phase4/scripts/check-in-research.json",
+   "demonstrates": "discovery without any review confirms a violation of the inferred 'checkIn() succeeds at most once' hypothesis; repair is refused by default; the explicit research mode runs provisionally and its 'repair' is rejected because it breaks the legitimate repeat check-ins"
+  },
+  {
+   "id": "rejected-requirement",
+   "title": "The same hypothesis after review rejected it",
+   "task": "phase2-examples:check-in-registry",
+   "select": {
+    "template": "single_use"
+   },
+   "tests": [
+    "examples/phase4/tests/CheckInRegistryRegression.t.sol"
+   ],
+   "expect_ineligible": true,
+   "research_script": "examples/phase4/scripts/check-in-research.json",
+   "demonstrates": "with the review that rejects the hypothesis (intended behaviour), repair is refused even in research mode"
+  }
+ ]
+}

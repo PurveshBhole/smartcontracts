@@ -1,0 +1,226 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-cc144ec6dde7-Ballot",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-e5cd0e6ee3ce",
+  "files": [
+   [
+    "Target.sol",
+    "47b2e9d53d11c499427d76b0f71b029d7f4b850d73b9530dffd6d97ea1992d77"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "Ballot"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T14:32:22Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T14:32:58Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-e5cd0e6ee3ce",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-e5cd0e6ee3ce",
+  "findings": [],
+  "checks": [
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.196343db",
+    "functions": [
+     "changeContractOwnership(address)",
+     "claimContractOwnership()",
+     "vote(bytes32,bytes32,string,string,string,string)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: vote(bytes32,bytes32,string,string,string,string) -> changeContractOwnership(address)"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.52b7a58b",
+    "functions": [
+     "changeContractOwnership(address)",
+     "claimContractOwnership()",
+     "vote(bytes32,bytes32,string,string,string,string)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.f4ee1e7a",
+    "functions": [
+     "changeContractOwnership(address)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 36.05,
+   "error": null
+  },
+  "contract": "Ballot",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.93d2ccf3",
+    "functions": [
+     "claimContractOwnership()"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; contractOwner: assigned storage:pendingContractOwner; pendingContractOwner: delete"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.93329ac9",
+    "functions": [
+     "vote(bytes32,bytes32,string,string,string,string)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; polls: assigned param:questionID; polls: assigned param:questionTitle; polls: assigned param:questionText; polls: assigned expr; fixed_size_arguments: dynamic-size argument"
+   }
+  ],
+  "discovery_path": "results/cgt/detection/aegisns_v4/raw/cgt-cc144ec6dde7-Ballot/discovery/discovery.json",
+  "process": {
+   "wall_s": 36.05,
+   "cpu_s": 62.77,
+   "max_rss_kb_children": 389080
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "Ballot",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 7,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.196343db",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "pendingContractOwner cannot be changed by an unauthorized caller",
+    "functions": [
+     "changeContractOwnership(address)",
+     "claimContractOwnership()"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "changeContractOwnership(address)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "claimContractOwnership()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.52b7a58b",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "contractOwner cannot be changed by an unauthorized caller",
+    "functions": [
+     "claimContractOwnership()"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "claimContractOwnership()"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.f4ee1e7a",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating changeContractOwnership(address) with the same inputs changes nothing",
+    "functions": [
+     "changeContractOwnership(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 10.08
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt/detection/aegisns_v4/raw/cgt-cc144ec6dde7-Ballot/discovery"
+ ],
+ "usage": {
+  "wall_s": 36.62,
+  "cpu_s": 63.66,
+  "max_rss_kb": 389080,
+  "returncode": 0
+ }
+}

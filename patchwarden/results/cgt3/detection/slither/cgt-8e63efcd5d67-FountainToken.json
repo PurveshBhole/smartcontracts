@@ -1,0 +1,573 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-8e63efcd5d67-FountainToken",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-2d3080bf3dec",
+  "files": [
+   [
+    "Target.sol",
+    "6fbf1cf47ea6de7ef041d6af8584b3156d7d721085d31b758295d75386b975d6"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "FountainToken"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T10:03:55Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T10:03:57Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-2d3080bf3dec",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-2d3080bf3dec",
+  "findings": [
+   {
+    "id": "slither-0-divide-before-multiply",
+    "claim": "finding",
+    "family": "arithmetic",
+    "requirement": "divide-before-multiply",
+    "confirmed": false,
+    "functions": [
+     "getLockedToken"
+    ],
+    "sites": [
+     {
+      "line": 460,
+      "function": "getLockedToken",
+      "role": "function"
+     },
+     {
+      "line": 473,
+      "function": "getLockedToken",
+      "role": "node"
+     },
+     {
+      "line": 474,
+      "function": "getLockedToken",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "LockableToken.getLockedToken(address) (Target.sol#460-478) performs a multiplication on the result of a division:\n\t- d = (now - bin.start) / (86400) (Target.sol#473)\n\t- balance = balance.add(bin.amount - bin.amount * d / bin.duration) (Target.sol#474)\n"
+    }
+   },
+   {
+    "id": "slither-1-shadowing-builtin",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "shadowing-builtin",
+    "confirmed": false,
+    "functions": [
+     "suicide"
+    ],
+    "sites": [
+     {
+      "line": 658,
+      "function": "suicide",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "High",
+     "description": "FountainToken.suicide() (Target.sol#658-660) (function) shadows built-in symbol\"\n"
+    }
+   },
+   {
+    "id": "slither-2-shadowing-local",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "shadowing-local",
+    "confirmed": false,
+    "functions": [
+     "allowance"
+    ],
+    "sites": [
+     {
+      "line": 190,
+      "function": "allowance",
+      "role": "variable"
+     },
+     {
+      "line": 49,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "High",
+     "description": "DelegatableToken.allowance(address,address).owner (Target.sol#190) shadows:\n\t- Ownable.owner (Target.sol#49) (state variable)\n"
+    }
+   },
+   {
+    "id": "slither-3-timestamp",
+    "claim": "candidate",
+    "family": "environment_dependence",
+    "requirement": "timestamp",
+    "confirmed": false,
+    "functions": [
+     "getLockedToken"
+    ],
+    "sites": [
+     {
+      "line": 460,
+      "function": "getLockedToken",
+      "role": "function"
+     },
+     {
+      "line": 469,
+      "function": "getLockedToken",
+      "role": "node"
+     },
+     {
+      "line": 472,
+      "function": "getLockedToken",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "LockableToken.getLockedToken(address) (Target.sol#460-478) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- now <= bin.start (Target.sol#469)\n\t- now < bin.finish (Target.sol#472)\n"
+    }
+   },
+   {
+    "id": "slither-4-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 1,
+      "function": null,
+      "role": "pragma"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Version constraint ^0.4.25 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- ABIDecodeTwoDimensionalArrayMemory\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiSt"
+    }
+   },
+   {
+    "id": "slither-5-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.26 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-6-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 142,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable CappedToken.token_cap (Target.sol#142) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-7-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 114,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable TokenForge.forge_running (Target.sol#114) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-8-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setInvest"
+    ],
+    "sites": [
+     {
+      "line": 328,
+      "function": "setInvest",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter LockableToken.setInvest(uint256,uint256).release_duration (Target.sol#328) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-9-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "changeCap"
+    ],
+    "sites": [
+     {
+      "line": 153,
+      "function": "changeCap",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter CappedToken.changeCap(uint256)._cap (Target.sol#153) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-10-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "setInvest"
+    ],
+    "sites": [
+     {
+      "line": 328,
+      "function": "setInvest",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter LockableToken.setInvest(uint256,uint256).release_start (Target.sol#328) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-11-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 144,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable CappedToken.token_foundation_cap (Target.sol#144) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-12-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 145,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable CappedToken.token_foundation_created (Target.sol#145) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-13-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 143,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Variable CappedToken.token_created (Target.sol#143) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-14-too-many-digits",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "too-many-digits",
+    "confirmed": false,
+    "functions": [
+     "slitherConstructorConstantVariables"
+    ],
+    "sites": [
+     {
+      "line": 646,
+      "function": "slitherConstructorConstantVariables",
+      "role": "function"
+     },
+     {
+      "line": 652,
+      "function": "slitherConstructorConstantVariables",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "FountainToken.slitherConstructorConstantVariables() (Target.sol#646-696) uses literals with too many digits:\n\t- TOKEN_FOUNDATION_CAP = 300000000 * 10 ** uint256(decimals) (Target.sol#652)\n"
+    }
+   },
+   {
+    "id": "slither-15-too-many-digits",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "too-many-digits",
+    "confirmed": false,
+    "functions": [
+     "slitherConstructorConstantVariables"
+    ],
+    "sites": [
+     {
+      "line": 646,
+      "function": "slitherConstructorConstantVariables",
+      "role": "function"
+     },
+     {
+      "line": 651,
+      "function": "slitherConstructorConstantVariables",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "FountainToken.slitherConstructorConstantVariables() (Target.sol#646-696) uses literals with too many digits:\n\t- TOKEN_CAP = 10000000000 * 10 ** uint256(decimals) (Target.sol#651)\n"
+    }
+   },
+   {
+    "id": "slither-16-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "batchTransfer"
+    ],
+    "sites": [
+     {
+      "line": 496,
+      "function": "batchTransfer",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "batchTransfer(address[],uint256) should be declared external:\n\t- LockableToken.batchTransfer(address[],uint256) (Target.sol#496-521)\n"
+    }
+   },
+   {
+    "id": "slither-17-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "batchTransferFroms"
+    ],
+    "sites": [
+     {
+      "line": 606,
+      "function": "batchTransferFroms",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "batchTransferFroms(address,address[],uint256[]) should be declared external:\n\t- LockableToken.batchTransferFroms(address,address[],uint256[]) (Target.sol#606-643)\n"
+    }
+   },
+   {
+    "id": "slither-18-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "batchInvests"
+    ],
+    "sites": [
+     {
+      "line": 405,
+      "function": "batchInvests",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "batchInvests(address[],uint256[]) should be declared external:\n\t- LockableToken.batchInvests(address[],uint256[]) (Target.sol#405-445)\n"
+    }
+   },
+   {
+    "id": "slither-19-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "batchInvest"
+    ],
+    "sites": [
+     {
+      "line": 363,
+      "function": "batchInvest",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "batchInvest(address[],uint256) should be declared external:\n\t- LockableToken.batchInvest(address[],uint256) (Target.sol#363-403)\n"
+    }
+   },
+   {
+    "id": "slither-20-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "batchTransferFrom"
+    ],
+    "sites": [
+     {
+      "line": 571,
+      "function": "batchTransferFrom",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "batchTransferFrom(address,address[],uint256) should be declared external:\n\t- LockableToken.batchTransferFrom(address,address[],uint256) (Target.sol#571-604)\n"
+    }
+   },
+   {
+    "id": "slither-21-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "batchTransfers"
+    ],
+    "sites": [
+     {
+      "line": 523,
+      "function": "batchTransfers",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "batchTransfers(address[],uint256[]) should be declared external:\n\t- LockableToken.batchTransfers(address[],uint256[]) (Target.sol#523-551)\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 1.33,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 1.33,
+   "cpu_s": 1.33,
+   "max_rss_kb_children": 78680
+  },
+  "contract": "LockableToken",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 1.59,
+  "cpu_s": 1.59,
+  "max_rss_kb": 78680,
+  "returncode": 0
+ }
+}

@@ -1,0 +1,185 @@
+{
+  "schema": "aegisns.propertygpt_tool_run/1",
+  "protocol_sha256": "ed212005738e6068928085e60a82d8496ec615da7d7d6f4d8d80605d1ba2a7f5",
+  "tool": "aegisns",
+  "tool_info": {
+    "name": "aegisns",
+    "kind": "detection",
+    "repository": "this repository",
+    "pinned": "rules hash f0acc0e40298cddf (frozen at Phase 3.1)",
+    "license": "-",
+    "documented_inputs": "the blind task view (sanitized sources, compiler)",
+    "documented_requirements": "Slither, Halmos/Z3, Foundry",
+    "scope": [
+      "access_control",
+      "arithmetic",
+      "state_transition",
+      "accounting",
+      "multi_transaction"
+    ],
+    "inspected": "frozen detector; Phase 3.1 protocol (hard per-contract limit)",
+    "notes": []
+  },
+  "unit_id": "pgpt-inc-dfxfinance",
+  "inputs_given": {
+    "blind_id": "in-7548590ccf5b",
+    "files": [
+      [
+        "Target.sol",
+        "6c35b1ba263c488616fb2e4747e1f7477c0f5e2eec55f2394e7c29fa8f335011"
+      ]
+    ],
+    "entry_file": "Target.sol",
+    "compiler": {
+      "evm_version": null,
+      "optimizer": false,
+      "optimizer_runs": 200,
+      "version": "0.8.0"
+    },
+    "contract_candidates": [
+      "SimpleCurve"
+    ]
+  },
+  "constraints": {
+    "sequential": true,
+    "cpus": "0,1",
+    "address_space_limit_bytes": 8589934592,
+    "budget_s": 240.0
+  },
+  "started_utc": "2026-12-03T14:42:35Z",
+  "status": "EXECUTED",
+  "finished_utc": "2026-12-03T14:42:41Z",
+  "findings_record": {
+    "schema": "aegisns.findings/1",
+    "tool": {
+      "name": "aegisns",
+      "version": "rules f0acc0e40298cddf",
+      "config": {
+        "time_limit_s": 240.0,
+        "mode": "blind"
+      }
+    },
+    "case_id": "in-7548590ccf5b",
+    "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-7548590ccf5b",
+    "findings": [],
+    "checks": [
+      {
+        "family": "idempotency",
+        "template": "idempotent",
+        "candidate_id": "idempotency.idempotent.4e6a23ee",
+        "functions": [
+          "flashLoan(uint256)"
+        ],
+        "status": "decided",
+        "outcome": "held",
+        "budget_status": "completed",
+        "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+      }
+    ],
+    "run": {
+      "status": "completed",
+      "wall_s": 5.69,
+      "error": null
+    },
+    "contract": "SimpleCurve",
+    "applicability_rejections": [
+      {
+        "family": "account_isolation",
+        "template": "account_isolation",
+        "candidate_id": "asset_consistency.account_isolation.ca75286f",
+        "functions": [
+          "flashLoan(uint256)",
+          "withdraw(uint256)"
+        ],
+        "reason": "victim_can_be_funded: no parameter-less payable credit function to fund a second account in the initial state"
+      },
+      {
+        "family": "arithmetic",
+        "template": "no_wraparound",
+        "candidate_id": "arithmetic.no_wraparound.3f69cf1c",
+        "functions": [
+          "flashLoan(uint256)"
+        ],
+        "reason": "wrapping_arithmetic_possible: solc 0.8 >= 0.8 and the update is checked: an overflow/underflow reverts instead of wrapping"
+      },
+      {
+        "family": "arithmetic",
+        "template": "no_wraparound",
+        "candidate_id": "arithmetic.no_wraparound.b147f73f",
+        "functions": [
+          "deposit(uint256)"
+        ],
+        "reason": "wrapping_arithmetic_possible: solc 0.8 >= 0.8 and the update is checked: an overflow/underflow reverts instead of wrapping"
+      },
+      {
+        "family": "arithmetic",
+        "template": "no_wraparound",
+        "candidate_id": "arithmetic.no_wraparound.a2ce7a87",
+        "functions": [
+          "deposit(uint256)"
+        ],
+        "reason": "wrapping_arithmetic_possible: solc 0.8 >= 0.8 and the update is checked: an overflow/underflow reverts instead of wrapping"
+      },
+      {
+        "family": "arithmetic",
+        "template": "no_wraparound",
+        "candidate_id": "arithmetic.no_wraparound.68ffa4bd",
+        "functions": [
+          "withdraw(uint256)"
+        ],
+        "reason": "wrapping_arithmetic_possible: solc 0.8 >= 0.8 and the update is checked: an overflow/underflow reverts instead of wrapping"
+      },
+      {
+        "family": "arithmetic",
+        "template": "no_wraparound",
+        "candidate_id": "arithmetic.no_wraparound.527fff55",
+        "functions": [
+          "withdraw(uint256)"
+        ],
+        "reason": "wrapping_arithmetic_possible: solc 0.8 >= 0.8 and the update is checked: an overflow/underflow reverts instead of wrapping"
+      },
+      {
+        "family": "single_use",
+        "template": "single_use",
+        "candidate_id": "single_use.single_use.647068f0",
+        "functions": [
+          "flashLoan(uint256)"
+        ],
+        "reason": "marker_not_reset_by_same_function: the function writes the marker more than once"
+      },
+      {
+        "family": "idempotency",
+        "template": "idempotent",
+        "candidate_id": "idempotency.idempotent.ceaad520",
+        "functions": [
+          "deposit(uint256)"
+        ],
+        "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balances: read-modify-write (+ param:amount) accumulates on every call; balances: read-modify-write (+ param:amount) accumulates on every call; totalLiquidity: read-modify-write (+ param:amount) accumulates on every call"
+      },
+      {
+        "family": "idempotency",
+        "template": "idempotent",
+        "candidate_id": "idempotency.idempotent.47d5b2f1",
+        "functions": [
+          "withdraw(uint256)"
+        ],
+        "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balances: read-modify-write (- param:amount) accumulates on every call; balances: read-modify-write (- param:amount) accumulates on every call; totalLiquidity: read-modify-write (- param:amount) accumulates on every call"
+      }
+    ],
+    "discovery_path": "results/propertygpt/detection/aegisns/raw/pgpt-inc-dfxfinance/discovery/discovery.json",
+    "process": {
+      "wall_s": 5.69,
+      "cpu_s": 5.4,
+      "max_rss_kb_children": 321220
+    }
+  },
+  "raw": [
+    "results/propertygpt/detection/aegisns/raw/pgpt-inc-dfxfinance/discovery"
+  ],
+  "usage": {
+    "wall_s": 6.21,
+    "cpu_s": 6.08,
+    "max_rss_kb": 321220,
+    "returncode": 0
+  }
+}

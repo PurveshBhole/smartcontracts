@@ -1,0 +1,676 @@
+{
+ "schema": "aegisns.propertygpt_v4_run/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4_rag_glm",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-shadowfinance",
+ "code_deviations": [
+  "V4-D2"
+ ],
+ "inputs_given": {
+  "blind_id": "in-e95fcafcf61c",
+  "files": [
+   [
+    "Target.sol",
+    "8e7cacd080c7697faf0f3e13b0720db89d3800426b4a2b068e0d1037231d15db"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.4"
+  },
+  "contract_candidates": [
+   "DividendDistributor",
+   "ShadowFi"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T04:37:17Z",
+ "exploratory": {
+  "setting": "A",
+  "name": "more time",
+  "budget_s": 960.0,
+  "pass1_cap_s": 20.0,
+  "full_cap_s": 60.0,
+  "reserve_share": null,
+  "plan": "results/propertygpt_v4_explore/plan.json",
+  "amendments": []
+ },
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T04:54:20Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 960.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "in-e95fcafcf61c",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-e95fcafcf61c",
+  "findings": [
+   {
+    "id": "llm4.pgpt-inc-shadowfinance.31f39d2c.10",
+    "family": "asset_outflow",
+    "template": "llm4_transition",
+    "requirement": "The attacker's ether balance can never increase through interacting with the contract",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "receive"
+    ],
+    "observed": [],
+    "sites": [],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "receive",
+       "caller": "0x0000000000000000000000000000000000010000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_transition"
+   }
+  ],
+  "checks": [
+   {
+    "family": "authorization",
+    "template": "llm4_invariant",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.1d5654dd.0",
+    "functions": [
+     "authorizeFor(address,string)",
+     "lockPermission(string,uint64)",
+     "transferOwnership(address)",
+     "unauthorizeFor(address,string)",
+     "unlockPermission(string)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences; 8 sequence check(s) inconclusive: authorizeFor(address,string) -> authorizeFor(address,string), authorizeFor(address,string"
+   },
+   {
+    "family": "authorization",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.2084c5d2.7",
+    "functions": [
+     "authorizeFor(address,string)",
+     "clearBuybackMultiplier()",
+     "setBuybackMultiplierSettings(uint256,uint256,uint256)",
+     "setFeeReceivers(address,address)",
+     "setFees(uint256,uint256,uint256,uint256,uint256,uint256)",
+     "setSwapBackSettings(bool,uint256)",
+     "setTxLimit(uint256)",
+     "triggerBuyback(uint256,bool)",
+     "unauthorizeFor(address,string)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences; explored 18 of 47 sequences before the time limit; only 18 of 47 required sequence checks produced a result; 7 sequence che"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.454c06be.3",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences; explored 1 of 209 sequences before the time limit; only 1 of 209 required sequence checks produced a result; 1 sequence che"
+   },
+   {
+    "family": "account_isolation",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.8667600f.15",
+    "functions": [
+     "burn(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences; explored 1 of 209 sequences before the time limit; only 1 of 209 required sequence checks produced a result; 1 sequence che"
+   },
+   {
+    "family": "account_isolation",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.9a7277d9.12",
+    "functions": [
+     "setAllowedAddress(address,bool)",
+     "setBlackListed(address,bool)",
+     "transferOwnership(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.f7b818a3.4",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences; explored 1 of 269 sequences before the time limit; only 1 of 269 required sequence checks produced a result; 1 sequence che"
+   },
+   {
+    "family": "authorization",
+    "template": "llm4_invariant",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.b2645804.1",
+    "functions": [
+     "authorizeFor(address,string)",
+     "setAllowedAddress(address,bool)",
+     "setIsDividendExempt(address,bool)",
+     "setIsFeeExempt(address,bool)",
+     "setIsTxLimitExempt(address,bool)",
+     "transferOwnership(address)",
+     "unauthorizeFor(address,string)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences; explored 13 of 23 sequences before the time limit; only 13 of 23 required sequence checks produced a result; 4 sequence che"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.8f3f1593.14",
+    "functions": [
+     "receive"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences"
+   },
+   {
+    "family": "authorization",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.611f417a.6",
+    "functions": [
+     "transferOwnership(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences"
+   },
+   {
+    "family": "state_transition",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.735c7f4b.8",
+    "functions": [
+     "airdrop(address,uint256)",
+     "authorizeFor(address,string)",
+     "burn(address,uint256)",
+     "lockPermission(string,uint64)",
+     "setLaunchedAt(uint256)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)",
+     "transferOwnership(address)",
+     "triggerBuyback(uint256,bool)",
+     "unauthorizeFor(address,string)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences; explored 15 of 42 sequences before the time limit; only 15 of 42 required sequence checks produced a result; 11 sequence ch"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.2bd2abb8.5",
+    "functions": [
+     "approve(address,uint256)",
+     "setAllowedAddress(address,bool)",
+     "setBlackListed(address,bool)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences; explored 3 of 5 sequences before the time limit; only 3 of 5 required sequence checks produced a result; 3 sequence check(s"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "llm4_invariant",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.058fda55.2",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "asset_outflow",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.31f39d2c.10",
+    "functions": [
+     "airdrop(address,uint256)",
+     "burn(address,uint256)",
+     "receive",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)",
+     "triggerBuyback(uint256,bool)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "account_isolation",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.b9881827.11",
+    "functions": [
+     "airdrop(address,uint256)",
+     "approve(address,uint256)",
+     "approveMax(address)",
+     "authorizeFor(address,string)",
+     "burn(address,uint256)",
+     "lockPermission(string,uint64)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)",
+     "transferOwnership(address)",
+     "triggerBuyback(uint256,bool)",
+     "unauthorizeFor(address,string)",
+     "unlockPermission(string)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences; explored 13 of 36 sequences before the time limit; only 13 of 36 required sequence checks produced a result; 13 sequence ch"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.43e47523.13",
+    "functions": [
+     "airdrop(address,uint256)",
+     "approve(address,uint256)",
+     "approveMax(address)",
+     "authorizeFor(address,string)",
+     "burn(address,uint256)",
+     "lockPermission(string,uint64)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)",
+     "transferOwnership(address)",
+     "triggerBuyback(uint256,bool)",
+     "unauthorizeFor(address,string)",
+     "unlockPermission(string)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences; explored 13 of 36 sequences before the time limit; only 13 of 36 required sequence checks produced a result; 13 sequence ch"
+   },
+   {
+    "family": "account_isolation",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.c80ef9be.9",
+    "functions": [
+     "airdrop(address,uint256)",
+     "approve(address,uint256)",
+     "approveMax(address)",
+     "authorizeFor(address,string)",
+     "burn(address,uint256)",
+     "lockPermission(string,uint64)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)",
+     "transferOwnership(address)",
+     "triggerBuyback(uint256,bool)",
+     "unauthorizeFor(address,string)",
+     "unlockPermission(string)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences; explored 13 of 36 sequences before the time limit; only 13 of 36 required sequence checks produced a result; 13 sequence ch"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 1019.46,
+   "error": null
+  },
+  "contract": "ShadowFi",
+  "applicability_rejections": [],
+  "discovery_path": "results/propertygpt_v4_explore/A/detection/aegisns_v4_rag_glm/raw/pgpt-inc-shadowfinance/discovery/discovery.json",
+  "process": {
+   "wall_s": 1019.46,
+   "cpu_s": 3079.43,
+   "max_rss_kb_children": 953636
+  }
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "ShadowFi",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [
+    "0x10ed43c718714eb63d5aa57b78b54704e256024e",
+    "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c",
+    "0xe9e7cea3dedca5984780bafc599bd69add087d56"
+   ],
+   "attacker_stub_address": null,
+   "stub_selectors": 81,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.1d5654dd.0",
+    "template": "llm4_invariant",
+    "family": "model_proposed.authorization",
+    "title": "The attacker never gains any ShadowAuth permission index",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "authorizeFor(address,string)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: : Compiler run failed:\nWarning (9302): Return value of low-level calls not used.\n   --> src/Target.sol:790:13:\n    |\n790 |             payable(marketingFeeReceiver).call{value: amountBNBMarketing, gas: 30000}(\"\");\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_llm4_pgpt_inc_shadowfinance_1d5654dd_0__m0.t.sol:150:60:\n    |\n150 |             bytes32 o20_s0 = keccak256(abi.encode(address((caller)), uint256(17)));\n    |                                                            ^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.2084c5d2.7",
+    "template": "llm4_transition",
+    "family": "model_proposed.authorization",
+    "title": "No call by the attacker can alter fees, fee receivers, swap or tx-limit settings or the buyback multiplier state",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "triggerBuyback(uint256,bool)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: : Compiler run failed:\nWarning (9302): Return value of low-level calls not used.\n   --> src/Target.sol:790:13:\n    |\n790 |             payable(marketingFeeReceiver).call{value: amountBNBMarketing, gas: 30000}(\"\");\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_llm4_pgpt_inc_shadowfinance_2084c5d2_7__m0.t.sol:153:60:\n    |\n153 |             bytes32 o30_s0 = keccak256(abi.encode(address((caller)), uint256(17)));\n    |                                                            ^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.454c06be.3",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "A transfer by the attacker never sends the recipient more than the transferred amount and conserves all tokens among the accounts involved, the contract, the pair and the burn addresses",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transfer(address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: 0.8.4\nSolc 0.8.4 finished in 300.28ms\nSolc 0.8.28 finished in 2.54s\nError: Compiler run failed:\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_llm4_pgpt_inc_shadowfinance_454c06be_3__m0.t.sol:131:27:\n    |\n131 |         vm.assume(uint160(caller) > 65535);\n    |                           ^^^^^^\n\nWarning (9302): Return value of low-level calls not used.\n   --> src/Target.sol:790:13:\n    |\n790 |             payable(marketingFeeReceiver).call{value: amountBNBMarketing, gas: 30000}(\"\");\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.8667600f.15",
+    "template": "llm4_function",
+    "family": "model_proposed.account_isolation",
+    "title": "burn must not destroy tokens held by an account other than the attacker themself (the public burn(account,_amount) must not act as an unauthorized burn of anyone's tokens)",
+    "functions": [
+     "burn(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "burn(address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.9a7277d9.12",
+    "template": "llm4_transition",
+    "family": "model_proposed.account_isolation",
+    "title": "The attacker cannot blacklist or whitelist accounts, not even the owner or themselves",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "setAllowedAddress(address,bool)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.f7b818a3.4",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "transferFrom decrements the allowance exactly by the spent amount, moves only the sender's own tokens and conserves tokens among the involved accounts, the contract, the pair and the burn addresses",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transferFrom(address,address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: Compiling 1 files with Solc 0.8.28\nSolc 0.8.28 finished in 835.77ms\nError: Compiler run failed:\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_llm4_pgpt_inc_shadowfinance_f7b818a3_4__m0.t.sol:137:60:\n    |\n137 |             bytes32 o18_s0 = keccak256(abi.encode(address((caller)), uint256(17)));\n    |                                                            ^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.b2645804.1",
+    "template": "llm4_invariant",
+    "family": "model_proposed.authorization",
+    "title": "The attacker never becomes fee exempt, tx-limit exempt, whitelisted or dividend exempt",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "setIsDividendExempt(address,bool)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: Compiling 1 files with Solc 0.8.28\nSolc 0.8.28 finished in 710.01ms\nError: Compiler run failed:\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_llm4_pgpt_inc_shadowfinance_b2645804_1__m0.t.sol:151:59:\n    |\n151 |             bytes32 o6_s0 = keccak256(abi.encode(address((caller)), uint256(17)));\n    |                                                           ^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.8f3f1593.14",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "Ether sent directly to the contract is credited to the contract and not redirected or stolen",
+    "functions": [
+     "receive"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "<receive>"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.611f417a.6",
+    "template": "llm4_transition",
+    "family": "model_proposed.authorization",
+    "title": "No call by the attacker can change ownership",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "transferOwnership(address)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.735c7f4b.8",
+    "template": "llm4_transition",
+    "family": "model_proposed.state_transition",
+    "title": "The launch state cannot be changed by any attacker call (the token cannot be launched or re-launched with attacker tokens)",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "transfer(address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.2bd2abb8.5",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "approve records exactly the allowance the attacker grants",
+    "functions": [
+     "approve(address,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.058fda55.2",
+    "template": "llm4_invariant",
+    "family": "model_proposed.asset_conservation",
+    "title": "The fixed total supply of 100 million tokens can never be minted over",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.b9881827.11",
+    "template": "llm4_transition",
+    "family": "model_proposed.account_isolation",
+    "title": "The attacker cannot remove the owner/deployer's token holdings (no unauthorized burn or transfer of owner tokens)",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.43e47523.13",
+    "template": "llm4_transition",
+    "family": "model_proposed.asset_conservation",
+    "title": "The circulating total supply (totalSupply) can never increase, i.e. burned tokens stay burned and no tokens leave DEAD or ZERO",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-shadowfinance.c80ef9be.9",
+    "template": "llm4_transition",
+    "family": "model_proposed.account_isolation",
+    "title": "The attacker's ShadowFi token balance can never increase as a result of their own calls",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 59.37
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/propertygpt_v4_explore/A/detection/aegisns_v4_rag_glm/raw/pgpt-inc-shadowfinance/discovery"
+ ],
+ "usage": {
+  "wall_s": 1022.16,
+  "cpu_s": 3084.41,
+  "max_rss_kb": 953636,
+  "returncode": 0
+ }
+}

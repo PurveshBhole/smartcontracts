@@ -1,0 +1,336 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-e75851a5d6b4-FileStorage",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-fe719bb427fc",
+  "files": [
+   [
+    "Target.sol",
+    "dbb619fb982d1f3777f3a4216a43e63159c4f24f69b3af2a459e62021d849aa4"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "FileStorage"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T08:16:13Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T08:16:14Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-fe719bb427fc",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-fe719bb427fc",
+  "findings": [
+   {
+    "id": "slither-0-arbitrary-send-eth",
+    "claim": "finding",
+    "family": "asset_outflow",
+    "requirement": "arbitrary-send-eth",
+    "confirmed": false,
+    "functions": [
+     "StoreFile"
+    ],
+    "sites": [
+     {
+      "line": 25,
+      "function": "StoreFile",
+      "role": "function"
+     },
+     {
+      "line": 33,
+      "function": "StoreFile",
+      "role": "node"
+     },
+     {
+      "line": 36,
+      "function": "StoreFile",
+      "role": "node"
+     },
+     {
+      "line": 40,
+      "function": "StoreFile",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "Medium",
+     "description": "FileStorage.StoreFile(uint256,bytes32,string,string,string,string,string,uint256,bytes) (Target.sol#25-43) sends eth to arbitrary user\n\tDangerous calls:\n\t- owner.send(this.balance) (Target.sol#33)\n\t- msg.sender.send(this.balance) (Target.sol#36)\n\t- msg.sender.send(this.balance) (Target.sol#40)\n"
+    }
+   },
+   {
+    "id": "slither-1-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "StoreFile"
+    ],
+    "sites": [
+     {
+      "line": 25,
+      "function": "StoreFile",
+      "role": "function"
+     },
+     {
+      "line": 36,
+      "function": "StoreFile",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "FileStorage.StoreFile(uint256,bytes32,string,string,string,string,string,uint256,bytes) (Target.sol#25-43) ignores return value by msg.sender.send(this.balance) (Target.sol#36)\n"
+    }
+   },
+   {
+    "id": "slither-2-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "StoreFile"
+    ],
+    "sites": [
+     {
+      "line": 25,
+      "function": "StoreFile",
+      "role": "function"
+     },
+     {
+      "line": 40,
+      "function": "StoreFile",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "FileStorage.StoreFile(uint256,bytes32,string,string,string,string,string,uint256,bytes) (Target.sol#25-43) ignores return value by msg.sender.send(this.balance) (Target.sol#40)\n"
+    }
+   },
+   {
+    "id": "slither-3-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "StoreFile"
+    ],
+    "sites": [
+     {
+      "line": 25,
+      "function": "StoreFile",
+      "role": "function"
+     },
+     {
+      "line": 33,
+      "function": "StoreFile",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "FileStorage.StoreFile(uint256,bytes32,string,string,string,string,string,uint256,bytes) (Target.sol#25-43) ignores return value by owner.send(this.balance) (Target.sol#33)\n"
+    }
+   },
+   {
+    "id": "slither-4-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 50,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#50):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-5-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 1,
+      "function": null,
+      "role": "pragma"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Version constraint ^0.4.6 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreatio"
+    }
+   },
+   {
+    "id": "slither-6-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.26 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-7-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "Kill"
+    ],
+    "sites": [
+     {
+      "line": 20,
+      "function": "Kill",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function FileStorage.Kill() (Target.sol#20-23) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-8-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "StoreFile"
+    ],
+    "sites": [
+     {
+      "line": 25,
+      "function": "StoreFile",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function FileStorage.StoreFile(uint256,bytes32,string,string,string,string,string,uint256,bytes) (Target.sol#25-43) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-9-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "GetFileLocation"
+    ],
+    "sites": [
+     {
+      "line": 45,
+      "function": "GetFileLocation",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Function FileStorage.GetFileLocation(bytes32) (Target.sol#45-47) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-10-external-function",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "external-function",
+    "confirmed": false,
+    "functions": [
+     "StoreFile"
+    ],
+    "sites": [
+     {
+      "line": 25,
+      "function": "StoreFile",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "StoreFile(uint256,bytes32,string,string,string,string,string,uint256,bytes) should be declared external:\n\t- FileStorage.StoreFile(uint256,bytes32,string,string,string,string,string,uint256,bytes) (Target.sol#25-43)\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.39,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.39,
+   "cpu_s": 0.38,
+   "max_rss_kb_children": 44156
+  },
+  "contract": "FileStorage",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.63,
+  "cpu_s": 0.62,
+  "max_rss_kb": 44156,
+  "returncode": 0
+ }
+}

@@ -1,0 +1,524 @@
+{
+ "schema": "aegisns.propertygpt_v4_run/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4_rag_glm",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-elasticswap",
+ "code_deviations": [
+  "V4-D2"
+ ],
+ "inputs_given": {
+  "blind_id": "in-cdbe7d0922ae",
+  "files": [
+   [
+    "Target.sol",
+    "032e6be8b2b66a3d48d0f6e0a925c30042068709c76b27ca440f150d7af3bbbe"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "ElasticTokenSwap"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T22:14:07Z",
+ "exploratory": {
+  "setting": "B",
+  "name": "reserved second pass",
+  "budget_s": 240.0,
+  "pass1_cap_s": 20.0,
+  "full_cap_s": 60.0,
+  "reserve_share": 0.3333333333333333,
+  "plan": "results/propertygpt_v4_explore/plan.json",
+  "amendments": [
+   "results/propertygpt_v4_explore/plan_amendment_1.json"
+  ]
+ },
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-04T22:19:08Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "in-cdbe7d0922ae",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-cdbe7d0922ae",
+  "findings": [
+   {
+    "id": "llm4.pgpt-inc-elasticswap.3987ef3d.3",
+    "family": "accounting",
+    "template": "llm4_function",
+    "requirement": "The first liquidity mint must only succeed when both reserves are empty, so a first depositor cannot claim pre-seeded reserves.",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "addLiquidity(uint256,uint256)"
+    ],
+    "observed": [
+     "baseTokenReserve",
+     "quoteTokenReserve",
+     "totalLiquidity"
+    ],
+    "sites": [
+     {
+      "line": 39,
+      "function": "addLiquidity(uint256,uint256)",
+      "step_function": "addLiquidity(uint256,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "baseTokenReserve += baseAmount",
+      "variable": "baseTokenReserve"
+     },
+     {
+      "line": 40,
+      "function": "addLiquidity(uint256,uint256)",
+      "step_function": "addLiquidity(uint256,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "quoteTokenReserve += quoteAmount",
+      "variable": "quoteTokenReserve"
+     },
+     {
+      "line": 42,
+      "function": "addLiquidity(uint256,uint256)",
+      "step_function": "addLiquidity(uint256,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "totalLiquidity += liquidityIssued",
+      "variable": "totalLiquidity"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "addLiquidity(uint256,uint256)",
+       "caller": "0x00000000000000000000000000000000000d0000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_function"
+   },
+   {
+    "id": "llm4.pgpt-inc-elasticswap.3c70169b.0",
+    "family": "authorization",
+    "template": "llm4_transition",
+    "requirement": "rebase is an authorized operation: a successful call from a non-deployer account must leave baseTokenTotalSupply unchanged.",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "rebase(uint256)"
+    ],
+    "observed": [
+     "baseTokenTotalSupply"
+    ],
+    "sites": [
+     {
+      "line": 27,
+      "function": "rebase(uint256)",
+      "step_function": "rebase(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "baseTokenTotalSupply = newSupply",
+      "variable": "baseTokenTotalSupply"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "rebase(uint256)",
+       "caller": "0x0046850000040001118001000090000000000002"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_transition"
+   },
+   {
+    "id": "llm4.pgpt-inc-elasticswap.5ac6d432.1",
+    "family": "state_transition",
+    "template": "llm4_invariant",
+    "requirement": "rebase must never set baseTokenTotalSupply to zero, which is an invalid supply state.",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "rebase(uint256)"
+    ],
+    "observed": [
+     "baseTokenTotalSupply"
+    ],
+    "sites": [
+     {
+      "line": 27,
+      "function": "rebase(uint256)",
+      "step_function": "rebase(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "baseTokenTotalSupply = newSupply",
+      "variable": "baseTokenTotalSupply"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "rebase(uint256)",
+       "caller": "0x0046850000040001118001000090000000000002"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_invariant"
+   }
+  ],
+  "checks": [
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-elasticswap.3987ef3d.3",
+    "functions": [
+     "addLiquidity(uint256,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-elasticswap.f40c4552.8",
+    "functions": [
+     "addLiquidity(uint256,uint256)",
+     "removeLiquidity(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 3 of 7 sequences before the time limit; only 3 of 7 required sequence checks produced a result; 3 sequence check(s) inconclusive: removeLiquidity(uint256), addLiquidity(uint256,uint256) -> removeLiquidity(uint256), removeLiquidity(uint256) -> removeLiquidity(uint256)"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-elasticswap.4634c002.5",
+    "functions": [
+     "addLiquidity(uint256,uint256)",
+     "removeLiquidity(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 2 sequence check(s) inconclusive: addLiquidity(uint256,uint256) -> removeLiquidity(uint256), addLiquidity(uint256,uint256) -> addLiquidity(uint256,uint256)"
+   },
+   {
+    "family": "account_isolation",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-elasticswap.e2559b99.7",
+    "functions": [
+     "addLiquidity(uint256,uint256)",
+     "removeLiquidity(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 2 sequence check(s) inconclusive: addLiquidity(uint256,uint256) -> addLiquidity(uint256,uint256), addLiquidity(uint256,uint256) -> removeLiquidity(uint256)"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-elasticswap.e7cc891e.6",
+    "functions": [
+     "addLiquidity(uint256,uint256)",
+     "removeLiquidity(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 3 of 7 sequences before the time limit; only 3 of 7 required sequence checks produced a result; 2 sequence check(s) inconclusive: removeLiquidity(uint256) -> addLiquidity(uint256,uint256), addLiquidity(uint256,uint256) -> addLiquidity(uint256,uint256)"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-elasticswap.89df75e4.4",
+    "functions": [
+     "addLiquidity(uint256,uint256)",
+     "removeLiquidity(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 2 sequence check(s) inconclusive: addLiquidity(uint256,uint256) -> removeLiquidity(uint256), addLiquidity(uint256,uint256) -> addLiquidity(uint256,uint256)"
+   },
+   {
+    "family": "authorization",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-elasticswap.3c70169b.0",
+    "functions": [
+     "rebase(uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-elasticswap.ee861695.9",
+    "functions": [
+     "addLiquidity(uint256,uint256)",
+     "removeLiquidity(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 3 of 7 sequences before the time limit; only 3 of 7 required sequence checks produced a result; 2 sequence check(s) inconclusive: addLiquidity(uint256,uint256) -> addLiquidity(uint256,uint256), removeLiquidity(uint256) -> addLiquidity(uint256,uint256)"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "llm4_invariant",
+    "candidate_id": "llm4.pgpt-inc-elasticswap.835b5813.10",
+    "functions": [
+     "addLiquidity(uint256,uint256)",
+     "removeLiquidity(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 5 of 14 sequences before the time limit; only 5 of 14 required sequence checks produced a result; 2 sequence check(s) inconclusive: addLiquidity(uint256,uint256) -> removeLiquidity(uint256), addLiquidity(uint256,uint256) -> addLiquidity(uint256,uint256)"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "llm4_invariant",
+    "candidate_id": "llm4.pgpt-inc-elasticswap.f96a83a2.2",
+    "functions": [
+     "addLiquidity(uint256,uint256)",
+     "removeLiquidity(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 3 of 14 sequences before the time limit; only 3 of 14 required sequence checks produced a result; 3 sequence check(s) inconclusive: addLiquidity(uint256,uint256), removeLiquidity(uint256), addLiquidity(uint256,uint256) -> removeLiquidity(uint256)"
+   },
+   {
+    "family": "state_transition",
+    "template": "llm4_invariant",
+    "candidate_id": "llm4.pgpt-inc-elasticswap.5ac6d432.1",
+    "functions": [
+     "rebase(uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 300.15,
+   "error": null
+  },
+  "contract": "ElasticTokenSwap",
+  "applicability_rejections": [],
+  "discovery_path": "results/propertygpt_v4_explore/B/detection/aegisns_v4_rag_glm/raw/pgpt-inc-elasticswap/discovery/discovery.json",
+  "process": {
+   "wall_s": 300.15,
+   "cpu_s": 304.21,
+   "max_rss_kb_children": 6419296
+  }
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "ElasticTokenSwap",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 7,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-elasticswap.f40c4552.8",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "removeLiquidity must pay out exactly the caller's proportional share of both reserves and update all accounting exactly.",
+    "functions": [
+     "removeLiquidity(uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "removeLiquidity(uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-elasticswap.4634c002.5",
+    "template": "llm4_transition",
+    "family": "model_proposed.accounting",
+    "title": "No successful call may decrease the quote-token reserve backing per liquidity share.",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "addLiquidity(uint256,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-elasticswap.e2559b99.7",
+    "template": "llm4_transition",
+    "family": "model_proposed.account_isolation",
+    "title": "A successful call by the attacker must never modify the liquidity record of another account.",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "addLiquidity(uint256,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-elasticswap.e7cc891e.6",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "addLiquidity must not issue more liquidity shares than the caller's proportional contribution to each reserve.",
+    "functions": [
+     "addLiquidity(uint256,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "addLiquidity(uint256,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: stopped at the hard per-contract time limit)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-elasticswap.89df75e4.4",
+    "template": "llm4_transition",
+    "family": "model_proposed.accounting",
+    "title": "No successful call may decrease the base-token reserve backing per liquidity share.",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-elasticswap.ee861695.9",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "addLiquidity must credit both reserves with the full deposited amounts and increase totalLiquidity exactly by the shares credited to the caller.",
+    "functions": [
+     "addLiquidity(uint256,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-elasticswap.835b5813.10",
+    "template": "llm4_invariant",
+    "family": "model_proposed.asset_conservation",
+    "title": "Total liquidity outstanding must never exceed the reserves backing it.",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-elasticswap.f96a83a2.2",
+    "template": "llm4_invariant",
+    "family": "model_proposed.asset_conservation",
+    "title": "The pool must never hold reserves that are not backed by outstanding liquidity shares.",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 60.02
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/propertygpt_v4_explore/B/detection/aegisns_v4_rag_glm/raw/pgpt-inc-elasticswap/discovery"
+ ],
+ "usage": {
+  "wall_s": 301.05,
+  "cpu_s": 305.64,
+  "max_rss_kb": 6419296,
+  "returncode": 0
+ }
+}

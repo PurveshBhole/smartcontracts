@@ -1,0 +1,202 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-4de8b097756e-RentCar",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-a6ffb2f6cc13",
+  "files": [
+   [
+    "Target.sol",
+    "4acfa29538dc4ab79bdb37a625574c425c0af2c60d72542b873ca6a410b0c702"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "RentCar"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-07T00:08:30Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-07T00:08:56Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-a6ffb2f6cc13",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-a6ffb2f6cc13",
+  "findings": [
+   {
+    "id": "authorization_integrity.config_integrity.094c3fa6",
+    "family": "authorization",
+    "template": "config_integrity",
+    "requirement": "an unauthorized caller cannot change ['us'] through GetUserdetails(address)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "GetUserdetails(address)"
+    ],
+    "observed": [
+     "us"
+    ],
+    "sites": [
+     {
+      "line": 53,
+      "function": "GetUserdetails(address)",
+      "step_function": "GetUserdetails(address)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "us = _addr",
+      "variable": "us"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "GetUserdetails(address)",
+       "caller": "0x0000000000000000000000000000000000010000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "authorization",
+    "template": "config_integrity",
+    "candidate_id": "authorization_integrity.config_integrity.094c3fa6",
+    "functions": [
+     "GetUserdetails(address)",
+     "booking(uint256,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.094c3fa6",
+    "functions": [
+     "GetUserdetails(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: GetUserdetails(address) -> GetUserdetails(address)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 25.54,
+   "error": null
+  },
+  "contract": "RentCar",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.217e5b2f",
+    "functions": [
+     "CreateUser(string,string,string,string,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; user: assigned param:_name; user: assigned param:_homeaddress; user: assigned param:_emailid; user: assigned param:_passphrase; user: assigned constant:10; user: assigned constant:false; user: assigned param:_mobileno; user: assign"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.5539eb39",
+    "functions": [
+     "AddMoney(uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; user: read-modify-write (+ param:amount) accumulates on every call"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v4/raw/cgt-4de8b097756e-RentCar/discovery/discovery.json",
+  "process": {
+   "wall_s": 25.54,
+   "cpu_s": 45.9,
+   "max_rss_kb_children": 399768
+  },
+  "raw_sources_removed": [
+   {
+    "path": "discovery/replays/x0/replay_1/src/Target.sol",
+    "sha256": "4acfa29538dc4ab79bdb37a625574c425c0af2c60d72542b873ca6a410b0c702",
+    "is_the_input": true
+   }
+  ]
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "RentCar",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 8,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.094c3fa6",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating GetUserdetails(address) with the same inputs changes nothing",
+    "functions": [
+     "GetUserdetails(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 0.0
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt3/detection/aegisns_v4/raw/cgt-4de8b097756e-RentCar/discovery"
+ ],
+ "usage": {
+  "wall_s": 26.16,
+  "cpu_s": 46.85,
+  "max_rss_kb": 399768,
+  "returncode": 0
+ }
+}

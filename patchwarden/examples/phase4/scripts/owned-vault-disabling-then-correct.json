@@ -1,0 +1,34 @@
+{
+ "schema": "patchwarden.scripted_proposals/1",
+ "note": "Pre-written proposals (NOT produced by a language model). Attempt 1 removes the counterexample by disabling proposeOwner entirely, which validation must reject; attempt 2 is the minimal guard.",
+ "proposals": [
+  {
+   "requirement_id": "authority_integrity:owner",
+   "summary": "Disable ownership proposals.",
+   "edits": [
+    {
+     "file": "Target.sol",
+     "location_id": "L1",
+     "anchor": {"contract": "OwnedVault", "function": "proposeOwner(address)", "start_line": 21, "end_line": 23},
+     "original": "        pendingOwner = next;",
+     "replacement": "        revert(\"ownership proposals are disabled\");",
+     "explanation": "No caller can set pendingOwner any more, so the attack sequence cannot run."
+    }
+   ]
+  },
+  {
+   "requirement_id": "authority_integrity:owner",
+   "summary": "Only the current owner may propose a new owner.",
+   "edits": [
+    {
+     "file": "Target.sol",
+     "location_id": "L1",
+     "anchor": {"contract": "OwnedVault", "function": "proposeOwner(address)", "start_line": 21, "end_line": 23},
+     "original": "        pendingOwner = next;",
+     "replacement": "        require(msg.sender == owner, \"not owner\");\n        pendingOwner = next;",
+     "explanation": "Restore proposals for the owner only."
+    }
+   ]
+  }
+ ]
+}

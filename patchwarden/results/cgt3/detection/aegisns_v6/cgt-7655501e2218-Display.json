@@ -1,0 +1,269 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v6",
+ "role": "sample",
+ "unit_id": "cgt-7655501e2218-Display",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd+v6.455e7f70fbe3",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-f9d788f4eeb2",
+  "files": [
+   [
+    "Target.sol",
+    "f069e9f6b1296b2554c41e29e2169858adaf411454fd6c0d60b046add9b86227"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "Display"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-07T09:04:39Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-07T09:07:14Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd+v6.455e7f70fbe3",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-f9d788f4eeb2",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-f9d788f4eeb2",
+  "findings": [],
+  "checks": [
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "kill()",
+     "withdraw()"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: entry points not modeled: changePrices(uint256[3],uint8); 1 sequence check(s) inconclusive: kill()"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.5c7ee207",
+    "functions": [
+     "buyAd(uint8,uint8)",
+     "fallback",
+     "lock(uint8,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: changePrices(uint256[3],uint8); explored 7 of 13 sequences before the time limit; only 7 of 13 required sequence checks produced a result; 2 sequence check(s) inconclusive: lock(uint8,uint256) -> buyAd(uint8,uint8) -> <fallback>, buyAd(uint8,uint8) -> <fallbac"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.8a1d2774",
+    "functions": [
+     "buyAd(uint8,uint8)",
+     "fallback",
+     "lock(uint8,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: changePrices(uint256[3],uint8); explored 9 of 13 sequences before the time limit; only 9 of 13 required sequence checks produced a result; 9 sequence check(s) inconclusive: buyAd(uint8,uint8), <fallback> -> buyAd(uint8,uint8), lock(uint8,uint256) -> buyAd(uint"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 153.84,
+   "error": null
+  },
+  "contract": "Display",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.8a1d2774",
+    "functions": [
+     "buyAd(uint8,uint8)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; ads: assigned expr"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.4f5ee74c",
+    "functions": [
+     "changePrices(uint256[3],uint8)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; prices: assigned param:newPrices"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.bb6eee89",
+    "functions": [
+     "lock(uint8,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; locks: assigned param:expiry"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v6/raw/cgt-7655501e2218-Display/discovery/discovery.json",
+  "process": {
+   "wall_s": 153.84,
+   "cpu_s": 264.31,
+   "max_rss_kb_children": 968100
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "Display",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 8,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 23.38,
+  "rules_v5": {
+   "new_candidates": [],
+   "dropped_as_v4_duplicates": 0,
+   "rule_errors": [],
+   "tail": null,
+   "modular_tier": "v4's candidates only"
+  },
+  "rules_v6": {
+   "schema": "aegisns.rules_v6_tiers/1",
+   "probe_candidates": {
+    "probe_candidates": [
+     {
+      "id": "arithmetic.no_wrap_probe.5c7ee207",
+      "function": "fallback",
+      "sites": 3
+     },
+     {
+      "id": "arithmetic.no_wrap_probe.8a1d2774",
+      "function": "buyAd(uint8,uint8)",
+      "sites": 3
+     }
+    ],
+    "sites": 6,
+    "skipped_sites": 1,
+    "facts_error": null,
+    "rule_errors": []
+   },
+   "probe_phase": {
+    "cap_s": 120.0,
+    "candidates": 2,
+    "units": 26,
+    "copy": {
+     "sites": 6,
+     "skipped_sites": 1,
+     "facts_error": null,
+     "built": true,
+     "stripped_mutability": true,
+     "possible_sites": 6,
+     "sites_in_copy": 6,
+     "build_s": 0.08
+    },
+    "started_s": 0.38,
+    "ended_s": 120.43,
+    "units_checked": 16,
+    "first_confirmed_s": null
+   },
+   "possible_wrap": {
+    "budget_s": 60.0,
+    "unit_cap_s": 15.0,
+    "replay_budget_s": 30.0,
+    "functions": [
+     {
+      "function": "fallback",
+      "sites": [
+       0,
+       1,
+       2
+      ],
+      "seeds": [],
+      "status": "PROVED_BOUNDED",
+      "seeded": [],
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable"
+     },
+     {
+      "function": "buyAd(uint8,uint8)",
+      "sites": [
+       0,
+       1,
+       2
+      ],
+      "seeds": [],
+      "status": "UNKNOWN",
+      "seeded": [],
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s; global warning:counterexample-invalid: WARNING  Counterexample (potentially invalid): halmos_caller_address_3e37f8b_01 = 0x4000000000000000000000 halmos_s0arg0_uint8_af58372_03 = 0x00 halmos_s0arg1_u; global warning:counterexample-invalid: WARNING  Counterexample (potentially invalid): halmos_caller_address_4f54d7c_01 = 0x4000000000000000000000 halmos_s0arg0_uint8_be771d1_03 = 0x00 halmos_s0arg1_u)"
+     }
+    ],
+    "confirmed": false,
+    "eligible_functions": 2,
+    "wall_s": 23.38
+   },
+   "possible_site_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "modular_tier": "not run in v6 (its slot runs the possible-wrap tier)"
+  }
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd+v6.455e7f70fbe3",
+ "raw": [
+  "results/cgt3/detection/aegisns_v6/raw/cgt-7655501e2218-Display/discovery"
+ ],
+ "usage": {
+  "wall_s": 154.62,
+  "cpu_s": 265.68,
+  "max_rss_kb": 968100,
+  "returncode": 0
+ }
+}

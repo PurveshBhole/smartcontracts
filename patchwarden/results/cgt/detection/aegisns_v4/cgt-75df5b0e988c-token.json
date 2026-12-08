@@ -1,0 +1,232 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-75df5b0e988c-token",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-d860daf8c421",
+  "files": [
+   [
+    "Target.sol",
+    "b85e8952a5b3837c03c41b5d9ea33b0895af512c4c28f01475273008c3dae4dd"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "token"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T14:07:36Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T14:09:36Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-d860daf8c421",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-d860daf8c421",
+  "findings": [],
+  "checks": [
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.d65bb361",
+    "functions": [
+     "sendCoin(address,uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.add66e59",
+    "functions": [
+     "sendCoin(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: sendCoin(address,uint256) -> sendCoin(address,uint256) -> sendCoin(address,uint256)"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "transfer_conservation",
+    "candidate_id": "asset_consistency.transfer_conservation.6e80fa00",
+    "functions": [
+     "sendCoin(address,uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 118.86,
+   "error": null
+  },
+  "contract": "token",
+  "applicability_rejections": [
+   {
+    "family": "account_isolation",
+    "template": "account_isolation",
+    "candidate_id": "asset_consistency.account_isolation.92b765d4",
+    "functions": [
+     "sendCoin(address,uint256)"
+    ],
+    "reason": "victim_can_be_funded: no parameter-less payable credit function to fund a second account in the initial state"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.bf498ad1",
+    "functions": [
+     "sendCoin(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; coinBalanceOf: read-modify-write (- param:amount) accumulates on every call; coinBalanceOf: read-modify-write (+ param:amount) accumulates on every call"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.bf498ad1",
+    "functions": [
+     "sendCoin(address,uint256)"
+    ],
+    "reason": "credits_a_single_entry_of_a_ledger: every credited ledger has several entries written (a transfer between accounts)"
+   }
+  ],
+  "discovery_path": "results/cgt/detection/aegisns_v4/raw/cgt-75df5b0e988c-token/discovery/discovery.json",
+  "process": {
+   "wall_s": 118.86,
+   "cpu_s": 316.93,
+   "max_rss_kb_children": 385556
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "token",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 7,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_wraparound.d65bb361",
+    "template": "no_wraparound",
+    "family": "arithmetic",
+    "title": "sendCoin(address,uint256) does not wrap coinBalanceOf[receiver] around (addition)",
+    "functions": [
+     "sendCoin(address,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_wraparound.add66e59",
+    "template": "no_wraparound",
+    "family": "arithmetic",
+    "title": "sendCoin(address,uint256) does not wrap coinBalanceOf[msg.sender] around (subtraction)",
+    "functions": [
+     "sendCoin(address,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.transfer_conservation.6e80fa00",
+    "template": "transfer_conservation",
+    "family": "asset_consistency",
+    "title": "sendCoin(address,uint256) conserves the total of coinBalanceOf across sender and recipient",
+    "functions": [
+     "sendCoin(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "sendCoin(address,uint256)"
+      ],
+      "status": "VIOLATED",
+      "reason": "a validated violating execution was found for the property",
+      "witness_steps": [
+       {
+        "function": "sendCoin(address,uint256)",
+        "args": [
+         {
+          "name": "receiver",
+          "local": "s0arg0",
+          "abi_type": "address",
+          "value": "0x0000000000000000000000000000000000000000"
+         },
+         {
+          "name": "amount",
+          "local": "s0arg1",
+          "abi_type": "uint256",
+          "value": 57896044618658097711785492504343953926634992332820282019728792003956564819967
+         }
+        ],
+        "caller": "0x0000000000000000000000000000000000010000"
+       }
+      ]
+     }
+    ],
+    "status": "VIOLATED",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 7.38
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt/detection/aegisns_v4/raw/cgt-75df5b0e988c-token/discovery"
+ ],
+ "usage": {
+  "wall_s": 119.62,
+  "cpu_s": 319.2,
+  "max_rss_kb": 385556,
+  "returncode": 0
+ }
+}

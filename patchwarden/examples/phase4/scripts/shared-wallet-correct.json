@@ -1,0 +1,23 @@
+{
+ "schema": "patchwarden.scripted_proposals/1",
+ "note": "Pre-written patch proposals for the deterministic demonstration (NOT produced by a language model).",
+ "proposals": [
+  {
+   "requirement_id": "account_isolation:balances",
+   "summary": "withdrawFor may only spend the caller's own balance.",
+   "edits": [
+    {
+     "file": "Target.sol",
+     "location_id": "L1",
+     "anchor": {
+      "contract": "SharedWallet",
+      "function": "withdrawFor(address,uint256)"
+     },
+     "original": "        require(balances[account] >= amount, \"insufficient\");",
+     "replacement": "        require(account == msg.sender, \"not account owner\");\n        require(balances[account] >= amount, \"insufficient\");",
+     "explanation": "withdrawFor debited an arbitrary account and paid the caller."
+    }
+   ]
+  }
+ ]
+}

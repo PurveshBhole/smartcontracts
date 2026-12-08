@@ -1,0 +1,601 @@
+{
+ "schema": "aegisns.propertygpt_v4_run/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-nimbus",
+ "code_deviations": [
+  "V4-D2"
+ ],
+ "inputs_given": {
+  "blind_id": "in-50e469b8e2c7",
+  "files": [
+   [
+    "Target.sol",
+    "2145395c9b24471d406861c4017979dd8049f23a7618fa579b896250188b8922"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "NimbusPair"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T20:51:54Z",
+ "exploratory": {
+  "setting": "B",
+  "name": "reserved second pass",
+  "budget_s": 240.0,
+  "pass1_cap_s": 20.0,
+  "full_cap_s": 60.0,
+  "reserve_share": 0.3333333333333333,
+  "plan": "results/propertygpt_v4_explore/plan.json",
+  "amendments": [
+   "results/propertygpt_v4_explore/plan_amendment_1.json"
+  ]
+ },
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-04T20:56:58Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "in-50e469b8e2c7",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-50e469b8e2c7",
+  "findings": [
+   {
+    "id": "asset_consistency.no_free_credit.c6c5ac5c",
+    "family": "accounting",
+    "template": "no_free_credit",
+    "requirement": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32) cannot increase recorded balances without payment",
+    "claim": "candidate",
+    "confirmed": false,
+    "applicability": "applicable",
+    "functions": [
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+    ],
+    "observed": [
+     "allowance",
+     "nonces"
+    ],
+    "sites": [
+     {
+      "line": 162,
+      "function": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+      "step_function": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "digest = keccak256(bytes)(abi.encodePacked(\u0019\u0001,DOMAIN_SEPARATOR,keccak256(bytes)(abi.encode(PERMIT_TYPEHASH,owner,spender,value,nonces[owner] ++,deadline))))",
+      "variable": "nonces"
+     },
+     {
+      "line": 132,
+      "function": "_approve(address,address,uint256)",
+      "step_function": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "allowance[owner][spender] = value",
+      "variable": "allowance"
+     }
+    ],
+    "evidence": {
+     "conclusion": "unconfirmed_counterexample",
+     "replay": "UNCONFIRMED",
+     "witness_steps": [
+      {
+       "function": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+       "caller": "0x2787c0f3721f7269e14638219fdb73f0be600000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "state_transition",
+    "template": "step_transitions",
+    "candidate_id": "state_transition.step_transitions.fd5b396c",
+    "functions": [
+     "burn(address)",
+     "mint(address)",
+     "skim(address)",
+     "swap(uint256,uint256,address,bytes)",
+     "sync()",
+     "transfer(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 31 of 55 sequences before the time limit; only 31 of 55 required sequence checks produced a result; 31 sequence check(s) inconclusive: sync(), mint(address) -> mint(address), mint(address) -> burn(address), mint(address), burn(address), mint(address) -> swap(uint256,uint256,ad"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.4b6685e7",
+    "functions": [
+     "approve(address,uint256)",
+     "burn(address)",
+     "mint(address)",
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 7 of 51 sequences before the time limit; only 7 of 51 required sequence checks produced a result; 4 sequence check(s) inconclusive: transferFrom(address,address,uint256) -> transferFrom(address,address,uint256), burn(address) -> transferFrom(address,address,uint256), mint(addr"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.c6c5ac5c",
+    "functions": [
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+    ],
+    "status": "inconclusive",
+    "outcome": "violated_unconfirmed",
+    "budget_status": "timed_out",
+    "reason": "symbolic counterexample not confirmed by concrete replay"
+   },
+   {
+    "family": "authorization",
+    "template": "config_integrity",
+    "candidate_id": "authorization_integrity.config_integrity.3d40604f",
+    "functions": [
+     "mint(address)",
+     "skim(address)",
+     "swap(uint256,uint256,address,bytes)",
+     "sync()"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 5 of 75 sequences before the time limit; only 5 of 75 required sequence checks produced a result; 5 sequence check(s) inconclusive: mint(address), mint(address) -> mint(address), swap(uint256,uint256,address,bytes) -> mint(address), skim(address) -> mint(address), sync() -> mi"
+   },
+   {
+    "family": "authorization",
+    "template": "config_integrity",
+    "candidate_id": "authorization_integrity.config_integrity.4ffcd515",
+    "functions": [
+     "burn(address)",
+     "skim(address)",
+     "swap(uint256,uint256,address,bytes)",
+     "sync()"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 5 of 47 sequences before the time limit; only 5 of 47 required sequence checks produced a result; 5 sequence check(s) inconclusive: sync(), burn(address) -> sync(), swap(uint256,uint256,address,bytes) -> sync(), skim(address) -> sync(), sync() -> sync()"
+   },
+   {
+    "family": "authorization",
+    "template": "config_integrity",
+    "candidate_id": "authorization_integrity.config_integrity.fca60063",
+    "functions": [
+     "burn(address)",
+     "skim(address)",
+     "swap(uint256,uint256,address,bytes)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 4 of 75 sequences before the time limit; only 4 of 75 required sequence checks produced a result; 4 sequence check(s) inconclusive: burn(address), burn(address) -> burn(address), swap(uint256,uint256,address,bytes) -> burn(address), skim(address) -> burn(address)"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.06c8aaa9",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.67758e02",
+    "functions": [
+     "initialize(address,address)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 300.11,
+   "error": null
+  },
+  "contract": "NimbusPair",
+  "applicability_rejections": [
+   {
+    "family": "state_transition",
+    "template": "terminal_absorbing",
+    "candidate_id": "state_transition.terminal_absorbing.fd5b396c",
+    "functions": [
+     "burn(address)",
+     "mint(address)",
+     "skim(address)",
+     "swap(uint256,uint256,address,bytes)",
+     "sync()"
+    ],
+    "reason": "terminal_values_exist: every assigned value is required by some guard"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.9f0bb8a9",
+    "functions": [
+     "approve(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; allowance: assigned param:value"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.3b88ef57",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balanceOf: assigned expr; balanceOf: assigned expr"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.4b6685e7",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; allowance: assigned expr; balanceOf: assigned expr; balanceOf: assigned expr"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.c6c5ac5c",
+    "functions": [
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; nonces: read-modify-write (+ constant:1) accumulates on every call; allowance: assigned param:value"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.3d40604f",
+    "functions": [
+     "mint(address)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.fca60063",
+    "functions": [
+     "burn(address)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.576f78d5",
+    "functions": [
+     "swap(uint256,uint256,address,bytes)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out; fixed_size_arguments: dynamic-size argument"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.96b4b4d4",
+    "functions": [
+     "skim(address)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.4ffcd515",
+    "functions": [
+     "sync()"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.3b88ef57",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "reason": "credits_a_single_entry_of_a_ledger: every credited ledger has several entries written (a transfer between accounts)"
+   },
+   {
+    "family": "authorization",
+    "template": "config_integrity",
+    "candidate_id": "authorization_integrity.config_integrity.576f78d5",
+    "functions": [
+     "swap(uint256,uint256,address,bytes)"
+    ],
+    "reason": "initialisation_modelled: one-time initialiser whose arguments cannot be synthesized for the deployer's initialisation"
+   }
+  ],
+  "discovery_path": "results/propertygpt_v4_explore/B/detection/aegisns_v4/raw/pgpt-inc-nimbus/discovery/discovery.json",
+  "process": {
+   "wall_s": 300.11,
+   "cpu_s": 651.61,
+   "max_rss_kb_children": 697816
+  }
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "NimbusPair",
+  "tier2_budget_s": 60.0,
+  "static": [
+   {
+    "tier": "static",
+    "template": "predictable_randomness",
+    "family": "randomness",
+    "function": "_update(uint256,uint256,uint112,uint112)",
+    "name": "_update",
+    "sources": [
+     "block.timestamp"
+    ],
+    "sinks": [
+     "to_condition"
+    ],
+    "lines": [
+     285,
+     286,
+     287,
+     289,
+     290,
+     294
+    ],
+    "statement": "block data ['block.timestamp'] reaches condition in _update: a miner or a contract calling in the same block can predict or steer the outcome"
+   }
+  ],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": "0xa77ac0de",
+   "stub_selectors": 38,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "state_transition.step_transitions.fd5b396c",
+    "template": "step_transitions",
+    "family": "state_transition",
+    "title": "unlocked only changes along ['1->0', '1->1']",
+    "functions": [
+     "burn(address)",
+     "mint(address)",
+     "skim(address)",
+     "swap(uint256,uint256,address,bytes)",
+     "sync()"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "mint(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: unmodeled behaviour: mint(address): external call TMP_144.feeTo (callee contract code is not deployed in the harness); unmodeled behaviour: mint(address): external call TMP_162.balanceOf (callee contract code is not deployed in the harness); unmodeled behaviour: mint(address): external call TMP_165.balanceOf (callee contract code is not deployed in the harness)",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "burn(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: unmodeled behaviour: burn(address): external call TMP_144.feeTo (callee contract code is not deployed in the harness); unmodeled behaviour: burn(address): external call TMP_190.balanceOf (callee contract code is not deployed in the harness); unmodeled behaviour: burn(address): external call TMP_193.balanceOf (callee contract code is not deployed in the harness); unmodeled behaviour: burn(address): external call TMP_210.balanceOf (callee contract code is not deployed in the harness); unmodeled behaviour: burn(address): external call TMP_213.balanceOf (callee contract code is not deployed in the harness); unmodeled behaviour: burn(address): gas-forwarding call to a parameter-derived address (adversary-controlled callee code / re-entrancy is outside the EOA model)",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "swap(uint256,uint256,address,bytes)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: unmodeled behaviour: swap(uint256,uint256,address,bytes): external call TMP_238.NimbusCall (callee contract code is not deployed in the harness); unmodeled behaviour: swap(uint256,uint256,address,bytes): external call TMP_240.balanceOf (callee contract code is not deployed in the harness); unmodeled behaviour: swap(uint256,uint256,address,bytes): external call TMP_243.balanceOf (callee contract code is not deployed in the harness); unmodeled behaviour: swap(uint256,uint256,address,bytes): external call TMP_250.nimbusReferralProgram (callee contract code is not deployed in the harness); unmodeled behaviour: swap(uint256,uint256,address,bytes): external call TMP_256.recordFee (callee contract code is not deployed in the harness); unmodeled behaviour: swap(uint256,uint256,address,bytes): external call TMP_263.recordFee (callee contract code is not deployed in the harness); unmodeled behaviour: swap(uint256,uint256,address,bytes): gas-forwarding call to a parameter-derived address (adversary-controlled callee code / re-entrancy is outside the EOA model)",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "skim(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: unmodeled behaviour: skim(address): external call TMP_290.balanceOf (callee contract code is not deployed in the harness); unmodeled behaviour: skim(address): external call TMP_295.balanceOf (callee contract code is not deployed in the harness); unmodeled behaviour: skim(address): gas-forwarding call to a parameter-derived address (adversary-controlled callee code / re-entrancy is outside the EOA model)",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "sync()"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: stopped at the hard per-contract time limit)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.no_free_credit.4b6685e7",
+    "template": "no_free_credit",
+    "family": "asset_consistency",
+    "title": "transferFrom(address,address,uint256) cannot increase recorded balances without payment",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transferFrom(address,address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: Compiling 1 files with Solc 0.8.28\nSolc 0.8.28 finished in 861.91ms\nError: Compiler run failed:\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n  --> test/AegisHarness_asset_consistency_no_free_credit_4b6685e7__m0.t.sol:86:27:\n   |\n86 |         vm.assume(uint160(caller) > 65535);\n   |                           ^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.no_free_credit.c6c5ac5c",
+    "template": "no_free_credit",
+    "family": "asset_consistency",
+    "title": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32) cannot increase recorded balances without payment",
+    "functions": [
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: Compiling 1 files with Solc 0.8.28\nSolc 0.8.28 finished in 749.08ms\nError: Compiler run failed:\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n  --> test/AegisHarness_asset_consistency_no_free_credit_c6c5ac5c__m0.t.sol:84:27:\n   |\n84 |         vm.assume(uint160(caller) > 65535);\n   |                           ^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.config_integrity.3d40604f",
+    "template": "config_integrity",
+    "family": "authorization_integrity",
+    "title": "an unauthorized caller cannot change ['unlocked'] through mint(address)",
+    "functions": [
+     "mint(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "mint(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run error: halmos produced no test results; global unrecognized halmos warning treated as incomplete: ERROR    setUp() failed: HalmosException: No successful path found in setUp())",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.config_integrity.4ffcd515",
+    "template": "config_integrity",
+    "family": "authorization_integrity",
+    "title": "an unauthorized caller cannot change ['unlocked'] through sync()",
+    "functions": [
+     "sync()"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "sync()"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run error: halmos produced no test results; global unrecognized halmos warning treated as incomplete: ERROR    setUp() failed: HalmosException: No successful path found in setUp())",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.config_integrity.fca60063",
+    "template": "config_integrity",
+    "family": "authorization_integrity",
+    "title": "an unauthorized caller cannot change ['unlocked'] through burn(address)",
+    "functions": [
+     "burn(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "burn(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run error: halmos produced no test results; global unrecognized halmos warning treated as incomplete: ERROR    setUp() failed: HalmosException: No successful path found in setUp())",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.06c8aaa9",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "factory cannot be changed by an unauthorized caller",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.67758e02",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating initialize(address,address) with the same inputs changes nothing",
+    "functions": [
+     "initialize(address,address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 60.03
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/propertygpt_v4_explore/B/detection/aegisns_v4/raw/pgpt-inc-nimbus/discovery"
+ ],
+ "usage": {
+  "wall_s": 304.16,
+  "cpu_s": 655.62,
+  "max_rss_kb": 697816,
+  "returncode": 0
+ }
+}

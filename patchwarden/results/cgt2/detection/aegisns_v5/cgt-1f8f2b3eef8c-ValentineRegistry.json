@@ -1,0 +1,236 @@
+{
+ "schema": "aegisns.cgt2_run/1",
+ "protocol_sha256": "b599052261617bafb6d962d6bfc75da64c72bd053225b3299b2da22598018765",
+ "tool": "aegisns_v5",
+ "role": "sample",
+ "unit_id": "cgt-1f8f2b3eef8c-ValentineRegistry",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-606c16c2cb9f",
+  "files": [
+   [
+    "Target.sol",
+    "1544a2eea51e5da74b96e24b40c7bdc8a099d120e169609f9811d71f6d1b7f31"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "ValentineRegistry"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T20:23:52Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T20:27:59Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-606c16c2cb9f",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt2_mat/cg-606c16c2cb9f",
+  "findings": [],
+  "checks": [
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "cashout(address)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof); PROVED_BOUNDED for sequences up to 1 transaction(s), but no checked sequence longer than 0 executes completely under the property assumptions (effective depth)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.700c2bcb",
+    "functions": [
+     "acceptValentineRequest(address)",
+     "createOpenValentineRequest(string,string,string)",
+     "createTargetedValentineRequest(string,string,string,address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 13 sequence check(s) inconclusive: createOpenValentineRequest(string,string,string), createTargetedValentineRequest(string,string,string,address) -> createOpenValentineRequest(string,string,string), createOpenValentineRequest(string,string,string) -> createOpenValentineRequest(string,s"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.fce160cc",
+    "functions": [
+     "acceptValentineRequest(address)",
+     "createOpenValentineRequest(string,string,string)",
+     "createTargetedValentineRequest(string,string,string,address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 13 sequence check(s) inconclusive: createTargetedValentineRequest(string,string,string,address), createOpenValentineRequest(string,string,string) -> createTargetedValentineRequest(string,string,string,address), acceptValentineRequest(address) -> createTargetedValentineRequest(string,st"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 245.65,
+   "error": null
+  },
+  "contract": "ValentineRegistry",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.13c5cca1",
+    "functions": [
+     "createTargetedValentineRequest(string,string,string,address)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; requesters: assigned msg.sender; numRequesters: read-modify-write (+ constant:1) accumulates on every call; requests: assigned other; fixed_size_arguments: dynamic-size argument"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.b7c74051",
+    "functions": [
+     "createOpenValentineRequest(string,string,string)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; requesters: assigned msg.sender; numRequesters: read-modify-write (+ constant:1) accumulates on every call; requests: assigned other; fixed_size_arguments: dynamic-size argument"
+   }
+  ],
+  "discovery_path": "results/cgt2/detection/aegisns_v5/raw/cgt-1f8f2b3eef8c-ValentineRegistry/discovery/discovery.json",
+  "process": {
+   "wall_s": 245.65,
+   "cpu_s": 488.44,
+   "max_rss_kb_children": 441364
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "ValentineRegistry",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": "0xa77ac0de",
+   "stub_selectors": 9,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "owner cannot be changed by an unauthorized caller",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "cashout(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "cashout(address)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 5.49,
+  "rules_v5": {
+   "new_candidates": [
+    {
+     "id": "arithmetic.no_wraparound.fce160cc",
+     "template": "no_wraparound",
+     "rule": "A1",
+     "status": "proposed",
+     "functions": [
+      "createTargetedValentineRequest(string,string,string,address)"
+     ]
+    },
+    {
+     "id": "arithmetic.no_wraparound.700c2bcb",
+     "template": "no_wraparound",
+     "rule": "A1",
+     "status": "proposed",
+     "functions": [
+      "createOpenValentineRequest(string,string,string)"
+     ]
+    }
+   ],
+   "dropped_as_v4_duplicates": 0,
+   "rule_errors": [],
+   "tail": {
+    "tail_candidates": 2,
+    "tail_units": 26,
+    "tail_started_s": 5.75,
+    "tail_units_checked": 31,
+    "head_units_checked": 1,
+    "tail_first_confirmed_s": null
+   },
+   "modular_tier": "v4's candidates only"
+  }
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd",
+ "raw": [
+  "results/cgt2/detection/aegisns_v5/raw/cgt-1f8f2b3eef8c-ValentineRegistry/discovery"
+ ],
+ "usage": {
+  "wall_s": 246.58,
+  "cpu_s": 490.45,
+  "max_rss_kb": 441364,
+  "returncode": 0
+ }
+}

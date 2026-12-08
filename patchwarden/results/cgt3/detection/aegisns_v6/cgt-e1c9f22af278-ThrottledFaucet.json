@@ -1,0 +1,681 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v6",
+ "role": "sample",
+ "unit_id": "cgt-e1c9f22af278-ThrottledFaucet",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd+v6.455e7f70fbe3",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-f2810916b455",
+  "files": [
+   [
+    "Target.sol",
+    "acd75ee9b674a2ebb898314b31f1cf3d20993f29e09162df0f4a6f8578a73baa"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "ThrottledFaucet"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-07T08:27:05Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-07T08:29:37Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd+v6.455e7f70fbe3",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-f2810916b455",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-f2810916b455",
+  "findings": [
+   {
+    "id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "requirement": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "setGiveAway(uint256)",
+     "giveTo(address)"
+    ],
+    "observed": [],
+    "sites": [
+     {
+      "line": 48,
+      "function": "setGiveAway(uint256)",
+      "step_function": "setGiveAway(uint256)",
+      "role": "enabling",
+      "kind": "write",
+      "expression": "giveAway = _giveAway",
+      "variable": "giveAway"
+     },
+     {
+      "line": 93,
+      "function": "give(address)",
+      "step_function": "giveTo(address)",
+      "role": "direct",
+      "kind": "transfer",
+      "expression": "who.call.value(giveAway)()",
+      "variable": null
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "setGiveAway(uint256)",
+       "caller": "0x00000000000000000000000000000000a77ac0de"
+      },
+      {
+       "function": "giveTo(address)",
+       "caller": "0x00000000000000000000000000000000a77ac0de"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "giveForce(address)",
+     "giveMe()",
+     "giveTo(address)",
+     "setGiveAway(uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "functions": [
+     "setOwner(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: setOwner(address)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.af913b03",
+    "functions": [
+     "setGiveAway(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: setGiveAway(uint256) -> setGiveAway(uint256)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.1d4765ca",
+    "functions": [
+     "setOwner(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: setOwner(address) -> setOwner(address)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.8b9a83be",
+    "functions": [
+     "fallback",
+     "giveForce(address)",
+     "giveMe()",
+     "giveTo(address)",
+     "setGiveAway(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 12 of 33 sequences before the time limit; only 12 of 33 required sequence checks produced a result; 12 sequence check(s) inconclusive: giveTo(address), giveForce(address) -> giveTo(address), setGiveAway(uint256) -> giveTo(address), giveMe() -> giveTo(address), giveTo(address) "
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.ab994416",
+    "functions": [
+     "fallback",
+     "giveForce(address)",
+     "giveMe()",
+     "giveTo(address)",
+     "setGiveAway(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 10 of 33 sequences before the time limit; only 10 of 33 required sequence checks produced a result; 10 sequence check(s) inconclusive: giveMe(), giveMe() -> giveMe(), setGiveAway(uint256) -> giveMe(), giveForce(address) -> giveMe(), giveTo(address) -> giveMe(), <fallback> -> g"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.ff3d7a96",
+    "functions": [
+     "fallback",
+     "giveForce(address)",
+     "giveMe()",
+     "giveTo(address)",
+     "setGiveAway(uint256)",
+     "setOwner(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 11 of 43 sequences before the time limit; only 11 of 43 required sequence checks produced a result; 11 sequence check(s) inconclusive: giveForce(address), setGiveAway(uint256) -> giveForce(address), giveMe() -> giveForce(address), giveForce(address) -> giveForce(address), <fal"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 150.63,
+   "error": null
+  },
+  "contract": "ThrottledFaucet",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.ab994416",
+    "functions": [
+     "giveMe()"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; nextTimestamp: assigned expr; nextTimestamp: assigned other; no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.ff3d7a96",
+    "functions": [
+     "giveForce(address)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; nextTimestamp: assigned expr; nextTimestamp: assigned other; no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.8b9a83be",
+    "functions": [
+     "giveTo(address)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; nextTimestamp: assigned expr; nextTimestamp: assigned other; no_external_effects: sends ether / calls out"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v6/raw/cgt-e1c9f22af278-ThrottledFaucet/discovery/discovery.json",
+  "process": {
+   "wall_s": 150.63,
+   "cpu_s": 353.74,
+   "max_rss_kb_children": 411004
+  },
+  "raw_sources_removed": [
+   {
+    "path": "discovery/possible_replays/f0/probe_replay_1/src/Target.sol",
+    "sha256": "ccca7ac16203c92647470f56ecb7bfdb4096b3fccc70bfffcf70ad5a97aec9f6",
+    "is_the_input": false
+   },
+   {
+    "path": "discovery/possible_replays/f0/probe_replay_1_original/src/Target.sol",
+    "sha256": "acd75ee9b674a2ebb898314b31f1cf3d20993f29e09162df0f4a6f8578a73baa",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x0/replay_1/src/Target.sol",
+    "sha256": "acd75ee9b674a2ebb898314b31f1cf3d20993f29e09162df0f4a6f8578a73baa",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x1/replay_1/src/Target.sol",
+    "sha256": "acd75ee9b674a2ebb898314b31f1cf3d20993f29e09162df0f4a6f8578a73baa",
+    "is_the_input": true
+   }
+  ]
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "ThrottledFaucet",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": "0xa77ac0de",
+   "stub_selectors": 10,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 11.34,
+  "rules_v5": {
+   "new_candidates": [],
+   "dropped_as_v4_duplicates": 0,
+   "rule_errors": [],
+   "tail": null,
+   "modular_tier": "v4's candidates only"
+  },
+  "rules_v6": {
+   "schema": "aegisns.rules_v6_tiers/1",
+   "probe_candidates": {
+    "probe_candidates": [
+     {
+      "id": "arithmetic.no_wrap_probe.ab994416",
+      "function": "giveMe()",
+      "sites": 1
+     },
+     {
+      "id": "arithmetic.no_wrap_probe.ff3d7a96",
+      "function": "giveForce(address)",
+      "sites": 1
+     },
+     {
+      "id": "arithmetic.no_wrap_probe.8b9a83be",
+      "function": "giveTo(address)",
+      "sites": 1
+     }
+    ],
+    "sites": 1,
+    "skipped_sites": 0,
+    "facts_error": null,
+    "rule_errors": []
+   },
+   "probe_phase": {
+    "cap_s": 120.0,
+    "candidates": 3,
+    "units": 109,
+    "copy": {
+     "sites": 1,
+     "skipped_sites": 0,
+     "facts_error": null,
+     "built": true,
+     "stripped_mutability": true,
+     "possible_sites": 1,
+     "sites_in_copy": 1,
+     "build_s": 0.07
+    },
+    "started_s": 0.31,
+    "ended_s": 120.36,
+    "units_checked": 33,
+    "first_confirmed_s": null
+   },
+   "possible_wrap": {
+    "budget_s": 60.0,
+    "unit_cap_s": 15.0,
+    "replay_budget_s": 30.0,
+    "functions": [
+     {
+      "function": "giveMe()",
+      "sites": [
+       0
+      ],
+      "seeds": [
+       {
+        "var": "delay",
+        "keys": []
+       },
+       {
+        "var": "giveAway",
+        "keys": []
+       },
+       {
+        "var": "nextTimestamp",
+        "keys": []
+       }
+      ],
+      "status": "VIOLATED",
+      "seeded": [
+       {
+        "var": "delay",
+        "keys": [],
+        "leaf": "seed0"
+       },
+       {
+        "var": "giveAway",
+        "keys": [],
+        "leaf": "seed1"
+       },
+       {
+        "var": "nextTimestamp",
+        "keys": [],
+        "leaf": "seed2"
+       }
+      ],
+      "reason": "a validated violating execution was found for the property (note: the run also reported global warning:parsing-error: WARNING  Skipped FaucetI.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error); global warning:parsing-error: WARNING  Skipped BasicFaucet.json due to parsing failure: KeyError: 'metadata' (see https://github.com/a16z/halmos/wiki/warnings#parsing-error))",
+      "replays": [
+       {
+        "property_id": "arithmetic.no_wrap_possible.ab994416",
+        "check_id": "arithmetic.no_wrap_possible.ab994416__pw",
+        "sequence": [
+         "giveMe()"
+        ],
+        "witness_file": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_work/aegisns_v6/cg-f2810916b455/disc/20261207T082706Z-discover-91e759/witnesses_possible/arithmetic.no_wrap_possible.ab994416__pw.witness.json",
+        "foundry_replay": {
+         "schema": "aegisns.replay/2",
+         "property_id": "arithmetic.no_wrap_possible.ab994416",
+         "check_id": "arithmetic.no_wrap_possible.ab994416__pw",
+         "contract": "ThrottledFaucet",
+         "sequence": [
+          "giveMe()"
+         ],
+         "method": "foundry_test",
+         "status": "CONFIRMED",
+         "reason": "the witness was replayed step by step on the original compiled contract and reproduced the violation; all confirmation checks passed",
+         "checks": {
+          "witness_matches_plan": true,
+          "forge_completed": true,
+          "forge_exit_ok": true,
+          "test_passed": true,
+          "evidence_present": true,
+          "evidence_fresh": true,
+          "evidence_token_matches": true,
+          "steps_match_witness": true,
+          "assumptions_hold": true,
+          "post_assumptions_hold": true,
+          "violation_reproduced": true
+         },
+         "violation_reproduced": true,
+         "assumptions_hold": true,
+         "pre_state": {},
+         "post_state": {
+          "at0.aegisWrapsPossible [o0@0]": 0,
+          "at1.aegisSite0 [o2@1]": 1,
+          "at1.aegisWrapsPossible [o1@1]": 1
+         },
+         "executed_steps": [
+          {
+           "index": 0,
+           "caller": "0x00000000000000000000000000000000a77AC0DE",
+           "value": 400820373278425088,
+           "calldata": "0x4921a91a",
+           "ok": true,
+           "block_number": 7000001,
+           "block_timestamp": 1546300812
+          }
+         ],
+         "transaction_sequence": [
+          {
+           "index": 0,
+           "function": "giveMe()",
+           "caller": "0x00000000000000000000000000000000a77ac0de",
+           "value": "400820373278425088",
+           "args": [],
+           "calldata": "0x4921a91a",
+           "block_number": 7000001,
+           "block_timestamp": 1546300812
+          }
+         ],
+         "environment": {
+          "chain_id": 31337,
+          "block_number": 7000000,
+          "block_timestamp": 1546300800,
+          "block_interval": 12,
+          "caller_balance": 1000000000000000000000,
+          "deploy_block": 7000000,
+          "deploy_timestamp": 1546300800,
+          "pinned_fields": [
+           "block.chainid",
+           "block.number",
+           "block.timestamp"
+          ],
+          "dependencies": [
+           "block.timestamp"
+          ],
+          "uncontrolled_dependencies": []
+         },
+         "observable_behavior": "Property 'possible-wrap tier: a successful call to giveMe() from seeded stored values wraps nothing' (function_contract) is violated by the 1-transaction sequence giveMe(): the assertion `!ok0 || ((o1) == (o0))` is false afterwards. Pre-state {} -> post-state {'at0.aegisWrapsPossible [o0@0]': 0, 'at1.aegisSite0 [o2@1]': 1, 'at1.aegisWrapsPossible [o1@1]': 1}.",
+         "property_assertion": "!ok0 || ((o1) == (o0))",
+         "symbolic_constraints": [
+          "uint160(caller) > 65535",
+          "caller != target",
+          "caller != address(this)",
+          "caller != AEGIS_HEVM",
+          "caller != AEGIS_SVM",
+          "caller != AEGIS_CONSOLE",
+          "val0 <= 1000000000000000000000"
+         ],
+         "attacker_model": "eoa",
+         "execution_logs": "No files changed, compilation skipped\n\nRan 1 test for test/AegisReplay_arithmetic_no_wrap_possible_ab994416__pw.t.sol:AegisReplay_arithmetic_no_wrap_possible_ab994416__pw\n[PASS] test_replay() (gas: 323590)\nTraces:\n  [328390] AegisReplay_arithmetic_no_wrap_possible_ab994416__pw::test_replay()\n    \u251c\u2500 [0] VM::store(ThrottledFaucet: [0xa8F29A314c03dFA414c06A257dAF50494d1A28f6], 0x0000000000000000000000000000000000000000000000000000000000000002, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffa3d55274)\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u251c\u2500 [0] VM::store(ThrottledFaucet: [0xa8F29A314c03dFA414c06A257dAF50494d1A28f6], 0x0000000000000000000000000000000000000000000000000000000000000001, 0x0000000000000000000000000000000000000000000000009057230609e80000)\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u251c\u2500 [0] VM::store(ThrottledFaucet: [0xa8F29A314c03dFA414c06A257dAF50494d1A28f6], 0x0000000000000000000000000000000000000000000000000000000000000003, 0x000000000000000000000000000000000000000000000000000000000000300d)\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u251c\u2500 [0] VM::load(ThrottledFaucet: [0xa8F29A314c03dFA414c06A257dAF50494d1A28f6], 0xb2dc587a9d3860bdd86bb25902bd1479deb4c212d300d77e2a8a29ac5f256604) [staticcall]\n    \u2502   \u2514\u2500 \u2190 [Return] 0x0000000000000000000000000000000000000000000000000000000000000000\n    \u251c\u2500 [0] VM::serializeString(\"<stringified JSON>\", \"run_token\", \"61e742c7748f82d4cfb1d01abc38b314\")\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"run_token\\\":\\\"61e742c7748f82d4cfb1d01abc38b314\\\"}\"\n    \u251c\u2500 [0] VM::serializeAddress(\"<stringified JSON>\", \"target\", 0xa8F29A314c03dFA414c06A257dAF50494d1A28f6)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"run_token\\\":\\\"61e742c7748f82d4cfb1d01abc38b314\\\",\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"steps\", 1)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"run_token\\\":\\\"61e742c7748f82d4cfb1d01abc38b314\\\",\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"at0.aegisWrapsPossible [o0@0]\", 0)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"61e742c7748f82d4cfb1d01abc38b314\\\",\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::deal(0x00000000000000000000000000000000a77AC0DE, 1000000000000000000000 [1e21])\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u251c\u2500 [0] VM::roll(7000001 [7e6])\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u251c\u2500 [0] VM::warp(1546300812 [1.546e9])\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u251c\u2500 [0] VM::prank(0x00000000000000000000000000000000a77AC0DE, 0x00000000000000000000000000000000a77AC0DE)\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u251c\u2500 [73741] ThrottledFaucet::giveMe{value: 400820373278425088}()\n    \u2502   \u251c\u2500 [33] 0x00000000000000000000000000000000a77AC0DE::fallback{value: 10400820373278425088}()\n    \u2502   \u2502   \u2514\u2500 \u2190 [Stop]\n    \u2502   \u251c\u2500 emit OnPaid(who: 0x00000000000000000000000000000000a77AC0DE, giveAway: 10400820373278425088 [1.04e19])\n    \u2502   \u2514\u2500 \u2190 [Return] true\n    \u251c\u2500 [0] VM::load(ThrottledFaucet: [0xa8F29A314c03dFA414c06A257dAF50494d1A28f6], 0xb2dc587a9d3860bdd86bb25902bd1479deb4c212d300d77e2a8a29ac5f256604) [staticcall]\n    \u2502   \u2514\u2500 \u2190 [Return] 0x0000000000000000000000000000000000000000000000000000000000000001\n    \u251c\u2500 [0] VM::load(ThrottledFaucet: [0xa8F29A314c03dFA414c06A257dAF50494d1A28f6], 0xe24eba204193d3700a37d8c0628bb8a425f3d267d2b17394f50e28bb0f0dd488) [staticcall]\n    \u2502   \u2514\u2500 \u2190 [Return] 0x0000000000000000000000000000000000000000000000000000000000000001\n    \u251c\u2500 [0] VM::serializeAddress(\"<stringified JSON>\", \"s0.caller\", 0x00000000000000000000000000000000a77AC0DE)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"61e742c7748f82d4cfb1d01abc38b314\\\",\\\"s0.caller\\\":\\\"0x00000000000000000000000000000000a77AC0DE\\\",\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"s0.value\", 400820373278425088 [4.008e17])\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"61e742c7748f82d4cfb1d01abc38b314\\\",\\\"s0.caller\\\":\\\"0x00000000000000000000000000000000a77AC0DE\\\",\\\"s0.value\\\":400820373278425088,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeBytes(\"<stringified JSON>\", \"s0.calldata\", 0x4921a91a)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"61e742c7748f82d4cfb1d01abc38b314\\\",\\\"s0.calldata\\\":\\\"0x4921a91a\\\",\\\"s0.caller\\\":\\\"0x00000000000000000000000000000000a77AC0DE\\\",\\\"s0.value\\\":400820373278425088,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeBool(\"<stringified JSON>\", \"s0.ok\", true)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"61e742c7748f82d4cfb1d01abc38b314\\\",\\\"s0.calldata\\\":\\\"0x4921a91a\\\",\\\"s0.caller\\\":\\\"0x00000000000000000000000000000000a77AC0DE\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":400820373278425088,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"s0.block_number\", 7000001 [7e6])\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"61e742c7748f82d4cfb1d01abc38b314\\\",\\\"s0.block_number\\\":7000001,\\\"s0.calldata\\\":\\\"0x4921a91a\\\",\\\"s0.caller\\\":\\\"0x00000000000000000000000000000000a77AC0DE\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":400820373278425088,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"s0.block_timestamp\", 1546300812 [1.546e9])\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"61e742c7748f82d4cfb1d01abc38b314\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x4921a91a\\\",\\\"s0.caller\\\":\\\"0x00000000000000000000000000000000a77AC0DE\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":400820373278425088,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"at1.aegisWrapsPossible [o1@1]\", 1)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"at1.aegisWrapsPossible [o1@1]\\\":1,\\\"run_token\\\":\\\"61e742c7748f82d4cfb1d01abc38b314\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x4921a91a\\\",\\\"s0.caller\\\":\\\"0x00000000000000000000000000000000a77AC0DE\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":400820373278425088,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"at1.aegisSite0 [o2@1]\", 1)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"at1.aegisSite0 [o2@1]\\\":1,\\\"at1.aegisWrapsPossible [o1@1]\\\":1,\\\"run_token\\\":\\\"61e742c7748f82d4cfb1d01abc38b314\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x4921a91a\\\",\\\"s0.caller\\\":\\\"0x00000000000000000000000000000000a77AC0DE\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":400820373278425088,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeBool(\"<stringified JSON>\", \"assumptions_hold\", true)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"assumptions_hold\\\":true,\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"at1.aegisSite0 [o2@1]\\\":1,\\\"at1.aegisWrapsPossible [o1@1]\\\":1,\\\"run_token\\\":\\\"61e742c7748f82d4cfb1d01abc38b314\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x4921a91a\\\",\\\"s0.caller\\\":\\\"0x00000000000000000000000000000000a77AC0DE\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":400820373278425088,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeBool(\"<stringified JSON>\", \"post_assumptions_hold\", true)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"assumptions_hold\\\":true,\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"at1.aegisSite0 [o2@1]\\\":1,\\\"at1.aegisWrapsPossible [o1@1]\\\":1,\\\"post_assumptions_hold\\\":true,\\\"run_token\\\":\\\"61e742c7748f82d4cfb1d01abc38b314\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x4921a91a\\\",\\\"s0.caller\\\":\\\"0x00000000000000000000000000000000a77AC0DE\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":400820373278425088,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeBool(\"<stringified JSON>\", \"property_holds\", false)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"assumptions_hold\\\":true,\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"at1.aegisSite0 [o2@1]\\\":1,\\\"at1.aegisWrapsPossible [o1@1]\\\":1,\\\"post_assumptions_hold\\\":true,\\\"property_holds\\\":false,\\\"run_token\\\":\\\"61e742c7748f82d4cfb1d01abc38b314\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x4921a91a\\\",\\\"s0.caller\\\":\\\"0x00000000000000000000000000000000a77AC0DE\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":400820373278425088,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeBool(\"<stringified JSON>\", \"violation_reproduced\", true)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"assumptions_hold\\\":true,\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"at1.aegisSite0 [o2@1]\\\":1,\\\"at1.aegisWrapsPossible [o1@1]\\\":1,\\\"post_assumptions_hold\\\":true,\\\"property_holds\\\":false,\\\"run_token\\\":\\\"61e742c7748f82d4cfb1d01abc38b314\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x4921a91a\\\",\\\"s0.caller\\\":\\\"0x00000000000000000000000000000000a77AC0DE\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":400820373278425088,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\",\\\"violation_reproduced\\\":true}\"\n    \u251c\u2500 [0] VM::writeJson(\"<stringified JSON>\", \"./aegis-out/replay.json\")\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u2514\u2500 \u2190 [Stop]\n\nSuite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.69ms (911.01\u00b5s CPU time)\n\nRan 1 test suite in 4.45ms (1.69ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)\n",
+         "test_source_file": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_work/aegisns_v6/cg-f2810916b455/disc/20261207T082706Z-discover-91e759/possible_replays/f0/probe_replay_1/test/AegisReplay_arithmetic_no_wrap_possible_ab994416__pw.t.sol",
+         "evidence_file": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_work/aegisns_v6/cg-f2810916b455/disc/20261207T082706Z-discover-91e759/possible_replays/f0/probe_replay_1/aegis-out/replay.json",
+         "run_token": "61e742c7748f82d4cfb1d01abc38b314",
+         "forge": {
+          "returncode": 0,
+          "timed_out": false,
+          "duration_s": 3.52,
+          "test_status": "Success",
+          "test_reason": null,
+          "stderr_tail": ""
+         }
+        },
+        "rules_v6": "probe copy",
+        "original_replay": {
+         "schema": "aegisns.replay/2",
+         "property_id": "arithmetic.no_wrap_possible.ab994416",
+         "check_id": "arithmetic.no_wrap_possible.ab994416__pw",
+         "contract": "ThrottledFaucet",
+         "sequence": [
+          "giveMe()"
+         ],
+         "method": "foundry_test",
+         "status": "CONFIRMED",
+         "reason": "the witness was replayed step by step on the original compiled contract and reproduced the violation; all confirmation checks passed",
+         "checks": {
+          "witness_matches_plan": true,
+          "forge_completed": true,
+          "forge_exit_ok": true,
+          "test_passed": true,
+          "evidence_present": true,
+          "evidence_fresh": true,
+          "evidence_token_matches": true,
+          "steps_match_witness": true,
+          "assumptions_hold": true,
+          "post_assumptions_hold": true,
+          "violation_reproduced": true
+         },
+         "violation_reproduced": true,
+         "assumptions_hold": true,
+         "pre_state": {},
+         "post_state": {
+          "at0.aegisWrapsPossible [o0@0]": 0,
+          "at1.aegisSite0 [o2@1]": 0,
+          "at1.aegisWrapsPossible [o1@1]": 0
+         },
+         "executed_steps": [
+          {
+           "index": 0,
+           "caller": "0x00000000000000000000000000000000a77AC0DE",
+           "value": 400820373278425088,
+           "calldata": "0x4921a91a",
+           "ok": true,
+           "block_number": 7000001,
+           "block_timestamp": 1546300812
+          }
+         ],
+         "transaction_sequence": [
+          {
+           "index": 0,
+           "function": "giveMe()",
+           "caller": "0x00000000000000000000000000000000a77ac0de",
+           "value": "400820373278425088",
+           "args": [],
+           "calldata": "0x4921a91a",
+           "block_number": 7000001,
+           "block_timestamp": 1546300812
+          }
+         ],
+         "environment": {
+          "chain_id": 31337,
+          "block_number": 7000000,
+          "block_timestamp": 1546300800,
+          "block_interval": 12,
+          "caller_balance": 1000000000000000000000,
+          "deploy_block": 7000000,
+          "deploy_timestamp": 1546300800,
+          "pinned_fields": [
+           "block.chainid",
+           "block.number",
+           "block.timestamp"
+          ],
+          "dependencies": [
+           "block.timestamp"
+          ],
+          "uncontrolled_dependencies": []
+         },
+         "observable_behavior": "Property 'possible-wrap tier: a successful call to giveMe() from seeded stored values wraps nothing' (function_contract) is violated by the 1-transaction sequence giveMe(): the assertion `!(ok0)` is false afterwards. Pre-state {} -> post-state {'at0.aegisWrapsPossible [o0@0]': 0, 'at1.aegisSite0 [o2@1]': 0, 'at1.aegisWrapsPossible [o1@1]': 0}.",
+         "property_assertion": "!(ok0)",
+         "symbolic_constraints": [
+          "uint160(caller) > 65535",
+          "caller != target",
+          "caller != address(this)",
+          "caller != AEGIS_HEVM",
+          "caller != AEGIS_SVM",
+          "caller != AEGIS_CONSOLE",
+          "val0 <= 1000000000000000000000"
+         ],
+         "attacker_model": "eoa",
+         "execution_logs": "No files changed, compilation skipped\n\nRan 1 test for test/AegisReplay_arithmetic_no_wrap_possible_ab994416__pw.t.sol:AegisReplay_arithmetic_no_wrap_possible_ab994416__pw\n[PASS] test_replay() (gas: 219159)\nTraces:\n  [223959] AegisReplay_arithmetic_no_wrap_possible_ab994416__pw::test_replay()\n    \u251c\u2500 [0] VM::store(ThrottledFaucet: [0xa8F29A314c03dFA414c06A257dAF50494d1A28f6], 0x0000000000000000000000000000000000000000000000000000000000000002, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffa3d55274)\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u251c\u2500 [0] VM::store(ThrottledFaucet: [0xa8F29A314c03dFA414c06A257dAF50494d1A28f6], 0x0000000000000000000000000000000000000000000000000000000000000001, 0x0000000000000000000000000000000000000000000000009057230609e80000)\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u251c\u2500 [0] VM::store(ThrottledFaucet: [0xa8F29A314c03dFA414c06A257dAF50494d1A28f6], 0x0000000000000000000000000000000000000000000000000000000000000003, 0x000000000000000000000000000000000000000000000000000000000000300d)\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u251c\u2500 [0] VM::load(ThrottledFaucet: [0xa8F29A314c03dFA414c06A257dAF50494d1A28f6], 0xb2dc587a9d3860bdd86bb25902bd1479deb4c212d300d77e2a8a29ac5f256604) [staticcall]\n    \u2502   \u2514\u2500 \u2190 [Return] 0x0000000000000000000000000000000000000000000000000000000000000000\n    \u251c\u2500 [0] VM::serializeString(\"<stringified JSON>\", \"run_token\", \"b3b70525c81431649592fbc59d63ba37\")\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"run_token\\\":\\\"b3b70525c81431649592fbc59d63ba37\\\"}\"\n    \u251c\u2500 [0] VM::serializeAddress(\"<stringified JSON>\", \"target\", 0xa8F29A314c03dFA414c06A257dAF50494d1A28f6)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"run_token\\\":\\\"b3b70525c81431649592fbc59d63ba37\\\",\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"steps\", 1)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"run_token\\\":\\\"b3b70525c81431649592fbc59d63ba37\\\",\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"at0.aegisWrapsPossible [o0@0]\", 0)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"b3b70525c81431649592fbc59d63ba37\\\",\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::deal(0x00000000000000000000000000000000a77AC0DE, 1000000000000000000000 [1e21])\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u251c\u2500 [0] VM::roll(7000001 [7e6])\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u251c\u2500 [0] VM::warp(1546300812 [1.546e9])\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u251c\u2500 [0] VM::prank(0x00000000000000000000000000000000a77AC0DE, 0x00000000000000000000000000000000a77AC0DE)\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u251c\u2500 [9338] ThrottledFaucet::giveMe{value: 400820373278425088}()\n    \u2502   \u251c\u2500 [33] 0x00000000000000000000000000000000a77AC0DE::fallback{value: 10400820373278425088}()\n    \u2502   \u2502   \u2514\u2500 \u2190 [Stop]\n    \u2502   \u251c\u2500 emit OnPaid(who: 0x00000000000000000000000000000000a77AC0DE, giveAway: 10400820373278425088 [1.04e19])\n    \u2502   \u2514\u2500 \u2190 [Return] true\n    \u251c\u2500 [0] VM::load(ThrottledFaucet: [0xa8F29A314c03dFA414c06A257dAF50494d1A28f6], 0xb2dc587a9d3860bdd86bb25902bd1479deb4c212d300d77e2a8a29ac5f256604) [staticcall]\n    \u2502   \u2514\u2500 \u2190 [Return] 0x0000000000000000000000000000000000000000000000000000000000000000\n    \u251c\u2500 [0] VM::load(ThrottledFaucet: [0xa8F29A314c03dFA414c06A257dAF50494d1A28f6], 0xe24eba204193d3700a37d8c0628bb8a425f3d267d2b17394f50e28bb0f0dd488) [staticcall]\n    \u2502   \u2514\u2500 \u2190 [Return] 0x0000000000000000000000000000000000000000000000000000000000000000\n    \u251c\u2500 [0] VM::serializeAddress(\"<stringified JSON>\", \"s0.caller\", 0x00000000000000000000000000000000a77AC0DE)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"b3b70525c81431649592fbc59d63ba37\\\",\\\"s0.caller\\\":\\\"0x00000000000000000000000000000000a77AC0DE\\\",\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"s0.value\", 400820373278425088 [4.008e17])\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"b3b70525c81431649592fbc59d63ba37\\\",\\\"s0.caller\\\":\\\"0x00000000000000000000000000000000a77AC0DE\\\",\\\"s0.value\\\":400820373278425088,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeBytes(\"<stringified JSON>\", \"s0.calldata\", 0x4921a91a)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"b3b70525c81431649592fbc59d63ba37\\\",\\\"s0.calldata\\\":\\\"0x4921a91a\\\",\\\"s0.caller\\\":\\\"0x00000000000000000000000000000000a77AC0DE\\\",\\\"s0.value\\\":400820373278425088,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeBool(\"<stringified JSON>\", \"s0.ok\", true)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"b3b70525c81431649592fbc59d63ba37\\\",\\\"s0.calldata\\\":\\\"0x4921a91a\\\",\\\"s0.caller\\\":\\\"0x00000000000000000000000000000000a77AC0DE\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":400820373278425088,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"s0.block_number\", 7000001 [7e6])\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"b3b70525c81431649592fbc59d63ba37\\\",\\\"s0.block_number\\\":7000001,\\\"s0.calldata\\\":\\\"0x4921a91a\\\",\\\"s0.caller\\\":\\\"0x00000000000000000000000000000000a77AC0DE\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":400820373278425088,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"s0.block_timestamp\", 1546300812 [1.546e9])\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"run_token\\\":\\\"b3b70525c81431649592fbc59d63ba37\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x4921a91a\\\",\\\"s0.caller\\\":\\\"0x00000000000000000000000000000000a77AC0DE\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":400820373278425088,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"at1.aegisWrapsPossible [o1@1]\", 0)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"at1.aegisWrapsPossible [o1@1]\\\":0,\\\"run_token\\\":\\\"b3b70525c81431649592fbc59d63ba37\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x4921a91a\\\",\\\"s0.caller\\\":\\\"0x00000000000000000000000000000000a77AC0DE\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":400820373278425088,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeUint(\"<stringified JSON>\", \"at1.aegisSite0 [o2@1]\", 0)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"at1.aegisSite0 [o2@1]\\\":0,\\\"at1.aegisWrapsPossible [o1@1]\\\":0,\\\"run_token\\\":\\\"b3b70525c81431649592fbc59d63ba37\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x4921a91a\\\",\\\"s0.caller\\\":\\\"0x00000000000000000000000000000000a77AC0DE\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":400820373278425088,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeBool(\"<stringified JSON>\", \"assumptions_hold\", true)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"assumptions_hold\\\":true,\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"at1.aegisSite0 [o2@1]\\\":0,\\\"at1.aegisWrapsPossible [o1@1]\\\":0,\\\"run_token\\\":\\\"b3b70525c81431649592fbc59d63ba37\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x4921a91a\\\",\\\"s0.caller\\\":\\\"0x00000000000000000000000000000000a77AC0DE\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":400820373278425088,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeBool(\"<stringified JSON>\", \"post_assumptions_hold\", true)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"assumptions_hold\\\":true,\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"at1.aegisSite0 [o2@1]\\\":0,\\\"at1.aegisWrapsPossible [o1@1]\\\":0,\\\"post_assumptions_hold\\\":true,\\\"run_token\\\":\\\"b3b70525c81431649592fbc59d63ba37\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x4921a91a\\\",\\\"s0.caller\\\":\\\"0x00000000000000000000000000000000a77AC0DE\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":400820373278425088,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeBool(\"<stringified JSON>\", \"property_holds\", false)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"assumptions_hold\\\":true,\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"at1.aegisSite0 [o2@1]\\\":0,\\\"at1.aegisWrapsPossible [o1@1]\\\":0,\\\"post_assumptions_hold\\\":true,\\\"property_holds\\\":false,\\\"run_token\\\":\\\"b3b70525c81431649592fbc59d63ba37\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x4921a91a\\\",\\\"s0.caller\\\":\\\"0x00000000000000000000000000000000a77AC0DE\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":400820373278425088,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\"}\"\n    \u251c\u2500 [0] VM::serializeBool(\"<stringified JSON>\", \"violation_reproduced\", true)\n    \u2502   \u2514\u2500 \u2190 [Return] \"{\\\"assumptions_hold\\\":true,\\\"at0.aegisWrapsPossible [o0@0]\\\":0,\\\"at1.aegisSite0 [o2@1]\\\":0,\\\"at1.aegisWrapsPossible [o1@1]\\\":0,\\\"post_assumptions_hold\\\":true,\\\"property_holds\\\":false,\\\"run_token\\\":\\\"b3b70525c81431649592fbc59d63ba37\\\",\\\"s0.block_number\\\":7000001,\\\"s0.block_timestamp\\\":1546300812,\\\"s0.calldata\\\":\\\"0x4921a91a\\\",\\\"s0.caller\\\":\\\"0x00000000000000000000000000000000a77AC0DE\\\",\\\"s0.ok\\\":true,\\\"s0.value\\\":400820373278425088,\\\"steps\\\":1,\\\"target\\\":\\\"0xa8F29A314c03dFA414c06A257dAF50494d1A28f6\\\",\\\"violation_reproduced\\\":true}\"\n    \u251c\u2500 [0] VM::writeJson(\"<stringified JSON>\", \"./aegis-out/replay.json\")\n    \u2502   \u2514\u2500 \u2190 [Return]\n    \u2514\u2500 \u2190 [Stop]\n\nSuite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.81ms (940.95\u00b5s CPU time)\n\nRan 1 test suite in 4.14ms (1.81ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)\n",
+         "test_source_file": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_work/aegisns_v6/cg-f2810916b455/disc/20261207T082706Z-discover-91e759/possible_replays/f0/probe_replay_1_original/test/AegisReplay_arithmetic_no_wrap_possible_ab994416__pw.t.sol",
+         "evidence_file": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_work/aegisns_v6/cg-f2810916b455/disc/20261207T082706Z-discover-91e759/possible_replays/f0/probe_replay_1_original/aegis-out/replay.json",
+         "run_token": "b3b70525c81431649592fbc59d63ba37",
+         "forge": {
+          "returncode": 0,
+          "timed_out": false,
+          "duration_s": 3.21,
+          "test_status": "Success",
+          "test_reason": null,
+          "stderr_tail": ""
+         }
+        },
+        "original_replay_expects_ok": [
+         true
+        ],
+        "wrapped_sites": [
+         0
+        ],
+        "confirmation": {
+         "status": "CONFIRMED",
+         "foundry": "CONFIRMED",
+         "original": "CONFIRMED",
+         "anvil": null,
+         "independently_reproduced": false,
+         "method": "replayed on the instrumented copy and on the original contract"
+        }
+       }
+      ],
+      "witness_file": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_work/aegisns_v6/cg-f2810916b455/disc/20261207T082706Z-discover-91e759/witnesses_possible/arithmetic.no_wrap_possible.ab994416__pw.witness.json",
+      "witness_leaves": {
+       "caller": "0x00000000000000000000000000000000a77ac0de",
+       "val0": 400820373278425088,
+       "seed0": 115792089237316195423570985008687907853269984665640564039457584007911583339124,
+       "seed1": 10400820373278425088,
+       "seed2": 12301
+      },
+      "confirmed": true,
+      "wrapped_sites": [
+       0
+      ]
+     },
+     {
+      "function": "giveForce(address)",
+      "sites": [
+       0
+      ],
+      "seeds": [
+       {
+        "var": "delay",
+        "keys": []
+       },
+       {
+        "var": "giveAway",
+        "keys": []
+       },
+       {
+        "var": "nextTimestamp",
+        "keys": []
+       }
+      ],
+      "status": "UNKNOWN",
+      "reason": "not checked: the tier stops at its first confirmed possible wrap"
+     },
+     {
+      "function": "giveTo(address)",
+      "sites": [
+       0
+      ],
+      "seeds": [
+       {
+        "var": "delay",
+        "keys": []
+       },
+       {
+        "var": "giveAway",
+        "keys": []
+       },
+       {
+        "var": "nextTimestamp",
+        "keys": []
+       }
+      ],
+      "status": "UNKNOWN",
+      "reason": "not checked: the tier stops at its first confirmed possible wrap"
+     }
+    ],
+    "confirmed": true,
+    "eligible_functions": 3,
+    "wall_s": 11.34
+   },
+   "possible_site_ids": [
+    0
+   ],
+   "modular_tier": "not run in v6 (its slot runs the possible-wrap tier)"
+  }
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd+v6.455e7f70fbe3",
+ "raw": [
+  "results/cgt3/detection/aegisns_v6/raw/cgt-e1c9f22af278-ThrottledFaucet/discovery"
+ ],
+ "usage": {
+  "wall_s": 151.78,
+  "cpu_s": 356.09,
+  "max_rss_kb": 411004,
+  "returncode": 0
+ }
+}

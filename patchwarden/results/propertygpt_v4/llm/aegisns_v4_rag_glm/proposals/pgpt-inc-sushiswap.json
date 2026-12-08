@@ -1,0 +1,1725 @@
+{
+ "schema": "aegisns.pgpt_v4_proposal/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4_rag_glm.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-sushiswap",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "in-b33a9ebb3778",
+  "files": [
+   [
+    "Target.sol",
+    "52db2d9afd4c0d63a153c0cdec7bc0038fdb0378604e7c78c70303a4d03cc78c"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "VulnerableBatchAuction"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T16:59:29Z",
+ "arm": "aegisns_v4_rag_glm",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "glm-5.3-flash",
+  "digest_listed": "0c238824336d",
+  "modified_at_listed": "2026-08-26T07:00:00-07:00",
+  "parameters_listed": "321323031390 (FP8)",
+  "context_length_listed": 1048576,
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 131072,
+   "num_predict": 65536
+  },
+  "seed": "0 for the first call of every arm on every unit; call n uses seed n-1",
+  "request_timeout_s": 1200.0,
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "retrieval": true,
+ "knowledge_base": {
+  "commit": "24a80982a6d3d69ad70a114490847d4cccc0609e",
+  "files": {
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality.csv": "ca068d2c90203400788b5a6fe54923acbfab5dc11b60b78a79df96045775beae",
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality_responses.csv": "ca09bd3764eb7607d685f430c197633df27be55082f1f16f8962e21318b6bce8"
+  }
+ },
+ "served_listing": {
+  "digest": "0c238824336d",
+  "modified_at": "2026-08-26T07:00:00-07:00",
+  "matches_preregistered": true
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties_v4/1",
+  "unit": "pgpt-inc-sushiswap",
+  "contract": "VulnerableBatchAuction",
+  "view": {
+   "contract": "VulnerableBatchAuction",
+   "entry_points": [
+    {
+     "signature": "commitEth()",
+     "params": [],
+     "payable": true
+    },
+    {
+     "signature": "batch(bytes[])",
+     "params": [
+      "calls"
+     ],
+     "payable": true
+    },
+    {
+     "signature": "withdrawTokens()",
+     "params": [],
+     "payable": false
+    }
+   ],
+   "variables": [
+    {
+     "name": "totalTokens",
+     "type": "uint256"
+    },
+    {
+     "name": "commitments",
+     "type": "mapping(address => uint256)"
+    },
+    {
+     "name": "totalCommitments",
+     "type": "uint256"
+    }
+   ],
+   "views": [
+    "totalTokens() returns uint256 [public variable]",
+    "commitments(address key0) returns uint256 [public variable]",
+    "totalCommitments() returns uint256 [public variable]"
+   ]
+  },
+  "calls": [
+   {
+    "purpose": "select",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 08908cf751035057bf937ffe28c6662ae62e6ce78d250ea5514f7a66c0009a3a, 59074 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "{\"selected\": [\n  {\"id\": \"kb373\", \"reason\": \"The batch(bytes[]) function executes arbitrary user-supplied delegatecalls on the contract itself — exactly the vulnerability class this furucombo rule targets (delegatecalls must be restricted to allowed addresses/calldata, not attacker-controlled).\"},\n  {\"id\": \"kb367\", \"reason\": \"Arbitrary delegatecall enables overwriting arbitrary storage slots (commitments, totalCommitments, totalTokens) and siphoning ETH; the noOverwrite / hold-no-ETH idea directly checks that critical slots and the contract ETH balance are preserved across arbitrary calls.\"},\n  {\"id\": \"kb035\", \"reason\": \"Auction-commitment non-interference: one user's calls (especially via batch) must not change another user's commitment/allocation; adapts naturally to the commitments mapping.\"}, \n  {\"id\": \"kb203\", \"reason\": \"Withdrawal accounting: on withdraw the aggregate accounting must decrease by exactly the withdrawn amount (and underlying pool total unchanged) — adapted to totalCommitments -= withdrawn commitment and totalTokens untouched by withdrawTokens, catching the missing decrement in this contract.\"},\n  {\"id\": \"kb101\", \"reason\": \"Monotonic proportional payout: a larger commitment must yield at least as large a payout; matches the totalTokens * userCommitment / totalCommitments distribution formula and verifies refund correctness.\"},\n  {\"id\": \"kb095\", \"reason\": \"Zero-characteristic of withdrawal: zero commitment must imply zero payout/revert; adapts to the 'No commitments' require in withdrawTokens, ensuring no value can be extracted without a prior commitment.\"}\n]}",
+    "thinking_chars": 17686,
+    "record": {
+     "purpose": "select",
+     "call": 1,
+     "seed": 0,
+     "model": "glm-5.3-flash",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "f04e69a8634ddfac23344275ff704f64a1ad6f62041e199b1a87731db8f60f7e",
+     "started_utc": "2026-12-04T16:54:48Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T16:54:48Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 25.705
+      }
+     ],
+     "wall_s": 25.706,
+     "server_model": "glm-5.3-flash",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 13097,
+      "output_tokens": 4251,
+      "total_duration_s": 25.4872,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 1604,
+     "thinking_chars": 17686,
+     "content_sha256": "e917211521daca0143cf965a26f407c873200ff684c1b04a253d4edbb56f4f3a",
+     "outcome": "ok"
+    }
+   },
+   {
+    "purpose": "propose",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 d8f714fb04fb5c76fb9a2a7fab83426442b47d95e00d580c305b9a104b63e496, 13014 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "{\"properties\": [\n  {\"title\": \"The contract's ether balance is always at least the recorded total commitments.\", \"family\": \"asset_conservation\", \"kind\": \"invariant\", \"invariant\": \"post.eth(target) >= post.totalCommitments\"},\n  {\"title\": \"The caller's recorded commitment never exceeds the ether actually held by the contract.\", \"family\": \"asset_conservation\", \"kind\": \"invariant\", \"invariant\": \"post.commitments[caller] <= post.eth(target)\"},\n  {\"title\": \"No single account's commitment can exceed totalCommitments.\", \"family\": \"accounting\", \"kind\": \"invariant\", \"invariant\": \"post.commitments[caller] <= post.totalCommitments\"},\n  {\"title\": \"A single call increases totalCommitments by at most the ether attached to that call, so delegated calls cannot replay msg.value.\", \"family\": \"accounting\", \"kind\": \"transition\", \"require\": \"true\", \"ensure\": \"post.totalCommitments <= pre.totalCommitments + msg.value\"},\n  {\"title\": \"A single call increases the caller's own commitment by at most the ether attached to that call.\", \"family\": \"accounting\", \"kind\": \"transition\", \"require\": \"true\", \"ensure\": \"post.commitments[caller] <= pre.commitments[caller] + msg.value\"},\n  {\"title\": \"Any increase in the caller's commitment must be backed by an increase of the contract's ether balance.\", \"family\": \"asset_conservation\", \"kind\": \"transition\", \"require\": \"true\", \"ensure\": \"pre.eth(target) + post.commitments[caller] <= post.eth(target) + pre.commitments[caller]\"},\n  {\"title\": \"Ether can leave the contract only when the caller's own commitment decreases by at least as much (refund bound).\", \"family\": \"asset_outflow\", \"kind\": \"transition\", \"require\": \"true\", \"ensure\": \"post.eth(target) + pre.commitments[caller] >= pre.eth(target)\"},\n  {\"title\": \"The contract's ether balance never grows by more than the ether sent with the call.\", \"family\": \"asset_conservation\", \"kind\": \"transition\", \"require\": \"true\", \"ensure\": \"post.eth(target) <= pre.eth(target) + msg.value\"},\n  {\"title\": \"The attacker can never alter another account's (the deployer's) commitment record.\", \"family\": \"account_isolation\", \"kind\": \"transition\", \"require\": \"true\", \"ensure\": \"post.commitments[deployer] == pre.commitments[deployer]\"},\n  {\"title\": \"totalTokens is immutable and cannot be changed by any call.\", \"family\": \"accounting\", \"kind\": \"transition\", \"require\": \"true\", \"ensure\": \"post.totalTokens == pre.totalTokens\"},\n  {\"title\": \"commitEth credits exactly msg.value to the caller and updates totalCommitments and the contract balance consistently.\", \"family\": \"accounting\", \"kind\": \"function\", \"function\": \"commitEth()\", \"require\": \"true\", \"ensure\": \"post.commitments[caller] == pre.commitments[caller] + msg.value && post.totalCommitments == pre.totalCommitments + msg.value && post.eth(target) == pre.eth(target) + msg.value\"},\n  {\"title\": \"A successful withdrawal zeroes the caller's commitment so it cannot be reused or withdrawn twice.\", \"family\": \"single_use\", \"kind\": \"function\", \"function\": \"withdrawTokens()\", \"require\": \"pre.commitments[caller] > 0\", \"ensure\": \"post.commitments[caller] == 0\"},\n  {\"title\": \"Withdrawal pays the caller exactly their committed ether and the contract balance drops by exactly that amount.\", \"family\": \"asset_outflow\", \"kind\": \"function\", \"function\": \"withdrawTokens()\", \"require\": \"pre.commitments[caller] > 0 && pre.totalCommitments >= pre.commitments[caller]\", \"ensure\": \"post.eth(caller) == pre.eth(caller) + pre.commitments[caller] && post.eth(target) + pre.commitments[caller] == pre.eth(target)\"},\n  {\"title\": \"Withdrawal reduces totalCommitments by the refunded commitment so the total stays consistent with outstanding records.\", \"family\": \"accounting\", \"kind\": \"function\", \"function\": \"withdrawTokens()\", \"require\": \"pre.commitments[caller] > 0 && pre.totalCommitments >= pre.commitments[caller]\", \"ensure\": \"post.totalCommitments == pre.totalCommitments - pre.commitments[caller]\"},\n  {\"title\": \"The batch delegatecall loop must not be able to make ether leave the contract (e.g. by replaying withdrawal calls).\", \"family\": \"unchecked_call\", \"kind\": \"function\", \"function\": \"batch(bytes[])\", \"require\": \"true\", \"ensure\": \"post.eth(target) >= pre.eth(target)\"},\n  {\"title\": \"batch's arbitrary delegatecalls cannot modify other accounts' commitments or personal ether balances.\", \"family\": \"account_isolation\", \"kind\": \"function\", \"function\": \"batch(bytes[])\", \"require\": \"true\", \"ensure\": \"post.commitments[deployer] == pre.commitments[deployer] && post.eth(deployer) == pre.eth(deployer)\"}\n]}",
+    "thinking_chars": 114306,
+    "record": {
+     "purpose": "propose",
+     "call": 2,
+     "seed": 1,
+     "model": "glm-5.3-flash",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 1
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "ed4ac0d2614dec1fc70c4edf5e2eb8ed3f7d74520a2797e22ccf33ddd8dabac6",
+     "started_utc": "2026-12-04T16:55:14Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T16:55:14Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 143.388
+      }
+     ],
+     "wall_s": 143.388,
+     "server_model": "glm-5.3-flash",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 2937,
+      "output_tokens": 27312,
+      "total_duration_s": 143.0994,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 4520,
+     "thinking_chars": 114306,
+     "content_sha256": "14d012384b13e19e3b7aa52048e887af210507b9078f77cb15d7e71abf550994",
+     "outcome": "ok"
+    },
+    "round": 0,
+    "accepted": 14,
+    "errors": [
+     "The batch delegatecall loop must not be able to make ether leave the contract (e: no entry point to check the property on",
+     "batch's arbitrary delegatecalls cannot modify other accounts' commitments or per: no entry point to check the property on"
+    ]
+   },
+   {
+    "purpose": "repair",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 d8f714fb04fb5c76fb9a2a7fab83426442b47d95e00d580c305b9a104b63e496, 13014 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 14d012384b13e19e3b7aa52048e887af210507b9078f77cb15d7e71abf550994, 4520 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 20149a6a37da5858bb80a660fa31f2041387de937a4297b80e471d068b91d416, 1195 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "{\"properties\": [\n  {\"title\": \"The batch delegatecall loop must not be able to make ether leave the contract (e.g. by replaying withdrawal calls).\", \"family\": \"unchecked_call\", \"kind\": \"function\", \"function\": \"batch(bytes[] calls)\", \"require\": \"true\", \"ensure\": \"post.eth(target) >= pre.eth(target)\"},\n  {\"title\": \"The batch delegatecall loop cannot modify other accounts' commitments or personal ether balances.\", \"family\": \"account_isolation\", \"kind\": \"function\", \"function\": \"batch(bytes[] calls)\", \"require\": \"true\", \"ensure\": \"post.commitments[deployer] == pre.commitments[deployer] && post.eth(deployer) == pre.eth(deployer)\"}\n]}",
+    "thinking_chars": 27492,
+    "record": {
+     "purpose": "repair",
+     "call": 3,
+     "seed": 2,
+     "model": "glm-5.3-flash",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 2
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "26c69d249ed53cde0415d6081e4b8bcc3f3a09043df3265c4b5443fedebcf34a",
+     "started_utc": "2026-12-04T16:57:37Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T16:57:37Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 33.334
+      }
+     ],
+     "wall_s": 33.334,
+     "server_model": "glm-5.3-flash",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 4330,
+      "output_tokens": 5962,
+      "total_duration_s": 32.9219,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 634,
+     "thinking_chars": 27492,
+     "content_sha256": "667ffa06dd3d8fedb33ac021e0778b10887b3e9d37e1b45248ddbc57bafcf495",
+     "outcome": "ok"
+    },
+    "round": 1,
+    "accepted": 14,
+    "errors": [
+     "The batch delegatecall loop must not be able to make ether leave the contract (e: no entry point to check the property on",
+     "The batch delegatecall loop cannot modify other accounts' commitments or persona: no entry point to check the property on"
+    ]
+   },
+   {
+    "purpose": "repair",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 d8f714fb04fb5c76fb9a2a7fab83426442b47d95e00d580c305b9a104b63e496, 13014 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 14d012384b13e19e3b7aa52048e887af210507b9078f77cb15d7e71abf550994, 4520 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 20149a6a37da5858bb80a660fa31f2041387de937a4297b80e471d068b91d416, 1195 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 667ffa06dd3d8fedb33ac021e0778b10887b3e9d37e1b45248ddbc57bafcf495, 634 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 75e4a8bf4a31bfbddb00121c4f16b9625371bebace79c038c5729ced8b0366a2, 1199 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "{\"properties\": [\n  {\"title\": \"No call by the attacker, including batch's delegatecall loop, may let ether leave the contract unless the recorded totalCommitments decreases in the same call, since a refund must shrink the outstanding total.\", \"family\": \"unchecked_call\", \"kind\": \"transition\", \"require\": \"true\", \"ensure\": \"(!(pre.eth(target) > post.eth(target)) || (pre.totalCommitments > post.totalCommitments))\"},\n  {\"title\": \"Any single call by the attacker that increases totalCommitments must also increase the contract's ether balance, blocking msg.value replay through batch's delegatecalls (e.g. an inner commitEth paired with an inner withdrawTokens).\", \"family\": \"accounting\", \"kind\": \"transition\", \"require\": \"true\", \"ensure\": \"(!(post.totalCommitments > pre.totalCommitments) || (post.eth(target) > pre.eth(target)))\"}\n]}",
+    "thinking_chars": 48124,
+    "record": {
+     "purpose": "repair",
+     "call": 4,
+     "seed": 3,
+     "model": "glm-5.3-flash",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 3
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "17be252a965f4984514039ec303b81d4033f4caaa167b188beba5b7002263976",
+     "started_utc": "2026-12-04T16:58:10Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T16:58:10Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 78.745
+      }
+     ],
+     "wall_s": 78.745,
+     "server_model": "glm-5.3-flash",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 4773,
+      "output_tokens": 10831,
+      "total_duration_s": 78.4429,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 832,
+     "thinking_chars": 48124,
+     "content_sha256": "669c2209028278e96dfe1c8c6a298aa10b8e59b0831b202c25eb053a70d0b03c",
+     "outcome": "ok"
+    },
+    "round": 2,
+    "accepted": 16,
+    "errors": []
+   }
+  ],
+  "accepted": [
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.0",
+    "title": "The contract's ether balance is always at least the recorded total commitments.",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "VulnerableBatchAuction",
+     "functions": [
+      "batch(bytes[])",
+      "commitEth()",
+      "withdrawTokens()"
+     ]
+    },
+    "params": {
+     "invariant": "post.eth(target) >= post.totalCommitments",
+     "observes": [
+      "totalCommitments"
+     ],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "The contract's ether balance is always at least the recorded total commitments.",
+       "family": "asset_conservation",
+       "kind": "invariant",
+       "invariant": "post.eth(target) >= post.totalCommitments"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (_totalTokens=1000000000000000000); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [],
+    "deployment": {
+     "constructor_args": [
+      1000000000000000000
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.1",
+    "title": "The caller's recorded commitment never exceeds the ether actually held by the contract.",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "VulnerableBatchAuction",
+     "functions": [
+      "batch(bytes[])",
+      "commitEth()",
+      "withdrawTokens()"
+     ]
+    },
+    "params": {
+     "invariant": "post.commitments[caller] <= post.eth(target)",
+     "observes": [
+      "commitments"
+     ],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "The caller's recorded commitment never exceeds the ether actually held by the contract.",
+       "family": "asset_conservation",
+       "kind": "invariant",
+       "invariant": "post.commitments[caller] <= post.eth(target)"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (_totalTokens=1000000000000000000); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [],
+    "deployment": {
+     "constructor_args": [
+      1000000000000000000
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.2",
+    "title": "No single account's commitment can exceed totalCommitments.",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "VulnerableBatchAuction",
+     "functions": [
+      "batch(bytes[])",
+      "commitEth()",
+      "withdrawTokens()"
+     ]
+    },
+    "params": {
+     "invariant": "post.commitments[caller] <= post.totalCommitments",
+     "observes": [
+      "commitments",
+      "totalCommitments"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "No single account's commitment can exceed totalCommitments.",
+       "family": "accounting",
+       "kind": "invariant",
+       "invariant": "post.commitments[caller] <= post.totalCommitments"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (_totalTokens=1000000000000000000); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [],
+    "deployment": {
+     "constructor_args": [
+      1000000000000000000
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.3",
+    "title": "A single call increases totalCommitments by at most the ether attached to that call, so delegated calls cannot replay msg.value.",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "VulnerableBatchAuction",
+     "functions": [
+      "batch(bytes[])",
+      "commitEth()",
+      "withdrawTokens()"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.totalCommitments <= pre.totalCommitments + msg.value",
+     "observes": [
+      "totalCommitments"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "A single call increases totalCommitments by at most the ether attached to that call, so delegated calls cannot replay msg.value.",
+       "family": "accounting",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.totalCommitments <= pre.totalCommitments + msg.value"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (_totalTokens=1000000000000000000); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [],
+    "deployment": {
+     "constructor_args": [
+      1000000000000000000
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.4",
+    "title": "A single call increases the caller's own commitment by at most the ether attached to that call.",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "VulnerableBatchAuction",
+     "functions": [
+      "batch(bytes[])",
+      "commitEth()",
+      "withdrawTokens()"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.commitments[caller] <= pre.commitments[caller] + msg.value",
+     "observes": [
+      "commitments"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "A single call increases the caller's own commitment by at most the ether attached to that call.",
+       "family": "accounting",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.commitments[caller] <= pre.commitments[caller] + msg.value"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (_totalTokens=1000000000000000000); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [],
+    "deployment": {
+     "constructor_args": [
+      1000000000000000000
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.5",
+    "title": "Any increase in the caller's commitment must be backed by an increase of the contract's ether balance.",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "VulnerableBatchAuction",
+     "functions": [
+      "batch(bytes[])",
+      "commitEth()",
+      "withdrawTokens()"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "pre.eth(target) + post.commitments[caller] <= post.eth(target) + pre.commitments[caller]",
+     "observes": [
+      "commitments"
+     ],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "Any increase in the caller's commitment must be backed by an increase of the contract's ether balance.",
+       "family": "asset_conservation",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "pre.eth(target) + post.commitments[caller] <= post.eth(target) + pre.commitments[caller]"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (_totalTokens=1000000000000000000); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [],
+    "deployment": {
+     "constructor_args": [
+      1000000000000000000
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.6",
+    "title": "Ether can leave the contract only when the caller's own commitment decreases by at least as much (refund bound).",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "VulnerableBatchAuction",
+     "functions": [
+      "batch(bytes[])",
+      "commitEth()",
+      "withdrawTokens()"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.eth(target) + pre.commitments[caller] >= pre.eth(target)",
+     "observes": [
+      "commitments"
+     ],
+     "declared_family": "asset_outflow"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_outflow",
+      "raw": {
+       "title": "Ether can leave the contract only when the caller's own commitment decreases by at least as much (refund bound).",
+       "family": "asset_outflow",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.eth(target) + pre.commitments[caller] >= pre.eth(target)"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (_totalTokens=1000000000000000000); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [],
+    "deployment": {
+     "constructor_args": [
+      1000000000000000000
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.7",
+    "title": "The contract's ether balance never grows by more than the ether sent with the call.",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "VulnerableBatchAuction",
+     "functions": [
+      "batch(bytes[])",
+      "commitEth()",
+      "withdrawTokens()"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.eth(target) <= pre.eth(target) + msg.value",
+     "observes": [],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "The contract's ether balance never grows by more than the ether sent with the call.",
+       "family": "asset_conservation",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.eth(target) <= pre.eth(target) + msg.value"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (_totalTokens=1000000000000000000); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [],
+    "deployment": {
+     "constructor_args": [
+      1000000000000000000
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.8",
+    "title": "The attacker can never alter another account's (the deployer's) commitment record.",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "VulnerableBatchAuction",
+     "functions": [
+      "batch(bytes[])",
+      "commitEth()",
+      "withdrawTokens()"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.commitments[deployer] == pre.commitments[deployer]",
+     "observes": [
+      "commitments"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "account_isolation",
+      "raw": {
+       "title": "The attacker can never alter another account's (the deployer's) commitment record.",
+       "family": "account_isolation",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.commitments[deployer] == pre.commitments[deployer]"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (_totalTokens=1000000000000000000); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [],
+    "deployment": {
+     "constructor_args": [
+      1000000000000000000
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.9",
+    "title": "totalTokens is immutable and cannot be changed by any call.",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "VulnerableBatchAuction",
+     "functions": [
+      "batch(bytes[])",
+      "commitEth()",
+      "withdrawTokens()"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.totalTokens == pre.totalTokens",
+     "observes": [
+      "totalTokens"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "totalTokens is immutable and cannot be changed by any call.",
+       "family": "accounting",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.totalTokens == pre.totalTokens"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (_totalTokens=1000000000000000000); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [],
+    "deployment": {
+     "constructor_args": [
+      1000000000000000000
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.10",
+    "title": "commitEth credits exactly msg.value to the caller and updates totalCommitments and the contract balance consistently.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableBatchAuction",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "commitEth()"
+     ]
+    },
+    "params": {
+     "function": "commitEth()",
+     "require": "true",
+     "ensure": "post.commitments[caller] == pre.commitments[caller] + msg.value && post.totalCommitments == pre.totalCommitments + msg.value && post.eth(target) == pre.eth(target) + msg.value",
+     "observes": [
+      "commitments",
+      "totalCommitments"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "commitEth credits exactly msg.value to the caller and updates totalCommitments and the contract balance consistently.",
+       "family": "accounting",
+       "kind": "function",
+       "function": "commitEth()",
+       "require": "true",
+       "ensure": "post.commitments[caller] == pre.commitments[caller] + msg.value && post.totalCommitments == pre.totalCommitments + msg.value && post.eth(target) == pre.eth(target) + msg.value"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (_totalTokens=1000000000000000000); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [
+     "commitEth()"
+    ],
+    "deployment": {
+     "constructor_args": [
+      1000000000000000000
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.11",
+    "title": "A successful withdrawal zeroes the caller's commitment so it cannot be reused or withdrawn twice.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableBatchAuction",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "withdrawTokens()"
+     ]
+    },
+    "params": {
+     "function": "withdrawTokens()",
+     "require": "pre.commitments[caller] > 0",
+     "ensure": "post.commitments[caller] == 0",
+     "observes": [
+      "commitments"
+     ],
+     "declared_family": "single_use"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "single_use",
+      "raw": {
+       "title": "A successful withdrawal zeroes the caller's commitment so it cannot be reused or withdrawn twice.",
+       "family": "single_use",
+       "kind": "function",
+       "function": "withdrawTokens()",
+       "require": "pre.commitments[caller] > 0",
+       "ensure": "post.commitments[caller] == 0"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (_totalTokens=1000000000000000000); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [
+     "withdrawTokens()"
+    ],
+    "deployment": {
+     "constructor_args": [
+      1000000000000000000
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.12",
+    "title": "Withdrawal pays the caller exactly their committed ether and the contract balance drops by exactly that amount.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableBatchAuction",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "withdrawTokens()"
+     ]
+    },
+    "params": {
+     "function": "withdrawTokens()",
+     "require": "pre.commitments[caller] > 0 && pre.totalCommitments >= pre.commitments[caller]",
+     "ensure": "post.eth(caller) == pre.eth(caller) + pre.commitments[caller] && post.eth(target) + pre.commitments[caller] == pre.eth(target)",
+     "observes": [
+      "commitments",
+      "totalCommitments"
+     ],
+     "declared_family": "asset_outflow"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_outflow",
+      "raw": {
+       "title": "Withdrawal pays the caller exactly their committed ether and the contract balance drops by exactly that amount.",
+       "family": "asset_outflow",
+       "kind": "function",
+       "function": "withdrawTokens()",
+       "require": "pre.commitments[caller] > 0 && pre.totalCommitments >= pre.commitments[caller]",
+       "ensure": "post.eth(caller) == pre.eth(caller) + pre.commitments[caller] && post.eth(target) + pre.commitments[caller] == pre.eth(target)"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (_totalTokens=1000000000000000000); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [
+     "withdrawTokens()"
+    ],
+    "deployment": {
+     "constructor_args": [
+      1000000000000000000
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.13",
+    "title": "Withdrawal reduces totalCommitments by the refunded commitment so the total stays consistent with outstanding records.",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableBatchAuction",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "withdrawTokens()"
+     ]
+    },
+    "params": {
+     "function": "withdrawTokens()",
+     "require": "pre.commitments[caller] > 0 && pre.totalCommitments >= pre.commitments[caller]",
+     "ensure": "post.totalCommitments == pre.totalCommitments - pre.commitments[caller]",
+     "observes": [
+      "commitments",
+      "totalCommitments"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "Withdrawal reduces totalCommitments by the refunded commitment so the total stays consistent with outstanding records.",
+       "family": "accounting",
+       "kind": "function",
+       "function": "withdrawTokens()",
+       "require": "pre.commitments[caller] > 0 && pre.totalCommitments >= pre.commitments[caller]",
+       "ensure": "post.totalCommitments == pre.totalCommitments - pre.commitments[caller]"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (_totalTokens=1000000000000000000); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [
+     "withdrawTokens()"
+    ],
+    "deployment": {
+     "constructor_args": [
+      1000000000000000000
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.18",
+    "title": "No call by the attacker, including batch's delegatecall loop, may let ether leave the contract unless the recorded totalCommitments decreases in the same call, since a refund must shrink the outstanding total.",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "VulnerableBatchAuction",
+     "functions": [
+      "batch(bytes[])",
+      "commitEth()",
+      "withdrawTokens()"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "(!(pre.eth(target) > post.eth(target)) || (pre.totalCommitments > post.totalCommitments))",
+     "observes": [
+      "totalCommitments"
+     ],
+     "declared_family": "unchecked_call"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "unchecked_call",
+      "raw": {
+       "title": "No call by the attacker, including batch's delegatecall loop, may let ether leave the contract unless the recorded totalCommitments decreases in the same call, since a refund must shrink the outstanding total.",
+       "family": "unchecked_call",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "(!(pre.eth(target) > post.eth(target)) || (pre.totalCommitments > post.totalCommitments))"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (_totalTokens=1000000000000000000); a typical configuration, not the production one",
+      "round": 2
+     }
+    },
+    "_functions": [],
+    "deployment": {
+     "constructor_args": [
+      1000000000000000000
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.19",
+    "title": "Any single call by the attacker that increases totalCommitments must also increase the contract's ether balance, blocking msg.value replay through batch's delegatecalls (e.g. an inner commitEth paired with an inner withdrawTokens).",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "VulnerableBatchAuction",
+     "functions": [
+      "batch(bytes[])",
+      "commitEth()",
+      "withdrawTokens()"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "(!(post.totalCommitments > pre.totalCommitments) || (post.eth(target) > pre.eth(target)))",
+     "observes": [
+      "totalCommitments"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "Any single call by the attacker that increases totalCommitments must also increase the contract's ether balance, blocking msg.value replay through batch's delegatecalls (e.g. an inner commitEth paired with an inner withdrawTokens).",
+       "family": "accounting",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "(!(post.totalCommitments > pre.totalCommitments) || (post.eth(target) > pre.eth(target)))"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (_totalTokens=1000000000000000000); a typical configuration, not the production one",
+      "round": 2
+     }
+    },
+    "_functions": [],
+    "deployment": {
+     "constructor_args": [
+      1000000000000000000
+     ]
+    }
+   }
+  ],
+  "rejected": [],
+  "duplicates": 0,
+  "limits": {
+   "max_calls": 11,
+   "max_repairs": 9,
+   "model_wall_s": 2400.0,
+   "max_properties": 16,
+   "max_source_chars": 120000,
+   "shortlist": 40,
+   "max_examples": 6,
+   "shortlist_rule_chars": 1200,
+   "example_rule_chars": 4000,
+   "invariant_depth": 3,
+   "transition_depth": 2
+  },
+  "retrieval": {
+   "query_words": [
+    "auction",
+    "batch",
+    "calls",
+    "commit",
+    "commitments",
+    "eth",
+    "tokens",
+    "total",
+    "vulnerable",
+    "withdraw"
+   ],
+   "shortlist": [
+    {
+     "id": "kb095",
+     "name": "zeroCharacteristicOfWithdraw",
+     "score": 13.8365
+    },
+    {
+     "id": "kb101",
+     "name": "more_shares_more_amounts_to_withdraw",
+     "score": 11.8898
+    },
+    {
+     "id": "kb369",
+     "name": "approvedTokensAreTemporary",
+     "score": 11.4808
+    },
+    {
+     "id": "kb368",
+     "name": "transferredTokensMeanThatStackIsUpdated",
+     "score": 11.3951
+    },
+    {
+     "id": "kb049",
+     "name": "cl_nonzero_user_pair_bal",
+     "score": 11.293
+    },
+    {
+     "id": "kb051",
+     "name": "cl_pairAndTokenBalancesNonIncreasing",
+     "score": 10.634
+    },
+    {
+     "id": "kb038",
+     "name": "transition_balThisZero",
+     "score": 10.0336
+    },
+    {
+     "id": "kb215",
+     "name": "token_totalSupply_independence",
+     "score": 9.0004
+    },
+    {
+     "id": "kb037",
+     "name": "cl_avaxReservCheck",
+     "score": 8.9267
+    },
+    {
+     "id": "kb035",
+     "name": "cl_userAllocUnchanging",
+     "score": 8.9184
+    },
+    {
+     "id": "kb036",
+     "name": "cl_userBalanceFixed",
+     "score": 8.8935
+    },
+    {
+     "id": "kb077",
+     "name": "ideas",
+     "score": 8.0862
+    },
+    {
+     "id": "kb367",
+     "name": "noOverwrite",
+     "score": 7.5619
+    },
+    {
+     "id": "kb203",
+     "name": "withdrawToSpecBasic",
+     "score": 7.4846
+    },
+    {
+     "id": "kb232",
+     "name": "noTransferBatchEffectOnApproval",
+     "score": 7.4314
+    },
+    {
+     "id": "kb046",
+     "name": "op_tokenIncentivesForUsersUnchange",
+     "score": 7.3899
+    },
+    {
+     "id": "kb241",
+     "name": "multipleTokenSafeTransferFromSafeBatchTransferFromEquivalence",
+     "score": 7.3638
+    },
+    {
+     "id": "kb229",
+     "name": "transferBatchBalanceFromEffect",
+     "score": 7.2375
+    },
+    {
+     "id": "kb230",
+     "name": "transferBatchBalanceToEffect",
+     "score": 7.1951
+    },
+    {
+     "id": "kb243",
+     "name": "transferBatchCorrectness",
+     "score": 7.1847
+    },
+    {
+     "id": "kb245",
+     "name": "burnBatchCorrectWork",
+     "score": 7.0645
+    },
+    {
+     "id": "kb248",
+     "name": "cantMintBatchOtherBalances",
+     "score": 7.0645
+    },
+    {
+     "id": "kb377",
+     "name": "totalPreserved",
+     "score": 7.0302
+    },
+    {
+     "id": "kb042",
+     "name": "cl_tokenIncentivesBalanceCanBeZero",
+     "score": 6.9982
+    },
+    {
+     "id": "kb228",
+     "name": "transfersHaveSameLengthInputArrays",
+     "score": 6.978
+    },
+    {
+     "id": "kb222",
+     "name": "multipleTokenBurnBurnBatchEquivalence",
+     "score": 6.9612
+    },
+    {
+     "id": "kb255",
+     "name": "singleTokenSafeTransferFromSafeBatchTransferFromEquivalence",
+     "score": 6.8997
+    },
+    {
+     "id": "kb254",
+     "name": "unexpectedBalanceChange",
+     "score": 6.8534
+    },
+    {
+     "id": "kb235",
+     "name": "mintBatchCorrectWork",
+     "score": 6.7187
+    },
+    {
+     "id": "kb256",
+     "name": "cantBurnMoreBatch",
+     "score": 6.6805
+    },
+    {
+     "id": "kb250",
+     "name": "cantBurnMoreBatch",
+     "score": 6.6241
+    },
+    {
+     "id": "kb217",
+     "name": "transferMethodsRevertWhenPaused",
+     "score": 6.5611
+    },
+    {
+     "id": "kb414",
+     "name": "viewFunctionsDoNotRevert",
+     "score": 6.554
+    },
+    {
+     "id": "kb410",
+     "name": "legacyRolesAreNotUsedInNewRoles",
+     "score": 6.5035
+    },
+    {
+     "id": "kb093",
+     "name": "totalSupply_vs_positionAmounts",
+     "score": 6.489
+    },
+    {
+     "id": "kb373",
+     "name": "executeDelegatesOnlyToAllowedAddresses",
+     "score": 6.3235
+    },
+    {
+     "id": "kb544",
+     "name": "rewardsTotalDoesNotDeclineByWithdraw",
+     "score": 6.0084
+    },
+    {
+     "id": "kb416",
+     "name": "viewFunctionsDoNotRevert",
+     "score": 5.9403
+    },
+    {
+     "id": "kb078",
+     "name": "tokensNonInterference",
+     "score": 5.9378
+    },
+    {
+     "id": "kb244",
+     "name": "cantBurnBatchOtherBalances",
+     "score": 5.8897
+    }
+   ],
+   "selected": [
+    {
+     "id": "kb373",
+     "reason": "The batch(bytes[]) function executes arbitrary user-supplied delegatecalls on the contract itself — exactly the vulnerability class this furucombo rule targets (delegatecalls must be restricted to allowed addresses/calldata, not attacker-controlled)."
+    },
+    {
+     "id": "kb367",
+     "reason": "Arbitrary delegatecall enables overwriting arbitrary storage slots (commitments, totalCommitments, totalTokens) and siphoning ETH; the noOverwrite / hold-no-ETH idea directly checks that critical slots and the contract ETH balance are preserved across arbitrary calls."
+    },
+    {
+     "id": "kb035",
+     "reason": "Auction-commitment non-interference: one user's calls (especially via batch) must not change another user's commitment/allocation; adapts naturally to the commitments mapping."
+    },
+    {
+     "id": "kb203",
+     "reason": "Withdrawal accounting: on withdraw the aggregate accounting must decrease by exactly the withdrawn amount (and underlying pool total unchanged) — adapted to totalCommitments -= withdrawn commitment and totalTokens untouched by withdrawTokens, catching the missing decrement in this contract."
+    },
+    {
+     "id": "kb101",
+     "reason": "Monotonic proportional payout: a larger commitment must yield at least as large a payout; matches the totalTokens * userCommitment / totalCommitments distribution formula and verifies refund correctness."
+    },
+    {
+     "id": "kb095",
+     "reason": "Zero-characteristic of withdrawal: zero commitment must imply zero payout/revert; adapts to the 'No commitments' require in withdrawTokens, ensuring no value can be extracted without a prior commitment."
+    }
+   ],
+   "source": "model"
+  },
+  "properties": 16,
+  "budget": {
+   "max_calls": 11,
+   "calls": 4,
+   "budget_s": 2400.0,
+   "started_utc": "2026-12-04T16:54:48Z",
+   "elapsed_s": 281.186,
+   "remaining_s": 2118.814,
+   "expired": false,
+   "events": []
+  }
+ },
+ "status": "ok",
+ "child_wall_s": 281.89,
+ "child_peak_rss_kb": 76104,
+ "usage": {
+  "wall_s": 282.32,
+  "cpu_s": 0.8,
+  "max_rss_kb": 76104,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T16:59:29Z"
+}

@@ -1,0 +1,160 @@
+{
+  "schema": "aegisns.propertygpt_protocol/1",
+  "written_utc": "2026-12-03T13:57:29Z",
+  "benchmark": {
+    "repository": "https://github.com/Pr0pertyGPT/PropertyGPT",
+    "commit": "24a80982a6d3d69ad70a114490847d4cccc0609e",
+    "paper": "Y. Liu et al., PropertyGPT: LLM-driven Formal Verification of Smart Contracts through Retrieval-Augmented Property Generation, NDSS 2025 (arXiv 2405.02580v2)"
+  },
+  "question": "On PropertyGPT's own RQ2 vulnerability-detection benchmark (13 CVEs, 24 attack incidents), how many of the known vulnerabilities does the frozen AegisNS detector find, next to the numbers the PropertyGPT paper publishes for PropertyGPT, GPTScan+, Slither, Manticore and Mythril?",
+  "tracks": {
+    "A": {
+      "meaning": "the 13 CVEs as PropertyGPT verified them (its 0.6.12 ports where it made one) - the paper's Table IV",
+      "units": [
+        "pgpt-cve-2021-34273",
+        "pgpt-cve-2021-33403",
+        "pgpt-cve-2018-18425",
+        "pgpt-cve-2021-3004",
+        "pgpt-cve-2018-14085",
+        "pgpt-cve-2018-14089",
+        "pgpt-cve-2018-17111",
+        "pgpt-cve-2018-17987",
+        "pgpt-cve-2019-15079",
+        "pgpt-cve-2023-26488",
+        "pgpt-cve-2021-34272",
+        "pgpt-cve-2021-34270",
+        "pgpt-cve-2018-14087"
+      ]
+    },
+    "B": {
+      "meaning": "the 13 CVEs as released in RQ2 cve/CVEs/ (the original contracts); no published PropertyGPT result",
+      "units": [
+        "pgpt-cve-2021-34273-orig",
+        "pgpt-cve-2021-33403-orig",
+        "pgpt-cve-2018-18425-orig",
+        "pgpt-cve-2021-3004",
+        "pgpt-cve-2018-14085-orig",
+        "pgpt-cve-2018-14089-orig",
+        "pgpt-cve-2018-17111",
+        "pgpt-cve-2018-17987-orig",
+        "pgpt-cve-2019-15079-orig",
+        "pgpt-cve-2023-26488",
+        "pgpt-cve-2021-34272-orig",
+        "pgpt-cve-2021-34270-orig",
+        "pgpt-cve-2018-14087-orig"
+      ]
+    },
+    "C": {
+      "meaning": "the 24 attack incidents (RQ2 smartInv/smartInv_RQ1/) - the paper's Table V",
+      "units": [
+        "pgpt-inc-dfxfinance",
+        "pgpt-inc-anyswap",
+        "pgpt-inc-dodo",
+        "pgpt-inc-bancor",
+        "pgpt-inc-beautychain",
+        "pgpt-inc-melo",
+        "pgpt-inc-bgld",
+        "pgpt-inc-gymnetwork",
+        "pgpt-inc-elasticswap",
+        "pgpt-inc-eulerfinance",
+        "pgpt-inc-monoswap",
+        "pgpt-inc-nimbus",
+        "pgpt-inc-vtf",
+        "pgpt-inc-nomad",
+        "pgpt-inc-umbrella",
+        "pgpt-inc-fortressloan",
+        "pgpt-inc-shadowfinance",
+        "pgpt-inc-revest",
+        "pgpt-inc-cartel",
+        "pgpt-inc-sushiswap",
+        "pgpt-inc-chainswap",
+        "pgpt-inc-ragnarok",
+        "pgpt-inc-templedao",
+        "pgpt-inc-babyswap"
+      ]
+    }
+  },
+  "held_out_overlap_check": "contract names of all 257 frozen detection-benchmark cases (bench/phase6/manifest.json) searched for every unit's project and contract names: the only match is BecToken (sbh-63c4287850, sbh-7b56127073), both in the development split; no unit overlaps the held-out split",
+  "inputs": {
+    "projection_sha256": "44e0256db86f36c841eefadcd6a94514314bb2220b0f8bffed2ef72f2310d0bc",
+    "rule": "Phase 6.1 blind single-file inputs: comments blanked (line numbers kept), file Target.sol, opaque blind id, compiler per scripts/pgpt_build.py"
+  },
+  "labels": {
+    "sha256": "72cc4c61faac3dea4677f9404127a4a8c566285bf4ff7eea28b08c99a4a295c1",
+    "rules": {
+      "category": "from PropertyGPT's own vulnerability type, mapped to the frozen categories of src/aegisns/bench/rootcause.py and scoring.py: 'access control' and 'delegatecall' -> access_control; 'overflow' -> arithmetic; 'logic error' -> accounting; 'bad randomness' -> bad_randomness. Incidents: a missing or wrong check of the caller or of a caller-supplied address/signature -> access_control; overflow/underflow -> arithmetic; other value-accounting defects -> accounting.",
+      "lines": "(a) the defective statement(s) the record names, (b) the state-changing statements in the vulnerable function that the defect produces or enables; for a missing guard, the declaration line of the unguarded function (SmartBugs convention, used by the frozen matcher's header_match) plus its state writes.",
+      "presence": "evaluation-side reading of each input BEFORE any run: present = the defect is in this code and a transaction sequence from deployment by an unprivileged caller shows a state or ether effect; needs_privileged_setup = only reachable if the owner/admin first acts against its own interest; needs_external_environment = the harmful path needs external contracts the input does not contain (tokens, oracles, factories); no_state_effect = the defective function changes no state; no_reachable_effect = the code defect exists but nothing it enables changes anyone's assets from any reachable state; absent = the input does not contain the described defect."
+    },
+    "presence_counts": {
+      "present": 24,
+      "absent": 7,
+      "needs_external_environment": 6,
+      "needs_privileged_setup": 5,
+      "no_reachable_effect": 3,
+      "no_state_effect": 2
+    }
+  },
+  "tools": {
+    "aegisns": {
+      "version": "rules f0acc0e40298cddf (frozen at Phase 3.1)",
+      "mode": "blind",
+      "time_limit_mode": "hard",
+      "claimed_finding": "replay-confirmed violation of an applicable inferred requirement (aegisns.bench.findings FINDING_CONCLUSIONS)"
+    },
+    "slither": {
+      "version": "0.11.6",
+      "claimed_finding": "High/Medium impact detector result"
+    },
+    "propertygpt": {
+      "status": "NOT_EXECUTED",
+      "reason": "no tool code is released; the paper's published per-unit results are used as published"
+    }
+  },
+  "constraints": {
+    "sequential": true,
+    "cpus": "0,1",
+    "address_space_limit_bytes": 8589934592,
+    "budget_s": 240.0
+  },
+  "detection_criterion": {
+    "per_unit": "the frozen Phase 6 conventional cell (src/aegisns/bench/phase6/scoring.py cells_for) against the pre-registered label: TP needs a claimed finding whose requirement family is compatible with the labeled category and whose sites or witness hit a labeled statement or the header of a labeled function; the strict cell is reported beside it",
+    "not_gradable": "presence == absent: the input lacks the described defect; no cell, reported separately",
+    "detected": "conventional TP only; UNKNOWN (incl. a same-function finding pending human review) and UNSUPPORTED never count",
+    "propertygpt_side": "the paper's own criterion: a generated property violated by its prover, with the counterexample manually confirmed by the authors (bounded model checking, depth 3); taken from Tables IV and V as published"
+  },
+  "metrics": {
+    "headline": "units detected out of all units of a track (the paper's denominators: 13 CVEs, 24 incidents)",
+    "secondary": [
+      "detected out of units whose defect is present and reachable (presence == present)",
+      "detected out of present units in the tool's declared scope",
+      "claimed findings that do not match the label (additional findings, pending adjudication)",
+      "wall time, CPU time"
+    ],
+    "paired": "per unit, AegisNS vs PropertyGPT (published) on Track A and Track C: both / only one / neither; no significance claim (13 and 24 units)",
+    "propertygpt_incident_variants": "17/24 as published; 9/24 without the 8 incidents the repository records as detected only after new knowledge was added"
+  },
+  "reporting_rules": [
+    "no claim of superiority or equivalence",
+    "UNKNOWN is never counted as correct",
+    "any deviation from this protocol is recorded in bench/propertygpt/deviations.json",
+    "superseded results are kept"
+  ],
+  "code_sha256": {
+    "scripts/pgpt_build.py": "7a01c47cab33481734beb3ee52db0e95c9f13988e00ea390f7a53d64083ac4be",
+    "scripts/pgpt_compare.py": "ee13614b2c398560974961dd035432c77c050f9d94131970868e408a6822321c",
+    "src/aegisns/bench/phase6/scoring.py": "30446dccd1cada2f7d61f37b0b01915fbebb92c1dceb811e623bc11693ecdb15",
+    "src/aegisns/bench/rootcause.py": "60e35368fa152cf966b4ace706656e9e3079dfec19621e6888ccdfb818d26679",
+    "src/aegisns/bench/score.py": "cda1a8659d74747112cf3c8c3f06d34e44589a0e759fd067c94704e67083e796",
+    "src/aegisns/bench/findings.py": "693dcf9e831a5a4f2f1c4d973813923c286697c480d96f5c6f5609d7a4e525b8",
+    "src/aegisns/bench/codemap.py": "67fe4cc82921510c3151958cce78af4626ec4f8185905d18597a928a9b5871db",
+    "src/aegisns/bench/phase6/adapters.py": "6b1860ffe691269b37b930d9bd61e61cdc4c1188d1006aa11e0de18e774d1781",
+    "src/aegisns/bench/phase61/blind.py": "485670d6761632743cc92b9430a8da2999983aa03b909a8d085dcd0498802e66",
+    "src/aegisns/bench/phase61/materialize.py": "b4dd8c60fc063bfe41f628d6e23253be85a1581ec57ed3705edd782f3fa3d4c9",
+    "src/aegisns/datasets/sanitize.py": "0eeb9dffdbdd083ae19e150461a3769ef5df32f4a2b4bc2073b41640925ac3da",
+    "bench/propertygpt/units.json": "460ba06082d13a4ad6919472e175a84b83be66258cb9be0306d098b5c9494840",
+    "bench/propertygpt/detector_inputs.json": "44e0256db86f36c841eefadcd6a94514314bb2220b0f8bffed2ef72f2310d0bc",
+    "bench/propertygpt/labels.json": "72cc4c61faac3dea4677f9404127a4a8c566285bf4ff7eea28b08c99a4a295c1"
+  },
+  "protocol_sha256": "ed212005738e6068928085e60a82d8496ec615da7d7d6f4d8d80605d1ba2a7f5"
+}

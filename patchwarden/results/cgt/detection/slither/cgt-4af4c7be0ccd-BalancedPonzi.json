@@ -1,0 +1,358 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-4af4c7be0ccd-BalancedPonzi",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-32a3fcdb3798",
+  "files": [
+   [
+    "Target.sol",
+    "f9bda37fcb5ad2d5f8804ea763e2582a611222c9bfcdbb8d39d431416fbe7b1f"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "BalancedPonzi"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T08:13:23Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T08:13:24Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-32a3fcdb3798",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-32a3fcdb3798",
+  "findings": [
+   {
+    "id": "slither-0-arbitrary-send-eth",
+    "claim": "finding",
+    "family": "asset_outflow",
+    "requirement": "arbitrary-send-eth",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 27,
+      "function": "fallback",
+      "role": "function"
+     },
+     {
+      "line": 56,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "Medium",
+     "description": "BalancedPonzi.fallback() (Target.sol#27-63) sends eth to arbitrary user\n\tDangerous calls:\n\t- currentNiceGuy.send(1000000000000000000) (Target.sol#56)\n"
+    }
+   },
+   {
+    "id": "slither-1-arbitrary-send-eth",
+    "claim": "finding",
+    "family": "asset_outflow",
+    "requirement": "arbitrary-send-eth",
+    "confirmed": false,
+    "functions": [
+     "funnel"
+    ],
+    "sites": [
+     {
+      "line": 66,
+      "function": "funnel",
+      "role": "function"
+     },
+     {
+      "line": 67,
+      "function": "funnel",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "Medium",
+     "description": "BalancedPonzi.funnel() (Target.sol#66-68) sends eth to arbitrary user\n\tDangerous calls:\n\t- beta.send(this.balance) (Target.sol#67)\n"
+    }
+   },
+   {
+    "id": "slither-2-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 27,
+      "function": "fallback",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "BalancedPonzi.fallback() (Target.sol#27-63) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n"
+    }
+   },
+   {
+    "id": "slither-3-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 27,
+      "function": "fallback",
+      "role": "function"
+     },
+     {
+      "line": 56,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "BalancedPonzi.fallback() (Target.sol#27-63) ignores return value by currentNiceGuy.send(1000000000000000000) (Target.sol#56)\n"
+    }
+   },
+   {
+    "id": "slither-4-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 27,
+      "function": "fallback",
+      "role": "function"
+     },
+     {
+      "line": 60,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "BalancedPonzi.fallback() (Target.sol#27-63) ignores return value by persons[payoutIdx].addr.send(10000000000000000000) (Target.sol#60)\n"
+    }
+   },
+   {
+    "id": "slither-5-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "funnel"
+    ],
+    "sites": [
+     {
+      "line": 66,
+      "function": "funnel",
+      "role": "function"
+     },
+     {
+      "line": 67,
+      "function": "funnel",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "BalancedPonzi.funnel() (Target.sol#66-68) ignores return value by beta.send(this.balance) (Target.sol#67)\n"
+    }
+   },
+   {
+    "id": "slither-6-calls-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "calls-loop",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 27,
+      "function": "fallback",
+      "role": "function"
+     },
+     {
+      "line": 60,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "BalancedPonzi.fallback() (Target.sol#27-63) has external calls inside a loop: persons[payoutIdx].addr.send(10000000000000000000) (Target.sol#60)\n"
+    }
+   },
+   {
+    "id": "slither-7-costly-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "costly-loop",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 27,
+      "function": "fallback",
+      "role": "function"
+     },
+     {
+      "line": 61,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "BalancedPonzi.fallback() (Target.sol#27-63) has costly operations inside a loop:\n\t- payoutIdx += 1 (Target.sol#61)\n"
+    }
+   },
+   {
+    "id": "slither-8-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 32,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#32):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-9-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-10-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 27,
+      "function": "fallback",
+      "role": "function"
+     },
+     {
+      "line": 56,
+      "function": "fallback",
+      "role": "node"
+     },
+     {
+      "line": 60,
+      "function": "fallback",
+      "role": "node"
+     },
+     {
+      "line": 61,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in BalancedPonzi.fallback() (Target.sol#27-63):\n\tExternal calls:\n\t- currentNiceGuy.send(1000000000000000000) (Target.sol#56)\n\t- persons[payoutIdx].addr.send(10000000000000000000) (Target.sol#60)\n\tState variables written after the call(s):\n\t- payoutIdx += 1 (Target.sol#61)\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.37,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.37,
+   "cpu_s": 0.36,
+   "max_rss_kb_children": 44440
+  },
+  "contract": "BalancedPonzi",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.61,
+  "cpu_s": 0.61,
+  "max_rss_kb": 44440,
+  "returncode": 0
+ }
+}

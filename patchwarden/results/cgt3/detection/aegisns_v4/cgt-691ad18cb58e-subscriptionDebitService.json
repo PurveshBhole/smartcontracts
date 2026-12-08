@@ -1,0 +1,257 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-691ad18cb58e-subscriptionDebitService",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-75ec11fff0cc",
+  "files": [
+   [
+    "Target.sol",
+    "a1c51846886a6ee1a348d0132fb625b492f692f431eff1dc410a73d3dcab1186"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "subscriptionDebitService"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T20:46:38Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T20:48:35Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-75ec11fff0cc",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-75ec11fff0cc",
+  "findings": [],
+  "checks": [
+   {
+    "family": "account_isolation",
+    "template": "account_isolation",
+    "candidate_id": "asset_consistency.account_isolation.82d62f3d",
+    "functions": [
+     "doDebit(address,address)",
+     "fallback",
+     "newDebitObject(address,uint256,string,uint256)",
+     "withdraw(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 2 sequence check(s) inconclusive: doDebit(address,address), doDebit(address,address) -> doDebit(address,address)"
+   },
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.82d62f3d",
+    "functions": [
+     "doDebit(address,address)",
+     "fallback",
+     "newDebitObject(address,uint256,string,uint256)",
+     "withdraw(uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "accounting",
+    "template": "ledger_credit",
+    "candidate_id": "asset_consistency.ledger_credit.8cf471cc",
+    "functions": [
+     "fallback"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 115.41,
+   "error": null
+  },
+  "contract": "subscriptionDebitService",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.74b3386f",
+    "functions": [
+     "newDebitObject(address,uint256,string,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; debitObjectID: assigned other; debitObjects: assigned expr; subscriptions: assigned expr; fixed_size_arguments: dynamic-size argument"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.7a421aec",
+    "functions": [
+     "doDebit(address,address)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; debitObjects: read-modify-write (+ storage:debitObjects) accumulates on every call; balanceOf: read-modify-write (- storage:debitObjects) accumulates on every call; balanceOf: read-modify-write (+ storage:debitObjects) accumulates "
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.47d5b2f1",
+    "functions": [
+     "withdraw(uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balanceOf: read-modify-write (- param:_amount) accumulates on every call; no_external_effects: sends ether / calls out"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v4/raw/cgt-691ad18cb58e-subscriptionDebitService/discovery/discovery.json",
+  "process": {
+   "wall_s": 115.41,
+   "cpu_s": 265.0,
+   "max_rss_kb_children": 399472
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "subscriptionDebitService",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 3,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.account_isolation.82d62f3d",
+    "template": "account_isolation",
+    "family": "asset_consistency",
+    "title": "transactions by other accounts never decrease balanceOf[@user1]",
+    "functions": [
+     "doDebit(address,address)",
+     "withdraw(uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "doDebit(address,address)"
+      ],
+      "status": "VIOLATED",
+      "reason": "a validated violating execution was found for the property",
+      "witness_steps": [
+       {
+        "function": "doDebit(address,address)",
+        "args": [
+         {
+          "name": "_subscriber",
+          "local": "s0arg0",
+          "abi_type": "address",
+          "value": "0x00000000000000000000000000000000a6e15001"
+         },
+         {
+          "name": "_contentCreator",
+          "local": "s0arg1",
+          "abi_type": "address",
+          "value": "0x0000000000000000000000000000000000000000"
+         }
+        ],
+        "caller": "0x0000000000000000000000000000000000010000"
+       }
+      ]
+     }
+    ],
+    "status": "VIOLATED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.82d62f3d",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "withdraw(uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "withdraw(uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ledger_credit.8cf471cc",
+    "template": "ledger_credit",
+    "family": "asset_consistency",
+    "title": "fallback credits exactly msg.value to balanceOf[msg.sender]",
+    "functions": [
+     "fallback"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "<fallback>"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 16.32
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt3/detection/aegisns_v4/raw/cgt-691ad18cb58e-subscriptionDebitService/discovery"
+ ],
+ "usage": {
+  "wall_s": 116.2,
+  "cpu_s": 266.48,
+  "max_rss_kb": 399472,
+  "returncode": 0
+ }
+}

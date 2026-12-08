@@ -1,0 +1,693 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-5e7ed8c7405c-LoanContract",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-a901e122d6c0",
+  "files": [
+   [
+    "Target.sol",
+    "93bd39a4bdab595973d6817a77b4c476fb3a83b59fcbd8b7129b79e9579ae6ae"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "LoanContract"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T10:06:51Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T10:06:52Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-a901e122d6c0",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-a901e122d6c0",
+  "findings": [
+   {
+    "id": "slither-0-missing-zero-check",
+    "claim": "candidate",
+    "family": "authorization",
+    "requirement": "missing-zero-check",
+    "confirmed": false,
+    "functions": [
+     "LoanContract"
+    ],
+    "sites": [
+     {
+      "line": 42,
+      "function": "LoanContract",
+      "role": "variable"
+     },
+     {
+      "line": 47,
+      "function": "LoanContract",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "LoanContract.LoanContract(address,uint256,uint256,uint256)._borrowerAddress (Target.sol#42) lacks a zero-check on :\n\t\t- borrowerAddress = _borrowerAddress (Target.sol#47)\n"
+    }
+   },
+   {
+    "id": "slither-1-calls-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "calls-loop",
+    "confirmed": false,
+    "functions": [
+     "makeExpired"
+    ],
+    "sites": [
+     {
+      "line": 170,
+      "function": "makeExpired",
+      "role": "function"
+     },
+     {
+      "line": 176,
+      "function": "makeExpired",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "LoanContract.makeExpired() (Target.sol#170-181) has external calls inside a loop: currentLender.send(lenderAccounts[currentLender].amountLent) (Target.sol#176)\n"
+    }
+   },
+   {
+    "id": "slither-2-calls-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "calls-loop",
+    "confirmed": false,
+    "functions": [
+     "repay"
+    ],
+    "sites": [
+     {
+      "line": 107,
+      "function": "repay",
+      "role": "function"
+     },
+     {
+      "line": 126,
+      "function": "repay",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "LoanContract.repay() (Target.sol#107-135) has external calls inside a loop: currentLender.send(amountForLender) (Target.sol#126)\n\tCalls stack containing the loop:\n\t\tLoanContract.fallback()\n"
+    }
+   },
+   {
+    "id": "slither-3-timestamp",
+    "claim": "candidate",
+    "family": "environment_dependence",
+    "requirement": "timestamp",
+    "confirmed": false,
+    "functions": [
+     "makeExpired"
+    ],
+    "sites": [
+     {
+      "line": 170,
+      "function": "makeExpired",
+      "role": "function"
+     },
+     {
+      "line": 171,
+      "function": "makeExpired",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "LoanContract.makeExpired() (Target.sol#170-181) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- now >= fundRaisingDeadline && currentState != State.expired (Target.sol#171)\n"
+    }
+   },
+   {
+    "id": "slither-4-timestamp",
+    "claim": "candidate",
+    "family": "environment_dependence",
+    "requirement": "timestamp",
+    "confirmed": false,
+    "functions": [
+     "isDelinquent"
+    ],
+    "sites": [
+     {
+      "line": 164,
+      "function": "isDelinquent",
+      "role": "function"
+     },
+     {
+      "line": 165,
+      "function": "isDelinquent",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "LoanContract.isDelinquent() (Target.sol#164-166) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- (now >= repaymentDeadline && currentState != State.repaid) (Target.sol#165)\n"
+    }
+   },
+   {
+    "id": "slither-5-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "lend"
+    ],
+    "sites": [
+     {
+      "line": 68,
+      "function": "lend",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#68):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-6-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "repay"
+    ],
+    "sites": [
+     {
+      "line": 110,
+      "function": "repay",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#110):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-7-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "lend"
+    ],
+    "sites": [
+     {
+      "line": 76,
+      "function": "lend",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#76):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-8-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 60,
+      "function": "fallback",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#60):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-9-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "lend"
+    ],
+    "sites": [
+     {
+      "line": 72,
+      "function": "lend",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#72):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-10-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "repay"
+    ],
+    "sites": [
+     {
+      "line": 113,
+      "function": "repay",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#113):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-11-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 1,
+      "function": null,
+      "role": "pragma"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Version constraint ^0.4.8 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreatio"
+    }
+   },
+   {
+    "id": "slither-12-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.26 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-13-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "repay",
+     "checkLoanRepaid"
+    ],
+    "sites": [
+     {
+      "line": 107,
+      "function": "repay",
+      "role": "function"
+     },
+     {
+      "line": 126,
+      "function": "repay",
+      "role": "node"
+     },
+     {
+      "line": 134,
+      "function": "repay",
+      "role": "node"
+     },
+     {
+      "line": 149,
+      "function": "checkLoanRepaid",
+      "role": "node"
+     },
+     {
+      "line": 128,
+      "function": "repay",
+      "role": "node"
+     },
+     {
+      "line": 150,
+      "function": "checkLoanRepaid",
+      "role": "node"
+     },
+     {
+      "line": 134,
+      "function": "repay",
+      "role": "node"
+     },
+     {
+      "line": 127,
+      "function": "repay",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in LoanContract.repay() (Target.sol#107-135):\n\tExternal calls:\n\t- currentLender.send(amountForLender) (Target.sol#126)\n\tState variables written after the call(s):\n\t- checkLoanRepaid() (Target.sol#134)\n\t\t- currentState = State.repaid (Target.sol#149)\n\t- lenderAccounts[currentLender].amount"
+    }
+   },
+   {
+    "id": "slither-14-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "makeExpired"
+    ],
+    "sites": [
+     {
+      "line": 170,
+      "function": "makeExpired",
+      "role": "function"
+     },
+     {
+      "line": 176,
+      "function": "makeExpired",
+      "role": "node"
+     },
+     {
+      "line": 177,
+      "function": "makeExpired",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in LoanContract.makeExpired() (Target.sol#170-181):\n\tExternal calls:\n\t- currentLender.send(lenderAccounts[currentLender].amountLent) (Target.sol#176)\n\tEvent emitted after the call(s):\n\t- RepaidToLender(currentLender,lenderAccounts[currentLender].amountLent) (Target.sol#177)\n"
+    }
+   },
+   {
+    "id": "slither-15-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "checkLoanFunded"
+    ],
+    "sites": [
+     {
+      "line": 96,
+      "function": "checkLoanFunded",
+      "role": "function"
+     },
+     {
+      "line": 99,
+      "function": "checkLoanFunded",
+      "role": "node"
+     },
+     {
+      "line": 100,
+      "function": "checkLoanFunded",
+      "role": "node"
+     },
+     {
+      "line": 101,
+      "function": "checkLoanFunded",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in LoanContract.checkLoanFunded() (Target.sol#96-104):\n\tExternal calls:\n\t- borrowerAddress.send(amountRaised) (Target.sol#99)\n\tState variables written after the call(s):\n\t- currentState = State.repaying (Target.sol#100)\n\tEvent emitted after the call(s):\n\t- DisbursedToBorrower(borrowerAddr"
+    }
+   },
+   {
+    "id": "slither-16-too-many-digits",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "too-many-digits",
+    "confirmed": false,
+    "functions": [
+     "slitherConstructorVariables"
+    ],
+    "sites": [
+     {
+      "line": 8,
+      "function": "slitherConstructorVariables",
+      "role": "function"
+     },
+     {
+      "line": 19,
+      "function": "slitherConstructorVariables",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "LoanContract.slitherConstructorVariables() (Target.sol#8-183) uses literals with too many digits:\n\t- minimumLendAmount = 500000000000000000 (Target.sol#19)\n"
+    }
+   },
+   {
+    "id": "slither-17-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 34,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event LoanContract.RepaidToLender(address,uint256) (Target.sol#34) has address parameters but no indexed parameters\n"
+    }
+   },
+   {
+    "id": "slither-18-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 31,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event LoanContract.LentToLoan(address,uint256) (Target.sol#31) has address parameters but no indexed parameters\n"
+    }
+   },
+   {
+    "id": "slither-19-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 35,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event LoanContract.SentBack(address,uint256) (Target.sol#35) has address parameters but no indexed parameters\n"
+    }
+   },
+   {
+    "id": "slither-20-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 32,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event LoanContract.DisbursedToBorrower(address,uint256) (Target.sol#32) has address parameters but no indexed parameters\n"
+    }
+   },
+   {
+    "id": "slither-21-unindexed-event-address",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "unindexed-event-address",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 33,
+      "function": null,
+      "role": "event"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Event LoanContract.RepaidByBorrower(address,uint256) (Target.sol#33) has address parameters but no indexed parameters\n"
+    }
+   },
+   {
+    "id": "slither-22-cache-array-length",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "cache-array-length",
+    "confirmed": false,
+    "functions": [
+     "repay"
+    ],
+    "sites": [
+     {
+      "line": 122,
+      "function": "repay",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "Loop condition i < lenderAddresses.length (Target.sol#122) should use cached array length instead of referencing `length` member of the storage array.\n "
+    }
+   },
+   {
+    "id": "slither-23-cache-array-length",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "cache-array-length",
+    "confirmed": false,
+    "functions": [
+     "makeExpired"
+    ],
+    "sites": [
+     {
+      "line": 174,
+      "function": "makeExpired",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "Loop condition i < lenderAddresses.length (Target.sol#174) should use cached array length instead of referencing `length` member of the storage array.\n "
+    }
+   },
+   {
+    "id": "slither-24-constable-states",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "constable-states",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 19,
+      "function": null,
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Optimization",
+     "confidence": "High",
+     "description": "LoanContract.minimumLendAmount (Target.sol#19) should be constant \n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.42,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.42,
+   "cpu_s": 0.42,
+   "max_rss_kb_children": 46792
+  },
+  "contract": "LoanContract",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.68,
+  "cpu_s": 0.68,
+  "max_rss_kb": 46792,
+  "returncode": 0
+ }
+}

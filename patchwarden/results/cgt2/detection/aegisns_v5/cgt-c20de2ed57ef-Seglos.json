@@ -1,0 +1,1002 @@
+{
+ "schema": "aegisns.cgt2_run/1",
+ "protocol_sha256": "b599052261617bafb6d962d6bfc75da64c72bd053225b3299b2da22598018765",
+ "tool": "aegisns_v5",
+ "role": "sample",
+ "unit_id": "cgt-c20de2ed57ef-Seglos",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-38424a5525ac",
+  "files": [
+   [
+    "Target.sol",
+    "ccb3778f1cb21c700a9d984cf2629f176357d49ee558e6787e71884c73935f77"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "Seglos"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T18:39:58Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T18:44:59Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-38424a5525ac",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt2_mat/cg-38424a5525ac",
+  "findings": [
+   {
+    "id": "asset_consistency.supply_consistency.5cd7de16",
+    "family": "asset_conservation",
+    "template": "supply_consistency",
+    "requirement": "Withdraw(uint256) changes the total of deposits exactly as it changes nothing (no supply update)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "Deposit()",
+     "Withdraw(uint256)"
+    ],
+    "observed": [
+     "deposits"
+    ],
+    "sites": [
+     {
+      "line": 105,
+      "function": "Deposit()",
+      "step_function": "Deposit()",
+      "role": "direct",
+      "kind": "write",
+      "expression": "deposits[msg.sender] = deposits[msg.sender] + msg.value",
+      "variable": "deposits"
+     },
+     {
+      "line": 110,
+      "function": "Withdraw(uint256)",
+      "step_function": "Withdraw(uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "deposits[msg.sender] = deposits[msg.sender] - _eth",
+      "variable": "deposits"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "Deposit()",
+       "caller": "0x0000000000000000000000000001000000000000"
+      },
+      {
+       "function": "Withdraw(uint256)",
+       "caller": "0x0000000000000000000000000001000000000000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "asset_consistency.supply_consistency.8350bb52",
+    "family": "asset_conservation",
+    "template": "supply_consistency",
+    "requirement": "Deposit() changes the total of deposits exactly as it changes nothing (no supply update)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "Deposit()"
+    ],
+    "observed": [
+     "deposits"
+    ],
+    "sites": [
+     {
+      "line": 105,
+      "function": "Deposit()",
+      "step_function": "Deposit()",
+      "role": "direct",
+      "kind": "write",
+      "expression": "deposits[msg.sender] = deposits[msg.sender] + msg.value",
+      "variable": "deposits"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "Deposit()",
+       "caller": "0x00000000000000000000000000000000001e0000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.a68005ca",
+    "functions": [
+     "Deposit()",
+     "Door(bool)",
+     "Withdraw(uint256)",
+     "createTrade(uint256,uint256)",
+     "depositOffer()",
+     "exitTrade(uint256)",
+     "fallback",
+     "setFee(uint256)",
+     "setPrice(uint256,uint256)",
+     "withdrawFee()",
+     "withdrawOffer(uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "account_isolation",
+    "template": "account_isolation",
+    "candidate_id": "asset_consistency.account_isolation.a68005ca",
+    "functions": [
+     "Deposit()",
+     "Door(bool)",
+     "Withdraw(uint256)",
+     "createTrade(uint256,uint256)",
+     "depositOffer()",
+     "exitTrade(uint256)",
+     "fallback",
+     "setFee(uint256)",
+     "setPrice(uint256,uint256)",
+     "withdrawFee()",
+     "withdrawOffer(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 38 of 60 sequences before the time limit; only 38 of 60 required sequence checks produced a result; 9 sequence check(s) inconclusive: createTrade(uint256,uint256), exitTrade(uint256), createTrade(uint256,uint256) -> createTrade(uint256,uint256), exitTrade(uint256) -> createTra"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.e2039c1a",
+    "functions": [
+     "Deposit()",
+     "Withdraw(uint256)",
+     "createTrade(uint256,uint256)",
+     "depositOffer()",
+     "exitTrade(uint256)",
+     "setPrice(uint256,uint256)",
+     "withdrawOffer(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 8 of 76 sequences before the time limit; only 8 of 76 required sequence checks produced a result; 8 sequence check(s) inconclusive: exitTrade(uint256), setPrice(uint256,uint256) -> exitTrade(uint256), createTrade(uint256,uint256) -> exitTrade(uint256), exitTrade(uint256) -> ex"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "supply_consistency",
+    "candidate_id": "asset_consistency.supply_consistency.5cd7de16",
+    "functions": [
+     "Deposit()",
+     "Withdraw(uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "supply_consistency",
+    "candidate_id": "asset_consistency.supply_consistency.312df825",
+    "functions": [
+     "Deposit()",
+     "Withdraw(uint256)",
+     "createTrade(uint256,uint256)",
+     "depositOffer()",
+     "exitTrade(uint256)",
+     "setPrice(uint256,uint256)",
+     "withdrawOffer(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 8 of 76 sequences before the time limit; only 8 of 76 required sequence checks produced a result; 8 sequence check(s) inconclusive: exitTrade(uint256), setPrice(uint256,uint256) -> exitTrade(uint256), createTrade(uint256,uint256) -> exitTrade(uint256), exitTrade(uint256) -> ex"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "supply_consistency",
+    "candidate_id": "asset_consistency.supply_consistency.d976d16f",
+    "functions": [
+     "Deposit()",
+     "Door(bool)",
+     "Withdraw(uint256)",
+     "createTrade(uint256,uint256)",
+     "depositOffer()",
+     "exitTrade(uint256)",
+     "withdrawOffer(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 8 of 133 sequences before the time limit; only 8 of 133 required sequence checks produced a result; 8 sequence check(s) inconclusive: createTrade(uint256,uint256), Door(bool) -> createTrade(uint256,uint256), depositOffer() -> createTrade(uint256,uint256), Deposit() -> createTr"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "supply_consistency",
+    "candidate_id": "asset_consistency.supply_consistency.8350bb52",
+    "functions": [
+     "Deposit()"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_overflow_expr",
+    "candidate_id": "arithmetic.no_overflow_expr.673cb9c9.probe",
+    "functions": [
+     "Deposit()",
+     "Door(bool)",
+     "Withdraw(uint256)",
+     "createTrade(uint256,uint256)",
+     "depositOffer()",
+     "exitTrade(uint256)",
+     "withdrawOffer(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 8 of 133 sequences before the time limit; only 8 of 133 required sequence checks produced a result; 8 sequence check(s) inconclusive: createTrade(uint256,uint256), Door(bool) -> createTrade(uint256,uint256), withdrawOffer(uint256) -> createTrade(uint256,uint256), depositOffer("
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.c1c224b0",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "accounting",
+    "template": "ledger_credit",
+    "candidate_id": "asset_consistency.ledger_credit.0228091f",
+    "functions": [
+     "fallback"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_overflow_expr",
+    "candidate_id": "arithmetic.no_overflow_expr.673cb9c9",
+    "functions": [
+     "Deposit()",
+     "Door(bool)",
+     "Withdraw(uint256)",
+     "createTrade(uint256,uint256)",
+     "depositOffer()",
+     "exitTrade(uint256)",
+     "withdrawOffer(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 8 of 133 sequences before the time limit; only 8 of 133 required sequence checks produced a result; 8 sequence check(s) inconclusive: createTrade(uint256,uint256), depositOffer() -> createTrade(uint256,uint256), Door(bool) -> createTrade(uint256,uint256), withdrawOffer(uint256"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.98fa043f",
+    "functions": [
+     "setPrice(uint256,uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "accounting",
+    "template": "equivalent_operations",
+    "candidate_id": "asset_consistency.equivalent_operations.838b4531",
+    "functions": [
+     "Deposit()",
+     "fallback"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "accounting",
+    "template": "ledger_credit",
+    "candidate_id": "asset_consistency.ledger_credit.a3baec17",
+    "functions": [
+     "Deposit()"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.a09cc667",
+    "functions": [
+     "setFee(uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.b77ac81a",
+    "functions": [
+     "Door(bool)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.3ce3beaa",
+    "functions": [
+     "Withdraw(uint256)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.7a6a93e4",
+    "functions": [
+     "withdrawOffer(uint256)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.bed5fadb",
+    "functions": [
+     "depositOffer()"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.bbfea0dc",
+    "functions": [
+     "Deposit()"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.d9b8d1aa",
+    "functions": [
+     "fallback"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.9875e017",
+    "functions": [
+     "createTrade(uint256,uint256)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.ed0001ab",
+    "functions": [
+     "createTrade(uint256,uint256)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.db8c164b",
+    "functions": [
+     "createTrade(uint256,uint256)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.ea0b2aeb",
+    "functions": [
+     "createTrade(uint256,uint256)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_overflow_expr",
+    "candidate_id": "arithmetic.no_overflow_expr.20181c39",
+    "functions": [
+     "createTrade(uint256,uint256)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 300.08,
+   "error": null
+  },
+  "contract": "Seglos",
+  "applicability_rejections": [
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.da8c6cfd",
+    "functions": [
+     "Door(bool)"
+    ],
+    "reason": "marker_set_to_true: assigned param:_door"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.a3bd7c43",
+    "functions": [
+     "depositOffer()"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; offerPool: read-modify-write (+ msg.value) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.2268312d",
+    "functions": [
+     "withdrawOffer(uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; offerPool: read-modify-write (- param:_eth) accumulates on every call; no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.17711984",
+    "functions": [
+     "withdrawFee()"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.597d5a03",
+    "functions": [
+     "Deposit()"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; deposits: read-modify-write (+ msg.value) accumulates on every call"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.92692b0a",
+    "functions": [
+     "Withdraw(uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; deposits: read-modify-write (- param:_eth) accumulates on every call; no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.d2d93325",
+    "functions": [
+     "createTrade(uint256,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; deposits: read-modify-write (- other) accumulates on every call; offerPool: read-modify-write (- expr) accumulates on every call; feePool: read-modify-write (+ other) accumulates on every call; tradeId: read-modify-write (+ constan"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.e2039c1a",
+    "functions": [
+     "exitTrade(uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; offerPool: read-modify-write (+ other) accumulates on every call; offerPool: read-modify-write (+ other) accumulates on every call; deposits: assigned expr"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.f45a725e",
+    "functions": [
+     "exitTrade(uint256)"
+    ],
+    "reason": "single_update_of_the_entry: the entry is written more than once"
+   }
+  ],
+  "discovery_path": "results/cgt2/detection/aegisns_v5/raw/cgt-c20de2ed57ef-Seglos/discovery/discovery.json",
+  "process": {
+   "wall_s": 300.08,
+   "cpu_s": 575.08,
+   "max_rss_kb_children": 1179308
+  },
+  "raw_sources_removed": [
+   {
+    "path": "discovery/replays/x0/replay_1/src/Target.sol",
+    "sha256": "ccb3778f1cb21c700a9d984cf2629f176357d49ee558e6787e71884c73935f77",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x1/replay_1/src/Target.sol",
+    "sha256": "ccb3778f1cb21c700a9d984cf2629f176357d49ee558e6787e71884c73935f77",
+    "is_the_input": true
+   }
+  ]
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "Seglos",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 22,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.a68005ca",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "withdrawOffer(uint256)",
+     "withdrawFee()",
+     "Withdraw(uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "withdrawOffer(uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.account_isolation.a68005ca",
+    "template": "account_isolation",
+    "family": "asset_consistency",
+    "title": "transactions by other accounts never decrease deposits[@user1]",
+    "functions": [
+     "Withdraw(uint256)",
+     "createTrade(uint256,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "Withdraw(uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.no_free_credit.e2039c1a",
+    "template": "no_free_credit",
+    "family": "asset_consistency",
+    "title": "exitTrade(uint256) cannot increase recorded balances without payment",
+    "functions": [
+     "exitTrade(uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "exitTrade(uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.supply_consistency.312df825",
+    "template": "supply_consistency",
+    "family": "asset_consistency",
+    "title": "exitTrade(uint256) changes the total of deposits exactly as it changes offerPool",
+    "functions": [
+     "exitTrade(uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "exitTrade(uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.supply_consistency.d976d16f",
+    "template": "supply_consistency",
+    "family": "asset_consistency",
+    "title": "createTrade(uint256,uint256) changes the total of deposits exactly as it changes feePool",
+    "functions": [
+     "createTrade(uint256,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "createTrade(uint256,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: halmos exceeded wall-clock timeout of 15.0s)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_overflow_expr.673cb9c9.probe",
+    "template": "no_overflow_expr",
+    "family": "arithmetic",
+    "title": "createTrade(uint256,uint256): param:_eth * param:_lev does not overflow uint256 (probe: s{L}.arg0 = 2**255)",
+    "functions": [
+     "createTrade(uint256,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "createTrade(uint256,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "no result for the property check (halmos run exceeded its wall-clock timeout (interrupted); halmos run error: stopped at the hard per-contract time limit)",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.c1c224b0",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "Admin cannot be changed by an unauthorized caller",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ledger_credit.0228091f",
+    "template": "ledger_credit",
+    "family": "asset_consistency",
+    "title": "fallback credits exactly msg.value to deposits[msg.sender]",
+    "functions": [
+     "fallback"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "arithmetic.no_overflow_expr.673cb9c9",
+    "template": "no_overflow_expr",
+    "family": "arithmetic",
+    "title": "createTrade(uint256,uint256): param:_eth * param:_lev does not overflow uint256",
+    "functions": [
+     "createTrade(uint256,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.98fa043f",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setPrice(uint256,uint256) with the same inputs changes nothing",
+    "functions": [
+     "setPrice(uint256,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.equivalent_operations.838b4531",
+    "template": "equivalent_operations",
+    "family": "asset_consistency",
+    "title": "Deposit() and fallback credit deposits[msg.sender] identically",
+    "functions": [
+     "Deposit()",
+     "fallback"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ledger_credit.a3baec17",
+    "template": "ledger_credit",
+    "family": "asset_consistency",
+    "title": "Deposit() credits exactly msg.value to deposits[msg.sender]",
+    "functions": [
+     "Deposit()"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false,
+    "reason": "modular-tier budget reached"
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.a09cc667",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setFee(uint256) with the same inputs changes nothing",
+    "functions": [
+     "setFee(uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.b77ac81a",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating Door(bool) with the same inputs changes nothing",
+    "functions": [
+     "Door(bool)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 60.02,
+  "rules_v5": {
+   "new_candidates": [
+    {
+     "id": "arithmetic.no_wraparound.bed5fadb",
+     "template": "no_wraparound",
+     "rule": "A1",
+     "status": "proposed",
+     "functions": [
+      "depositOffer()"
+     ]
+    },
+    {
+     "id": "arithmetic.no_wraparound.7a6a93e4",
+     "template": "no_wraparound",
+     "rule": "A2",
+     "status": "proposed",
+     "functions": [
+      "withdrawOffer(uint256)"
+     ]
+    },
+    {
+     "id": "arithmetic.no_wraparound.bbfea0dc",
+     "template": "no_wraparound",
+     "rule": "A1",
+     "status": "proposed",
+     "functions": [
+      "Deposit()"
+     ]
+    },
+    {
+     "id": "arithmetic.no_wraparound.3ce3beaa",
+     "template": "no_wraparound",
+     "rule": "A2",
+     "status": "proposed",
+     "functions": [
+      "Withdraw(uint256)"
+     ]
+    },
+    {
+     "id": "arithmetic.no_wraparound.ed0001ab",
+     "template": "no_wraparound",
+     "rule": "A1",
+     "status": "proposed",
+     "functions": [
+      "createTrade(uint256,uint256)"
+     ]
+    },
+    {
+     "id": "arithmetic.no_wraparound.9875e017",
+     "template": "no_wraparound",
+     "rule": "A1",
+     "status": "proposed",
+     "functions": [
+      "createTrade(uint256,uint256)"
+     ]
+    },
+    {
+     "id": "arithmetic.no_wraparound.db8c164b",
+     "template": "no_wraparound",
+     "rule": "A1",
+     "status": "proposed",
+     "functions": [
+      "createTrade(uint256,uint256)"
+     ]
+    },
+    {
+     "id": "arithmetic.no_wraparound.ea0b2aeb",
+     "template": "no_wraparound",
+     "rule": "A1",
+     "status": "proposed",
+     "functions": [
+      "createTrade(uint256,uint256)"
+     ]
+    },
+    {
+     "id": "arithmetic.no_wraparound.f45a725e",
+     "template": "no_wraparound",
+     "rule": "A1",
+     "status": "rejected_not_applicable",
+     "functions": [
+      "exitTrade(uint256)"
+     ]
+    },
+    {
+     "id": "arithmetic.no_wraparound.d9b8d1aa",
+     "template": "no_wraparound",
+     "rule": "A1",
+     "status": "proposed",
+     "functions": [
+      "fallback"
+     ]
+    },
+    {
+     "id": "arithmetic.no_overflow_expr.20181c39",
+     "template": "no_overflow_expr",
+     "rule": "A3",
+     "status": "proposed",
+     "functions": [
+      "createTrade(uint256,uint256)"
+     ]
+    }
+   ],
+   "dropped_as_v4_duplicates": 0,
+   "rule_errors": [],
+   "tail": {
+    "tail_candidates": 10,
+    "tail_units": 884,
+    "tail_started_s": 240.03,
+    "tail_units_checked": 0,
+    "head_units_checked": 123,
+    "tail_first_confirmed_s": null
+   },
+   "modular_tier": "v4's candidates only"
+  }
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd",
+ "raw": [
+  "results/cgt2/detection/aegisns_v5/raw/cgt-c20de2ed57ef-Seglos/discovery"
+ ],
+ "usage": {
+  "wall_s": 301.39,
+  "cpu_s": 577.48,
+  "max_rss_kb": 1179308,
+  "returncode": 0
+ }
+}

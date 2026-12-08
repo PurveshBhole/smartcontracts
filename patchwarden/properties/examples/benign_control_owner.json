@@ -1,0 +1,26 @@
+{
+  "schema": "patchwarden.property/1",
+  "id": "benign-owner-integrity",
+  "title": "benign control: guarded owner stays constant under unauthorized callers",
+  "kind": "access_control",
+  "template": "authority_integrity",
+  "target": { "contract": "*", "functions": ["*"] },
+  "params": { "variable": "owner" },
+  "assumptions": {
+    "attacker_model": "eoa",
+    "caller_unauthorized": true,
+    "authorization_from_analysis": true,
+    "callers": "single"
+  },
+  "bounds": { "sequence_depth": 1, "loop": 3 },
+  "non_vacuity": [
+    { "id": "assumptions_satisfiable", "kind": "assumptions_satisfiable", "required": true,
+      "description": "an unauthorized caller exists" },
+    { "id": "function_reachable", "kind": "function_reachable", "required": true,
+      "description": "the guarded function is reachable by some caller (the harness is not vacuous)" }
+  ],
+  "evidence": {
+    "source": "user",
+    "justification": "Benign control: on a contract whose owner-changing function is correctly guarded, this property is expected to be PROVED_BOUNDED (no unauthorized caller can change owner within the bounds)."
+  }
+}

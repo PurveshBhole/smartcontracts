@@ -1,0 +1,409 @@
+{
+ "schema": "aegisns.propertygpt_v2_run/1",
+ "protocol_sha256": "9583c455a83bb5ad31a357a6c08f60dd020e11464527dfdb7a8751a792b91875",
+ "tool": "aegisns",
+ "rules": "f0acc0e40298cddf+v2.b71272265959",
+ "unit_id": "pgpt-inc-dodo",
+ "inputs_given": {
+  "blind_id": "in-167fe287b6f7",
+  "files": [
+   [
+    "Target.sol",
+    "c0c6bd4c6ad56daaabaa5e09f147640143b26513014b34ac0ecf5c4118608f63"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.6.9"
+  },
+  "contract_candidates": [
+   "FeeRateModel",
+   "DVM"
+  ]
+ },
+ "constraints": {
+  "sequential": true,
+  "cpus": "0,1",
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-03T19:08:57Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-03T19:09:50Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "in-167fe287b6f7",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-167fe287b6f7",
+  "findings": [
+   {
+    "id": "asset_consistency.no_free_credit.c6c5ac5c",
+    "family": "accounting",
+    "template": "no_free_credit",
+    "requirement": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32) cannot increase recorded balances without payment",
+    "claim": "candidate",
+    "confirmed": false,
+    "applicability": "applicable",
+    "functions": [
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+    ],
+    "observed": [
+     "_ALLOWED_",
+     "nonces"
+    ],
+    "sites": [
+     {
+      "line": 1089,
+      "function": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+      "step_function": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "digest = keccak256(bytes)(abi.encodePacked(\u0019\u0001,DOMAIN_SEPARATOR,keccak256(bytes)(abi.encode(PERMIT_TYPEHASH,owner,spender,value,nonces[owner] ++,deadline))))",
+      "variable": "nonces"
+     },
+     {
+      "line": 1049,
+      "function": "_approve(address,address,uint256)",
+      "step_function": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "_ALLOWED_[owner][spender] = amount",
+      "variable": "_ALLOWED_"
+     }
+    ],
+    "evidence": {
+     "conclusion": "unconfirmed_counterexample",
+     "replay": "UNCONFIRMED",
+     "witness_steps": [
+      {
+       "function": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+       "caller": "0x00000000000000000000000000000000000d0000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "authorization_integrity.config_integrity.adb5030d",
+    "family": "authorization",
+    "template": "config_integrity",
+    "requirement": "an unauthorized caller cannot change ['_BASE_TOKEN_', '_QUOTE_TOKEN_', '_I_', '_K_', '_IS_OPEN_TWAP_', '_BLOCK_TIMESTAMP_LAST_', 'DOMAIN_SEPARATOR'] through init(address,address,address,uint256,address,uint256,uint256,bool)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "init(address,address,address,uint256,address,uint256,uint256,bool)"
+    ],
+    "observed": [
+     "_BASE_TOKEN_",
+     "_QUOTE_TOKEN_",
+     "_I_",
+     "_K_",
+     "_IS_OPEN_TWAP_",
+     "_BLOCK_TIMESTAMP_LAST_",
+     "DOMAIN_SEPARATOR"
+    ],
+    "sites": [
+     {
+      "line": 1430,
+      "function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "step_function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "_BASE_TOKEN_ = IERC20(baseTokenAddress)",
+      "variable": "_BASE_TOKEN_"
+     },
+     {
+      "line": 1431,
+      "function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "step_function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "_QUOTE_TOKEN_ = IERC20(quoteTokenAddress)",
+      "variable": "_QUOTE_TOKEN_"
+     },
+     {
+      "line": 1434,
+      "function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "step_function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "_I_ = i",
+      "variable": "_I_"
+     },
+     {
+      "line": 1437,
+      "function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "step_function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "_K_ = k",
+      "variable": "_K_"
+     },
+     {
+      "line": 1443,
+      "function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "step_function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "_IS_OPEN_TWAP_ = isOpenTWAP",
+      "variable": "_IS_OPEN_TWAP_"
+     },
+     {
+      "line": 1444,
+      "function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "step_function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "_BLOCK_TIMESTAMP_LAST_ = uint32(block.timestamp % 2 ** 32)",
+      "variable": "_BLOCK_TIMESTAMP_LAST_"
+     },
+     {
+      "line": 1458,
+      "function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "step_function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "DOMAIN_SEPARATOR = keccak256(bytes)(abi.encode(0x8b73c3c69bb8fe3d512ecc4cf759cc79239f7b179b0ffacaa9a75d522b39400f,keccak256(bytes)(bytes(name)),keccak256(bytes)(bytes(1)),chainId,address(this)))",
+      "variable": "DOMAIN_SEPARATOR"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+       "caller": "0x0000000000800000000000000000000000000000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.c6c5ac5c",
+    "functions": [
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+    ],
+    "status": "inconclusive",
+    "outcome": "violated_unconfirmed",
+    "budget_status": "completed",
+    "reason": "symbolic counterexample not confirmed by concrete replay"
+   },
+   {
+    "family": "authorization",
+    "template": "config_integrity",
+    "candidate_id": "authorization_integrity.config_integrity.adb5030d",
+    "functions": [
+     "init(address,address,address,uint256,address,uint256,uint256,bool)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   }
+  ],
+  "run": {
+   "status": "completed",
+   "wall_s": 50.71,
+   "error": null
+  },
+  "contract": "DVM",
+  "applicability_rejections": [
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.b98e6b25",
+    "functions": [
+     "buyShares(address)"
+    ],
+    "reason": "marker_not_reset_by_same_function: the function writes the marker more than once"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.4d941885",
+    "functions": [
+     "sellShares(uint256,address,uint256,uint256,bytes,uint256)"
+    ],
+    "reason": "marker_not_reset_by_same_function: the function writes the marker more than once"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.26ff6123",
+    "functions": [
+     "sync()"
+    ],
+    "reason": "marker_not_reset_by_same_function: the function writes the marker more than once"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.b9742966",
+    "functions": [
+     "sellBase(address)"
+    ],
+    "reason": "marker_not_reset_by_same_function: the function writes the marker more than once"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.bf0b6f2e",
+    "functions": [
+     "sellQuote(address)"
+    ],
+    "reason": "marker_not_reset_by_same_function: the function writes the marker more than once"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.22750983",
+    "functions": [
+     "flashLoan(uint256,uint256,address,bytes)"
+    ],
+    "reason": "marker_not_reset_by_same_function: the function writes the marker more than once"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.83fa42df",
+    "functions": [
+     "init(address,address,address,uint256,address,uint256,uint256,bool)"
+    ],
+    "reason": "marker_set_to_true: assigned param:isOpenTWAP"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.c350ef0e",
+    "functions": [
+     "buyShares(address)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.48cfa6c3",
+    "functions": [
+     "sellShares(uint256,address,uint256,uint256,bytes,uint256)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out; fixed_size_arguments: dynamic-size argument"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.4ffcd515",
+    "functions": [
+     "sync()"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.3b88ef57",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; _SHARES_: assigned expr; _SHARES_: assigned expr; no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.4b6685e7",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; _SHARES_: assigned expr; _SHARES_: assigned expr; _ALLOWED_: assigned expr; no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.9f0bb8a9",
+    "functions": [
+     "approve(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; _ALLOWED_: assigned param:amount"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.c6c5ac5c",
+    "functions": [
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; nonces: read-modify-write (+ constant:1) accumulates on every call; _ALLOWED_: assigned param:value"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.bd1a67d3",
+    "functions": [
+     "sellBase(address)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.c424b414",
+    "functions": [
+     "sellQuote(address)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.ea8bd047",
+    "functions": [
+     "flashLoan(uint256,uint256,address,bytes)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out; fixed_size_arguments: dynamic-size argument"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.adb5030d",
+    "functions": [
+     "init(address,address,address,uint256,address,uint256,uint256,bool)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   }
+  ],
+  "discovery_path": "results/propertygpt_v2/detection/aegisns/raw/pgpt-inc-dodo/discovery/discovery.json",
+  "process": {
+   "wall_s": 50.71,
+   "cpu_s": 55.27,
+   "max_rss_kb_children": 477444
+  }
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959",
+ "raw": [
+  "results/propertygpt_v2/detection/aegisns/raw/pgpt-inc-dodo/discovery"
+ ],
+ "usage": {
+  "wall_s": 52.64,
+  "cpu_s": 58.03,
+  "max_rss_kb": 477444,
+  "returncode": 0
+ }
+}

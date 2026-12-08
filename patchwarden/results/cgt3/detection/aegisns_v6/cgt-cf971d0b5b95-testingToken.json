@@ -1,0 +1,617 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v6",
+ "role": "sample",
+ "unit_id": "cgt-cf971d0b5b95-testingToken",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd+v6.455e7f70fbe3",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-cb6fa41ae3c1",
+  "files": [
+   [
+    "Target.sol",
+    "0df74a249de04d9a76eabf63878cd64cbd99e5a3802b422a8cb455230d54d509"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "testingToken"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-07T04:09:00Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-07T04:13:09Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd+v6.455e7f70fbe3",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-cb6fa41ae3c1",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-cb6fa41ae3c1",
+  "findings": [
+   {
+    "id": "authorization_integrity.authority_integrity.bcce262e",
+    "family": "authorization",
+    "template": "authority_integrity",
+    "requirement": "tradeIntentOf cannot be changed by an unauthorized caller",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "signalTradeIntent(address)"
+    ],
+    "observed": [
+     "tradeIntentOf"
+    ],
+    "sites": [
+     {
+      "line": 27,
+      "function": "signalTradeIntent(address)",
+      "step_function": "signalTradeIntent(address)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "tradeIntentOf[msg.sender] = _from",
+      "variable": "tradeIntentOf"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "signalTradeIntent(address)",
+       "caller": "0x0000000000400000000000000000000000080000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "single_use.single_use.08c8f11d",
+    "family": "single_use",
+    "template": "single_use",
+    "requirement": "offerTrade(uint256,uint256) succeeds at most once per caller",
+    "claim": "hypothesis",
+    "confirmed": true,
+    "applicability": "unresolved",
+    "functions": [
+     "offerTrade(uint256,uint256)",
+     "offerTrade(uint256,uint256)"
+    ],
+    "observed": [
+     "tradeActive"
+    ],
+    "sites": [
+     {
+      "line": 24,
+      "function": "offerTrade(uint256,uint256)",
+      "step_function": "offerTrade(uint256,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "tradeActive[msg.sender] = true",
+      "variable": "tradeActive"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unresolved_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "offerTrade(uint256,uint256)",
+       "caller": "0x0000000000000800000000000000000000000000"
+      },
+      {
+       "function": "offerTrade(uint256,uint256)",
+       "caller": "0x0000000000000800000000000000000000000000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   },
+   {
+    "id": "asset_consistency.no_free_credit.d4c758e0",
+    "family": "accounting",
+    "template": "no_free_credit",
+    "requirement": "offerTrade(uint256,uint256) cannot increase recorded balances without payment",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "offerTrade(uint256,uint256)"
+    ],
+    "observed": [
+     "tokensOfferedOf",
+     "weiWantedOf"
+    ],
+    "sites": [
+     {
+      "line": 22,
+      "function": "offerTrade(uint256,uint256)",
+      "step_function": "offerTrade(uint256,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "weiWantedOf[msg.sender] = _weiWanted",
+      "variable": "weiWantedOf"
+     },
+     {
+      "line": 23,
+      "function": "offerTrade(uint256,uint256)",
+      "step_function": "offerTrade(uint256,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "tokensOfferedOf[msg.sender] = _tokensOffered",
+      "variable": "tokensOfferedOf"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_inferred_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "offerTrade(uint256,uint256)",
+       "caller": "0x80000000000000000000000000000000001d0000"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "account_isolation",
+    "template": "account_isolation",
+    "candidate_id": "asset_consistency.account_isolation.52b56260",
+    "functions": [
+     "fallback",
+     "offerTrade(uint256,uint256)",
+     "send(address,uint256)",
+     "signalTradeIntent(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 2 sequence check(s) inconclusive: <fallback>, <fallback> -> <fallback>"
+   },
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.82d62f3d",
+    "functions": [
+     "fallback",
+     "offerTrade(uint256,uint256)",
+     "send(address,uint256)",
+     "signalTradeIntent(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 2 sequence check(s) inconclusive: <fallback>, <fallback> -> <fallback>"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "transfer_conservation",
+    "candidate_id": "asset_consistency.transfer_conservation.4a118f2d",
+    "functions": [
+     "send(address,uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.bcce262e",
+    "functions": [
+     "signalTradeIntent(address)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.f352ac26",
+    "functions": [
+     "fallback",
+     "send(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 7 of 9 sequences before the time limit; only 7 of 9 required sequence checks produced a result; 5 sequence check(s) inconclusive: <fallback> -> send(address,uint256), send(address,uint256) -> send(address,uint256) -> send(address,uint256), <fallback> -> <fallback> -> send(addr"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.867d99f5",
+    "functions": [
+     "fallback",
+     "send(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: explored 7 of 9 sequences before the time limit; only 7 of 9 required sequence checks produced a result; 5 sequence check(s) inconclusive: <fallback> -> send(address,uint256), <fallback> -> send(address,uint256) -> send(address,uint256), <fallback> -> <fallback> -> send(address,uint256"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.08c8f11d",
+    "functions": [
+     "offerTrade(uint256,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_unresolved",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis whose applicability is unresolved (the code does not show the behaviour is forbidden); review required, not a vulnerability"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.d4c758e0",
+    "functions": [
+     "offerTrade(uint256,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis; NOT accepted as a vulnerability until the property is independently established (review required)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.d4c758e0",
+    "functions": [
+     "offerTrade(uint256,uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.15f529f9",
+    "functions": [
+     "signalTradeIntent(address)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wraparound",
+    "candidate_id": "arithmetic.no_wraparound.5f0071f1",
+    "functions": [
+     "fallback"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.5c7ee207",
+    "functions": [
+     "fallback",
+     "offerTrade(uint256,uint256)",
+     "send(address,uint256)",
+     "signalTradeIntent(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 19 sequence check(s) inconclusive: <fallback>, offerTrade(uint256,uint256) -> <fallback>, signalTradeIntent(address) -> <fallback>, send(address,uint256) -> send(address,uint256) -> <fallback>, <fallback> -> <fallback> -> <fallback>, <fallback> -> <fallback>"
+   },
+   {
+    "family": "arithmetic",
+    "template": "no_wrap_probe",
+    "candidate_id": "arithmetic.no_wrap_probe.cd09f37b",
+    "functions": [
+     "fallback",
+     "offerTrade(uint256,uint256)",
+     "send(address,uint256)",
+     "signalTradeIntent(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 7 sequence check(s) inconclusive: send(address,uint256) -> send(address,uint256) -> send(address,uint256), <fallback> -> send(address,uint256) -> send(address,uint256), <fallback> -> <fallback> -> send(address,uint256), <fallback> -> send(address,uint256), signalTradeIntent(address) ->"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 247.81,
+   "error": null
+  },
+  "contract": "testingToken",
+  "applicability_rejections": [
+   {
+    "family": "accounting",
+    "template": "ledger_credit",
+    "candidate_id": "asset_consistency.ledger_credit.8cf471cc",
+    "functions": [
+     "fallback"
+    ],
+    "reason": "credit_operand_is_msg_value: operand is 'expr'; no_ether_sent: function also sends ether"
+   },
+   {
+    "family": "account_isolation",
+    "template": "account_isolation",
+    "candidate_id": "asset_consistency.account_isolation.82d62f3d",
+    "functions": [
+     "fallback",
+     "send(address,uint256)"
+    ],
+    "reason": "victim_can_be_funded: no parameter-less payable credit function to fund a second account in the initial state"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.cd09f37b",
+    "functions": [
+     "send(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; balanceOf: read-modify-write (- param:_value) accumulates on every call; balanceOf: read-modify-write (+ param:_value) accumulates on every call"
+   },
+   {
+    "family": "accounting",
+    "template": "no_free_credit",
+    "candidate_id": "asset_consistency.no_free_credit.cd09f37b",
+    "functions": [
+     "send(address,uint256)"
+    ],
+    "reason": "credits_a_single_entry_of_a_ledger: every credited ledger has several entries written (a transfer between accounts)"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v6/raw/cgt-cf971d0b5b95-testingToken/discovery/discovery.json",
+  "process": {
+   "wall_s": 247.81,
+   "cpu_s": 528.65,
+   "max_rss_kb_children": 472316
+  },
+  "raw_sources_removed": [
+   {
+    "path": "discovery/replays/x0/replay_1/src/Target.sol",
+    "sha256": "0df74a249de04d9a76eabf63878cd64cbd99e5a3802b422a8cb455230d54d509",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x1/replay_1/src/Target.sol",
+    "sha256": "0df74a249de04d9a76eabf63878cd64cbd99e5a3802b422a8cb455230d54d509",
+    "is_the_input": true
+   },
+   {
+    "path": "discovery/replays/x2/replay_1/src/Target.sol",
+    "sha256": "0df74a249de04d9a76eabf63878cd64cbd99e5a3802b422a8cb455230d54d509",
+    "is_the_input": true
+   }
+  ]
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "testingToken",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 4,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 7.74,
+  "rules_v5": {
+   "new_candidates": [
+    {
+     "id": "arithmetic.no_wraparound.5f0071f1",
+     "template": "no_wraparound",
+     "rule": "A1+A2",
+     "status": "proposed",
+     "functions": [
+      "fallback"
+     ]
+    }
+   ],
+   "dropped_as_v4_duplicates": 0,
+   "rule_errors": [],
+   "tail": {
+    "tail_candidates": 1,
+    "tail_units": 21,
+    "tail_started_s": 240.06,
+    "tail_units_checked": 0,
+    "head_units_checked": 35,
+    "tail_first_confirmed_s": null
+   },
+   "modular_tier": "v4's candidates only"
+  },
+  "rules_v6": {
+   "schema": "aegisns.rules_v6_tiers/1",
+   "probe_candidates": {
+    "probe_candidates": [
+     {
+      "id": "arithmetic.no_wrap_probe.cd09f37b",
+      "function": "send(address,uint256)",
+      "sites": 3
+     },
+     {
+      "id": "arithmetic.no_wrap_probe.5c7ee207",
+      "function": "fallback",
+      "sites": 4
+     }
+    ],
+    "sites": 7,
+    "skipped_sites": 0,
+    "facts_error": null,
+    "rule_errors": []
+   },
+   "probe_phase": {
+    "cap_s": 120.0,
+    "candidates": 2,
+    "units": 30,
+    "copy": {
+     "sites": 7,
+     "skipped_sites": 0,
+     "facts_error": null,
+     "built": true,
+     "stripped_mutability": true,
+     "possible_sites": 7,
+     "sites_in_copy": 7,
+     "build_s": 0.07
+    },
+    "started_s": 0.26,
+    "ended_s": 116.75,
+    "units_checked": 30,
+    "first_confirmed_s": null
+   },
+   "possible_wrap": {
+    "budget_s": 60.0,
+    "unit_cap_s": 15.0,
+    "replay_budget_s": 30.0,
+    "functions": [
+     {
+      "function": "send(address,uint256)",
+      "sites": [
+       0,
+       1,
+       2
+      ],
+      "seeds": [
+       {
+        "var": "balanceOf",
+        "keys": [
+         {
+          "kind": "caller"
+         }
+        ]
+       },
+       {
+        "var": "balanceOf",
+        "keys": [
+         {
+          "kind": "param",
+          "index": 0
+         }
+        ]
+       }
+      ],
+      "status": "PROVED_BOUNDED",
+      "seeded": [
+       {
+        "var": "balanceOf",
+        "keys": [
+         {
+          "kind": "caller"
+         }
+        ],
+        "leaf": "seed0"
+       },
+       {
+        "var": "balanceOf",
+        "keys": [
+         {
+          "kind": "param",
+          "index": 0
+         }
+        ],
+        "leaf": "seed1"
+       }
+      ],
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable"
+     },
+     {
+      "function": "fallback",
+      "sites": [
+       3,
+       4,
+       5,
+       6
+      ],
+      "seeds": [
+       {
+        "var": "balanceOf",
+        "keys": [
+         {
+          "kind": "caller"
+         }
+        ]
+       }
+      ],
+      "status": "UNKNOWN",
+      "seeded": [
+       {
+        "var": "balanceOf",
+        "keys": [
+         {
+          "kind": "caller"
+         }
+        ],
+        "leaf": "seed0"
+       }
+      ],
+      "reason": "property held but required non-vacuity cover(s) not satisfied (all_steps_success=UNREACHABLE); the proof may be vacuous"
+     }
+    ],
+    "confirmed": false,
+    "eligible_functions": 2,
+    "wall_s": 7.74
+   },
+   "possible_site_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "modular_tier": "not run in v6 (its slot runs the possible-wrap tier)"
+  }
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99+v5.de0314c034bd+v6.455e7f70fbe3",
+ "raw": [
+  "results/cgt3/detection/aegisns_v6/raw/cgt-cf971d0b5b95-testingToken/discovery"
+ ],
+ "usage": {
+  "wall_s": 248.86,
+  "cpu_s": 530.65,
+  "max_rss_kb": 472316,
+  "returncode": 0
+ }
+}

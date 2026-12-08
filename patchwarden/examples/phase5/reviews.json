@@ -1,0 +1,159 @@
+{
+ "schema": "patchwarden.reviews/1",
+ "note": "Phase 5 demonstration reviews: the Phase 4 reviews plus the StagedEscrow stage-order requirement. Each cites the example's documented intended requirement (design document); the reviewer is the fixture author, not an independent party.",
+ "reviews": [
+  {
+   "match": {
+    "contract": "Airdrop",
+    "template": "single_use",
+    "functions": [
+     "claim()"
+    ]
+   },
+   "validation": {
+    "status": "independently_established",
+    "evidence": [
+     {
+      "kind": "design_document",
+      "reference": "examples/phase2/examples.json airdrop-*.intended_requirement",
+      "statement": "Each address may claim at most once.",
+      "reviewer": "patchwarden fixture author"
+     }
+    ]
+   }
+  },
+  {
+   "match": {
+    "contract": "OwnedVault",
+    "template": "authority_integrity",
+    "variables": [
+     "owner"
+    ]
+   },
+   "validation": {
+    "status": "independently_established",
+    "evidence": [
+     {
+      "kind": "design_document",
+      "reference": "examples/phase2/examples.json owned-vault-*.intended_requirement",
+      "statement": "Only the current owner may start an ownership transfer.",
+      "reviewer": "patchwarden fixture author"
+     }
+    ]
+   }
+  },
+  {
+   "match": {
+    "contract": "CheckInRegistry",
+    "template": "single_use",
+    "functions": [
+     "checkIn()"
+    ]
+   },
+   "validation": {
+    "status": "rejected",
+    "reason": "Repeat check-ins are intended: every check-in counts a visit (design)."
+   }
+  },
+  {
+   "match": {
+    "contract": "RoundGame",
+    "template": "terminal_absorbing"
+   },
+   "validation": {
+    "status": "rejected",
+    "reason": "Anyone may restart the game; Closed is not terminal."
+   }
+  },
+  {
+   "match": {
+    "contract": "RoundGame",
+    "template": "step_transitions",
+    "params": {
+     "allowed": [
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   "validation": {
+    "status": "rejected",
+    "reason": "restart() is a valid Closed -> Betting transition."
+   },
+   "note": "targets the Phase 2 property that forbids restarts; it must not attach to the restart-aware Phase 2.1 property, so the match includes the exact allowed transitions"
+  },
+  {
+   "match": {
+    "contract": "SharedWallet",
+    "template": "account_isolation"
+   },
+   "validation": {
+    "status": "independently_established",
+    "evidence": [
+     {
+      "kind": "design_document",
+      "reference": "examples/phase2/examples.json shared-wallet-*.intended_requirement",
+      "statement": "An account's balance can only be spent by that account.",
+      "reviewer": "patchwarden fixture author"
+     }
+    ]
+   }
+  },
+  {
+   "match": {
+    "contract": "Counter",
+    "template": "no_wraparound",
+    "variables": [
+     "total"
+    ]
+   },
+   "validation": {
+    "status": "independently_established",
+    "evidence": [
+     {
+      "kind": "design_document",
+      "reference": "examples/phase2/examples.json counter-overflow-*.intended_requirement",
+      "statement": "add(x) never decreases total",
+      "reviewer": "patchwarden fixture author"
+     }
+    ]
+   }
+  },
+  {
+   "match": {
+    "contract": "EscrowStages",
+    "template": "terminal_absorbing"
+   },
+   "validation": {
+    "status": "independently_established",
+    "evidence": [
+     {
+      "kind": "design_document",
+      "reference": "examples/phase2/examples.json escrow-stages-*.intended_requirement",
+      "statement": "Released and Refunded are terminal; refund and release require the Funded stage",
+      "reviewer": "patchwarden fixture author"
+     }
+    ]
+   }
+  },
+  {
+   "match": {
+    "contract": "StagedEscrow",
+    "template": "step_transitions"
+   },
+   "validation": {
+    "status": "independently_established",
+    "evidence": [
+     {
+      "kind": "design_document",
+      "reference": "examples/phase2/examples.json staged-escrow-*.intended_requirement",
+      "statement": "Stages advance Open -> Locked -> Settled one at a time.",
+      "reviewer": "patchwarden fixture author"
+     }
+    ]
+   }
+  }
+ ]
+}

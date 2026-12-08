@@ -1,0 +1,1310 @@
+{
+ "schema": "aegisns.propertygpt_v4_run/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-shadowfinance",
+ "code_deviations": [
+  "V4-D2"
+ ],
+ "inputs_given": {
+  "blind_id": "in-e95fcafcf61c",
+  "files": [
+   [
+    "Target.sol",
+    "8e7cacd080c7697faf0f3e13b0720db89d3800426b4a2b068e0d1037231d15db"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.4"
+  },
+  "contract_candidates": [
+   "DividendDistributor",
+   "ShadowFi"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T21:01:12Z",
+ "exploratory": {
+  "setting": "B",
+  "name": "reserved second pass",
+  "budget_s": 240.0,
+  "pass1_cap_s": 20.0,
+  "full_cap_s": 60.0,
+  "reserve_share": 0.3333333333333333,
+  "plan": "results/propertygpt_v4_explore/plan.json",
+  "amendments": [
+   "results/propertygpt_v4_explore/plan_amendment_1.json"
+  ]
+ },
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-04T21:06:01Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "in-e95fcafcf61c",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-e95fcafcf61c",
+  "findings": [
+   {
+    "id": "single_use.single_use.4dcebfa0",
+    "family": "single_use",
+    "template": "single_use",
+    "requirement": "authorizeFor(address,string) succeeds at most once per adr",
+    "claim": "hypothesis",
+    "confirmed": true,
+    "applicability": "unresolved",
+    "functions": [
+     "authorizeFor(address,string)",
+     "authorizeFor(address,string)"
+    ],
+    "observed": [
+     "authorizations"
+    ],
+    "sites": [
+     {
+      "line": 249,
+      "function": "authorizeFor(address,string)",
+      "step_function": "authorizeFor(address,string)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "authorizations[adr][permIndex] = true",
+      "variable": "authorizations"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unresolved_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "authorizeFor(address,string)",
+       "caller": "0x00000000000000000000000000000000000de910"
+      },
+      {
+       "function": "authorizeFor(address,string)",
+       "caller": "0x00000000000000000000000000000000000de910"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.ac28874c",
+    "functions": [
+     "setAllowedAddress(address,bool)",
+     "transferOwnership(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences; explored 2 of 12 sequences before the time limit; only 2 of 12 required sequence checks produced a result; 1 sequence check"
+   },
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "functions": [
+     "airdrop(address,uint256)",
+     "authorizeFor(address,string)",
+     "burn(address,uint256)",
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)",
+     "transferOwnership(address)",
+     "triggerBuyback(uint256,bool)",
+     "unauthorizeFor(address,string)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences; explored 8 of 63 sequences before the time limit; only 8 of 63 required sequence checks produced a result; 8 sequence check"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.4dcebfa0",
+    "functions": [
+     "authorizeFor(address,string)"
+    ],
+    "status": "violated",
+    "outcome": "violated_unresolved",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis whose applicability is unresolved (the code does not show the behaviour is forbidden); review required, not a vulnerability"
+   },
+   {
+    "family": "authorization",
+    "template": "config_integrity",
+    "candidate_id": "authorization_integrity.config_integrity.03d08524",
+    "functions": [
+     "setFees(uint256,uint256,uint256,uint256,uint256,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences; explored 1 of 37 sequences before the time limit; only 1 of 37 required sequence checks produced a result; 1 sequence check"
+   },
+   {
+    "family": "authorization",
+    "template": "config_integrity",
+    "candidate_id": "authorization_integrity.config_integrity.419b9819",
+    "functions": [
+     "setBuybackMultiplierSettings(uint256,uint256,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences; explored 1 of 31 sequences before the time limit; only 1 of 31 required sequence checks produced a result; 1 sequence check"
+   },
+   {
+    "family": "authorization",
+    "template": "config_integrity",
+    "candidate_id": "authorization_integrity.config_integrity.0caaac92",
+    "functions": [
+     "setFeeReceivers(address,address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences; explored 1 of 31 sequences before the time limit; only 1 of 31 required sequence checks produced a result; 1 sequence check"
+   },
+   {
+    "family": "authorization",
+    "template": "config_integrity",
+    "candidate_id": "authorization_integrity.config_integrity.3e3eff9a",
+    "functions": [
+     "setSwapBackSettings(bool,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences; explored 1 of 31 sequences before the time limit; only 1 of 31 required sequence checks produced a result; 1 sequence check"
+   },
+   {
+    "family": "authorization",
+    "template": "config_integrity",
+    "candidate_id": "authorization_integrity.config_integrity.5e4f01d9",
+    "functions": [
+     "setTargetLiquidity(uint256,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences; explored 1 of 31 sequences before the time limit; only 1 of 31 required sequence checks produced a result; 1 sequence check"
+   },
+   {
+    "family": "authorization",
+    "template": "config_integrity",
+    "candidate_id": "authorization_integrity.config_integrity.18a33f55",
+    "functions": [
+     "setLaunchedAt(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences; explored 1 of 31 sequences before the time limit; only 1 of 31 required sequence checks produced a result; 1 sequence check"
+   },
+   {
+    "family": "authorization",
+    "template": "config_integrity",
+    "candidate_id": "authorization_integrity.config_integrity.6801edb5",
+    "functions": [
+     "setDistributorSettings(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences; explored 1 of 31 sequences before the time limit; only 1 of 31 required sequence checks produced a result; 1 sequence check"
+   },
+   {
+    "family": "authorization",
+    "template": "config_integrity",
+    "candidate_id": "authorization_integrity.config_integrity.9eb3efd9",
+    "functions": [
+     "setFeesOnNormalTransfers(bool)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences; explored 1 of 31 sequences before the time limit; only 1 of 31 required sequence checks produced a result; 1 sequence check"
+   },
+   {
+    "family": "authorization",
+    "template": "config_integrity",
+    "candidate_id": "authorization_integrity.config_integrity.d3c570e6",
+    "functions": [
+     "setTxLimit(uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences; explored 1 of 31 sequences before the time limit; only 1 of 31 required sequence checks produced a result; 1 sequence check"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.57b3a7e1",
+    "functions": [
+     "setIsFeeExempt(address,bool)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.e23e0d25",
+    "functions": [
+     "setIsTxLimitExempt(address,bool)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "authorization",
+    "template": "config_integrity",
+    "candidate_id": "authorization_integrity.config_integrity.f1dcac99",
+    "functions": [
+     "transferOwnership(address)"
+    ],
+    "status": "inconclusive",
+    "outcome": "timed_out",
+    "budget_status": "timed_out",
+    "reason": "inconclusive: entry points not modeled: authorizeForMultiplePermissions(address,string[]), unauthorizeForMultiplePermissions(address,string[]); pool truncated at 400 sequences; explored 2 of 3 sequences before the time limit; only 2 of 3 required sequence checks produced a result; 2 sequence check(s"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.b614cde1",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.47b84049",
+    "functions": [
+     "setBlackListed(address,bool)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.e7d41432",
+    "functions": [
+     "clearBuybackMultiplier()"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.03d08524",
+    "functions": [
+     "setFees(uint256,uint256,uint256,uint256,uint256,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: setFees(uint256,uint256,uint256,uint256,uint256,uint256) -> setFees(uint256,uint256,uint256,uint256,uint256,uint256)"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.a19594dd",
+    "functions": [
+     "setAllowedAddress(address,bool)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.419b9819",
+    "functions": [
+     "setBuybackMultiplierSettings(uint256,uint256,uint256)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.0caaac92",
+    "functions": [
+     "setFeeReceivers(address,address)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.3e3eff9a",
+    "functions": [
+     "setSwapBackSettings(bool,uint256)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.5e4f01d9",
+    "functions": [
+     "setTargetLiquidity(uint256,uint256)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.18a33f55",
+    "functions": [
+     "setLaunchedAt(uint256)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.6801edb5",
+    "functions": [
+     "setDistributorSettings(uint256)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.9eb3efd9",
+    "functions": [
+     "setFeesOnNormalTransfers(bool)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.d3c570e6",
+    "functions": [
+     "setTxLimit(uint256)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.f1dcac99",
+    "functions": [
+     "transferOwnership(address)"
+    ],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 287.57,
+   "error": null
+  },
+  "contract": "ShadowFi",
+  "applicability_rejections": [
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.2ad5eae4",
+    "functions": [
+     "setBlackListed(address,bool)"
+    ],
+    "reason": "authorization_polarity: every guard on blackList[msg.sender] requires the entry to be unset/false (['== constant:false']): a one-time marker, not an authorization list"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.32dffe8c",
+    "functions": [
+     "authorizeForMultiplePermissions(address,string[])"
+    ],
+    "reason": "marker_set_on_every_successful_call: authorizations is written on some paths only: a successful call that does not set it may be repeated legitimately (rules v3)"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.d0a0c8fa",
+    "functions": [
+     "unauthorizeFor(address,string)"
+    ],
+    "reason": "marker_set_to_true: assigned constant:false"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.45ddad70",
+    "functions": [
+     "unauthorizeForMultiplePermissions(address,string[])"
+    ],
+    "reason": "marker_set_to_true: assigned constant:false"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.9032c759",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "reason": "marker_not_reset_by_same_function: the function writes the marker more than once"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.7328e0cb",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "reason": "marker_not_reset_by_same_function: the function writes the marker more than once"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.2bdb5b15",
+    "functions": [
+     "setIsDividendExempt(address,bool)"
+    ],
+    "reason": "marker_set_to_true: assigned param:exempt"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.ba58da60",
+    "functions": [
+     "setIsFeeExempt(address,bool)"
+    ],
+    "reason": "marker_set_to_true: assigned param:exempt"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.8102dbde",
+    "functions": [
+     "setIsTxLimitExempt(address,bool)"
+    ],
+    "reason": "marker_set_to_true: assigned param:exempt"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.a2bf1ae5",
+    "functions": [
+     "setSwapBackSettings(bool,uint256)"
+    ],
+    "reason": "marker_set_to_true: assigned param:_enabled"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.539af841",
+    "functions": [
+     "setFeesOnNormalTransfers(bool)"
+    ],
+    "reason": "marker_set_to_true: assigned param:_enabled"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.f600de66",
+    "functions": [
+     "setAllowedAddress(address,bool)"
+    ],
+    "reason": "marker_set_to_true: assigned param:flag"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.8a4dcd30",
+    "functions": [
+     "burn(address,uint256)"
+    ],
+    "reason": "marker_not_reset_by_same_function: the function writes the marker more than once"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.f0bd6471",
+    "functions": [
+     "airdrop(address,uint256)"
+    ],
+    "reason": "marker_not_reset_by_same_function: the function writes the marker more than once"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.f7c5359b",
+    "functions": [
+     "airdrop(address,uint256)"
+    ],
+    "reason": "function_not_privileged: airdrop(address,uint256) is guarded by authorization predicate(s) ['! allowedAddresses[msg.sender] && ! allowedAddresses[recipient]', 'msg.sender != pancakeV2BNBPair && ! inSwap && swapEnabled && _balances[address(this)] >= swapThreshold']: a privileged caller may legitimate"
+   },
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.040aea99",
+    "functions": [
+     "setBlackListed(address,bool)"
+    ],
+    "reason": "marker_set_to_true: assigned param:flag"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.efd04504",
+    "functions": [
+     "authorizeFor(address,string)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; authorizations: assigned constant:true; fixed_size_arguments: dynamic-size argument"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.bbb3c6e3",
+    "functions": [
+     "authorizeForMultiplePermissions(address,string[])"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; authorizations: assigned constant:true"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.99f1a834",
+    "functions": [
+     "unauthorizeFor(address,string)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; authorizations: assigned constant:false; fixed_size_arguments: dynamic-size argument"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.ae249947",
+    "functions": [
+     "unauthorizeForMultiplePermissions(address,string[])"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; authorizations: assigned constant:false"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.f57d303b",
+    "functions": [
+     "lockPermission(string,uint64)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; lockedPermissions: assigned expr; fixed_size_arguments: dynamic-size argument"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.f12ba9c2",
+    "functions": [
+     "unlockPermission(string)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; lockedPermissions: assigned constant:false; fixed_size_arguments: dynamic-size argument"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.9f0bb8a9",
+    "functions": [
+     "approve(address,uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; _allowances: assigned param:amount"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.89b71bd8",
+    "functions": [
+     "approveMax(address)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; _allowances: assigned expr"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.3b88ef57",
+    "functions": [
+     "transfer(address,uint256)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.4b6685e7",
+    "functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.7798d420",
+    "functions": [
+     "triggerBuyback(uint256,bool)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; _balances: assigned expr; _balances: assigned expr; launchedAt: assigned env:block.number; _balances: assigned expr; _balances: assigned expr; _balances: assigned expr; buybackMultiplierTriggeredAt: assigned env:block.timestamp; no"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.5cf8c8ca",
+    "functions": [
+     "setIsDividendExempt(address,bool)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.d8865ccb",
+    "functions": [
+     "addPair(address)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; pairs: assigned param:pair"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.7517d670",
+    "functions": [
+     "removeLastPair()"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; pairs: delete"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.c5b162e8",
+    "functions": [
+     "burn(address,uint256)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.7900686d",
+    "functions": [
+     "airdrop(address,uint256)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   }
+  ],
+  "discovery_path": "results/propertygpt_v4_explore/B/detection/aegisns_v4/raw/pgpt-inc-shadowfinance/discovery/discovery.json",
+  "process": {
+   "wall_s": 287.57,
+   "cpu_s": 739.24,
+   "max_rss_kb_children": 951456
+  }
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "ShadowFi",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [
+    "0x10ed43c718714eb63d5aa57b78b54704e256024e",
+    "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c",
+    "0xe9e7cea3dedca5984780bafc599bd69add087d56"
+   ],
+   "attacker_stub_address": null,
+   "stub_selectors": 81,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.ac28874c",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "allowedAddresses cannot be changed by an unauthorized caller",
+    "functions": [
+     "setAllowedAddress(address,bool)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "setAllowedAddress(address,bool)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: .4 finished in 235.22ms\nSolc 0.8.28 finished in 2.73s\nError: Compiler run failed:\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_authorization_integrity_authority_integrity_ac28874c__m0.t.sol:143:27:\n    |\n143 |         vm.assume(uint160(caller) > 65535);\n    |                           ^^^^^^\n\nWarning (9302): Return value of low-level calls not used.\n   --> src/Target.sol:790:13:\n    |\n790 |             payable(marketingFeeReceiver).call{value: amountBNBMarketing, gas: 30000}(\"\");\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.3973e022",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "transfer(address,uint256)",
+     "transferFrom(address,address,uint256)",
+     "triggerBuyback(uint256,bool)",
+     "burn(address,uint256)",
+     "airdrop(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transfer(address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed:  0.8.4 finished in 318.75ms\nSolc 0.8.28 finished in 2.57s\nError: Compiler run failed:\nWarning (9302): Return value of low-level calls not used.\n   --> src/Target.sol:790:13:\n    |\n790 |             payable(marketingFeeReceiver).call{value: amountBNBMarketing, gas: 30000}(\"\");\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_asset_consistency_ether_outflow_bounded_3973e022__m0.t.sol:135:27:\n    |\n135 |         vm.assume(uint160(caller) > 65535);\n    |                           ^^^^^^\n",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "transferFrom(address,address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed:  0.8.4 finished in 248.72ms\nSolc 0.8.28 finished in 2.48s\nError: Compiler run failed:\nWarning (9302): Return value of low-level calls not used.\n   --> src/Target.sol:790:13:\n    |\n790 |             payable(marketingFeeReceiver).call{value: amountBNBMarketing, gas: 30000}(\"\");\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_asset_consistency_ether_outflow_bounded_3973e022__m1.t.sol:138:27:\n    |\n138 |         vm.assume(uint160(caller) > 65535);\n    |                           ^^^^^^\n",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "triggerBuyback(uint256,bool)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed:  0.8.4 finished in 261.51ms\nSolc 0.8.28 finished in 2.48s\nError: Compiler run failed:\nWarning (9302): Return value of low-level calls not used.\n   --> src/Target.sol:790:13:\n    |\n790 |             payable(marketingFeeReceiver).call{value: amountBNBMarketing, gas: 30000}(\"\");\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_asset_consistency_ether_outflow_bounded_3973e022__m2.t.sol:133:27:\n    |\n133 |         vm.assume(uint160(caller) > 65535);\n    |                           ^^^^^^\n",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "burn(address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed:  0.8.4 finished in 247.52ms\nSolc 0.8.28 finished in 2.70s\nError: Compiler run failed:\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_asset_consistency_ether_outflow_bounded_3973e022__m3.t.sol:135:27:\n    |\n135 |         vm.assume(uint160(caller) > 65535);\n    |                           ^^^^^^\n\nWarning (9302): Return value of low-level calls not used.\n   --> src/Target.sol:790:13:\n    |\n790 |             payable(marketingFeeReceiver).call{value: amountBNBMarketing, gas: 30000}(\"\");\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "airdrop(address,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed:  0.8.4 finished in 231.76ms\nSolc 0.8.28 finished in 2.44s\nError: Compiler run failed:\nWarning (9302): Return value of low-level calls not used.\n   --> src/Target.sol:790:13:\n    |\n790 |             payable(marketingFeeReceiver).call{value: amountBNBMarketing, gas: 30000}(\"\");\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_asset_consistency_ether_outflow_bounded_3973e022__m4.t.sol:135:27:\n    |\n135 |         vm.assume(uint160(caller) > 65535);\n    |                           ^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.config_integrity.03d08524",
+    "template": "config_integrity",
+    "family": "authorization_integrity",
+    "title": "an unauthorized caller cannot change ['liquidityFee', 'reflectionFee', 'marketingFee', 'feeDenominator', 'totalSellFee'] through setFees(uint256,uint256,uint256,uint256,uint256,uint256)",
+    "functions": [
+     "setFees(uint256,uint256,uint256,uint256,uint256,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "setFees(uint256,uint256,uint256,uint256,uint256,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: 0.8.4 finished in 237.91ms\nSolc 0.8.28 finished in 2.54s\nError: Compiler run failed:\nWarning (9302): Return value of low-level calls not used.\n   --> src/Target.sol:790:13:\n    |\n790 |             payable(marketingFeeReceiver).call{value: amountBNBMarketing, gas: 30000}(\"\");\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_authorization_integrity_config_integrity_03d08524__m0.t.sol:169:27:\n    |\n169 |         vm.assume(uint160(caller) > 65535);\n    |                           ^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.config_integrity.419b9819",
+    "template": "config_integrity",
+    "family": "authorization_integrity",
+    "title": "an unauthorized caller cannot change ['buybackMultiplierNumerator', 'buybackMultiplierDenominator', 'buybackMultiplierLength'] through setBuybackMultiplierSettings(uint256,uint256,uint256)",
+    "functions": [
+     "setBuybackMultiplierSettings(uint256,uint256,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "setBuybackMultiplierSettings(uint256,uint256,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: 0.8.4 finished in 273.44ms\nSolc 0.8.28 finished in 2.62s\nError: Compiler run failed:\nWarning (9302): Return value of low-level calls not used.\n   --> src/Target.sol:790:13:\n    |\n790 |             payable(marketingFeeReceiver).call{value: amountBNBMarketing, gas: 30000}(\"\");\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_authorization_integrity_config_integrity_419b9819__m0.t.sol:148:27:\n    |\n148 |         vm.assume(uint160(caller) > 65535);\n    |                           ^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.config_integrity.0caaac92",
+    "template": "config_integrity",
+    "family": "authorization_integrity",
+    "title": "an unauthorized caller cannot change ['autoLiquidityReceiver', 'marketingFeeReceiver'] through setFeeReceivers(address,address)",
+    "functions": [
+     "setFeeReceivers(address,address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "setFeeReceivers(address,address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: 0.8.4 finished in 247.21ms\nSolc 0.8.28 finished in 2.44s\nError: Compiler run failed:\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_authorization_integrity_config_integrity_0caaac92__m0.t.sol:136:27:\n    |\n136 |         vm.assume(uint160(caller) > 65535);\n    |                           ^^^^^^\n\nWarning (9302): Return value of low-level calls not used.\n   --> src/Target.sol:790:13:\n    |\n790 |             payable(marketingFeeReceiver).call{value: amountBNBMarketing, gas: 30000}(\"\");\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.config_integrity.3e3eff9a",
+    "template": "config_integrity",
+    "family": "authorization_integrity",
+    "title": "an unauthorized caller cannot change ['swapEnabled', 'swapThreshold'] through setSwapBackSettings(bool,uint256)",
+    "functions": [
+     "setSwapBackSettings(bool,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "setSwapBackSettings(bool,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: 0.8.4 finished in 320.27ms\nSolc 0.8.28 finished in 2.64s\nError: Compiler run failed:\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_authorization_integrity_config_integrity_3e3eff9a__m0.t.sol:142:27:\n    |\n142 |         vm.assume(uint160(caller) > 65535);\n    |                           ^^^^^^\n\nWarning (9302): Return value of low-level calls not used.\n   --> src/Target.sol:790:13:\n    |\n790 |             payable(marketingFeeReceiver).call{value: amountBNBMarketing, gas: 30000}(\"\");\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.config_integrity.5e4f01d9",
+    "template": "config_integrity",
+    "family": "authorization_integrity",
+    "title": "an unauthorized caller cannot change ['targetLiquidity', 'targetLiquidityDenominator'] through setTargetLiquidity(uint256,uint256)",
+    "functions": [
+     "setTargetLiquidity(uint256,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "setTargetLiquidity(uint256,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: 0.8.4 finished in 269.66ms\nSolc 0.8.28 finished in 2.48s\nError: Compiler run failed:\nWarning (9302): Return value of low-level calls not used.\n   --> src/Target.sol:790:13:\n    |\n790 |             payable(marketingFeeReceiver).call{value: amountBNBMarketing, gas: 30000}(\"\");\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_authorization_integrity_config_integrity_5e4f01d9__m0.t.sol:142:27:\n    |\n142 |         vm.assume(uint160(caller) > 65535);\n    |                           ^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.config_integrity.18a33f55",
+    "template": "config_integrity",
+    "family": "authorization_integrity",
+    "title": "an unauthorized caller cannot change ['launchedAt'] through setLaunchedAt(uint256)",
+    "functions": [
+     "setLaunchedAt(uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "setLaunchedAt(uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: 0.8.4 finished in 245.44ms\nSolc 0.8.28 finished in 2.50s\nError: Compiler run failed:\nWarning (9302): Return value of low-level calls not used.\n   --> src/Target.sol:790:13:\n    |\n790 |             payable(marketingFeeReceiver).call{value: amountBNBMarketing, gas: 30000}(\"\");\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_authorization_integrity_config_integrity_18a33f55__m0.t.sol:136:27:\n    |\n136 |         vm.assume(uint160(caller) > 65535);\n    |                           ^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.config_integrity.6801edb5",
+    "template": "config_integrity",
+    "family": "authorization_integrity",
+    "title": "an unauthorized caller cannot change ['distributorGas'] through setDistributorSettings(uint256)",
+    "functions": [
+     "setDistributorSettings(uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "setDistributorSettings(uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: 0.8.4 finished in 345.42ms\nSolc 0.8.28 finished in 2.58s\nError: Compiler run failed:\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_authorization_integrity_config_integrity_6801edb5__m0.t.sol:136:27:\n    |\n136 |         vm.assume(uint160(caller) > 65535);\n    |                           ^^^^^^\n\nWarning (9302): Return value of low-level calls not used.\n   --> src/Target.sol:790:13:\n    |\n790 |             payable(marketingFeeReceiver).call{value: amountBNBMarketing, gas: 30000}(\"\");\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.config_integrity.9eb3efd9",
+    "template": "config_integrity",
+    "family": "authorization_integrity",
+    "title": "an unauthorized caller cannot change ['feesOnNormalTransfers'] through setFeesOnNormalTransfers(bool)",
+    "functions": [
+     "setFeesOnNormalTransfers(bool)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "setFeesOnNormalTransfers(bool)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: 0.8.4 finished in 253.62ms\nSolc 0.8.28 finished in 2.86s\nError: Compiler run failed:\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_authorization_integrity_config_integrity_9eb3efd9__m0.t.sol:136:27:\n    |\n136 |         vm.assume(uint160(caller) > 65535);\n    |                           ^^^^^^\n\nWarning (9302): Return value of low-level calls not used.\n   --> src/Target.sol:790:13:\n    |\n790 |             payable(marketingFeeReceiver).call{value: amountBNBMarketing, gas: 30000}(\"\");\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.config_integrity.d3c570e6",
+    "template": "config_integrity",
+    "family": "authorization_integrity",
+    "title": "an unauthorized caller cannot change ['_maxTxAmount'] through setTxLimit(uint256)",
+    "functions": [
+     "setTxLimit(uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "setTxLimit(uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: 0.8.4 finished in 323.00ms\nSolc 0.8.28 finished in 2.54s\nError: Compiler run failed:\nWarning (9302): Return value of low-level calls not used.\n   --> src/Target.sol:790:13:\n    |\n790 |             payable(marketingFeeReceiver).call{value: amountBNBMarketing, gas: 30000}(\"\");\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_authorization_integrity_config_integrity_d3c570e6__m0.t.sol:136:27:\n    |\n136 |         vm.assume(uint160(caller) > 65535);\n    |                           ^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.57b3a7e1",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setIsFeeExempt(address,bool) with the same inputs changes nothing",
+    "functions": [
+     "setIsFeeExempt(address,bool)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.e23e0d25",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setIsTxLimitExempt(address,bool) with the same inputs changes nothing",
+    "functions": [
+     "setIsTxLimitExempt(address,bool)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.config_integrity.f1dcac99",
+    "template": "config_integrity",
+    "family": "authorization_integrity",
+    "title": "an unauthorized caller cannot change ['owner'] through transferOwnership(address)",
+    "functions": [
+     "transferOwnership(address)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "transferOwnership(address)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "harness build failed: 0.8.4 finished in 331.92ms\nSolc 0.8.28 finished in 2.44s\nError: Compiler run failed:\nError: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.\n   --> test/AegisHarness_authorization_integrity_config_integrity_f1dcac99__m0.t.sol:133:27:\n    |\n133 |         vm.assume(uint160(caller) > 65535);\n    |                           ^^^^^^\n\nWarning (9302): Return value of low-level calls not used.\n   --> src/Target.sol:790:13:\n    |\n790 |             payable(marketingFeeReceiver).call{value: amountBNBMarketing, gas: 30000}(\"\");\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.b614cde1",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "pancakeV2BNBPair cannot be changed by an unauthorized caller",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.47b84049",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setBlackListed(address,bool) with the same inputs changes nothing",
+    "functions": [
+     "setBlackListed(address,bool)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.e7d41432",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating clearBuybackMultiplier() with the same inputs changes nothing",
+    "functions": [
+     "clearBuybackMultiplier()"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.03d08524",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setFees(uint256,uint256,uint256,uint256,uint256,uint256) with the same inputs changes nothing",
+    "functions": [
+     "setFees(uint256,uint256,uint256,uint256,uint256,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.a19594dd",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setAllowedAddress(address,bool) with the same inputs changes nothing",
+    "functions": [
+     "setAllowedAddress(address,bool)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.419b9819",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setBuybackMultiplierSettings(uint256,uint256,uint256) with the same inputs changes nothing",
+    "functions": [
+     "setBuybackMultiplierSettings(uint256,uint256,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.0caaac92",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setFeeReceivers(address,address) with the same inputs changes nothing",
+    "functions": [
+     "setFeeReceivers(address,address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.3e3eff9a",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setSwapBackSettings(bool,uint256) with the same inputs changes nothing",
+    "functions": [
+     "setSwapBackSettings(bool,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.5e4f01d9",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setTargetLiquidity(uint256,uint256) with the same inputs changes nothing",
+    "functions": [
+     "setTargetLiquidity(uint256,uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.18a33f55",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setLaunchedAt(uint256) with the same inputs changes nothing",
+    "functions": [
+     "setLaunchedAt(uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.6801edb5",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setDistributorSettings(uint256) with the same inputs changes nothing",
+    "functions": [
+     "setDistributorSettings(uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.9eb3efd9",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setFeesOnNormalTransfers(bool) with the same inputs changes nothing",
+    "functions": [
+     "setFeesOnNormalTransfers(bool)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.d3c570e6",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating setTxLimit(uint256) with the same inputs changes nothing",
+    "functions": [
+     "setTxLimit(uint256)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.f1dcac99",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating transferOwnership(address) with the same inputs changes nothing",
+    "functions": [
+     "transferOwnership(address)"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 47.45
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/propertygpt_v4_explore/B/detection/aegisns_v4/raw/pgpt-inc-shadowfinance/discovery"
+ ],
+ "usage": {
+  "wall_s": 289.56,
+  "cpu_s": 742.39,
+  "max_rss_kb": 951456,
+  "returncode": 0
+ }
+}

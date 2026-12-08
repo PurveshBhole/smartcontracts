@@ -1,0 +1,657 @@
+{
+ "schema": "aegisns.cgt_run/1",
+ "protocol_sha256": "a5b13e0e9f1ddd18775e6ef42fc8760fe96e65a6d58fcb3b4a71954bfc8f3cd2",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-c5ce66e5880e-GolemNetworkTokenWrapped",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-f2d2815b9236",
+  "files": [
+   [
+    "Target.sol",
+    "10e171961b8e124bac7843f9ef765f0472357a8dc08d51c7fecea87e3358b29d"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "GolemNetworkTokenWrapped"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-05T08:16:01Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-05T08:16:02Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-f2d2815b9236",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt_mat/cg-f2d2815b9236",
+  "findings": [
+   {
+    "id": "slither-0-unchecked-transfer",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-transfer",
+    "confirmed": false,
+    "functions": [
+     "withdrawGNT"
+    ],
+    "sites": [
+     {
+      "line": 149,
+      "function": "withdrawGNT",
+      "role": "function"
+     },
+     {
+      "line": 156,
+      "function": "withdrawGNT",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "Medium",
+     "description": "GolemNetworkTokenWrapped.withdrawGNT(uint256) (Target.sol#149-157) ignores return value by TokenInterface(GNT).transfer(msg.sender,amount) (Target.sol#156)\n"
+    }
+   },
+   {
+    "id": "slither-1-unchecked-transfer",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-transfer",
+    "confirmed": false,
+    "functions": [
+     "collect"
+    ],
+    "sites": [
+     {
+      "line": 85,
+      "function": "collect",
+      "role": "function"
+     },
+     {
+      "line": 89,
+      "function": "collect",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "Medium",
+     "description": "DepositSlot.collect() (Target.sol#85-90) ignores return value by TokenInterface(GNT).transfer(wrapper,amount) (Target.sol#89)\n"
+    }
+   },
+   {
+    "id": "slither-2-incorrect-equality",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "incorrect-equality",
+    "confirmed": false,
+    "functions": [
+     "collect"
+    ],
+    "sites": [
+     {
+      "line": 85,
+      "function": "collect",
+      "role": "function"
+     },
+     {
+      "line": 87,
+      "function": "collect",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "High",
+     "description": "DepositSlot.collect() (Target.sol#85-90) uses a dangerous strict equality:\n\t- amount == 0 (Target.sol#87)\n"
+    }
+   },
+   {
+    "id": "slither-3-missing-zero-check",
+    "claim": "candidate",
+    "family": "authorization",
+    "requirement": "missing-zero-check",
+    "confirmed": false,
+    "functions": [
+     "DepositSlot"
+    ],
+    "sites": [
+     {
+      "line": 81,
+      "function": "DepositSlot",
+      "role": "variable"
+     },
+     {
+      "line": 82,
+      "function": "DepositSlot",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "DepositSlot.DepositSlot(address)._wrapper (Target.sol#81) lacks a zero-check on :\n\t\t- wrapper = _wrapper (Target.sol#82)\n"
+    }
+   },
+   {
+    "id": "slither-4-reentrancy-benign",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-benign",
+    "confirmed": false,
+    "functions": [
+     "processDeposit"
+    ],
+    "sites": [
+     {
+      "line": 116,
+      "function": "processDeposit",
+      "role": "function"
+     },
+     {
+      "line": 120,
+      "function": "processDeposit",
+      "role": "node"
+     },
+     {
+      "line": 122,
+      "function": "processDeposit",
+      "role": "node"
+     },
+     {
+      "line": 120,
+      "function": "processDeposit",
+      "role": "node"
+     },
+     {
+      "line": 122,
+      "function": "processDeposit",
+      "role": "node"
+     },
+     {
+      "line": 127,
+      "function": "processDeposit",
+      "role": "node"
+     },
+     {
+      "line": 126,
+      "function": "processDeposit",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Reentrancy in GolemNetworkTokenWrapped.processDeposit() (Target.sol#116-129):\n\tExternal calls:\n\t- DepositSlot(depositSlot).collect() (Target.sol#120)\n\t- balance = TokenInterface(GNT).balanceOf(this) (Target.sol#122)\n\tState variables written after the call(s):\n\t- balances[msg.sender] += freshGNTW (Ta"
+    }
+   },
+   {
+    "id": "slither-5-reentrancy-events",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-events",
+    "confirmed": false,
+    "functions": [
+     "processDeposit"
+    ],
+    "sites": [
+     {
+      "line": 116,
+      "function": "processDeposit",
+      "role": "function"
+     },
+     {
+      "line": 120,
+      "function": "processDeposit",
+      "role": "node"
+     },
+     {
+      "line": 122,
+      "function": "processDeposit",
+      "role": "node"
+     },
+     {
+      "line": 128,
+      "function": "processDeposit",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "Reentrancy in GolemNetworkTokenWrapped.processDeposit() (Target.sol#116-129):\n\tExternal calls:\n\t- DepositSlot(depositSlot).collect() (Target.sol#120)\n\t- balance = TokenInterface(GNT).balanceOf(this) (Target.sol#122)\n\tEvent emitted after the call(s):\n\t- Transfer(address(this),msg.sender,freshGNTW) (T"
+    }
+   },
+   {
+    "id": "slither-6-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "onlyWrapper"
+    ],
+    "sites": [
+     {
+      "line": 77,
+      "function": "onlyWrapper",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#77):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-7-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "processDeposit"
+    ],
+    "sites": [
+     {
+      "line": 123,
+      "function": "processDeposit",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#123):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-8-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "withdrawGNT"
+    ],
+    "sites": [
+     {
+      "line": 150,
+      "function": "withdrawGNT",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#150):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-9-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "collect"
+    ],
+    "sites": [
+     {
+      "line": 87,
+      "function": "collect",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#87):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-10-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "processDeposit"
+    ],
+    "sites": [
+     {
+      "line": 118,
+      "function": "processDeposit",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#118):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-11-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "transferFrom"
+    ],
+    "sites": [
+     {
+      "line": 144,
+      "function": "transferFrom",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#144):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-12-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [
+     {
+      "line": 1,
+      "function": null,
+      "role": "pragma"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Version constraint ^0.4.4 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow\n\t- privateCanBeOverridden\n\t"
+    }
+   },
+   {
+    "id": "slither-13-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.26 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-14-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transferFrom"
+    ],
+    "sites": [
+     {
+      "line": 142,
+      "function": "transferFrom",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter GolemNetworkTokenWrapped.transferFrom(address,address,uint256)._to (Target.sol#142) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-15-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transferFrom"
+    ],
+    "sites": [
+     {
+      "line": 143,
+      "function": "transferFrom",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter GolemNetworkTokenWrapped.transferFrom(address,address,uint256)._amount (Target.sol#143) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-16-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transfer"
+    ],
+    "sites": [
+     {
+      "line": 131,
+      "function": "transfer",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter GolemNetworkTokenWrapped.transfer(address,uint256)._to (Target.sol#131) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-17-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "allowance"
+    ],
+    "sites": [
+     {
+      "line": 65,
+      "function": "allowance",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter Token.allowance(address,address)._owner (Target.sol#65) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-18-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transferFrom"
+    ],
+    "sites": [
+     {
+      "line": 141,
+      "function": "transferFrom",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter GolemNetworkTokenWrapped.transferFrom(address,address,uint256)._from (Target.sol#141) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-19-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "balanceOf"
+    ],
+    "sites": [
+     {
+      "line": 26,
+      "function": "balanceOf",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter Token.balanceOf(address)._owner (Target.sol#26) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-20-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "transfer"
+    ],
+    "sites": [
+     {
+      "line": 132,
+      "function": "transfer",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter GolemNetworkTokenWrapped.transfer(address,uint256)._amount (Target.sol#132) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-21-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "approve"
+    ],
+    "sites": [
+     {
+      "line": 59,
+      "function": "approve",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter Token.approve(address,uint256)._spender (Target.sol#59) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-22-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "allowance"
+    ],
+    "sites": [
+     {
+      "line": 66,
+      "function": "allowance",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter Token.allowance(address,address)._spender (Target.sol#66) is not in mixedCase\n"
+    }
+   },
+   {
+    "id": "slither-23-naming-convention",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "naming-convention",
+    "confirmed": false,
+    "functions": [
+     "approve"
+    ],
+    "sites": [
+     {
+      "line": 59,
+      "function": "approve",
+      "role": "variable"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Parameter Token.approve(address,uint256)._amount (Target.sol#59) is not in mixedCase\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.44,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.44,
+   "cpu_s": 0.44,
+   "max_rss_kb_children": 47248
+  },
+  "contract": "GolemNetworkTokenWrapped",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.68,
+  "cpu_s": 0.68,
+  "max_rss_kb": 47248,
+  "returncode": 0
+ }
+}

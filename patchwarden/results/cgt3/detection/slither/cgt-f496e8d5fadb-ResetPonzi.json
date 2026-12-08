@@ -1,0 +1,369 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "slither",
+ "role": "sample",
+ "unit_id": "cgt-f496e8d5fadb-ResetPonzi",
+ "rules": "slither-analyzer 0.11.6, default detectors",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-2a285b8b8d83",
+  "files": [
+   [
+    "Target.sol",
+    "de5b2b498d8b0f793e8169c308a67be36e52b2120d5a3598b2308835fcaed49f"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "ResetPonzi"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "address_space_limit_bytes": 8589934592,
+  "timeout_s": 240.0,
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-06T10:03:50Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-06T10:03:50Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "slither",
+   "version": "0.11.6",
+   "config": {}
+  },
+  "case_id": "cg-2a285b8b8d83",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-2a285b8b8d83",
+  "findings": [
+   {
+    "id": "slither-0-arbitrary-send-eth",
+    "claim": "finding",
+    "family": "asset_outflow",
+    "requirement": "arbitrary-send-eth",
+    "confirmed": false,
+    "functions": [
+     "enter"
+    ],
+    "sites": [
+     {
+      "line": 31,
+      "function": "enter",
+      "role": "function"
+     },
+     {
+      "line": 59,
+      "function": "enter",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "Medium",
+     "description": "ResetPonzi.enter() (Target.sol#31-67) sends eth to arbitrary user\n\tDangerous calls:\n\t- currentNiceGuy.send(1000000000000000000) (Target.sol#59)\n"
+    }
+   },
+   {
+    "id": "slither-1-msg-value-in-nonpayable",
+    "claim": "finding",
+    "family": "other",
+    "requirement": "msg-value-in-nonpayable",
+    "confirmed": false,
+    "functions": [
+     "enter",
+     "fallback"
+    ],
+    "sites": [
+     {
+      "line": 31,
+      "function": "enter",
+      "role": "function"
+     },
+     {
+      "line": 26,
+      "function": "fallback",
+      "role": "function"
+     }
+    ],
+    "evidence": {
+     "impact": "High",
+     "confidence": "High",
+     "description": "ResetPonzi.enter() (Target.sol#31-67) uses msg.value but is not reachable from any payable function\n\tNon-payable entry points that can reach this function:\n\t- ResetPonzi.fallback() (Target.sol#26-28)\n"
+    }
+   },
+   {
+    "id": "slither-2-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "enter"
+    ],
+    "sites": [
+     {
+      "line": 31,
+      "function": "enter",
+      "role": "function"
+     },
+     {
+      "line": 59,
+      "function": "enter",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "ResetPonzi.enter() (Target.sol#31-67) ignores return value by currentNiceGuy.send(1000000000000000000) (Target.sol#59)\n"
+    }
+   },
+   {
+    "id": "slither-3-unchecked-send",
+    "claim": "finding",
+    "family": "unchecked_call",
+    "requirement": "unchecked-send",
+    "confirmed": false,
+    "functions": [
+     "enter"
+    ],
+    "sites": [
+     {
+      "line": 31,
+      "function": "enter",
+      "role": "function"
+     },
+     {
+      "line": 64,
+      "function": "enter",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Medium",
+     "confidence": "Medium",
+     "description": "ResetPonzi.enter() (Target.sol#31-67) ignores return value by persons[payoutIdx].addr.send(10000000000000000000) (Target.sol#64)\n"
+    }
+   },
+   {
+    "id": "slither-4-calls-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "calls-loop",
+    "confirmed": false,
+    "functions": [
+     "enter"
+    ],
+    "sites": [
+     {
+      "line": 31,
+      "function": "enter",
+      "role": "function"
+     },
+     {
+      "line": 64,
+      "function": "enter",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "ResetPonzi.enter() (Target.sol#31-67) has external calls inside a loop: persons[payoutIdx].addr.send(10000000000000000000) (Target.sol#64)\n\tCalls stack containing the loop:\n\t\tResetPonzi.fallback()\n"
+    }
+   },
+   {
+    "id": "slither-5-calls-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "calls-loop",
+    "confirmed": false,
+    "functions": [
+     "enter"
+    ],
+    "sites": [
+     {
+      "line": 31,
+      "function": "enter",
+      "role": "function"
+     },
+     {
+      "line": 64,
+      "function": "enter",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "Medium",
+     "description": "ResetPonzi.enter() (Target.sol#31-67) has external calls inside a loop: persons[payoutIdx].addr.send(10000000000000000000) (Target.sol#64)\n"
+    }
+   },
+   {
+    "id": "slither-6-variable-scope",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "variable-scope",
+    "confirmed": false,
+    "functions": [
+     "enter"
+    ],
+    "sites": [
+     {
+      "line": 47,
+      "function": "enter",
+      "role": "variable"
+     },
+     {
+      "line": 31,
+      "function": "enter",
+      "role": "function"
+     },
+     {
+      "line": 58,
+      "function": "enter",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Low",
+     "confidence": "High",
+     "description": "Variable 'ResetPonzi.enter().idx (Target.sol#47)' in ResetPonzi.enter() (Target.sol#31-67) potentially used before declaration: idx != 0 (Target.sol#58)\n"
+    }
+   },
+   {
+    "id": "slither-7-costly-loop",
+    "claim": "candidate",
+    "family": "liveness",
+    "requirement": "costly-loop",
+    "confirmed": false,
+    "functions": [
+     "enter"
+    ],
+    "sites": [
+     {
+      "line": 31,
+      "function": "enter",
+      "role": "function"
+     },
+     {
+      "line": 65,
+      "function": "enter",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "ResetPonzi.enter() (Target.sol#31-67) has costly operations inside a loop:\n\t- payoutIdx += 1 (Target.sol#65)\n"
+    }
+   },
+   {
+    "id": "slither-8-deprecated-standards",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "deprecated-standards",
+    "confirmed": false,
+    "functions": [
+     "enter"
+    ],
+    "sites": [
+     {
+      "line": 33,
+      "function": "enter",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "Deprecated standard detected THROW (Target.sol#33):\n\t- Usage of \"throw\" should be replaced with \"revert()\"\n"
+    }
+   },
+   {
+    "id": "slither-9-solc-version",
+    "claim": "candidate",
+    "family": "other",
+    "requirement": "solc-version",
+    "confirmed": false,
+    "functions": [],
+    "sites": [],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "High",
+     "description": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n"
+    }
+   },
+   {
+    "id": "slither-10-reentrancy-unlimited-gas",
+    "claim": "candidate",
+    "family": "asset_outflow",
+    "requirement": "reentrancy-unlimited-gas",
+    "confirmed": false,
+    "functions": [
+     "enter"
+    ],
+    "sites": [
+     {
+      "line": 31,
+      "function": "enter",
+      "role": "function"
+     },
+     {
+      "line": 59,
+      "function": "enter",
+      "role": "node"
+     },
+     {
+      "line": 64,
+      "function": "enter",
+      "role": "node"
+     },
+     {
+      "line": 65,
+      "function": "enter",
+      "role": "node"
+     }
+    ],
+    "evidence": {
+     "impact": "Informational",
+     "confidence": "Medium",
+     "description": "Reentrancy in ResetPonzi.enter() (Target.sol#31-67):\n\tExternal calls:\n\t- currentNiceGuy.send(1000000000000000000) (Target.sol#59)\n\t- persons[payoutIdx].addr.send(10000000000000000000) (Target.sol#64)\n\tState variables written after the call(s):\n\t- payoutIdx += 1 (Target.sol#65)\n"
+    }
+   }
+  ],
+  "checks": [],
+  "run": {
+   "status": "completed",
+   "wall_s": 0.37,
+   "error": null
+  },
+  "process": {
+   "returncode": 0,
+   "timed_out": false,
+   "wall_s": 0.37,
+   "cpu_s": 0.37,
+   "max_rss_kb_children": 44292
+  },
+  "contract": "ResetPonzi",
+  "raw_sources_removed": []
+ },
+ "tiers": null,
+ "child_rules": null,
+ "raw": [],
+ "usage": {
+  "wall_s": 0.6,
+  "cpu_s": 0.61,
+  "max_rss_kb": 44292,
+  "returncode": 0
+ }
+}

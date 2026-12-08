@@ -1,0 +1,1466 @@
+{
+ "schema": "aegisns.pgpt_v4_proposal/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4_rag_glm.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-cartel",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "in-1b0581ac0f0a",
+  "files": [
+   [
+    "Target.sol",
+    "b27717e970a82e38634fa867d09372e29432088a3973fafb207463760bc08aeb"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "VulnerableERC20"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T16:54:47Z",
+ "arm": "aegisns_v4_rag_glm",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "glm-5.3-flash",
+  "digest_listed": "0c238824336d",
+  "modified_at_listed": "2026-08-26T07:00:00-07:00",
+  "parameters_listed": "321323031390 (FP8)",
+  "context_length_listed": 1048576,
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 131072,
+   "num_predict": 65536
+  },
+  "seed": "0 for the first call of every arm on every unit; call n uses seed n-1",
+  "request_timeout_s": 1200.0,
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "retrieval": true,
+ "knowledge_base": {
+  "commit": "24a80982a6d3d69ad70a114490847d4cccc0609e",
+  "files": {
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality.csv": "ca068d2c90203400788b5a6fe54923acbfab5dc11b60b78a79df96045775beae",
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality_responses.csv": "ca09bd3764eb7607d685f430c197633df27be55082f1f16f8962e21318b6bce8"
+  }
+ },
+ "served_listing": {
+  "digest": "0c238824336d",
+  "modified_at": "2026-08-26T07:00:00-07:00",
+  "matches_preregistered": true
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties_v4/1",
+  "unit": "pgpt-inc-cartel",
+  "contract": "VulnerableERC20",
+  "view": {
+   "contract": "VulnerableERC20",
+   "entry_points": [
+    {
+     "signature": "transfer(address,uint256)",
+     "params": [
+      "recipient",
+      "amount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "approve(address,uint256)",
+     "params": [
+      "spender",
+      "amount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "transferFrom(address,address,uint256)",
+     "params": [
+      "sender",
+      "recipient",
+      "amount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "increaseAllowance(address,uint256)",
+     "params": [
+      "spender",
+      "addedValue"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "decreaseAllowance(address,uint256)",
+     "params": [
+      "spender",
+      "subtractedValue"
+     ],
+     "payable": false
+    }
+   ],
+   "variables": [
+    {
+     "name": "_balances",
+     "type": "mapping(address => uint256)"
+    },
+    {
+     "name": "_allowances",
+     "type": "mapping(address => mapping(address => uint256))"
+    },
+    {
+     "name": "_totalSupply",
+     "type": "uint256"
+    },
+    {
+     "name": "_decimals",
+     "type": "uint8"
+    }
+   ],
+   "views": [
+    "decimals() returns uint8",
+    "totalSupply() returns uint256",
+    "balanceOf(address account) returns uint256",
+    "allowance(address owner, address spender) returns uint256"
+   ]
+  },
+  "calls": [
+   {
+    "purpose": "select",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 61803cbe0825f025d795ce42f40390d6fcb58e59f0fe8926f69e18c0137109b7, 58809 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"selected\": [\n    {\n      \"id\": \"kb419\",\n      \"reason\": \"The core ERC20 conservation invariant - sum of all user balances equals totalSupply(). Directly applicable to this token's _balances/_totalSupply accounting; would also flag that _totalSupply is never minted/burned here.\"\n    },\n    {\n      \"id\": \"kb559\",\n      \"reason\": \"Invariant totalSupply() >= balanceOf(user) with preserved blocks over transfer/transferFrom, i.e. exactly this contract's state-changing entry points. A standard per-user dominance property every ERC20 should satisfy.\"\n    },\n    {\n      \"id\": \"kb461\",\n      \"reason\": \"Integrity of the exact balance delta after a state-changing operation. Adapting to this token: after transfer/transferFrom, sender's balance must decrease by exactly amount and recipient's increase by exactly amount - fundamental correctness of _transfer.\"\n    },\n    {\n      \"id\": \"kb493\",\n      \"reason\": \"Allowance integrity after an approval-consuming operation: adapting permitIntegrity, after transferFrom the caller's allowance(sender,msg.sender) must equal previous allowance minus amount (and after approve, equal amount). This is exactly the check the buggy transferFrom fails, since it writes allowance(sender,msg.sender) = allowance(sender,recipient)-amount.\"\n    },\n    {\n      \"id\": \"kb545\",\n      \"reason\": \"Idea that a sensitive value may only decline via designated methods: allowances in this token should only decrease via decreaseAllowance or a transferFrom actually spending the caller's allowance. Would expose the missing allowance check/spend-allowance logic in transferFrom.\"\n    },\n    {\n      \"id\": \"kb487\",\n      \"reason\": \"Isolation property: an operation on one user must not change balances (or allowance slots) of unrelated addresses. Adapted to transfer/transferFrom/approve, it verifies no third-party storage is touched, complementing the exact-delta integrity rule.\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 13759,
+    "record": {
+     "purpose": "select",
+     "call": 1,
+     "seed": 0,
+     "model": "glm-5.3-flash",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "de0d94a701f575572157509591b4aa09bf139a936820471f645e1169b4499bd0",
+     "started_utc": "2026-12-04T16:50:05Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T16:50:05Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 19.646
+      }
+     ],
+     "wall_s": 19.646,
+     "server_model": "glm-5.3-flash",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 13079,
+      "output_tokens": 3595,
+      "total_duration_s": 19.4332,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 1931,
+     "thinking_chars": 13759,
+     "content_sha256": "aecdca6e743f4958388734e78af46ded777a72d7c9a6b948b29198535a5016b6",
+     "outcome": "ok"
+    }
+   },
+   {
+    "purpose": "propose",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 3bf4df65a610662be1973f2f9115e45e043f1e564e3bbca74ae5e7dad12bfade, 15068 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "{\"properties\": [\n  {\"title\": \"An allowance that another user (the deployer) granted to the attacker can never exceed that user's token balance\", \"family\": \"account_isolation\", \"kind\": \"invariant\", \"invariant\": \"post.allowance(deployer, caller) <= post.balanceOf(deployer)\"},\n  {\"title\": \"Since the contract has no mint path, no sequence of calls may raise the total supply above zero\", \"family\": \"asset_conservation\", \"kind\": \"invariant\", \"invariant\": \"post.totalSupply() == 0\"},\n  {\"title\": \"A successful transfer must debit the caller by exactly the amount and credit the recipient by exactly the amount, with self-transfers leaving the balance unchanged\", \"family\": \"accounting\", \"kind\": \"function\", \"function\": \"transfer(address,uint256)\", \"require\": \"pre.balanceOf(caller) >= arg.amount\", \"ensure\": \"(!(arg.recipient == caller) || (post.balanceOf(caller) == pre.balanceOf(caller))) && (!(arg.recipient != caller) || (post.balanceOf(caller) == pre.balanceOf(caller) - arg.amount)) && (!(arg.recipient != caller) || (post.balanceOf(arg.recipient) == pre.balanceOf(arg.recipient) + arg.amount))\"},\n  {\"title\": \"A successful approve must set the attacker's allowance for the chosen spender exactly to the requested amount\", \"family\": \"accounting\", \"kind\": \"function\", \"function\": \"approve(address,uint256)\", \"require\": \"true\", \"ensure\": \"post.allowance(caller, arg.spender) == arg.amount\"},\n  {\"title\": \"increaseAllowance must raise the attacker's allowance for the spender by exactly the added value\", \"family\": \"accounting\", \"kind\": \"function\", \"function\": \"increaseAllowance(address,uint256)\", \"require\": \"true\", \"ensure\": \"post.allowance(caller, arg.spender) == pre.allowance(caller, arg.spender) + arg.addedValue\"},\n  {\"title\": \"decreaseAllowance must lower the attacker's allowance for the spender by exactly the subtracted value when the current allowance covers it\", \"family\": \"accounting\", \"kind\": \"function\", \"function\": \"decreaseAllowance(address,uint256)\", \"require\": \"pre.allowance(caller, arg.spender) >= arg.subtractedValue\", \"ensure\": \"post.allowance(caller, arg.spender) == pre.allowance(caller, arg.spender) - arg.subtractedValue\"},\n  {\"title\": \"transferFrom must not move any tokens when the caller's own allowance from the token owner is below the amount, since spending another user's tokens is only authorized by that allowance\", \"family\": \"authorization\", \"kind\": \"function\", \"function\": \"transferFrom(address,address,uint256)\", \"require\": \"pre.balanceOf(arg.sender) >= arg.amount && pre.allowance(arg.sender, caller) < arg.amount\", \"ensure\": \"post.balanceOf(arg.sender) == pre.balanceOf(arg.sender) && post.balanceOf(arg.recipient) == pre.balanceOf(arg.recipient) && post.balanceOf(caller) == pre.balanceOf(caller) && post.allowance(arg.sender, caller) == pre.allowance(arg.sender, caller)\"},\n  {\"title\": \"An authorized transferFrom must move exactly the amount from sender to recipient and decrement the caller's own allowance from the sender by exactly the amount\", \"family\": \"accounting\", \"kind\": \"function\", \"function\": \"transferFrom(address,address,uint256)\", \"require\": \"pre.balanceOf(arg.sender) >= arg.amount && pre.allowance(arg.sender, caller) >= arg.amount\", \"ensure\": \"((arg.sender == arg.recipient) || (post.balanceOf(arg.sender) == pre.balanceOf(arg.sender) - arg.amount)) && ((arg.sender == arg.recipient) || (post.balanceOf(arg.recipient) == pre.balanceOf(arg.recipient) + arg.amount)) && (!(arg.sender == arg.recipient) || (post.balanceOf(arg.sender) == pre.balanceOf(arg.sender))) && (post.allowance(arg.sender, caller) == pre.allowance(arg.sender, caller) - arg.amount)\"},\n  {\"title\": \"A zero-amount transferFrom must leave all allowances untouched, in particular it must not copy the sender-to-recipient allowance into the caller's allowance entry\", \"family\": \"account_isolation\", \"kind\": \"function\", \"function\": \"transferFrom(address,address,uint256)\", \"require\": \"arg.amount == 0\", \"ensure\": \"(post.allowance(arg.sender, caller) == pre.allowance(arg.sender, caller)) && ((arg.recipient == caller) || (post.allowance(arg.sender, arg.recipient) == pre.allowance(arg.sender, arg.recipient)))\"},\n  {\"title\": \"decreaseAllowance with a subtracted value larger than the current allowance must not take effect and must never wrap the allowance around\", \"family\": \"arithmetic\", \"kind\": \"function\", \"function\": \"decreaseAllowance(address,uint256)\", \"require\": \"pre.allowance(caller, arg.spender) < arg.subtractedValue\", \"ensure\": \"post.allowance(caller, arg.spender) == pre.allowance(caller, arg.spender)\"},\n  {\"title\": \"The attacker must not be able to relay the deployer's tokens to any recipient without an allowance from the deployer\", \"family\": \"asset_outflow\", \"kind\": \"function\", \"function\": \"transferFrom(address,address,uint256)\", \"require\": \"pre.balanceOf(deployer) >= arg.amount && pre.allowance(deployer, caller) < arg.amount\", \"ensure\": \"post.balanceOf(deployer) == pre.balanceOf(deployer) && post.balanceOf(arg.recipient) == pre.balanceOf(arg.recipient) && post.balanceOf(caller) == pre.balanceOf(caller)\"},\n  {\"title\": \"No entry point may change the total supply\", \"family\": \"asset_conservation\", \"kind\": \"transition\", \"require\": \"true\", \"ensure\": \"post.totalSupply() == pre.totalSupply()\"},\n  {\"title\": \"An attacker's calls must never increase the allowance the deployer granted to the attacker\", \"family\": \"account_isolation\", \"kind\": \"transition\", \"require\": \"true\", \"ensure\": \"post.allowance(deployer, caller) <= pre.allowance(deployer, caller)\"}\n]}",
+    "thinking_chars": 195802,
+    "record": {
+     "purpose": "propose",
+     "call": 2,
+     "seed": 1,
+     "model": "glm-5.3-flash",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 1
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "423fe100dc3c59cf5ee5e59408c658cc5b18329a29e89404f48367dd2d3a6254",
+     "started_utc": "2026-12-04T16:50:24Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T16:50:24Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 262.405
+      }
+     ],
+     "wall_s": 262.405,
+     "server_model": "glm-5.3-flash",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 3389,
+      "output_tokens": 46061,
+      "total_duration_s": 262.0565,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 5505,
+     "thinking_chars": 195802,
+     "content_sha256": "5508b5583c101b24db344aae5c125297bd0466fba150eacc912820a889c02617",
+     "outcome": "ok"
+    },
+    "round": 0,
+    "accepted": 13,
+    "errors": []
+   }
+  ],
+  "accepted": [
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.0",
+    "title": "An allowance that another user (the deployer) granted to the attacker can never exceed that user's token balance",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "VulnerableERC20",
+     "functions": [
+      "approve(address,uint256)",
+      "decreaseAllowance(address,uint256)",
+      "increaseAllowance(address,uint256)",
+      "transfer(address,uint256)",
+      "transferFrom(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "post.allowance(deployer, caller) <= post.balanceOf(deployer)",
+     "observes": [
+      "_allowances",
+      "_balances"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "account_isolation",
+      "raw": {
+       "title": "An allowance that another user (the deployer) granted to the attacker can never exceed that user's token balance",
+       "family": "account_isolation",
+       "kind": "invariant",
+       "invariant": "post.allowance(deployer, caller) <= post.balanceOf(deployer)"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (name=AegisNS, symbol=AegisNS); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [],
+    "deployment": {
+     "constructor_args": [
+      "AegisNS",
+      "AegisNS"
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.1",
+    "title": "Since the contract has no mint path, no sequence of calls may raise the total supply above zero",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "VulnerableERC20",
+     "functions": [
+      "approve(address,uint256)",
+      "decreaseAllowance(address,uint256)",
+      "increaseAllowance(address,uint256)",
+      "transfer(address,uint256)",
+      "transferFrom(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "post.totalSupply() == 0",
+     "observes": [
+      "_totalSupply"
+     ],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "Since the contract has no mint path, no sequence of calls may raise the total supply above zero",
+       "family": "asset_conservation",
+       "kind": "invariant",
+       "invariant": "post.totalSupply() == 0"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (name=AegisNS, symbol=AegisNS); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [],
+    "deployment": {
+     "constructor_args": [
+      "AegisNS",
+      "AegisNS"
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.2",
+    "title": "A successful transfer must debit the caller by exactly the amount and credit the recipient by exactly the amount, with self-transfers leaving the balance unchanged",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableERC20",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "transfer(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "transfer(address,uint256)",
+     "require": "pre.balanceOf(caller) >= arg.amount",
+     "ensure": "(!(arg.recipient == caller) || (post.balanceOf(caller) == pre.balanceOf(caller))) && (!(arg.recipient != caller) || (post.balanceOf(caller) == pre.balanceOf(caller) - arg.amount)) && (!(arg.recipient != caller) || (post.balanceOf(arg.recipient) == pre.balanceOf(arg.recipient) + arg.amount))",
+     "observes": [
+      "_balances"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "A successful transfer must debit the caller by exactly the amount and credit the recipient by exactly the amount, with self-transfers leaving the balance unchanged",
+       "family": "accounting",
+       "kind": "function",
+       "function": "transfer(address,uint256)",
+       "require": "pre.balanceOf(caller) >= arg.amount",
+       "ensure": "(!(arg.recipient == caller) || (post.balanceOf(caller) == pre.balanceOf(caller))) && (!(arg.recipient != caller) || (post.balanceOf(caller) == pre.balanceOf(caller) - arg.amount)) && (!(arg.recipient != caller) || (post.balanceOf(arg.recipient) == pre.balanceOf(arg.recipient) + arg.amount))"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (name=AegisNS, symbol=AegisNS); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [
+     "transfer(address,uint256)"
+    ],
+    "deployment": {
+     "constructor_args": [
+      "AegisNS",
+      "AegisNS"
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.3",
+    "title": "A successful approve must set the attacker's allowance for the chosen spender exactly to the requested amount",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableERC20",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "approve(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "approve(address,uint256)",
+     "require": "true",
+     "ensure": "post.allowance(caller, arg.spender) == arg.amount",
+     "observes": [
+      "_allowances"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "A successful approve must set the attacker's allowance for the chosen spender exactly to the requested amount",
+       "family": "accounting",
+       "kind": "function",
+       "function": "approve(address,uint256)",
+       "require": "true",
+       "ensure": "post.allowance(caller, arg.spender) == arg.amount"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (name=AegisNS, symbol=AegisNS); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [
+     "approve(address,uint256)"
+    ],
+    "deployment": {
+     "constructor_args": [
+      "AegisNS",
+      "AegisNS"
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.4",
+    "title": "increaseAllowance must raise the attacker's allowance for the spender by exactly the added value",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableERC20",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "increaseAllowance(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "increaseAllowance(address,uint256)",
+     "require": "true",
+     "ensure": "post.allowance(caller, arg.spender) == pre.allowance(caller, arg.spender) + arg.addedValue",
+     "observes": [
+      "_allowances"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "increaseAllowance must raise the attacker's allowance for the spender by exactly the added value",
+       "family": "accounting",
+       "kind": "function",
+       "function": "increaseAllowance(address,uint256)",
+       "require": "true",
+       "ensure": "post.allowance(caller, arg.spender) == pre.allowance(caller, arg.spender) + arg.addedValue"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (name=AegisNS, symbol=AegisNS); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [
+     "increaseAllowance(address,uint256)"
+    ],
+    "deployment": {
+     "constructor_args": [
+      "AegisNS",
+      "AegisNS"
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.5",
+    "title": "decreaseAllowance must lower the attacker's allowance for the spender by exactly the subtracted value when the current allowance covers it",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableERC20",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "decreaseAllowance(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "decreaseAllowance(address,uint256)",
+     "require": "pre.allowance(caller, arg.spender) >= arg.subtractedValue",
+     "ensure": "post.allowance(caller, arg.spender) == pre.allowance(caller, arg.spender) - arg.subtractedValue",
+     "observes": [
+      "_allowances"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "decreaseAllowance must lower the attacker's allowance for the spender by exactly the subtracted value when the current allowance covers it",
+       "family": "accounting",
+       "kind": "function",
+       "function": "decreaseAllowance(address,uint256)",
+       "require": "pre.allowance(caller, arg.spender) >= arg.subtractedValue",
+       "ensure": "post.allowance(caller, arg.spender) == pre.allowance(caller, arg.spender) - arg.subtractedValue"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (name=AegisNS, symbol=AegisNS); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [
+     "decreaseAllowance(address,uint256)"
+    ],
+    "deployment": {
+     "constructor_args": [
+      "AegisNS",
+      "AegisNS"
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.6",
+    "title": "transferFrom must not move any tokens when the caller's own allowance from the token owner is below the amount, since spending another user's tokens is only authorized by that allowance",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableERC20",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "transferFrom(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "transferFrom(address,address,uint256)",
+     "require": "pre.balanceOf(arg.sender) >= arg.amount && pre.allowance(arg.sender, caller) < arg.amount",
+     "ensure": "post.balanceOf(arg.sender) == pre.balanceOf(arg.sender) && post.balanceOf(arg.recipient) == pre.balanceOf(arg.recipient) && post.balanceOf(caller) == pre.balanceOf(caller) && post.allowance(arg.sender, caller) == pre.allowance(arg.sender, caller)",
+     "observes": [
+      "_allowances",
+      "_balances"
+     ],
+     "declared_family": "authorization"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "authorization",
+      "raw": {
+       "title": "transferFrom must not move any tokens when the caller's own allowance from the token owner is below the amount, since spending another user's tokens is only authorized by that allowance",
+       "family": "authorization",
+       "kind": "function",
+       "function": "transferFrom(address,address,uint256)",
+       "require": "pre.balanceOf(arg.sender) >= arg.amount && pre.allowance(arg.sender, caller) < arg.amount",
+       "ensure": "post.balanceOf(arg.sender) == pre.balanceOf(arg.sender) && post.balanceOf(arg.recipient) == pre.balanceOf(arg.recipient) && post.balanceOf(caller) == pre.balanceOf(caller) && post.allowance(arg.sender, caller) == pre.allowance(arg.sender, caller)"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (name=AegisNS, symbol=AegisNS); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "deployment": {
+     "constructor_args": [
+      "AegisNS",
+      "AegisNS"
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.7",
+    "title": "An authorized transferFrom must move exactly the amount from sender to recipient and decrement the caller's own allowance from the sender by exactly the amount",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableERC20",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "transferFrom(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "transferFrom(address,address,uint256)",
+     "require": "pre.balanceOf(arg.sender) >= arg.amount && pre.allowance(arg.sender, caller) >= arg.amount",
+     "ensure": "((arg.sender == arg.recipient) || (post.balanceOf(arg.sender) == pre.balanceOf(arg.sender) - arg.amount)) && ((arg.sender == arg.recipient) || (post.balanceOf(arg.recipient) == pre.balanceOf(arg.recipient) + arg.amount)) && (!(arg.sender == arg.recipient) || (post.balanceOf(arg.sender) == pre.balanceOf(arg.sender))) && (post.allowance(arg.sender, caller) == pre.allowance(arg.sender, caller) - arg.amount)",
+     "observes": [
+      "_allowances",
+      "_balances"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "An authorized transferFrom must move exactly the amount from sender to recipient and decrement the caller's own allowance from the sender by exactly the amount",
+       "family": "accounting",
+       "kind": "function",
+       "function": "transferFrom(address,address,uint256)",
+       "require": "pre.balanceOf(arg.sender) >= arg.amount && pre.allowance(arg.sender, caller) >= arg.amount",
+       "ensure": "((arg.sender == arg.recipient) || (post.balanceOf(arg.sender) == pre.balanceOf(arg.sender) - arg.amount)) && ((arg.sender == arg.recipient) || (post.balanceOf(arg.recipient) == pre.balanceOf(arg.recipient) + arg.amount)) && (!(arg.sender == arg.recipient) || (post.balanceOf(arg.sender) == pre.balanceOf(arg.sender))) && (post.allowance(arg.sender, caller) == pre.allowance(arg.sender, caller) - arg.amount)"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (name=AegisNS, symbol=AegisNS); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "deployment": {
+     "constructor_args": [
+      "AegisNS",
+      "AegisNS"
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.8",
+    "title": "A zero-amount transferFrom must leave all allowances untouched, in particular it must not copy the sender-to-recipient allowance into the caller's allowance entry",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableERC20",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "transferFrom(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "transferFrom(address,address,uint256)",
+     "require": "arg.amount == 0",
+     "ensure": "(post.allowance(arg.sender, caller) == pre.allowance(arg.sender, caller)) && ((arg.recipient == caller) || (post.allowance(arg.sender, arg.recipient) == pre.allowance(arg.sender, arg.recipient)))",
+     "observes": [
+      "_allowances"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "account_isolation",
+      "raw": {
+       "title": "A zero-amount transferFrom must leave all allowances untouched, in particular it must not copy the sender-to-recipient allowance into the caller's allowance entry",
+       "family": "account_isolation",
+       "kind": "function",
+       "function": "transferFrom(address,address,uint256)",
+       "require": "arg.amount == 0",
+       "ensure": "(post.allowance(arg.sender, caller) == pre.allowance(arg.sender, caller)) && ((arg.recipient == caller) || (post.allowance(arg.sender, arg.recipient) == pre.allowance(arg.sender, arg.recipient)))"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (name=AegisNS, symbol=AegisNS); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "deployment": {
+     "constructor_args": [
+      "AegisNS",
+      "AegisNS"
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.9",
+    "title": "decreaseAllowance with a subtracted value larger than the current allowance must not take effect and must never wrap the allowance around",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableERC20",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "decreaseAllowance(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "decreaseAllowance(address,uint256)",
+     "require": "pre.allowance(caller, arg.spender) < arg.subtractedValue",
+     "ensure": "post.allowance(caller, arg.spender) == pre.allowance(caller, arg.spender)",
+     "observes": [
+      "_allowances"
+     ],
+     "declared_family": "arithmetic"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "arithmetic",
+      "raw": {
+       "title": "decreaseAllowance with a subtracted value larger than the current allowance must not take effect and must never wrap the allowance around",
+       "family": "arithmetic",
+       "kind": "function",
+       "function": "decreaseAllowance(address,uint256)",
+       "require": "pre.allowance(caller, arg.spender) < arg.subtractedValue",
+       "ensure": "post.allowance(caller, arg.spender) == pre.allowance(caller, arg.spender)"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (name=AegisNS, symbol=AegisNS); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [
+     "decreaseAllowance(address,uint256)"
+    ],
+    "deployment": {
+     "constructor_args": [
+      "AegisNS",
+      "AegisNS"
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.10",
+    "title": "The attacker must not be able to relay the deployer's tokens to any recipient without an allowance from the deployer",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "VulnerableERC20",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "transferFrom(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "transferFrom(address,address,uint256)",
+     "require": "pre.balanceOf(deployer) >= arg.amount && pre.allowance(deployer, caller) < arg.amount",
+     "ensure": "post.balanceOf(deployer) == pre.balanceOf(deployer) && post.balanceOf(arg.recipient) == pre.balanceOf(arg.recipient) && post.balanceOf(caller) == pre.balanceOf(caller)",
+     "observes": [
+      "_allowances",
+      "_balances"
+     ],
+     "declared_family": "asset_outflow"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_outflow",
+      "raw": {
+       "title": "The attacker must not be able to relay the deployer's tokens to any recipient without an allowance from the deployer",
+       "family": "asset_outflow",
+       "kind": "function",
+       "function": "transferFrom(address,address,uint256)",
+       "require": "pre.balanceOf(deployer) >= arg.amount && pre.allowance(deployer, caller) < arg.amount",
+       "ensure": "post.balanceOf(deployer) == pre.balanceOf(deployer) && post.balanceOf(arg.recipient) == pre.balanceOf(arg.recipient) && post.balanceOf(caller) == pre.balanceOf(caller)"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (name=AegisNS, symbol=AegisNS); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [
+     "transferFrom(address,address,uint256)"
+    ],
+    "deployment": {
+     "constructor_args": [
+      "AegisNS",
+      "AegisNS"
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.11",
+    "title": "No entry point may change the total supply",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "VulnerableERC20",
+     "functions": [
+      "approve(address,uint256)",
+      "decreaseAllowance(address,uint256)",
+      "increaseAllowance(address,uint256)",
+      "transfer(address,uint256)",
+      "transferFrom(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.totalSupply() == pre.totalSupply()",
+     "observes": [
+      "_totalSupply"
+     ],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "No entry point may change the total supply",
+       "family": "asset_conservation",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.totalSupply() == pre.totalSupply()"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (name=AegisNS, symbol=AegisNS); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [],
+    "deployment": {
+     "constructor_args": [
+      "AegisNS",
+      "AegisNS"
+     ]
+    }
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.12",
+    "title": "An attacker's calls must never increase the allowance the deployer granted to the attacker",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "VulnerableERC20",
+     "functions": [
+      "approve(address,uint256)",
+      "decreaseAllowance(address,uint256)",
+      "increaseAllowance(address,uint256)",
+      "transfer(address,uint256)",
+      "transferFrom(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.allowance(deployer, caller) <= pre.allowance(deployer, caller)",
+     "observes": [
+      "_allowances"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "account_isolation",
+      "raw": {
+       "title": "An attacker's calls must never increase the allowance the deployer granted to the attacker",
+       "family": "account_isolation",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.allowance(deployer, caller) <= pre.allowance(deployer, caller)"
+      },
+      "deployment": "deployment: constructor arguments synthesized from their types (name=AegisNS, symbol=AegisNS); a typical configuration, not the production one",
+      "round": 0
+     }
+    },
+    "_functions": [],
+    "deployment": {
+     "constructor_args": [
+      "AegisNS",
+      "AegisNS"
+     ]
+    }
+   }
+  ],
+  "rejected": [],
+  "duplicates": 0,
+  "limits": {
+   "max_calls": 11,
+   "max_repairs": 9,
+   "model_wall_s": 2400.0,
+   "max_properties": 16,
+   "max_source_chars": 120000,
+   "shortlist": 40,
+   "max_examples": 6,
+   "shortlist_rule_chars": 1200,
+   "example_rule_chars": 4000,
+   "invariant_depth": 3,
+   "transition_depth": 2
+  },
+  "retrieval": {
+   "query_words": [
+    "account",
+    "added",
+    "allowance",
+    "allowances",
+    "amount",
+    "approve",
+    "balance",
+    "balances",
+    "decimals",
+    "decrease",
+    "erc",
+    "increase",
+    "name",
+    "owner",
+    "recipient",
+    "spender",
+    "subtracted",
+    "supply",
+    "symbol",
+    "total",
+    "transfer",
+    "vulnerable"
+   ],
+   "shortlist": [
+    {
+     "id": "kb518",
+     "name": "getClaimableRewards_stable_after_atoken_transferFrom",
+     "score": 37.3819
+    },
+    {
+     "id": "kb525",
+     "name": "getClaimableRewards_stable_after_atoken_transferFrom_1",
+     "score": 30.0893
+    },
+    {
+     "id": "kb527",
+     "name": "getClaimableRewards_stable_after_withdraw",
+     "score": 29.5657
+    },
+    {
+     "id": "kb536",
+     "name": "totalClaimableRewards_stable_SANITY",
+     "score": 28.3456
+    },
+    {
+     "id": "kb419",
+     "name": "inv_sumAllBalance_eq_totalSupply__underline",
+     "score": 26.5929
+    },
+    {
+     "id": "kb526",
+     "name": "getClaimableRewards_stable_after_metaWithdraw",
+     "score": 25.5224
+    },
+    {
+     "id": "kb539",
+     "name": "totalClaimableRewards_stable_after_initialized",
+     "score": 25.4598
+    },
+    {
+     "id": "kb535",
+     "name": "totalClaimableRewards_stable_after_initialized",
+     "score": 24.2974
+    },
+    {
+     "id": "kb519",
+     "name": "totalClaimableRewards_stable",
+     "score": 23.6403
+    },
+    {
+     "id": "kb417",
+     "name": "positiveSupply_imply_positiveAssets_other",
+     "score": 23.5932
+    },
+    {
+     "id": "kb418",
+     "name": "lastVaultBalance_LEQ_ATokenBalThis",
+     "score": 23.2354
+    },
+    {
+     "id": "kb493",
+     "name": "permitIntegrity",
+     "score": 23.0461
+    },
+    {
+     "id": "kb540",
+     "name": "totalClaimableRewards_stable_SANITY",
+     "score": 22.7744
+    },
+    {
+     "id": "kb545",
+     "name": "rewardsTotalDeclinesOnlyByClaim",
+     "score": 22.1186
+    },
+    {
+     "id": "kb534",
+     "name": "getClaimableRewards_stable",
+     "score": 22.0535
+    },
+    {
+     "id": "kb520",
+     "name": "getClaimableRewards_stable",
+     "score": 21.9069
+    },
+    {
+     "id": "kb464",
+     "name": "mintNoChangeToOther",
+     "score": 21.0487
+    },
+    {
+     "id": "kb538",
+     "name": "getClaimableRewards_stable_SANITY",
+     "score": 20.9781
+    },
+    {
+     "id": "kb533",
+     "name": "getClaimableRewards_stable_after_refreshRewardTokens",
+     "score": 20.881
+    },
+    {
+     "id": "kb441",
+     "name": "additiveMint",
+     "score": 20.8648
+    },
+    {
+     "id": "kb531",
+     "name": "getClaimableRewards_stable_after_deposit",
+     "score": 20.7118
+    },
+    {
+     "id": "kb235",
+     "name": "mintBatchCorrectWork",
+     "score": 20.1154
+    },
+    {
+     "id": "kb542",
+     "name": "getClaimableRewards_stable_SANITY",
+     "score": 20.0053
+    },
+    {
+     "id": "kb115",
+     "name": "mintDoesNotDecreaseBalance",
+     "score": 19.5968
+    },
+    {
+     "id": "kb442",
+     "name": "mintNoChangeToOther",
+     "score": 19.5808
+    },
+    {
+     "id": "kb497",
+     "name": "additiveMint",
+     "score": 19.4689
+    },
+    {
+     "id": "kb495",
+     "name": "additiveMint",
+     "score": 19.4277
+    },
+    {
+     "id": "kb129",
+     "name": "zeroMintDoesNotIncreaseBalance",
+     "score": 19.4182
+    },
+    {
+     "id": "kb559",
+     "name": "totalSupplyGreaterThanUserBalance",
+     "score": 19.3367
+    },
+    {
+     "id": "kb126",
+     "name": "zeroMintDoesNotIncreaseBalance",
+     "score": 19.3306
+    },
+    {
+     "id": "kb558",
+     "name": "cooldownAmountNotGreaterThanBalance",
+     "score": 18.5971
+    },
+    {
+     "id": "kb487",
+     "name": "mintNoChangeToOther",
+     "score": 18.5354
+    },
+    {
+     "id": "kb323",
+     "name": "userAccumulatedDebtInterestWontDecrease",
+     "score": 17.6727
+    },
+    {
+     "id": "kb461",
+     "name": "integrityMint",
+     "score": 17.6479
+    },
+    {
+     "id": "kb502",
+     "name": "integrityMint",
+     "score": 17.586
+    },
+    {
+     "id": "kb514",
+     "name": "additiveMint",
+     "score": 17.4668
+    },
+    {
+     "id": "kb462",
+     "name": "additiveMint",
+     "score": 17.427
+    },
+    {
+     "id": "kb494",
+     "name": "integrityMint",
+     "score": 17.4232
+    },
+    {
+     "id": "kb496",
+     "name": "integrityMint",
+     "score": 17.4116
+    },
+    {
+     "id": "kb508",
+     "name": "integirtyBalanceOfTotalSupplyOnMint",
+     "score": 17.2223
+    }
+   ],
+   "selected": [
+    {
+     "id": "kb419",
+     "reason": "The core ERC20 conservation invariant - sum of all user balances equals totalSupply(). Directly applicable to this token's _balances/_totalSupply accounting; would also flag that _totalSupply is never minted/burned here."
+    },
+    {
+     "id": "kb559",
+     "reason": "Invariant totalSupply() >= balanceOf(user) with preserved blocks over transfer/transferFrom, i.e. exactly this contract's state-changing entry points. A standard per-user dominance property every ERC20 should satisfy."
+    },
+    {
+     "id": "kb461",
+     "reason": "Integrity of the exact balance delta after a state-changing operation. Adapting to this token: after transfer/transferFrom, sender's balance must decrease by exactly amount and recipient's increase by exactly amount - fundamental correctness of _transfer."
+    },
+    {
+     "id": "kb493",
+     "reason": "Allowance integrity after an approval-consuming operation: adapting permitIntegrity, after transferFrom the caller's allowance(sender,msg.sender) must equal previous allowance minus amount (and after approve, equal amount). This is exactly the check the buggy transferFrom fails, since it writes allo"
+    },
+    {
+     "id": "kb545",
+     "reason": "Idea that a sensitive value may only decline via designated methods: allowances in this token should only decrease via decreaseAllowance or a transferFrom actually spending the caller's allowance. Would expose the missing allowance check/spend-allowance logic in transferFrom."
+    },
+    {
+     "id": "kb487",
+     "reason": "Isolation property: an operation on one user must not change balances (or allowance slots) of unrelated addresses. Adapted to transfer/transferFrom/approve, it verifies no third-party storage is touched, complementing the exact-delta integrity rule."
+    }
+   ],
+   "source": "model"
+  },
+  "properties": 13,
+  "budget": {
+   "max_calls": 11,
+   "calls": 2,
+   "budget_s": 2400.0,
+   "started_utc": "2026-12-04T16:50:05Z",
+   "elapsed_s": 282.066,
+   "remaining_s": 2117.934,
+   "expired": false,
+   "events": []
+  }
+ },
+ "status": "ok",
+ "child_wall_s": 282.85,
+ "child_peak_rss_kb": 77932,
+ "usage": {
+  "wall_s": 283.39,
+  "cpu_s": 0.91,
+  "max_rss_kb": 77932,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T16:54:47Z"
+}

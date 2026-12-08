@@ -1,0 +1,43 @@
+{
+  "schema": "patchwarden.property/1",
+  "id": "req-owner-transfer-only-by-owner",
+  "title": "ownership can only be transferred by the current owner (any sequence of <= 2 transactions)",
+  "kind": "access_control",
+  "template": "authority_integrity",
+  "target": {
+    "contract": "*",
+    "functions": [
+      "*"
+    ]
+  },
+  "params": {
+    "variable": "owner"
+  },
+  "assumptions": {
+    "attacker_model": "eoa",
+    "caller_unauthorized": true,
+    "authorization_from_analysis": true,
+    "callers": "single"
+  },
+  "bounds": {
+    "sequence_depth": 2,
+    "loop": 3
+  },
+  "evidence": {
+    "source": "user",
+    "requirement_basis": "user_specified",
+    "reference": "examples/local/DepositClaimVault.sol header: 'Intended design (the security requirement): ownership can only be transferred by the current owner.'",
+    "justification": "Operator-specified security requirement for the vault, stated independently of the code's behaviour.",
+    "validation": {
+      "status": "independently_established",
+      "evidence": [
+        {
+          "kind": "design_document",
+          "reference": "examples/local/examples.json -> deposit-claim-vault.intended_requirement; examples/local/DepositClaimVault.sol header 'Intended design'",
+          "statement": "Ownership can only be transferred by the current owner.",
+          "reviewer": "patchwarden fixture author"
+        }
+      ]
+    }
+  }
+}

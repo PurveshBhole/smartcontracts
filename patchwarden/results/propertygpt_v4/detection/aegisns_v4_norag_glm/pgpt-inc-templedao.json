@@ -1,0 +1,650 @@
+{
+ "schema": "aegisns.propertygpt_v4_run/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4_norag_glm",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-templedao",
+ "code_deviations": [
+  "V4-D2"
+ ],
+ "inputs_given": {
+  "blind_id": "in-11c19f476b7a",
+  "files": [
+   [
+    "Target.sol",
+    "cf02ec9688f12b53ff907e38717aea1701abc54288fb3357448900575b56e34e"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "SimpleStakeMigration"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T19:14:59Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-04T19:19:28Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "in-11c19f476b7a",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/pgpt_mat/in-11c19f476b7a",
+  "findings": [
+   {
+    "id": "llm4.pgpt-inc-templedao.0ae42b47.2",
+    "family": "account_isolation",
+    "template": "llm4_transition",
+    "requirement": "Attacker transactions must never increase another account's recorded old balance (checked for the deployer)",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "simulateOldStake(address,uint256)"
+    ],
+    "observed": [
+     "oldBalances"
+    ],
+    "sites": [
+     {
+      "line": 18,
+      "function": "simulateOldStake(address,uint256)",
+      "step_function": "simulateOldStake(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "oldBalances[staker] += amount",
+      "variable": "oldBalances"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "simulateOldStake(address,uint256)",
+       "caller": "0x0000000000000000000000000000000000010000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_transition"
+   },
+   {
+    "id": "llm4.pgpt-inc-templedao.3a889204.0",
+    "family": "authorization",
+    "template": "llm4_function",
+    "requirement": "Recording an old-stake balance is a privileged action, so a successful simulateOldStake call by the attacker must leave every balance record unchanged",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "simulateOldStake(address,uint256)"
+    ],
+    "observed": [
+     "balances",
+     "oldBalances"
+    ],
+    "sites": [
+     {
+      "line": 18,
+      "function": "simulateOldStake(address,uint256)",
+      "step_function": "simulateOldStake(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "oldBalances[staker] += amount",
+      "variable": "oldBalances"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "simulateOldStake(address,uint256)",
+       "caller": "0x00000000000000000000000000000000000d0000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_function"
+   },
+   {
+    "id": "llm4.pgpt-inc-templedao.a0c46d17.11",
+    "family": "asset_conservation",
+    "template": "llm4_transition",
+    "requirement": "The attacker's new balance may only grow by consuming an equal amount of the attacker's own recorded old balance",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "simulateOldStake(address,uint256)",
+     "migrateStake(address,uint256)"
+    ],
+    "observed": [
+     "balances",
+     "oldBalances"
+    ],
+    "sites": [
+     {
+      "line": 18,
+      "function": "simulateOldStake(address,uint256)",
+      "step_function": "simulateOldStake(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "oldBalances[staker] += amount",
+      "variable": "oldBalances"
+     },
+     {
+      "line": 12,
+      "function": "migrateStake(address,uint256)",
+      "step_function": "migrateStake(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "oldBalances[oldStaking] -= amount",
+      "variable": "oldBalances"
+     },
+     {
+      "line": 14,
+      "function": "migrateStake(address,uint256)",
+      "step_function": "migrateStake(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[msg.sender] += amount",
+      "variable": "balances"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "simulateOldStake(address,uint256)",
+       "caller": "0x0000000000000000000001000000000000000000"
+      },
+      {
+       "function": "migrateStake(address,uint256)",
+       "caller": "0x0000000000000000000001000000000000000000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_transition"
+   },
+   {
+    "id": "llm4.pgpt-inc-templedao.dd5356c7.1",
+    "family": "authorization",
+    "template": "llm4_transition",
+    "requirement": "Attacker transactions must never increase the attacker's own recorded old balance",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "simulateOldStake(address,uint256)"
+    ],
+    "observed": [
+     "oldBalances"
+    ],
+    "sites": [
+     {
+      "line": 18,
+      "function": "simulateOldStake(address,uint256)",
+      "step_function": "simulateOldStake(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "oldBalances[staker] += amount",
+      "variable": "oldBalances"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "simulateOldStake(address,uint256)",
+       "caller": "0x0000000000000000000000000000000000010000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_transition"
+   },
+   {
+    "id": "llm4.pgpt-inc-templedao.3bc4d6e7.3",
+    "family": "account_isolation",
+    "template": "llm4_function",
+    "requirement": "Migrating a stake recorded under a different account must not credit the caller's new balance",
+    "claim": "finding",
+    "confirmed": true,
+    "applicability": "applicable",
+    "functions": [
+     "simulateOldStake(address,uint256)",
+     "migrateStake(address,uint256)"
+    ],
+    "observed": [
+     "balances"
+    ],
+    "sites": [
+     {
+      "line": 18,
+      "function": "simulateOldStake(address,uint256)",
+      "step_function": "simulateOldStake(address,uint256)",
+      "role": "enabling",
+      "kind": "write",
+      "expression": "oldBalances[staker] += amount",
+      "variable": "oldBalances"
+     },
+     {
+      "line": 14,
+      "function": "migrateStake(address,uint256)",
+      "step_function": "migrateStake(address,uint256)",
+      "role": "direct",
+      "kind": "write",
+      "expression": "balances[msg.sender] += amount",
+      "variable": "balances"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unreviewed_user_property",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "simulateOldStake(address,uint256)",
+       "caller": "0x0000000000000000000000000000000000010000"
+      },
+      {
+       "function": "migrateStake(address,uint256)",
+       "caller": "0x0000000000000000000000000000000000010000"
+      }
+     ],
+     "verification": "VIOLATED"
+    },
+    "template_family": "llm4_function"
+   }
+  ],
+  "checks": [
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-templedao.b482b5d4.5",
+    "functions": [
+     "migrateStake(address,uint256)",
+     "simulateOldStake(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: migrateStake(address,uint256) -> migrateStake(address,uint256) -> migrateStake(address,uint256)"
+   },
+   {
+    "family": "account_isolation",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-templedao.0ae42b47.2",
+    "functions": [
+     "migrateStake(address,uint256)",
+     "simulateOldStake(address,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "authorization",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-templedao.3a889204.0",
+    "functions": [
+     "simulateOldStake(address,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "accounting",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-templedao.e45b7c49.4",
+    "functions": [
+     "migrateStake(address,uint256)",
+     "simulateOldStake(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: migrateStake(address,uint256) -> migrateStake(address,uint256) -> migrateStake(address,uint256)"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-templedao.a0c46d17.11",
+    "functions": [
+     "migrateStake(address,uint256)",
+     "simulateOldStake(address,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "arithmetic",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-templedao.9f0a2646.10",
+    "functions": [
+     "migrateStake(address,uint256)",
+     "simulateOldStake(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 2 sequence check(s) inconclusive: migrateStake(address,uint256) -> migrateStake(address,uint256) -> simulateOldStake(address,uint256), migrateStake(address,uint256) -> simulateOldStake(address,uint256) -> simulateOldStake(address,uint256)"
+   },
+   {
+    "family": "authorization",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-templedao.dd5356c7.1",
+    "functions": [
+     "simulateOldStake(address,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-templedao.dd8cbe9d.12",
+    "functions": [
+     "migrateStake(address,uint256)",
+     "simulateOldStake(address,uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "asset_outflow",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-templedao.8e0742e8.8",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "account_isolation",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-templedao.3bc4d6e7.3",
+    "functions": [
+     "migrateStake(address,uint256)",
+     "simulateOldStake(address,uint256)"
+    ],
+    "status": "violated",
+    "outcome": "violated_confirmed",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an unreviewed user-supplied property; review required"
+   },
+   {
+    "family": "arithmetic",
+    "template": "llm4_function",
+    "candidate_id": "llm4.pgpt-inc-templedao.579fb026.9",
+    "functions": [
+     "migrateStake(address,uint256)",
+     "simulateOldStake(address,uint256)"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 1 sequence check(s) inconclusive: migrateStake(address,uint256) -> migrateStake(address,uint256) -> migrateStake(address,uint256)"
+   },
+   {
+    "family": "account_isolation",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-templedao.ae9a7e89.6",
+    "functions": [
+     "migrateStake(address,uint256)",
+     "simulateOldStake(address,uint256)"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   },
+   {
+    "family": "asset_conservation",
+    "template": "llm4_transition",
+    "candidate_id": "llm4.pgpt-inc-templedao.e5fcab9d.7",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 267.41,
+   "error": null
+  },
+  "contract": "SimpleStakeMigration",
+  "applicability_rejections": [],
+  "discovery_path": "results/propertygpt_v4/detection/aegisns_v4_norag_glm/raw/pgpt-inc-templedao/discovery/discovery.json",
+  "process": {
+   "wall_s": 267.41,
+   "cpu_s": 604.6,
+   "max_rss_kb_children": 355500
+  }
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "SimpleStakeMigration",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 2,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-templedao.b482b5d4.5",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "A successful migration must debit exactly the amount from the specified old-stake record",
+    "functions": [
+     "migrateStake(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "migrateStake(address,uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-templedao.e45b7c49.4",
+    "template": "llm4_function",
+    "family": "model_proposed.accounting",
+    "title": "A self-migration must move exactly the amount from the caller's old balance to the caller's new balance",
+    "functions": [
+     "migrateStake(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "migrateStake(address,uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-templedao.9f0a2646.10",
+    "template": "llm4_function",
+    "family": "model_proposed.arithmetic",
+    "title": "Recording an old stake whose amount would overflow the old-balance record must not succeed",
+    "functions": [
+     "simulateOldStake(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "simulateOldStake(address,uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-templedao.dd8cbe9d.12",
+    "template": "llm4_transition",
+    "family": "model_proposed.asset_conservation",
+    "title": "The deployer's new balance may only grow by consuming an equal amount of the deployer's own recorded old balance",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "migrateStake(address,uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "simulateOldStake(address,uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-templedao.8e0742e8.8",
+    "template": "llm4_transition",
+    "family": "model_proposed.asset_outflow",
+    "title": "The attacker must never receive ether from the contract",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-templedao.579fb026.9",
+    "template": "llm4_function",
+    "family": "model_proposed.arithmetic",
+    "title": "A migration whose amount would overflow the caller's new balance must not succeed",
+    "functions": [
+     "migrateStake(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "migrateStake(address,uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-templedao.ae9a7e89.6",
+    "template": "llm4_transition",
+    "family": "model_proposed.account_isolation",
+    "title": "Attacker transactions must never reduce the migrated (new) balance of any account",
+    "functions": [],
+    "checks": [
+     {
+      "sequence": [
+       "migrateStake(address,uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "PROVED_BOUNDED",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "llm4.pgpt-inc-templedao.e5fcab9d.7",
+    "template": "llm4_transition",
+    "family": "model_proposed.asset_conservation",
+    "title": "The contract's ether balance must never change through attacker transactions since the entry points are non-payable",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 27.22
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/propertygpt_v4/detection/aegisns_v4_norag_glm/raw/pgpt-inc-templedao/discovery"
+ ],
+ "usage": {
+  "wall_s": 268.69,
+  "cpu_s": 607.69,
+  "max_rss_kb": 355500,
+  "returncode": 0
+ }
+}

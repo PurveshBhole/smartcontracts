@@ -1,0 +1,892 @@
+{
+ "schema": "aegisns.pgpt_v3_proposal/1",
+ "protocol_sha256": "ffebbbc6f9c79cfe16a1c2615fb4a512a535e6395569d951c058d1bd16f036b4",
+ "tool": "aegisns_v3_llm.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+ "unit_id": "pgpt-inc-dodo",
+ "inputs_given": {
+  "blind_id": "in-167fe287b6f7",
+  "files": [
+   [
+    "Target.sol",
+    "c0c6bd4c6ad56daaabaa5e09f147640143b26513014b34ac0ecf5c4118608f63"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.6.9"
+  },
+  "contract_candidates": [
+   "FeeRateModel",
+   "DVM"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T06:00:06Z",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "gemma4:31b",
+  "digest_listed": "221b330d11a8",
+  "modified_at_listed": "2026-04-02T09:00:00-08:00",
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 65536,
+   "num_predict": 4096
+  },
+  "seed": "0 for the first call of every arm on every case; attempt n uses seed n-1",
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties/1",
+  "unit": "pgpt-inc-dodo",
+  "contract": "DVM",
+  "view": {
+   "contract": "DVM",
+   "entry_points": [
+    {
+     "signature": "buyShares(address)",
+     "params": [
+      "to"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+     "params": [
+      "shareAmount",
+      "to",
+      "baseMinAmount",
+      "quoteMinAmount",
+      "data",
+      "deadline"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "sync()",
+     "params": [],
+     "payable": false
+    },
+    {
+     "signature": "transfer(address,uint256)",
+     "params": [
+      "to",
+      "amount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "transferFrom(address,address,uint256)",
+     "params": [
+      "from",
+      "to",
+      "amount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "approve(address,uint256)",
+     "params": [
+      "spender",
+      "amount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+     "params": [
+      "owner",
+      "spender",
+      "value",
+      "deadline",
+      "v",
+      "r",
+      "s"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "sellBase(address)",
+     "params": [
+      "to"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "sellQuote(address)",
+     "params": [
+      "to"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "flashLoan(uint256,uint256,address,bytes)",
+     "params": [
+      "baseAmount",
+      "quoteAmount",
+      "assetTo",
+      "data"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+     "params": [
+      "maintainer",
+      "baseTokenAddress",
+      "quoteTokenAddress",
+      "lpFeeRate",
+      "mtFeeRateModel",
+      "i",
+      "k",
+      "isOpenTWAP"
+     ],
+     "payable": false
+    }
+   ],
+   "variables": [
+    {
+     "name": "_ENTERED_",
+     "type": "bool"
+    },
+    {
+     "name": "_IS_OPEN_TWAP_",
+     "type": "bool"
+    },
+    {
+     "name": "_MAINTAINER_",
+     "type": "address"
+    },
+    {
+     "name": "_BASE_TOKEN_",
+     "type": "IERC20"
+    },
+    {
+     "name": "_QUOTE_TOKEN_",
+     "type": "IERC20"
+    },
+    {
+     "name": "_BASE_RESERVE_",
+     "type": "uint112"
+    },
+    {
+     "name": "_QUOTE_RESERVE_",
+     "type": "uint112"
+    },
+    {
+     "name": "_BLOCK_TIMESTAMP_LAST_",
+     "type": "uint32"
+    },
+    {
+     "name": "_BASE_PRICE_CUMULATIVE_LAST_",
+     "type": "uint256"
+    },
+    {
+     "name": "decimals",
+     "type": "uint8"
+    },
+    {
+     "name": "totalSupply",
+     "type": "uint256"
+    },
+    {
+     "name": "_SHARES_",
+     "type": "mapping(address => uint256)"
+    },
+    {
+     "name": "_ALLOWED_",
+     "type": "mapping(address => mapping(address => uint256))"
+    },
+    {
+     "name": "DOMAIN_SEPARATOR",
+     "type": "bytes32"
+    },
+    {
+     "name": "nonces",
+     "type": "mapping(address => uint256)"
+    },
+    {
+     "name": "_LP_FEE_RATE_",
+     "type": "uint256"
+    },
+    {
+     "name": "_MT_FEE_RATE_MODEL_",
+     "type": "IFeeRateModel"
+    },
+    {
+     "name": "_K_",
+     "type": "uint256"
+    },
+    {
+     "name": "_I_",
+     "type": "uint256"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 1a167885b0a03ebbc6647567618d2dbb3df5f1105d55490addce005fea2d088b, 39031 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"The init function can only be called once\",\n      \"family\": \"single_use\",\n      \"kind\": \"function\",\n      \"function\": \"init(address,address,address,uint256,address,uint256,uint256,bool)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._I_ != 0\"\n    },\n    {\n      \"title\": \"Total shares must equal the sum of all user shares\",\n      \"family\": \"accounting\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post.totalSupply >= 0\"\n    },\n    {\n      \"title\": \"Transfer of shares must not create new shares\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"function\",\n      \"function\": \"transfer(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply == pre.totalSupply\"\n    },\n    {\n      \"title\": \"TransferFrom must decrease allowance by the amount transferred\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transferFrom(address,address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._ALLOWED_[arg.from][msg.sender] <= pre._ALLOWED_[arg.from][msg.sender]\"\n    },\n    {\n      \"title\": \"Selling shares must decrease the total supply\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"sellShares(uint256,address,uint256,uint256,bytes,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply <= pre.totalSupply\"\n    },\n    {\n      \"title\": \"Flash loan must not result in a net loss of reserves\",\n      \"family\": \"asset_outflow\",\n      \"kind\": \"function\",\n      \"function\": \"flashLoan(uint256,uint256,address,bytes)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._BASE_RESERVE_ >= pre._BASE_RESERVE_ || post._QUOTE_RESERVE_ >= pre._QUOTE_RESERVE_\"\n    },\n    {\n      \"title\": \"Buying shares must increase total supply\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"buyShares(address)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply >= pre.totalSupply\"\n    },\n    {\n      \"title\": \"Permit must only update allowance for the owner of the signature\",\n      \"family\": \"authorization\",\n      \"kind\": \"function\",\n      \"function\": \"permit(address,address,uint256,uint256,uint8,bytes32,bytes32)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._ALLOWED_[arg.owner][arg.spender] >= pre._ALLOWED_[arg.owner][arg.spender]\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "propose",
+     "call": 1,
+     "seed": 0,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 65536,
+      "num_predict": 4096,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "0520a300b52eef946b0f5962130ca410955eced0d3aa650c85f341cd5dfeb138",
+     "started_utc": "2026-12-04T06:00:01Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T06:00:01Z",
+       "timeout_s": 600.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 2.419
+      }
+     ],
+     "wall_s": 2.419,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 11543,
+      "output_tokens": 722,
+      "total_duration_s": 1.9148,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 2323,
+     "thinking_chars": 0,
+     "content_sha256": "dd678a2e5795eb2ed90f6efda9d973b5663ee8771559493a5f22266f1e64f844",
+     "outcome": "ok"
+    },
+    "errors": [
+     "property 4 (TransferFrom must decrease allowance by the amount transferred): unknown identifier 'msg' in expression (compiled: 'msg.sender')"
+    ]
+   },
+   {
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 1a167885b0a03ebbc6647567618d2dbb3df5f1105d55490addce005fea2d088b, 39031 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "assistant",
+      "content": "[redacted for the public repository: sha256 dd678a2e5795eb2ed90f6efda9d973b5663ee8771559493a5f22266f1e64f844, 2323 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 e3cfe12b4b6398a52049e191236ad02873cfee804b0490bb72d98d3b70d565a8, 272 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"The init function can only be called once\",\n      \"family\": \"single_use\",\n      \"kind\": \"function\",\n      \"function\": \"init(address,address,address,uint256,address,uint256,uint256,bool)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._I_ != 0\"\n    },\n    {\n      \"title\": \"Total shares must equal the sum of all user shares\",\n      \"family\": \"accounting\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post.totalSupply >= 0\"\n    },\n    {\n      \"title\": \"Transfer of shares must not create new shares\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"function\",\n      \"function\": \"transfer(address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply == pre.totalSupply\"\n    },\n    {\n      \"title\": \"TransferFrom must decrease allowance by the amount transferred\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"transferFrom(address,address,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._ALLOWED_[arg.from][caller] <= pre._ALLOWED_[arg.from][caller]\"\n    },\n    {\n      \"title\": \"Selling shares must decrease the total supply\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"sellShares(uint256,address,uint256,uint256,bytes,uint256)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply <= pre.totalSupply\"\n    },\n    {\n      \"title\": \"Flash loan must not result in a net loss of reserves\",\n      \"family\": \"asset_outflow\",\n      \"kind\": \"function\",\n      \"function\": \"flashLoan(uint256,uint256,address,bytes)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._BASE_RESERVE_ >= pre._BASE_RESERVE_ || post._QUOTE_RESERVE_ >= pre._QUOTE_RESERVE_\"\n    },\n    {\n      \"title\": \"Buying shares must increase total supply\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"buyShares(address)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.totalSupply >= pre.totalSupply\"\n    },\n    {\n      \"title\": \"Permit must only update allowance for the owner of the signature\",\n      \"family\": \"authorization\",\n      \"kind\": \"function\",\n      \"function\": \"permit(address,address,uint256,uint256,uint8,bytes32,bytes32)\",\n      \"require\": \"true\",\n      \"ensure\": \"post._ALLOWED_[arg.owner][arg.spender] >= pre._ALLOWED_[arg.owner][arg.spender]\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "repair",
+     "call": 2,
+     "seed": 1,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 65536,
+      "num_predict": 4096,
+      "seed": 1
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "f69655bac59979a18fc02f063b3e06916fd3e04d47229c7371629fd6fb81dd61",
+     "started_utc": "2026-12-04T06:00:03Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T06:00:03Z",
+       "timeout_s": 600.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 2.367
+      }
+     ],
+     "wall_s": 2.368,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 12335,
+      "output_tokens": 718,
+      "total_duration_s": 2.1134,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 2315,
+     "thinking_chars": 0,
+     "content_sha256": "30be4f561bd381c7a98f432a6cbd152969d01da772ed98ad1259b7d25c3bdb79",
+     "outcome": "ok"
+    },
+    "errors": []
+   }
+  ],
+  "accepted": [
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.0",
+    "title": "The init function can only be called once",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "DVM",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "init(address,address,address,uint256,address,uint256,uint256,bool)"
+     ]
+    },
+    "params": {
+     "function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+     "require": "true",
+     "ensure": "post._I_ != 0",
+     "observes": [
+      "_I_"
+     ],
+     "declared_family": "single_use"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "single_use",
+      "raw": {
+       "title": "The init function can only be called once",
+       "family": "single_use",
+       "kind": "function",
+       "function": "init(address,address,address,uint256,address,uint256,uint256,bool)",
+       "require": "true",
+       "ensure": "post._I_ != 0"
+      }
+     }
+    },
+    "_functions": [
+     "init(address,address,address,uint256,address,uint256,uint256,bool)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.1",
+    "title": "Total shares must equal the sum of all user shares",
+    "kind": "state_invariant",
+    "template": "llm_invariant",
+    "target": {
+     "contract": "DVM",
+     "functions": [
+      "approve(address,uint256)",
+      "buyShares(address)",
+      "flashLoan(uint256,uint256,address,bytes)",
+      "init(address,address,address,uint256,address,uint256,uint256,bool)",
+      "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+      "sellBase(address)",
+      "sellQuote(address)",
+      "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+      "sync()",
+      "transfer(address,uint256)",
+      "transferFrom(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "post.totalSupply >= 0",
+     "observes": [
+      "totalSupply"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "Total shares must equal the sum of all user shares",
+       "family": "accounting",
+       "kind": "invariant",
+       "invariant": "post.totalSupply >= 0"
+      }
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.2",
+    "title": "Transfer of shares must not create new shares",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "DVM",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "transfer(address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "transfer(address,uint256)",
+     "require": "true",
+     "ensure": "post.totalSupply == pre.totalSupply",
+     "observes": [
+      "totalSupply"
+     ],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "Transfer of shares must not create new shares",
+       "family": "asset_conservation",
+       "kind": "function",
+       "function": "transfer(address,uint256)",
+       "require": "true",
+       "ensure": "post.totalSupply == pre.totalSupply"
+      }
+     }
+    },
+    "_functions": [
+     "transfer(address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.3",
+    "title": "TransferFrom must decrease allowance by the amount transferred",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "DVM",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "transferFrom(address,address,uint256)"
+     ]
+    },
+    "params": {
+     "function": "transferFrom(address,address,uint256)",
+     "require": "true",
+     "ensure": "post._ALLOWED_[arg.from][caller] <= pre._ALLOWED_[arg.from][caller]",
+     "observes": [
+      "_ALLOWED_"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "TransferFrom must decrease allowance by the amount transferred",
+       "family": "accounting",
+       "kind": "function",
+       "function": "transferFrom(address,address,uint256)",
+       "require": "true",
+       "ensure": "post._ALLOWED_[arg.from][caller] <= pre._ALLOWED_[arg.from][caller]"
+      }
+     }
+    },
+    "_functions": [
+     "transferFrom(address,address,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.4",
+    "title": "Selling shares must decrease the total supply",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "DVM",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "sellShares(uint256,address,uint256,uint256,bytes,uint256)"
+     ]
+    },
+    "params": {
+     "function": "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+     "require": "true",
+     "ensure": "post.totalSupply <= pre.totalSupply",
+     "observes": [
+      "totalSupply"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "Selling shares must decrease the total supply",
+       "family": "accounting",
+       "kind": "function",
+       "function": "sellShares(uint256,address,uint256,uint256,bytes,uint256)",
+       "require": "true",
+       "ensure": "post.totalSupply <= pre.totalSupply"
+      }
+     }
+    },
+    "_functions": [
+     "sellShares(uint256,address,uint256,uint256,bytes,uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.5",
+    "title": "Flash loan must not result in a net loss of reserves",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "DVM",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "flashLoan(uint256,uint256,address,bytes)"
+     ]
+    },
+    "params": {
+     "function": "flashLoan(uint256,uint256,address,bytes)",
+     "require": "true",
+     "ensure": "post._BASE_RESERVE_ >= pre._BASE_RESERVE_ || post._QUOTE_RESERVE_ >= pre._QUOTE_RESERVE_",
+     "observes": [
+      "_BASE_RESERVE_",
+      "_QUOTE_RESERVE_"
+     ],
+     "declared_family": "asset_outflow"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "asset_outflow",
+      "raw": {
+       "title": "Flash loan must not result in a net loss of reserves",
+       "family": "asset_outflow",
+       "kind": "function",
+       "function": "flashLoan(uint256,uint256,address,bytes)",
+       "require": "true",
+       "ensure": "post._BASE_RESERVE_ >= pre._BASE_RESERVE_ || post._QUOTE_RESERVE_ >= pre._QUOTE_RESERVE_"
+      }
+     }
+    },
+    "_functions": [
+     "flashLoan(uint256,uint256,address,bytes)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.6",
+    "title": "Buying shares must increase total supply",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "DVM",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "buyShares(address)"
+     ]
+    },
+    "params": {
+     "function": "buyShares(address)",
+     "require": "true",
+     "ensure": "post.totalSupply >= pre.totalSupply",
+     "observes": [
+      "totalSupply"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "Buying shares must increase total supply",
+       "family": "accounting",
+       "kind": "function",
+       "function": "buyShares(address)",
+       "require": "true",
+       "ensure": "post.totalSupply >= pre.totalSupply"
+      }
+     }
+    },
+    "_functions": [
+     "buyShares(address)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.7",
+    "title": "Permit must only update allowance for the owner of the signature",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "DVM",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+     ]
+    },
+    "params": {
+     "function": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+     "require": "true",
+     "ensure": "post._ALLOWED_[arg.owner][arg.spender] >= pre._ALLOWED_[arg.owner][arg.spender]",
+     "observes": [
+      "_ALLOWED_"
+     ],
+     "declared_family": "authorization"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "authorization",
+      "raw": {
+       "title": "Permit must only update allowance for the owner of the signature",
+       "family": "authorization",
+       "kind": "function",
+       "function": "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)",
+       "require": "true",
+       "ensure": "post._ALLOWED_[arg.owner][arg.spender] >= pre._ALLOWED_[arg.owner][arg.spender]"
+      }
+     }
+    },
+    "_functions": [
+     "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)"
+    ]
+   }
+  ],
+  "rejected": [],
+  "limits": {
+   "max_calls": 2,
+   "model_wall_s": 900.0,
+   "max_properties": 8,
+   "max_source_chars": 120000
+  },
+  "properties": 8
+ },
+ "status": "ok",
+ "child_wall_s": 6.76,
+ "child_peak_rss_kb": 115724,
+ "usage": {
+  "wall_s": 7.33,
+  "cpu_s": 2.29,
+  "max_rss_kb": 115724,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T06:00:06Z"
+}

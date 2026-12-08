@@ -1,0 +1,227 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-9620d3dd5e71-ZeroDollarHomePage",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-e133a1b106b1",
+  "files": [
+   [
+    "Target.sol",
+    "317112d866afb8fef4a162da0981ce2f8a748170111fb81e33b2ec8620eaa9b8"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.25"
+  },
+  "contract_candidates": [
+   "ZeroDollarHomePage"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-07T06:31:52Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-07T06:32:04Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-e133a1b106b1",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-e133a1b106b1",
+  "findings": [
+   {
+    "id": "single_use.single_use.2624cd73",
+    "family": "single_use",
+    "template": "single_use",
+    "requirement": "closeRequest() succeeds at most once per contract",
+    "claim": "hypothesis",
+    "confirmed": true,
+    "applicability": "unresolved",
+    "functions": [
+     "closeRequest()",
+     "closeRequest()"
+    ],
+    "observed": [
+     "_handledFirst"
+    ],
+    "sites": [
+     {
+      "line": 63,
+      "function": "closeRequest()",
+      "step_function": "closeRequest()",
+      "role": "direct",
+      "kind": "write",
+      "expression": "_handledFirst = true",
+      "variable": "_handledFirst"
+     },
+     {
+      "line": 60,
+      "function": "closeRequest()",
+      "step_function": "closeRequest()",
+      "role": "enabling",
+      "kind": "write",
+      "expression": "_current += 1",
+      "variable": "_current"
+     }
+    ],
+    "evidence": {
+     "conclusion": "confirmed_violation_unresolved_hypothesis",
+     "replay": "CONFIRMED",
+     "witness_steps": [
+      {
+       "function": "closeRequest()",
+       "caller": "0x0046850000040001118001000090000000000002"
+      },
+      {
+       "function": "closeRequest()",
+       "caller": "0x0046850000040001118001000090000000000002"
+      }
+     ],
+     "verification": "VIOLATED"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "family": "single_use",
+    "template": "single_use",
+    "candidate_id": "single_use.single_use.2624cd73",
+    "functions": [
+     "closeRequest()"
+    ],
+    "status": "violated",
+    "outcome": "violated_unresolved",
+    "budget_status": "completed",
+    "reason": "replay-confirmed violation of an inferred hypothesis whose applicability is unresolved (the code does not show the behaviour is forbidden); review required, not a vulnerability"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.90139a6a",
+    "functions": [
+     "closeRequest()"
+    ],
+    "status": "decided",
+    "outcome": "held",
+    "budget_status": "completed",
+    "reason": "no violation within the stated bounds and assumptions (Phase 1.1 bounded proof)"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 11.19,
+   "error": null
+  },
+  "contract": "ZeroDollarHomePage",
+  "applicability_rejections": [
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.1ab7e526",
+    "functions": [
+     "newRequest(uint256)"
+    ],
+    "reason": "assigns_from_inputs: no observable assignment from inputs/constants; _queue: assigned param:pullRequestId"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v4/raw/cgt-9620d3dd5e71-ZeroDollarHomePage/discovery/discovery.json",
+  "process": {
+   "wall_s": 11.19,
+   "cpu_s": 11.24,
+   "max_rss_kb_children": 323404
+  },
+  "raw_sources_removed": [
+   {
+    "path": "discovery/replays/x0/replay_1/src/Target.sol",
+    "sha256": "317112d866afb8fef4a162da0981ce2f8a748170111fb81e33b2ec8620eaa9b8",
+    "is_the_input": true
+   }
+  ]
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "ZeroDollarHomePage",
+  "tier2_budget_s": 60.0,
+  "static": [],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": null,
+   "stub_selectors": 4,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "owner cannot be changed by an unauthorized caller",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "idempotency.idempotent.90139a6a",
+    "template": "idempotent",
+    "family": "idempotency",
+    "title": "repeating closeRequest() with the same inputs changes nothing",
+    "functions": [
+     "closeRequest()"
+    ],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 0.0
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt3/detection/aegisns_v4/raw/cgt-9620d3dd5e71-ZeroDollarHomePage/discovery"
+ ],
+ "usage": {
+  "wall_s": 11.73,
+  "cpu_s": 12.01,
+  "max_rss_kb": 323404,
+  "returncode": 0
+ }
+}

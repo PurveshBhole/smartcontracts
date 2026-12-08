@@ -1,0 +1,1260 @@
+{
+ "schema": "aegisns.pgpt_v4_proposal/1",
+ "protocol_sha256": "0415f6fdc6950f79bb47ef5b1b7bbf944acc212eb9757f1a60075414414710f6",
+ "tool": "aegisns_v4_rag_glm.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "unit_id": "pgpt-inc-dfxfinance",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "in-7548590ccf5b",
+  "files": [
+   [
+    "Target.sol",
+    "6c35b1ba263c488616fb2e4747e1f7477c0f5e2eec55f2394e7c29fa8f335011"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "SimpleCurve"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T13:14:01Z",
+ "arm": "aegisns_v4_rag_glm",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "glm-5.3-flash",
+  "digest_listed": "0c238824336d",
+  "modified_at_listed": "2026-08-26T07:00:00-07:00",
+  "parameters_listed": "321323031390 (FP8)",
+  "context_length_listed": 1048576,
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 131072,
+   "num_predict": 65536
+  },
+  "seed": "0 for the first call of every arm on every unit; call n uses seed n-1",
+  "request_timeout_s": 1200.0,
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "retrieval": true,
+ "knowledge_base": {
+  "commit": "24a80982a6d3d69ad70a114490847d4cccc0609e",
+  "files": {
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality.csv": "ca068d2c90203400788b5a6fe54923acbfab5dc11b60b78a79df96045775beae",
+   "rule_classification/category_of_spec/combied_output_train_all_with_functionality_responses.csv": "ca09bd3764eb7607d685f430c197633df27be55082f1f16f8962e21318b6bce8"
+  }
+ },
+ "served_listing": {
+  "digest": "0c238824336d",
+  "modified_at": "2026-08-26T07:00:00-07:00",
+  "matches_preregistered": true
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties_v4/1",
+  "unit": "pgpt-inc-dfxfinance",
+  "contract": "SimpleCurve",
+  "view": {
+   "contract": "SimpleCurve",
+   "entry_points": [
+    {
+     "signature": "flashLoan(uint256)",
+     "params": [
+      "amount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "deposit(uint256)",
+     "params": [
+      "amount"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "withdraw(uint256)",
+     "params": [
+      "amount"
+     ],
+     "payable": false
+    }
+   ],
+   "variables": [
+    {
+     "name": "balances",
+     "type": "mapping(address => uint256)"
+    },
+    {
+     "name": "isBorrowed",
+     "type": "mapping(address => bool)"
+    },
+    {
+     "name": "totalLiquidity",
+     "type": "uint256"
+    }
+   ],
+   "views": [
+    "balanceOf(address account) returns uint256",
+    "getLiquidity() returns uint256",
+    "balances(address key0) returns uint256 [public variable]",
+    "isBorrowed(address key0) returns bool [public variable]",
+    "totalLiquidity() returns uint256 [public variable]"
+   ]
+  },
+  "calls": [
+   {
+    "purpose": "select",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 b3f6ed582e6ff6bf35741ba406e857d3551f7b7303c004371c07fbdc8fd3ee86, 65439 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "{\"selected\": [\n  {\"id\": \"kb350\", \"reason\": \"Adapt to SimpleCurve: getLiquidity() (and balances[address(this)], the money available for flash loans) must be unchanged by flashLoan and any method other than deposit/withdraw. This idea of asserting available liquidity is preserved across a state-changing call directly targets the flashLoan implementation, which moves collateral into the borrower's balance and fails to restore it.\"},\n  {\"id\": \"kb020\", \"reason\": \"The idea that total assets of the system are preserved across a flash loan is exactly what this contract violates: flashLoan credits balances[msg.sender] with the amount and never debits it, so total system assets grow while the contract's balance shrinks. A rule asserting sum of user balances + contract balance (or totalLiquidity) is unchanged after flashLoan captures the core flash-loan risk.\"},\n  {\"id\": \"kb292\", \"reason\": \"Directly reusable: deposit(amount) must increase balances[msg.sender] (and balances[address(this)]) by exactly amount, mirroring 'deposit increases cash balance by the deposited amount'. A simple before/after rule on balanceOf is machine-checkable here.\"},\n  {\"id\": \"kb205\", \"reason\": \"The idea that a withdrawal correctly updates the withdrawer's and the contract's balances by exactly the amount transfers to SimpleCurve's withdraw(amount): balances[msg.sender], balances[address(this)] and totalLiquidity must each decrease by exactly amount, and only the caller's balance may change.\"},\n  {\"id\": \"kb306\", \"reason\": \"Solvency/no-bankruptcy invariant is highly relevant: assert invariant totalLiquidity() <= balances(address(this)) so the contract always holds enough of its own ledger to cover deposits. flashLoan breaks this by draining contract balance without repayment, so this invariant pinpoints the insolvency risk.\"},\n  {\"id\": \"kb549\", \"reason\": \"Round-trip property fits the vault-like accounting: deposit(amount) followed by withdraw(amount) must restore the user's and the contract's balances and totalLiquidity to their pre-deposit values (and the reverse order too), verifying deposit and withdraw are exact inverses with no leakage.\"}\n]}",
+    "thinking_chars": 12465,
+    "record": {
+     "purpose": "select",
+     "call": 1,
+     "seed": 0,
+     "model": "glm-5.3-flash",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "fc83075ef8b4be84f962d49d378a3e364ae10a46790fc8615b02ed8cab45476d",
+     "started_utc": "2026-12-04T13:03:41Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T13:03:41Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 23.132
+      }
+     ],
+     "wall_s": 23.133,
+     "server_model": "glm-5.3-flash",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 14364,
+      "output_tokens": 3234,
+      "total_duration_s": 22.8925,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 2147,
+     "thinking_chars": 12465,
+     "content_sha256": "c9eeec90c3da43cb6ff29ba563ce72a14f90355fd4757353e85aaf40f8e858f3",
+     "outcome": "ok"
+    }
+   },
+   {
+    "purpose": "propose",
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 28445deb2234a7bffb49052cbfafd29b7c1f70df726c5b35a199f786e49de159, 16829 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "{\"properties\": [\n  {\"title\": \"Solvency: totalLiquidity is always backed by the contract's own pool ledger balance\", \"family\": \"asset_conservation\", \"kind\": \"invariant\", \"invariant\": \"post.totalLiquidity() <= post.balances[target]\"},\n  {\"title\": \"Ledger conservation: the pool ledger balance always equals totalLiquidity, since only mirrored deposits and withdrawals move both\", \"family\": \"asset_conservation\", \"kind\": \"invariant\", \"invariant\": \"post.balances[target] == post.totalLiquidity()\"},\n  {\"title\": \"Backing: no account's recorded balance can exceed the total liquidity backing it\", \"family\": \"asset_conservation\", \"kind\": \"invariant\", \"invariant\": \"post.balances[caller] <= post.totalLiquidity() && post.balances[deployer] <= post.totalLiquidity()\"},\n  {\"title\": \"Pool coverage: the pool ledger can pay out any single account's recorded balance\", \"family\": \"asset_conservation\", \"kind\": \"invariant\", \"invariant\": \"post.balances[target] >= post.balances[caller]\"},\n  {\"title\": \"Atomic flash loan: no borrow record persists after a completed transaction\", \"family\": \"state_transition\", \"kind\": \"invariant\", \"invariant\": \"post.isBorrowed[caller] == false\"},\n  {\"title\": \"A flash loan must not leave the borrower with credited funds: the loan is given and repaid within the same call, so the borrower's ledger balance must not increase\", \"family\": \"asset_outflow\", \"kind\": \"function\", \"function\": \"flashLoan(uint256)\", \"require\": \"pre.balances[target] >= arg.amount\", \"ensure\": \"post.balances[caller] <= pre.balances[caller]\"},\n  {\"title\": \"A flash loan is value-neutral for the pool: the pool ledger is restored, totalLiquidity is unchanged and the borrow flag is cleared\", \"family\": \"asset_conservation\", \"kind\": \"function\", \"function\": \"flashLoan(uint256)\", \"require\": \"pre.balances[target] >= arg.amount && pre.totalLiquidity() >= arg.amount\", \"ensure\": \"post.balances[target] >= pre.balances[target] && post.totalLiquidity() == pre.totalLiquidity() && post.isBorrowed[caller] == false\"},\n  {\"title\": \"Deposit credits the depositor, the pool ledger and totalLiquidity by exactly the deposited amount\", \"family\": \"accounting\", \"kind\": \"function\", \"function\": \"deposit(uint256)\", \"require\": \"true\", \"ensure\": \"post.balances[caller] == pre.balances[caller] + arg.amount && post.balances[target] == pre.balances[target] + arg.amount && post.totalLiquidity() == pre.totalLiquidity() + arg.amount\"},\n  {\"title\": \"Withdraw debits the withdrawer, the pool ledger and totalLiquidity by exactly the withdrawn amount and only pays from a backed pool\", \"family\": \"accounting\", \"kind\": \"function\", \"function\": \"withdraw(uint256)\", \"require\": \"pre.balances[caller] >= arg.amount && pre.totalLiquidity() >= arg.amount && pre.balances[target] >= arg.amount\", \"ensure\": \"post.balances[caller] == pre.balances[caller] - arg.amount && post.balances[target] == pre.balances[target] - arg.amount && post.totalLiquidity() == pre.totalLiquidity() - arg.amount\"},\n  {\"title\": \"The caller's ledger balance may only increase when the pool ledger does not lose funds, blocking unbacked credits like the flash-loan bug\", \"family\": \"asset_outflow\", \"kind\": \"transition\", \"require\": \"true\", \"ensure\": \"(!(post.balances[caller] > pre.balances[caller]) || (post.balances[target] >= pre.balances[target]))\"},\n  {\"title\": \"Any outflow from the pool ledger must be matched by an at-least-equal reduction of totalLiquidity\", \"family\": \"asset_conservation\", \"kind\": \"transition\", \"require\": \"true\", \"ensure\": \"(!(post.balances[target] < pre.balances[target]) || (pre.totalLiquidity() - post.totalLiquidity() >= pre.balances[target] - post.balances[target]))\"},\n  {\"title\": \"Account isolation: an attacker's call never changes another account's balance or borrow record\", \"family\": \"account_isolation\", \"kind\": \"transition\", \"require\": \"true\", \"ensure\": \"post.balances[deployer] == pre.balances[deployer] && post.isBorrowed[deployer] == pre.isBorrowed[deployer]\"}\n]}",
+    "thinking_chars": 153753,
+    "record": {
+     "purpose": "propose",
+     "call": 2,
+     "seed": 1,
+     "model": "glm-5.3-flash",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 131072,
+      "num_predict": 65536,
+      "seed": 1
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "31f7ab06e66bba77df77c316c9040da1a0565e9cb6409080b208d7852dde3cc9",
+     "started_utc": "2026-12-04T13:04:04Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T13:04:04Z",
+       "timeout_s": 1200.0,
+       "http_status": 502,
+       "outcome": "http_error",
+       "error": "/api/chat: HTTP 502: upstream request failed",
+       "wall_s": 300.107,
+       "backoff_s": 5.0
+      },
+      {
+       "attempt": 2,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T13:09:09Z",
+       "timeout_s": 1200.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 291.502
+      }
+     ],
+     "wall_s": 596.609,
+     "server_model": "glm-5.3-flash",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 3858,
+      "output_tokens": 39829,
+      "total_duration_s": 290.8689,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 3937,
+     "thinking_chars": 153753,
+     "content_sha256": "d1b3e72a4943c4aa68b93a85c2d324d2798cd10d926a880194b25c5665bbc4ea",
+     "outcome": "ok"
+    },
+    "round": 0,
+    "accepted": 12,
+    "errors": []
+   }
+  ],
+  "accepted": [
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.0",
+    "title": "Solvency: totalLiquidity is always backed by the contract's own pool ledger balance",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "SimpleCurve",
+     "functions": [
+      "deposit(uint256)",
+      "flashLoan(uint256)",
+      "withdraw(uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "post.totalLiquidity() <= post.balances[target]",
+     "observes": [
+      "balances"
+     ],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "Solvency: totalLiquidity is always backed by the contract's own pool ledger balance",
+       "family": "asset_conservation",
+       "kind": "invariant",
+       "invariant": "post.totalLiquidity() <= post.balances[target]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.1",
+    "title": "Ledger conservation: the pool ledger balance always equals totalLiquidity, since only mirrored deposits and withdrawals move both",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "SimpleCurve",
+     "functions": [
+      "deposit(uint256)",
+      "flashLoan(uint256)",
+      "withdraw(uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "post.balances[target] == post.totalLiquidity()",
+     "observes": [
+      "balances"
+     ],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "Ledger conservation: the pool ledger balance always equals totalLiquidity, since only mirrored deposits and withdrawals move both",
+       "family": "asset_conservation",
+       "kind": "invariant",
+       "invariant": "post.balances[target] == post.totalLiquidity()"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.2",
+    "title": "Backing: no account's recorded balance can exceed the total liquidity backing it",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "SimpleCurve",
+     "functions": [
+      "deposit(uint256)",
+      "flashLoan(uint256)",
+      "withdraw(uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "post.balances[caller] <= post.totalLiquidity() && post.balances[deployer] <= post.totalLiquidity()",
+     "observes": [
+      "balances"
+     ],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "Backing: no account's recorded balance can exceed the total liquidity backing it",
+       "family": "asset_conservation",
+       "kind": "invariant",
+       "invariant": "post.balances[caller] <= post.totalLiquidity() && post.balances[deployer] <= post.totalLiquidity()"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.3",
+    "title": "Pool coverage: the pool ledger can pay out any single account's recorded balance",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "SimpleCurve",
+     "functions": [
+      "deposit(uint256)",
+      "flashLoan(uint256)",
+      "withdraw(uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "post.balances[target] >= post.balances[caller]",
+     "observes": [
+      "balances"
+     ],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "Pool coverage: the pool ledger can pay out any single account's recorded balance",
+       "family": "asset_conservation",
+       "kind": "invariant",
+       "invariant": "post.balances[target] >= post.balances[caller]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.4",
+    "title": "Atomic flash loan: no borrow record persists after a completed transaction",
+    "kind": "state_invariant",
+    "template": "llm4_invariant",
+    "target": {
+     "contract": "SimpleCurve",
+     "functions": [
+      "deposit(uint256)",
+      "flashLoan(uint256)",
+      "withdraw(uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "post.isBorrowed[caller] == false",
+     "observes": [
+      "isBorrowed"
+     ],
+     "declared_family": "state_transition"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "state_transition",
+      "raw": {
+       "title": "Atomic flash loan: no borrow record persists after a completed transaction",
+       "family": "state_transition",
+       "kind": "invariant",
+       "invariant": "post.isBorrowed[caller] == false"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.5",
+    "title": "A flash loan must not leave the borrower with credited funds: the loan is given and repaid within the same call, so the borrower's ledger balance must not increase",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimpleCurve",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "flashLoan(uint256)"
+     ]
+    },
+    "params": {
+     "function": "flashLoan(uint256)",
+     "require": "pre.balances[target] >= arg.amount",
+     "ensure": "post.balances[caller] <= pre.balances[caller]",
+     "observes": [
+      "balances"
+     ],
+     "declared_family": "asset_outflow"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_outflow",
+      "raw": {
+       "title": "A flash loan must not leave the borrower with credited funds: the loan is given and repaid within the same call, so the borrower's ledger balance must not increase",
+       "family": "asset_outflow",
+       "kind": "function",
+       "function": "flashLoan(uint256)",
+       "require": "pre.balances[target] >= arg.amount",
+       "ensure": "post.balances[caller] <= pre.balances[caller]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "flashLoan(uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.6",
+    "title": "A flash loan is value-neutral for the pool: the pool ledger is restored, totalLiquidity is unchanged and the borrow flag is cleared",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimpleCurve",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "flashLoan(uint256)"
+     ]
+    },
+    "params": {
+     "function": "flashLoan(uint256)",
+     "require": "pre.balances[target] >= arg.amount && pre.totalLiquidity() >= arg.amount",
+     "ensure": "post.balances[target] >= pre.balances[target] && post.totalLiquidity() == pre.totalLiquidity() && post.isBorrowed[caller] == false",
+     "observes": [
+      "balances",
+      "isBorrowed"
+     ],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "A flash loan is value-neutral for the pool: the pool ledger is restored, totalLiquidity is unchanged and the borrow flag is cleared",
+       "family": "asset_conservation",
+       "kind": "function",
+       "function": "flashLoan(uint256)",
+       "require": "pre.balances[target] >= arg.amount && pre.totalLiquidity() >= arg.amount",
+       "ensure": "post.balances[target] >= pre.balances[target] && post.totalLiquidity() == pre.totalLiquidity() && post.isBorrowed[caller] == false"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "flashLoan(uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.7",
+    "title": "Deposit credits the depositor, the pool ledger and totalLiquidity by exactly the deposited amount",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimpleCurve",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "deposit(uint256)"
+     ]
+    },
+    "params": {
+     "function": "deposit(uint256)",
+     "require": "true",
+     "ensure": "post.balances[caller] == pre.balances[caller] + arg.amount && post.balances[target] == pre.balances[target] + arg.amount && post.totalLiquidity() == pre.totalLiquidity() + arg.amount",
+     "observes": [
+      "balances"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "Deposit credits the depositor, the pool ledger and totalLiquidity by exactly the deposited amount",
+       "family": "accounting",
+       "kind": "function",
+       "function": "deposit(uint256)",
+       "require": "true",
+       "ensure": "post.balances[caller] == pre.balances[caller] + arg.amount && post.balances[target] == pre.balances[target] + arg.amount && post.totalLiquidity() == pre.totalLiquidity() + arg.amount"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "deposit(uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.8",
+    "title": "Withdraw debits the withdrawer, the pool ledger and totalLiquidity by exactly the withdrawn amount and only pays from a backed pool",
+    "kind": "function_contract",
+    "template": "llm4_function",
+    "target": {
+     "contract": "SimpleCurve",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "withdraw(uint256)"
+     ]
+    },
+    "params": {
+     "function": "withdraw(uint256)",
+     "require": "pre.balances[caller] >= arg.amount && pre.totalLiquidity() >= arg.amount && pre.balances[target] >= arg.amount",
+     "ensure": "post.balances[caller] == pre.balances[caller] - arg.amount && post.balances[target] == pre.balances[target] - arg.amount && post.totalLiquidity() == pre.totalLiquidity() - arg.amount",
+     "observes": [
+      "balances"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "accounting",
+      "raw": {
+       "title": "Withdraw debits the withdrawer, the pool ledger and totalLiquidity by exactly the withdrawn amount and only pays from a backed pool",
+       "family": "accounting",
+       "kind": "function",
+       "function": "withdraw(uint256)",
+       "require": "pre.balances[caller] >= arg.amount && pre.totalLiquidity() >= arg.amount && pre.balances[target] >= arg.amount",
+       "ensure": "post.balances[caller] == pre.balances[caller] - arg.amount && post.balances[target] == pre.balances[target] - arg.amount && post.totalLiquidity() == pre.totalLiquidity() - arg.amount"
+      },
+      "round": 0
+     }
+    },
+    "_functions": [
+     "withdraw(uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.9",
+    "title": "The caller's ledger balance may only increase when the pool ledger does not lose funds, blocking unbacked credits like the flash-loan bug",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "SimpleCurve",
+     "functions": [
+      "deposit(uint256)",
+      "flashLoan(uint256)",
+      "withdraw(uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "(!(post.balances[caller] > pre.balances[caller]) || (post.balances[target] >= pre.balances[target]))",
+     "observes": [
+      "balances"
+     ],
+     "declared_family": "asset_outflow"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_outflow",
+      "raw": {
+       "title": "The caller's ledger balance may only increase when the pool ledger does not lose funds, blocking unbacked credits like the flash-loan bug",
+       "family": "asset_outflow",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "(!(post.balances[caller] > pre.balances[caller]) || (post.balances[target] >= pre.balances[target]))"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.10",
+    "title": "Any outflow from the pool ledger must be matched by an at-least-equal reduction of totalLiquidity",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "SimpleCurve",
+     "functions": [
+      "deposit(uint256)",
+      "flashLoan(uint256)",
+      "withdraw(uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "(!(post.balances[target] < pre.balances[target]) || (pre.totalLiquidity() - post.totalLiquidity() >= pre.balances[target] - post.balances[target]))",
+     "observes": [
+      "balances"
+     ],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "Any outflow from the pool ledger must be matched by an at-least-equal reduction of totalLiquidity",
+       "family": "asset_conservation",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "(!(post.balances[target] < pre.balances[target]) || (pre.totalLiquidity() - post.totalLiquidity() >= pre.balances[target] - post.balances[target]))"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm4.proposal.11",
+    "title": "Account isolation: an attacker's call never changes another account's balance or borrow record",
+    "kind": "state_transition",
+    "template": "llm4_transition",
+    "target": {
+     "contract": "SimpleCurve",
+     "functions": [
+      "deposit(uint256)",
+      "flashLoan(uint256)",
+      "withdraw(uint256)"
+     ]
+    },
+    "params": {
+     "require": "true",
+     "ensure": "post.balances[deployer] == pre.balances[deployer] && post.isBorrowed[deployer] == pre.isBorrowed[deployer]",
+     "observes": [
+      "balances",
+      "isBorrowed"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 2
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model glm-5.3-flash from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "glm-5.3-flash",
+      "family": "account_isolation",
+      "raw": {
+       "title": "Account isolation: an attacker's call never changes another account's balance or borrow record",
+       "family": "account_isolation",
+       "kind": "transition",
+       "require": "true",
+       "ensure": "post.balances[deployer] == pre.balances[deployer] && post.isBorrowed[deployer] == pre.isBorrowed[deployer]"
+      },
+      "round": 0
+     }
+    },
+    "_functions": []
+   }
+  ],
+  "rejected": [],
+  "duplicates": 0,
+  "limits": {
+   "max_calls": 11,
+   "max_repairs": 9,
+   "model_wall_s": 2400.0,
+   "max_properties": 16,
+   "max_source_chars": 120000,
+   "shortlist": 40,
+   "max_examples": 6,
+   "shortlist_rule_chars": 1200,
+   "example_rule_chars": 4000,
+   "invariant_depth": 3,
+   "transition_depth": 2
+  },
+  "retrieval": {
+   "query_words": [
+    "account",
+    "amount",
+    "balance",
+    "balances",
+    "borrowed",
+    "curve",
+    "deposit",
+    "flash",
+    "get",
+    "liquidity",
+    "loan",
+    "simple",
+    "total",
+    "withdraw"
+   ],
+   "shortlist": [
+    {
+     "id": "kb350",
+     "name": "availableLiquidityDoesntChange",
+     "score": 22.0716
+    },
+    {
+     "id": "kb347",
+     "name": "availableLiquidityDoesntChange",
+     "score": 21.9843
+    },
+    {
+     "id": "kb020",
+     "name": "totalAssetsAfterFlashLoan",
+     "score": 20.8136
+    },
+    {
+     "id": "kb024",
+     "name": "totalAssetsAfterFlashLoan",
+     "score": 20.5799
+    },
+    {
+     "id": "kb342",
+     "name": "feeSimulationEqualsActualFee",
+     "score": 19.2959
+    },
+    {
+     "id": "kb483",
+     "name": "accruToTreasury",
+     "score": 19.0731
+    },
+    {
+     "id": "kb040",
+     "name": "hl_whatShouldRevert",
+     "score": 15.4454
+    },
+    {
+     "id": "kb098",
+     "name": "withdraw_amount",
+     "score": 13.6168
+    },
+    {
+     "id": "kb049",
+     "name": "cl_nonzero_user_pair_bal",
+     "score": 12.9964
+    },
+    {
+     "id": "kb264",
+     "name": "cashGroupGetterSetters",
+     "score": 12.9842
+    },
+    {
+     "id": "kb051",
+     "name": "cl_pairAndTokenBalancesNonIncreasing",
+     "score": 12.7147
+    },
+    {
+     "id": "kb135",
+     "name": "validBalanceTotalCollateralPostExpiry",
+     "score": 12.3699
+    },
+    {
+     "id": "kb044",
+     "name": "cl_token_bal_eq_res_token",
+     "score": 12.2586
+    },
+    {
+     "id": "kb031",
+     "name": "cl_hasWithdrawnPair_pairBalance_OnlyChangeIssuer",
+     "score": 11.9924
+    },
+    {
+     "id": "kb076",
+     "name": "totalMoneyIsConstant",
+     "score": 11.9309
+    },
+    {
+     "id": "kb078",
+     "name": "tokensNonInterference",
+     "score": 11.7105
+    },
+    {
+     "id": "kb046",
+     "name": "op_tokenIncentivesForUsersUnchange",
+     "score": 11.6534
+    },
+    {
+     "id": "kb048",
+     "name": "op_tokenIncentiveIssuerRefundUnchange",
+     "score": 11.6321
+    },
+    {
+     "id": "kb201",
+     "name": "depositForSpecWrapper",
+     "score": 11.545
+    },
+    {
+     "id": "kb136",
+     "name": "validBalanceTotalCollateral",
+     "score": 11.5401
+    },
+    {
+     "id": "kb205",
+     "name": "withdrawToSpecWrapper",
+     "score": 11.1774
+    },
+    {
+     "id": "kb079",
+     "name": "tokensNonInterference",
+     "score": 11.1559
+    },
+    {
+     "id": "kb100",
+     "name": "balance_vs_protocol_Liquidity",
+     "score": 11.1548
+    },
+    {
+     "id": "kb549",
+     "name": "depositWithdrawReversed",
+     "score": 11.0072
+    },
+    {
+     "id": "kb555",
+     "name": "depositWithdrawReversed",
+     "score": 10.9509
+    },
+    {
+     "id": "kb556",
+     "name": "depositWithdrawReversed",
+     "score": 10.9015
+    },
+    {
+     "id": "kb292",
+     "name": "depositsMustIncreaseCashBalance",
+     "score": 10.6649
+    },
+    {
+     "id": "kb303",
+     "name": "validChangeToBalanceOf",
+     "score": 10.6348
+    },
+    {
+     "id": "kb106",
+     "name": "total_vs_protocol_Fees",
+     "score": 10.6182
+    },
+    {
+     "id": "kb105",
+     "name": "zeroBalancesAfterRebalance",
+     "score": 10.6096
+    },
+    {
+     "id": "kb103",
+     "name": "zeroBalancesAfterRebalance",
+     "score": 10.6079
+    },
+    {
+     "id": "kb047",
+     "name": "hl_depositAdditivity",
+     "score": 10.6042
+    },
+    {
+     "id": "kb099",
+     "name": "balance_contract_GE_protocolFees",
+     "score": 10.5426
+    },
+    {
+     "id": "kb204",
+     "name": "withdrawToSpecUnderlying",
+     "score": 10.4979
+    },
+    {
+     "id": "kb102",
+     "name": "protocolFees_state",
+     "score": 10.4792
+    },
+    {
+     "id": "kb199",
+     "name": "depositForSpecBasic",
+     "score": 10.4323
+    },
+    {
+     "id": "kb306",
+     "name": "noBankruptcy",
+     "score": 10.3963
+    },
+    {
+     "id": "kb050",
+     "name": "tr_incentivesForUsersChanges",
+     "score": 10.2823
+    },
+    {
+     "id": "kb297",
+     "name": "inverseOfDepositAndWithdraw",
+     "score": 10.2512
+    },
+    {
+     "id": "kb095",
+     "name": "zeroCharacteristicOfWithdraw",
+     "score": 10.1677
+    }
+   ],
+   "selected": [
+    {
+     "id": "kb350",
+     "reason": "Adapt to SimpleCurve: getLiquidity() (and balances[address(this)], the money available for flash loans) must be unchanged by flashLoan and any method other than deposit/withdraw. This idea of asserting available liquidity is preserved across a state-changing call directly targets the flashLoan imple"
+    },
+    {
+     "id": "kb020",
+     "reason": "The idea that total assets of the system are preserved across a flash loan is exactly what this contract violates: flashLoan credits balances[msg.sender] with the amount and never debits it, so total system assets grow while the contract's balance shrinks. A rule asserting sum of user balances + con"
+    },
+    {
+     "id": "kb292",
+     "reason": "Directly reusable: deposit(amount) must increase balances[msg.sender] (and balances[address(this)]) by exactly amount, mirroring 'deposit increases cash balance by the deposited amount'. A simple before/after rule on balanceOf is machine-checkable here."
+    },
+    {
+     "id": "kb205",
+     "reason": "The idea that a withdrawal correctly updates the withdrawer's and the contract's balances by exactly the amount transfers to SimpleCurve's withdraw(amount): balances[msg.sender], balances[address(this)] and totalLiquidity must each decrease by exactly amount, and only the caller's balance may change"
+    },
+    {
+     "id": "kb306",
+     "reason": "Solvency/no-bankruptcy invariant is highly relevant: assert invariant totalLiquidity() <= balances(address(this)) so the contract always holds enough of its own ledger to cover deposits. flashLoan breaks this by draining contract balance without repayment, so this invariant pinpoints the insolvency "
+    },
+    {
+     "id": "kb549",
+     "reason": "Round-trip property fits the vault-like accounting: deposit(amount) followed by withdraw(amount) must restore the user's and the contract's balances and totalLiquidity to their pre-deposit values (and the reverse order too), verifying deposit and withdraw are exact inverses with no leakage."
+    }
+   ],
+   "source": "model"
+  },
+  "properties": 12,
+  "budget": {
+   "max_calls": 11,
+   "calls": 2,
+   "budget_s": 2400.0,
+   "started_utc": "2026-12-04T13:03:41Z",
+   "elapsed_s": 619.754,
+   "remaining_s": 1780.246,
+   "expired": false,
+   "events": []
+  }
+ },
+ "status": "ok",
+ "child_wall_s": 620.53,
+ "child_peak_rss_kb": 76392,
+ "usage": {
+  "wall_s": 621.0,
+  "cpu_s": 0.84,
+  "max_rss_kb": 76392,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T13:14:01Z"
+}

@@ -1,0 +1,233 @@
+{
+ "schema": "aegisns.cgt3_run/1",
+ "protocol_sha256": "084439e1aa87bee94b4edd7c0476cf0e5cb28bc301cbb97cd2cc36de24f5110b",
+ "tool": "aegisns_v4",
+ "role": "sample",
+ "unit_id": "cgt-d0ba4c8c7444-Lotto",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "code_deviations": [],
+ "inputs_given": {
+  "blind_id": "cg-ea48e2e1305d",
+  "files": [
+   [
+    "Target.sol",
+    "e3fc540a40ca1b6fa5b8d67fd34cd62156e3e864bf99e256403c9dfb86159f86"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.4.26"
+  },
+  "contract_candidates": [
+   "Lotto"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "modular_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-07T07:55:28Z",
+ "status": "EXECUTED",
+ "finished_utc": "2026-12-07T07:56:11Z",
+ "findings_record": {
+  "schema": "aegisns.findings/1",
+  "tool": {
+   "name": "aegisns",
+   "version": "rules f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+   "config": {
+    "time_limit_s": 240.0,
+    "mode": "blind"
+   }
+  },
+  "case_id": "cg-ea48e2e1305d",
+  "task_id": "/tmp/claude-0/-home-user/cfcd6818-294b-507c-b7bd-59b0b1326624/scratchpad/cgt3_inputs/cg-ea48e2e1305d",
+  "findings": [],
+  "checks": [
+   {
+    "family": "asset_outflow",
+    "template": "ether_outflow_bounded",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.b6db8f39",
+    "functions": [
+     "_admin(uint256,uint256)",
+     "_withdraw(address,uint256)",
+     "fallback",
+     "play()"
+    ],
+    "status": "inconclusive",
+    "outcome": "inconclusive",
+    "budget_status": "completed",
+    "reason": "inconclusive: 13 sequence check(s) inconclusive: play(), _admin(uint256,uint256), _admin(uint256,uint256) -> play(), play() -> play(), _admin(uint256,uint256) -> _admin(uint256,uint256), play() -> _admin(uint256,uint256)"
+   },
+   {
+    "family": "authorization",
+    "template": "authority_integrity",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "functions": [],
+    "status": "not_checked",
+    "outcome": "not_run",
+    "budget_status": "not_run",
+    "reason": "exploration (semantic): no sequence of this candidate was checked before the hard time limit"
+   }
+  ],
+  "run": {
+   "status": "time_limited",
+   "wall_s": 43.07,
+   "error": null
+  },
+  "contract": "Lotto",
+  "applicability_rejections": [
+   {
+    "family": "accounting",
+    "template": "ledger_credit",
+    "candidate_id": "asset_consistency.ledger_credit.bab33e1a",
+    "functions": [
+     "play()"
+    ],
+    "reason": "credit_operand_is_msg_value: operand is 'other'; no_ether_sent: function also sends ether"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.9fecdcfd",
+    "functions": [
+     "play()"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   },
+   {
+    "family": "idempotency",
+    "template": "idempotent",
+    "candidate_id": "idempotency.idempotent.5a876c68",
+    "functions": [
+     "_admin(uint256,uint256)"
+    ],
+    "reason": "no_external_effects: sends ether / calls out"
+   }
+  ],
+  "discovery_path": "results/cgt3/detection/aegisns_v4/raw/cgt-d0ba4c8c7444-Lotto/discovery/discovery.json",
+  "process": {
+   "wall_s": 43.07,
+   "cpu_s": 77.82,
+   "max_rss_kb_children": 427952
+  },
+  "raw_sources_removed": []
+ },
+ "tiers": {
+  "schema": "aegisns.rules_v3_tiers/1",
+  "contract": "Lotto",
+  "tier2_budget_s": 60.0,
+  "static": [
+   {
+    "tier": "static",
+    "template": "predictable_randomness",
+    "family": "randomness",
+    "function": "_pickWinner()",
+    "name": "_pickWinner",
+    "sources": [
+     "block.coinbase",
+     "block.difficulty",
+     "block.gaslimit",
+     "block.number",
+     "block.timestamp",
+     "blockhash"
+    ],
+    "sinks": [
+     "to_condition"
+    ],
+    "lines": [
+     83,
+     89,
+     92,
+     97,
+     99,
+     101
+    ],
+    "statement": "block data ['block.coinbase', 'block.difficulty', 'block.gaslimit', 'block.number', 'block.timestamp', 'blockhash'] reaches condition in _pickWinner: a miner or a contract calling in the same block can predict or steer the outcome"
+   }
+  ],
+  "symbolic_state": [],
+  "rule_errors": [],
+  "environment": {
+   "stubbed_addresses": [],
+   "attacker_stub_address": "0xa77ac0de",
+   "stub_selectors": 15,
+   "stub_semantics": "neutral: address -> the stub itself, bool -> true, numbers -> 0, strings/bytes -> empty, arrays -> two zero elements, other calls -> no data; accepts ether; never calls back"
+  },
+  "tier_wall_s": 0.0,
+  "modular": [
+   {
+    "tier": "modular",
+    "candidate_id": "asset_consistency.ether_outflow_bounded.b6db8f39",
+    "template": "ether_outflow_bounded",
+    "family": "asset_consistency",
+    "title": "an unauthorized caller cannot withdraw more ether than its ledger entitlement",
+    "functions": [
+     "play()",
+     "_admin(uint256,uint256)",
+     "_withdraw(address,uint256)"
+    ],
+    "checks": [
+     {
+      "sequence": [
+       "play()"
+      ],
+      "status": "UNKNOWN",
+      "reason": "halmos reported EXCEPTION; result inconclusive",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "_admin(uint256,uint256)"
+      ],
+      "status": "UNKNOWN",
+      "reason": "property held on explored paths but a bounded-safety claim is not justified: global unrecognized halmos warning treated as incomplete: ERROR    Z3Exception: b'Sort mismatch at argument #1 for function (declare-fun f_sha256_336 ((_ BitVec 336)) (_ BitVec 256)) supplied sort is (_ BitVec 2688)'; global unrecognized halmos warning treated as incomplete: ERROR    Z3Exception: b'Sort mismatch at argument #1 for function (declare-fun f_sha256_336 ((_ BitVec 336)) (_ BitVec 256)) supplied sort is (_ BitVec 2688)'; environment field not pinned across backends: block.coinbase; environment field not pinned across backends: block.difficulty; environment field not pinned across backends: block.gaslimit; environment field not pinned across backends: blockhash",
+      "witness_steps": []
+     },
+     {
+      "sequence": [
+       "_withdraw(address,uint256)"
+      ],
+      "status": "PROVED_BOUNDED",
+      "reason": "no violation exists within the completely explored bounded model and all required non-vacuity covers are reachable",
+      "witness_steps": []
+     }
+    ],
+    "status": "UNKNOWN",
+    "replayed": false
+   },
+   {
+    "tier": "modular",
+    "candidate_id": "authorization_integrity.authority_integrity.4c102969",
+    "template": "authority_integrity",
+    "family": "authorization_integrity",
+    "title": "owner cannot be changed by an unauthorized caller",
+    "functions": [],
+    "checks": [],
+    "status": "UNKNOWN",
+    "replayed": false
+   }
+  ],
+  "modular_budget_s": 60.0,
+  "modular_wall_s": 11.04
+ },
+ "child_rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b+v4.8c0491167d99",
+ "raw": [
+  "results/cgt3/detection/aegisns_v4/raw/cgt-d0ba4c8c7444-Lotto/discovery"
+ ],
+ "usage": {
+  "wall_s": 43.72,
+  "cpu_s": 78.81,
+  "max_rss_kb": 427952,
+  "returncode": 0
+ }
+}

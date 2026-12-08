@@ -1,0 +1,530 @@
+{
+ "schema": "aegisns.pgpt_v3_proposal/1",
+ "protocol_sha256": "ffebbbc6f9c79cfe16a1c2615fb4a512a535e6395569d951c058d1bd16f036b4",
+ "tool": "aegisns_v3_llm.propose",
+ "rules": "f0acc0e40298cddf+v2.b71272265959+v3.79b778d7621b",
+ "unit_id": "pgpt-inc-gymnetwork",
+ "inputs_given": {
+  "blind_id": "in-c1c89c0ee7ae",
+  "files": [
+   [
+    "Target.sol",
+    "b2c0ccb6f873a551dcab8e8c42c5b287dcf511444d3c3c9d68ac85c787c1dc82"
+   ]
+  ],
+  "entry_file": "Target.sol",
+  "compiler": {
+   "evm_version": null,
+   "optimizer": false,
+   "optimizer_runs": 200,
+   "version": "0.8.0"
+  },
+  "contract_candidates": [
+   "VulnerableContract"
+  ]
+ },
+ "constraints": {
+  "sequential_units": true,
+  "cpus": "0-3",
+  "halmos_workers": 2,
+  "address_space_limit_bytes": 8589934592,
+  "budget_s": 240.0,
+  "tier2_budget_s": 60.0,
+  "time_limit_mode": "hard",
+  "mode": "blind"
+ },
+ "started_utc": "2026-12-04T06:00:12Z",
+ "model": {
+  "provider": "Ollama Cloud",
+  "base_url": "https://ollama.com",
+  "name": "gemma4:31b",
+  "digest_listed": "221b330d11a8",
+  "modified_at_listed": "2026-04-02T09:00:00-08:00",
+  "options": {
+   "temperature": 0.2,
+   "num_ctx": 65536,
+   "num_predict": 4096
+  },
+  "seed": "0 for the first call of every arm on every case; attempt n uses seed n-1",
+  "thinking": "not set (the model's default), recorded per call"
+ },
+ "proposal": {
+  "schema": "aegisns.llm_properties/1",
+  "unit": "pgpt-inc-gymnetwork",
+  "contract": "VulnerableContract",
+  "view": {
+   "contract": "VulnerableContract",
+   "entry_points": [
+    {
+     "signature": "depositFromOtherContract(uint256,address)",
+     "params": [
+      "_depositAmount",
+      "_from"
+     ],
+     "payable": false
+    },
+    {
+     "signature": "setOwnerOnlyValue(uint256)",
+     "params": [
+      "_value"
+     ],
+     "payable": false
+    }
+   ],
+   "variables": [
+    {
+     "name": "owner",
+     "type": "address"
+    },
+    {
+     "name": "deposits",
+     "type": "mapping(address => uint256)"
+    },
+    {
+     "name": "ownerOnlyValue",
+     "type": "uint256"
+    }
+   ]
+  },
+  "calls": [
+   {
+    "messages": [
+     {
+      "role": "system",
+      "content": "[redacted for the public repository: sha256 71cd8a333d036dae93ee03a0a79b228f255f9cea6808b0c5f86c4d4cc370254a, 140 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     },
+     {
+      "role": "user",
+      "content": "[redacted for the public repository: sha256 cf88806edc553f2b5a79cc5ea45fcf8fb20c60bc673ad181986a572dd153bc60, 4326 characters; the prompt held benchmark source code and, with retrieval, knowledge-base rules; the full record is in the private archive]"
+     }
+    ],
+    "reply": "```json\n{\n  \"properties\": [\n    {\n      \"title\": \"Only the owner can change ownerOnlyValue\",\n      \"family\": \"authorization\",\n      \"kind\": \"function\",\n      \"function\": \"setOwnerOnlyValue(uint256)\",\n      \"require\": \"caller != deployer\",\n      \"ensure\": \"post.ownerOnlyValue == pre.ownerOnlyValue\"\n    },\n    {\n      \"title\": \"Attacker cannot modify other users deposits\",\n      \"family\": \"account_isolation\",\n      \"kind\": \"function\",\n      \"function\": \"depositFromOtherContract(uint256,address)\",\n      \"require\": \"arg._from != caller\",\n      \"ensure\": \"post.deposits[arg._from] == pre.deposits[arg._from]\"\n    },\n    {\n      \"title\": \"Deposits should only increase if funds are actually provided\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"depositFromOtherContract(uint256,address)\",\n      \"require\": \"true\",\n      \"ensure\": \"post.eth(target) >= pre.eth(target) + arg._depositAmount\"\n    },\n    {\n      \"title\": \"Owner address must remain constant\",\n      \"family\": \"authorization\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post.owner == deployer\"\n    },\n    {\n      \"title\": \"Attacker cannot arbitrarily increase their own deposit balance\",\n      \"family\": \"accounting\",\n      \"kind\": \"function\",\n      \"function\": \"depositFromOtherContract(uint256,address)\",\n      \"require\": \"arg._from == caller\",\n      \"ensure\": \"post.deposits[caller] <= pre.deposits[caller] + msg.value\"\n    },\n    {\n      \"title\": \"Total deposits should not exceed contract balance\",\n      \"family\": \"asset_conservation\",\n      \"kind\": \"invariant\",\n      \"invariant\": \"post.eth(target) >= 0\"\n    }\n  ]\n}\n```",
+    "thinking_chars": 0,
+    "record": {
+     "purpose": "propose",
+     "call": 1,
+     "seed": 0,
+     "model": "gemma4:31b",
+     "base_url": "https://ollama.com",
+     "options": {
+      "temperature": 0.2,
+      "num_ctx": 65536,
+      "num_predict": 4096,
+      "seed": 0
+     },
+     "think": "not set (model default)",
+     "messages_sha256": "f5e082b931fe661bf4d5008fe377e318641a49ab82a2d9f7239d21bce73f7437",
+     "started_utc": "2026-12-04T06:00:11Z",
+     "attempts": [
+      {
+       "attempt": 1,
+       "path": "/api/chat",
+       "started_utc": "2026-12-04T06:00:11Z",
+       "timeout_s": 600.0,
+       "http_status": 200,
+       "outcome": "ok",
+       "wall_s": 1.357
+      }
+     ],
+     "wall_s": 1.357,
+     "server_model": "gemma4:31b",
+     "done_reason": "stop",
+     "usage": {
+      "prompt_tokens": 1115,
+      "output_tokens": 478,
+      "total_duration_s": 1.1444,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null
+     },
+     "content_chars": 1624,
+     "thinking_chars": 0,
+     "content_sha256": "d6541cd93656fcd4584ab3cb640d6461a9f7346a142a135c355fcbedf2253c4e",
+     "outcome": "ok"
+    },
+    "errors": []
+   }
+  ],
+  "accepted": [
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.0",
+    "title": "Only the owner can change ownerOnlyValue",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "setOwnerOnlyValue(uint256)"
+     ]
+    },
+    "params": {
+     "function": "setOwnerOnlyValue(uint256)",
+     "require": "caller != deployer",
+     "ensure": "post.ownerOnlyValue == pre.ownerOnlyValue",
+     "observes": [
+      "ownerOnlyValue"
+     ],
+     "declared_family": "authorization"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "authorization",
+      "raw": {
+       "title": "Only the owner can change ownerOnlyValue",
+       "family": "authorization",
+       "kind": "function",
+       "function": "setOwnerOnlyValue(uint256)",
+       "require": "caller != deployer",
+       "ensure": "post.ownerOnlyValue == pre.ownerOnlyValue"
+      }
+     }
+    },
+    "_functions": [
+     "setOwnerOnlyValue(uint256)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.1",
+    "title": "Attacker cannot modify other users deposits",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "depositFromOtherContract(uint256,address)"
+     ]
+    },
+    "params": {
+     "function": "depositFromOtherContract(uint256,address)",
+     "require": "arg._from != caller",
+     "ensure": "post.deposits[arg._from] == pre.deposits[arg._from]",
+     "observes": [
+      "deposits"
+     ],
+     "declared_family": "account_isolation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "account_isolation",
+      "raw": {
+       "title": "Attacker cannot modify other users deposits",
+       "family": "account_isolation",
+       "kind": "function",
+       "function": "depositFromOtherContract(uint256,address)",
+       "require": "arg._from != caller",
+       "ensure": "post.deposits[arg._from] == pre.deposits[arg._from]"
+      }
+     }
+    },
+    "_functions": [
+     "depositFromOtherContract(uint256,address)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.2",
+    "title": "Deposits should only increase if funds are actually provided",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "depositFromOtherContract(uint256,address)"
+     ]
+    },
+    "params": {
+     "function": "depositFromOtherContract(uint256,address)",
+     "require": "true",
+     "ensure": "post.eth(target) >= pre.eth(target) + arg._depositAmount",
+     "observes": [],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "Deposits should only increase if funds are actually provided",
+       "family": "accounting",
+       "kind": "function",
+       "function": "depositFromOtherContract(uint256,address)",
+       "require": "true",
+       "ensure": "post.eth(target) >= pre.eth(target) + arg._depositAmount"
+      }
+     }
+    },
+    "_functions": [
+     "depositFromOtherContract(uint256,address)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.3",
+    "title": "Owner address must remain constant",
+    "kind": "state_invariant",
+    "template": "llm_invariant",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "depositFromOtherContract(uint256,address)",
+      "setOwnerOnlyValue(uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "post.owner == deployer",
+     "observes": [
+      "owner"
+     ],
+     "declared_family": "authorization"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "authorization",
+      "raw": {
+       "title": "Owner address must remain constant",
+       "family": "authorization",
+       "kind": "invariant",
+       "invariant": "post.owner == deployer"
+      }
+     }
+    },
+    "_functions": []
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.4",
+    "title": "Attacker cannot arbitrarily increase their own deposit balance",
+    "kind": "function_contract",
+    "template": "llm_function",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "*"
+     ],
+     "sequence": [
+      "depositFromOtherContract(uint256,address)"
+     ]
+    },
+    "params": {
+     "function": "depositFromOtherContract(uint256,address)",
+     "require": "arg._from == caller",
+     "ensure": "post.deposits[caller] <= pre.deposits[caller] + 0",
+     "observes": [
+      "deposits"
+     ],
+     "declared_family": "accounting"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "accounting",
+      "raw": {
+       "title": "Attacker cannot arbitrarily increase their own deposit balance",
+       "family": "accounting",
+       "kind": "function",
+       "function": "depositFromOtherContract(uint256,address)",
+       "require": "arg._from == caller",
+       "ensure": "post.deposits[caller] <= pre.deposits[caller] + msg.value"
+      }
+     }
+    },
+    "_functions": [
+     "depositFromOtherContract(uint256,address)"
+    ]
+   },
+   {
+    "schema": "aegisns.property/1",
+    "id": "llm.proposal.5",
+    "title": "Total deposits should not exceed contract balance",
+    "kind": "state_invariant",
+    "template": "llm_invariant",
+    "target": {
+     "contract": "VulnerableContract",
+     "functions": [
+      "depositFromOtherContract(uint256,address)",
+      "setOwnerOnlyValue(uint256)"
+     ]
+    },
+    "params": {
+     "invariant": "post.eth(target) >= 0",
+     "observes": [],
+     "declared_family": "asset_conservation"
+    },
+    "assumptions": {
+     "attacker_model": "eoa",
+     "caller_unauthorized": true,
+     "authorization_from_analysis": true,
+     "callers": "single",
+     "caller_may_be_deployer": false
+    },
+    "bounds": {
+     "loop": 3,
+     "sequence_depth": 3
+    },
+    "non_vacuity": [
+     {
+      "id": "last_step_success",
+      "kind": "last_step_success",
+      "required": false
+     }
+    ],
+    "evidence": {
+     "source": "user",
+     "requirement_basis": "user_specified",
+     "justification": "Proposed by the model gemma4:31b from the source code; unreviewed (not an established requirement of the contract)",
+     "details": {
+      "proposed_by": "gemma4:31b",
+      "family": "asset_conservation",
+      "raw": {
+       "title": "Total deposits should not exceed contract balance",
+       "family": "asset_conservation",
+       "kind": "invariant",
+       "invariant": "post.eth(target) >= 0"
+      }
+     }
+    },
+    "_functions": []
+   }
+  ],
+  "rejected": [],
+  "limits": {
+   "max_calls": 2,
+   "model_wall_s": 900.0,
+   "max_properties": 8,
+   "max_source_chars": 120000
+  },
+  "properties": 6
+ },
+ "status": "ok",
+ "child_wall_s": 1.56,
+ "child_peak_rss_kb": 67516,
+ "usage": {
+  "wall_s": 2.03,
+  "cpu_s": 0.63,
+  "max_rss_kb": 67516,
+  "returncode": 0
+ },
+ "attempts": [
+  {
+   "status": "ok",
+   "error": null,
+   "child_error": null
+  }
+ ],
+ "finished_utc": "2026-12-04T06:00:12Z"
+}

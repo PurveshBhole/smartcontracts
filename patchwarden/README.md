@@ -1,8 +1,5 @@
 # PatchWarden
 
-**An Evidence-Guided Neuro-Symbolic Framework for Smart-Contract Vulnerability Discovery and Verified Repair.**
-
-## Project scope and research phases\n\nThe original Phase 1 specification in the development transcript is detection-focused: Slither analysis, explicit properties, Halmos/Z3 bounded checking, and Foundry replay. It explicitly excludes patch generation, LLM inference, and baseline comparison from Phase 1. The supplied repository is a later, expanded research snapshot: it retains that detection core and also includes subsequent discovery, benchmark, and experimental repair/patch-generation work. These later components should not be presented as Phase 1 deliverables or as evidence that every repair experiment is production-ready. The transcript's final pages show unfinished benchmark work and a session time limit, so the transcript is not a clean final acceptance report.\n\n## Start here: the detection pipeline
 
 PatchWarden finds defects in Solidity contracts in four steps:
 
